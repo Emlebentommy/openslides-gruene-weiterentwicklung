@@ -1,0 +1,67 @@
+# Grundkonfiguration der OpenSlides-Instanz auf der VM.
+#
+# Diese Datei wird von gruene/scripts/instanz.sh an das OpenSlides-Werkzeug
+# "osmanage" übergeben, das daraus die docker-compose.yml erzeugt.
+# Alle möglichen Einstellungen: openslides-cli/contrib/example-config.yml
+#
+# Rechnerspezifische Einstellungen (z. B. anderer Port, E-Mail-Server) bitte
+# NICHT hier eintragen, sondern in ~/openslides-instanz/lokal.yml auf der VM.
+# Die Datei lokal.yml wird zuletzt eingelesen und überschreibt diese hier.
+#
+# Version und Images werden automatisch gesetzt (Datei VERSION im Repo und
+# geänderte Dienste), siehe gruene/docs/03-weiterentwickeln.md.
+
+filename: docker-compose.yml
+
+# 0.0.0.0, damit OpenSlides auch vom PC (außerhalb der VM) erreichbar ist.
+host: 0.0.0.0
+port: 8000
+
+# OpenSlides funktioniert nur über HTTPS. Für die VM reicht ein selbst
+# signiertes Zertifikat (der Browser zeigt einmalig eine Warnung).
+enableLocalHTTPS: true
+enableAutoHTTPS: false
+
+# "restart: unless-stopped" sorgt dafür, dass OpenSlides nach einem Neustart
+# der VM von selbst wieder hochfährt (außer es wurde mit "instanz.sh stopp"
+# beendet). Die Dienste search und projector haben das bereits in der Vorlage.
+services:
+  backendManage:
+    environment:
+      # Beim ersten Start Organisation und Benutzer "superadmin" anlegen.
+      OPENSLIDES_BACKEND_CREATE_INITIAL_DATA: 1
+    additionalContent:
+      restart: unless-stopped
+  proxy:
+    additionalContent:
+      restart: unless-stopped
+  client:
+    additionalContent:
+      restart: unless-stopped
+  backendAction:
+    additionalContent:
+      restart: unless-stopped
+  backendPresenter:
+    additionalContent:
+      restart: unless-stopped
+  postgres:
+    additionalContent:
+      restart: unless-stopped
+  autoupdate:
+    additionalContent:
+      restart: unless-stopped
+  auth:
+    additionalContent:
+      restart: unless-stopped
+  vote:
+    additionalContent:
+      restart: unless-stopped
+  redis:
+    additionalContent:
+      restart: unless-stopped
+  media:
+    additionalContent:
+      restart: unless-stopped
+  icc:
+    additionalContent:
+      restart: unless-stopped

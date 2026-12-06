@@ -1,0 +1,33 @@
+#cloud-config
+#
+# Automatische Einrichtung der OpenSlides-VM mit Multipass:
+#
+#   multipass launch 24.04 --name openslides --cpus 4 --memory 8G --disk 60G \
+#     --timeout 1800 --cloud-init cloud-init.yaml
+#
+# Installiert Docker und klont das Repo nach /home/ubuntu/openslides-gruene-weiterentwicklung.
+# Danach: multipass shell openslides
+#         cd openslides-gruene-weiterentwicklung && gruene/scripts/instanz.sh start
+#
+# Optional: eigenen öffentlichen SSH-Schlüssel eintragen, um sich direkt per
+# SSH bzw. mit VS Code (Remote-SSH) verbinden zu können.
+#ssh_authorized_keys:
+#  - ssh-ed25519 AAAA... dein-name@dein-pc
+
+timezone: Europe/Berlin
+locale: de_DE.UTF-8
+package_update: true
+packages:
+  - git
+  - curl
+  - ca-certificates
+
+runcmd:
+  - - bash
+    - -c
+    - >-
+      curl -fsSL https://raw.githubusercontent.com/Emlebentommy/openslides-gruene-weiterentwicklung/main/gruene/vm/vm-bootstrap.sh
+      -o /tmp/vm-bootstrap.sh && BENUTZER=ubuntu bash /tmp/vm-bootstrap.sh
+      > /var/log/openslides-bootstrap.log 2>&1
+
+final_message: "OpenSlides-VM vorbereitet (Protokoll: /var/log/openslides-bootstrap.log)."
