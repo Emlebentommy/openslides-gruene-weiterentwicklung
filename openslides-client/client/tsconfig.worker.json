@@ -1,0 +1,17 @@
+/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/worker",
+    "skipLibCheck": true,
+    "lib": [
+      "es2018",
+      "webworker"
+    ],
+    "types": [],
+    "rootDir": "./src/app"
+  },
+  "include": [
+    "src/**/*.worker.ts"
+  ]
+}

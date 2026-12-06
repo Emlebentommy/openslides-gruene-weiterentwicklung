@@ -1,0 +1,165 @@
+<div class="settings-field-wrapper">
+    <div class="form-item" [style.marginLeft.px]="setting.indentation * INDENTATION_PIXEL_AMOUNT">
+        <form
+            class="settings-form-group"
+            [formGroup]="form"
+            [ngClass]="{ 'checkbox-setting': setting.type === 'boolean' }"
+        >
+            @if (!isExcludedType(setting.type!)) {
+                <mat-form-field subscriptSizing="dynamic">
+                    <!-- Decides which input-type to take (i.e) date, select, input) -->
+
+                    @switch (setting.type) {
+                        @case ('choice') {
+                            <ng-container *ngTemplateOutlet="select"></ng-container>
+                        }
+                        @case ('groups') {
+                            <ng-container *ngTemplateOutlet="groups"></ng-container>
+                        }
+                        @default {
+                            <ng-container *ngTemplateOutlet="input"></ng-container>
+                        }
+                    }
+
+                    <!-- required for all kinds of input -->
+                    <mat-label>{{ setting.label | translate }}</mat-label>
+                    @if (error) {
+                        <span matSuffix>
+                            <mat-icon class="red-warning-text" pull="right">error</mat-icon>
+                        </span>
+                    }
+                    @if (error) {
+                        <mat-error>{{ error }}</mat-error>
+                    }
+
+                    <!-- templates for exchangeable inputs. Add more here if necessary -->
+
+                    <ng-template #select ngProjectAs="mat-select">
+                        <mat-select formControlName="value" [errorStateMatcher]="matcher">
+                            @if (getRestrictedValue(setting.choices)) {
+                                @for (
+                                    choice of getRestrictedValue(setting.choices) | keyvalue: keepEntryOrder;
+                                    track choice
+                                ) {
+                                    <mat-option [value]="choice.key">
+                                        {{ choice.value | toString | translate }}
+                                    </mat-option>
+                                }
+                            }
+                        </mat-select>
+                    </ng-template>
+
+                    <ng-template #groups ngProjectAs="os-list-search-selector">
+                        <os-list-search-selector
+                            formControlName="value"
+                            [errorStateMatcher]="matcher"
+                            [inputListValues]="groupObservable!"
+                            [multiple]="true"
+                            [shouldPropagateOnRegistering]="false"
+                            [showChips]="false"
+                            [sortFn]="sortFn"
+                        ></os-list-search-selector>
+                    </ng-template>
+
+                    <ng-template #input ngProjectAs="[matInput]">
+                        @if (setting.type === 'email') {
+                            <input
+                                formControlName="value"
+                                matInput
+                                osTrimOnPaste
+                                [errorStateMatcher]="matcher"
+                                [type]="formType(setting.type!)"
+                                [value]="internalValue"
+                            />
+                        } @else {
+                            <input
+                                formControlName="value"
+                                matInput
+                                [errorStateMatcher]="matcher"
+                                [type]="formType(setting.type!)"
+                                [value]="internalValue"
+                            />
+                        }
+                    </ng-template>
+
+                    @if (setting.helpText) {
+                        <mat-hint>{{ setting.helpText | translate }}</mat-hint>
+                    }
+                </mat-form-field>
+            }
+
+            @if (isExcludedType(setting.type!)) {
+                <div class="settings-form-group">
+                    @if (setting.type === 'boolean') {
+                        <div>
+                            <mat-checkbox formControlName="value">{{ setting.label | translate }}</mat-checkbox>
+                            @if (setting.helpText) {
+                                <mat-hint class="hint-checkbox settings-form-group">
+                                    <span>{{ setting.helpText | translate }}</span>
+                                </mat-hint>
+                            }
+                            @if (hasWarning()) {
+                                <mat-hint class="hint-checkbox">
+                                    <span>{{ setting.warnText | translate }}</span>
+                                </mat-hint>
+                            }
+                            @if (error) {
+                                <div class="error">{{ error }}</div>
+                            }
+                        </div>
+                    }
+
+                    <!-- textarea -->
+                    @if (setting.type === 'text') {
+                        <div>
+                            <mat-form-field>
+                                <textarea formControlName="value" matInput rows="10" [value]="internalValue"></textarea>
+                                <span matSuffix>
+                                    @if (updateSuccessIcon) {
+                                        <mat-icon class="red-warning-text" pull="right">check_circle</mat-icon>
+                                    }
+                                </span>
+                            </mat-form-field>
+                        </div>
+                    }
+
+                    <!-- daterange -->
+                    @if (setting.type === 'daterange') {
+                        <div>
+                            <os-daterangepicker
+                                formControlName="daterange"
+                                [error]="error"
+                                [hintText]="setting.helpText"
+                                [showUpdateSuccessIcon]="updateSuccessIcon"
+                                [title]="setting.label"
+                            ></os-daterangepicker>
+                        </div>
+                    }
+
+                    <!-- The editor -->
+                    @if (setting.type === 'markupText') {
+                        <div>
+                            <h4>{{ setting.label | translate }}</h4>
+                            <os-editor formControlName="value" (leaveFocus)="onEditorBlur()"></os-editor>
+                            <span matSuffix>
+                                @if (updateSuccessIcon) {
+                                    <mat-icon class="red-warning-text" pull="right">error</mat-icon>
+                                }
+                            </span>
+                        </div>
+                    }
+
+                    <!-- Custom Translations -->
+                    @if (setting.type === 'translations' || setting.type === 'ranking') {
+                        <div>
+                            <os-allocation-list
+                                formControlName="value"
+                                [config]="getAllocationConfig(setting)"
+                            ></os-allocation-list>
+                        </div>
+                    }
+                </div>
+            }
+        </form>
+    </div>
+</div>

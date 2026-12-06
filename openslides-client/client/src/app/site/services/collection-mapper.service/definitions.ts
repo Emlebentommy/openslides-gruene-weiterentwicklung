@@ -1,0 +1,21 @@
+import { BaseModel, ModelConstructor } from '@app/domain/models/base/base-model';
+import { BaseRepository } from '@app/gateways/repositories/base-repository';
+import { BaseViewModel, ViewModelConstructor } from '@app/site/base/base-view-model';
+/**
+ * Unifies the ModelConstructor and ViewModelConstructor.
+ */
+interface UnifiedConstructors {
+    COLLECTION: string;
+    new (...args: any[]): any;
+}
+
+export interface CollectionMappedTypes<V extends BaseViewModel, M extends BaseModel> {
+    modelConstructor: ModelConstructor<M>;
+    viewModelConstructor: ViewModelConstructor<V>;
+    repository: BaseRepository<V, M>;
+}
+
+/**
+ * Every types supported: (View)ModelConstructors, repos and collections.
+ */
+export type CollectionType = UnifiedConstructors | BaseRepository<any, any> | string;

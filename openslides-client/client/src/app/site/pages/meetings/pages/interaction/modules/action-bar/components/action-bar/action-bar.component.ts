@@ -1,0 +1,83 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { BaseMeetingComponent } from '@app/site/pages/meetings/base/base-meeting.component';
+import { InteractionService } from '@app/site/pages/meetings/pages/interaction/services/interaction.service';
+import { _ } from '@ngx-translate/core';
+import { combineLatest, map, Observable } from 'rxjs';
+
+import { ApplauseService } from '../../../../services/applause.service';
+import { CallRestrictionService } from '../../../../services/call-restriction.service';
+import { RtcService } from '../../../../services/rtc.service';
+
+@Component({
+    selector: `os-action-bar`,
+    templateUrl: `./action-bar.component.html`,
+    styleUrls: [`./action-bar.component.scss`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
+})
+export class ActionBarComponent extends BaseMeetingComponent {
+    public canEnterTooltip = _(`Enter conference room`);
+    public cannotEnterTooltip = _(`Add yourself to the current list of speakers to join the conference`);
+
+    /**
+     * for the pulse animation
+     */
+    public enterCallAnimHelper = true;
+
+    public get isConfStateStream(): Observable<boolean> {
+        return this.interactionService.isConfStateStream;
+    }
+
+    public get isConfStateJitsi(): Observable<boolean> {
+        return this.interactionService.isConfStateJitsi;
+    }
+
+    public get isConfStateNone(): Observable<boolean> {
+        return this.interactionService.isConfStateNone;
+    }
+
+    public get showHelpDesk(): Observable<boolean> {
+        return combineLatest([this.rtcService.isSupportEnabled, this.isJoined]).pipe(
+            map(([isSupportEnabled, isJoined]) => isSupportEnabled && !isJoined)
+        );
+    }
+
+    private callRestrictionService = inject(CallRestrictionService);
+    private interactionService = inject(InteractionService);
+    private rtcService = inject(RtcService);
+    private applauseService = inject(ApplauseService);
+
+    public showApplause: Observable<boolean> = this.applauseService.showApplauseObservable;
+    public showApplauseLevel = this.applauseService.showApplauseLevelObservable;
+    public applauseLevel: Observable<number> = this.applauseService.applauseLevelObservable;
+    public sendsApplause: Observable<boolean> = this.applauseService.sendsApplauseObservable;
+
+    public isJoined: Observable<boolean> = this.rtcService.isJoinedObservable;
+    public showCallDialog: Observable<boolean> = this.rtcService.showCallDialogObservable;
+
+    public showLiveConf: Observable<boolean> = this.interactionService.showLiveConfObservable;
+
+    public canEnterCall: Observable<boolean> = this.callRestrictionService.canEnterCallObservable;
+
+    public async enterConferenceRoom(): Promise<void> {
+        this.interactionService
+            .enterCall()
+            .then(() => this.rtcService.enterConferenceRoom())
+            .catch(this.raiseError);
+    }
+
+    public enterSupportRoom(): void {
+        this.interactionService
+            .enterCall()
+            .then(() => this.rtcService.enterSupportRoom())
+            .catch(this.raiseError);
+    }
+
+    public maximizeCallDialog(): void {
+        this.rtcService.showCallDialog = true;
+    }
+
+    public sendApplause(): void {
+        this.applauseService.sendApplause();
+    }
+}

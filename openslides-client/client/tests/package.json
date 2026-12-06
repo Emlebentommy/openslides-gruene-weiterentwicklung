@@ -1,0 +1,6 @@
+{
+  "scripts": {},
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

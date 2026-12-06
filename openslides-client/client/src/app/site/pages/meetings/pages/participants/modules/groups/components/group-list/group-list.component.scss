@@ -1,0 +1,49 @@
+@use 'src/assets/styles/tables.scss';
+
+table {
+    .mat-column-perm {
+        min-width: 130px;
+    }
+
+    .inner-table {
+        width: 100%;
+        text-align: center;
+    }
+
+    .group-head-table-cell {
+        cursor: pointer;
+    }
+}
+
+.has-help-text {
+    cursor: help;
+    &:hover {
+        color: #888;
+    }
+}
+
+.hint-text {
+    padding-top: 1em;
+    padding-left: 25px;
+}
+
+.new-group-forrm {
+    text-align: center;
+    padding-top: 10px;
+    background-color: #ffffff; // put in theme later
+    button {
+        margin-left: 10px;
+    }
+}
+
+.scrollable-perm-matrix {
+    overflow: auto;
+
+    .raised-cell {
+        z-index: 3 !important;
+    }
+
+    .no-outline:focus {
+        outline: none;
+    }
+}

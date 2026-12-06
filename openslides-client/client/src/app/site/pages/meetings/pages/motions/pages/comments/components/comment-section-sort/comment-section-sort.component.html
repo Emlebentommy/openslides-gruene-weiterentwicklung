@@ -1,0 +1,20 @@
+<os-head-bar [nav]="false">
+    <!-- Title -->
+    <div class="title-slot">
+        <h1 class="mock-h2">{{ 'Sort comments' | translate }}</h1>
+    </div>
+</os-head-bar>
+
+<!-- Content -->
+<mat-card class="os-card spacer-bottom-60">
+    <mat-card-content>
+        <!-- The sorting component -->
+        <os-sorting-list #sorter [input]="comments" [live]="true" (sortEvent)="onSortingChange($event)">
+            <ng-template let-comment>
+                <span>
+                    {{ comment.getTitle() }}
+                </span>
+            </ng-template>
+        </os-sorting-list>
+    </mat-card-content>
+</mat-card>

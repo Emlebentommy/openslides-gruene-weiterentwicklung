@@ -1,0 +1,31 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { OpenSlidesTranslationModule } from '@app/site/modules/translations';
+import { DirectivesModule } from '@app/ui/directives';
+import { SearchSelectorModule } from '@app/ui/modules/search-selector';
+
+import { AgendaContentObjectFormComponent } from './components/agenda-content-object-form/agenda-content-object-form.component';
+import { AgendaContentObjectFormService } from './services/agenda-content-object-form.service';
+
+const DECLARATIONS = [AgendaContentObjectFormComponent];
+
+@NgModule({
+    declarations: DECLARATIONS,
+    exports: DECLARATIONS,
+    imports: [
+        CommonModule,
+        MatFormFieldModule,
+        MatCheckboxModule,
+        MatSelectModule,
+        ReactiveFormsModule,
+        DirectivesModule,
+        SearchSelectorModule,
+        OpenSlidesTranslationModule
+    ],
+    providers: [AgendaContentObjectFormService]
+})
+export class AgendaContentObjectFormModule {}

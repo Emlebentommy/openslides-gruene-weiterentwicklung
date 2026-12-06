@@ -1,0 +1,85 @@
+import { inject, Service } from '@angular/core';
+import { AgendaItemType } from '@app/domain/models/agenda/agenda-item';
+import { TopicRepositoryService } from '@app/gateways/repositories/topics/topic-repository.service';
+import { BaseBackendImportService } from '@app/site/base/base-import.service/base-backend-import.service';
+import { ActiveMeetingIdService } from '@app/site/pages/meetings/services/active-meeting-id.service';
+import { ImportServiceCollectorService } from '@app/site/services/import-service-collector.service';
+import { BackendImportRawPreview } from '@app/ui/modules/import-list/definitions/backend-import-preview';
+import { _ } from '@ngx-translate/core';
+
+import { TopicExportService } from '../topic-export.service/topic-export.service';
+
+@Service()
+export class TopicImportService extends BaseBackendImportService {
+    /**
+     * The minimimal number of header entries needed to successfully create an entry
+     */
+    public override requiredHeaderLength = 1;
+
+    /**
+     * List of possible errors and their verbose explanation
+     */
+    public override errorList = {
+        NoTitle: _(`A topic needs a title`),
+        ParsingErrors: _(`Some csv values could not be read correctly.`)
+    };
+
+    public override readonly verboseSummaryTitles: Record<string, string> = {
+        total: _(`Total topics`),
+        created: _(`Topics created`),
+        updated: _(`Topics updated`),
+        omitted: _(`Topics skipped`),
+        warning: _(`Topics with warnings (will be skipped)`)
+    };
+
+    private repo = inject(TopicRepositoryService);
+    private exporter = inject(TopicExportService);
+    private activeMeetingId = inject(ActiveMeetingIdService);
+
+    public constructor() {
+        const serviceCollector = inject(ImportServiceCollectorService);
+        super(serviceCollector);
+    }
+
+    public downloadCsvExample(): void {
+        this.exporter.downloadCsvImportExample();
+    }
+
+    protected override calculateJsonUploadPayload(): any {
+        const payload = super.calculateJsonUploadPayload();
+        payload[`meeting_id`] = this.activeMeetingId.meetingId;
+        return payload;
+    }
+
+    protected async import(
+        actionWorkerIds: number[],
+        abort = false
+    ): Promise<void | (BackendImportRawPreview | void)[]> {
+        return await this.repo.import(actionWorkerIds.map(id => ({ id, import: !abort }))).resolve();
+    }
+
+    protected async jsonUpload(payload: Record<string, any>): Promise<void | BackendImportRawPreview[]> {
+        return await this.repo.jsonUpload(payload).resolve();
+    }
+
+    /**
+     * parses the data given by the textArea. Expects an agenda title per line
+     *
+     * @param data a string as produced by textArea input
+     */
+    public parseTextArea(data: string): void {
+        const lines = data.split(`\n`);
+        const csvLines = [];
+        for (const line of lines) {
+            if (!line.length) {
+                continue;
+            }
+            const topic = {
+                title: line,
+                agenda_type: AgendaItemType.COMMON
+            };
+            csvLines.push(topic);
+        }
+        this.addLines(...csvLines);
+    }
+}

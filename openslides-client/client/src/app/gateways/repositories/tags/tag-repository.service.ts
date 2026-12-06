@@ -1,0 +1,50 @@
+import { Service } from '@angular/core';
+import { Identifiable } from '@app/domain/interfaces';
+import { Tag } from '@app/domain/models/tag/tag';
+import { ViewTag } from '@app/site/pages/meetings/pages/motions';
+
+import { BaseMeetingRelatedRepository } from '../base-meeting-related-repository';
+import { TagAction } from './tag.action';
+
+@Service()
+export class TagRepositoryService extends BaseMeetingRelatedRepository<ViewTag, Tag> {
+    public baseModelCtor = Tag;
+
+    public constructor() {
+        super();
+        this.initSorting();
+    }
+
+    public async create(...tags: Partial<Tag>[]): Promise<Identifiable[]> {
+        const payload: any[] = tags.map(tag => this.getCreatePayload(tag));
+        return this.sendBulkActionToBackend(TagAction.CREATE, payload);
+    }
+
+    public async update(update: Partial<Tag>, viewModel: Identifiable): Promise<void> {
+        const payload = { id: viewModel.id, name: update.name };
+        return this.sendActionToBackend(TagAction.UPDATE, payload);
+    }
+
+    public async delete(...tags: Identifiable[]): Promise<void> {
+        const payload: Identifiable[] = tags.map(tag => ({ id: tag.id }));
+        return this.sendBulkActionToBackend(TagAction.DELETE, payload);
+    }
+
+    public getTitle = (viewTag: ViewTag): string => viewTag.name;
+
+    public getVerboseName = (plural = false): any => this.translate.instant(plural ? `Tags` : `Tag`);
+
+    /**
+     * Sets the default sorting (e.g. in dropdowns and for new users) to 'name'
+     */
+    private initSorting(): void {
+        this.setSortFunction((a: ViewTag, b: ViewTag) => this.languageCollator.compare(a.name, b.name));
+    }
+
+    private getCreatePayload(partialTag: Partial<Tag>): any {
+        return {
+            name: partialTag.name,
+            meeting_id: this.activeMeetingId
+        };
+    }
+}

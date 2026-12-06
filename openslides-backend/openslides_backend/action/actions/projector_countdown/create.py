@@ -1,0 +1,37 @@
+from typing import Any
+
+from ....models.models import ProjectorCountdown
+from ....permissions.permissions import Permissions
+from ....shared.patterns import fqid_from_collection_and_id
+from ...generics.create import CreateAction
+from ...util.default_schema import DefaultSchema
+from ...util.register import register_action
+
+
+@register_action("projector_countdown.create")
+class ProjectorCountdownCreate(CreateAction):
+    """
+    Action to create a projector countdown.
+    """
+
+    model = ProjectorCountdown()
+    schema = DefaultSchema(ProjectorCountdown()).get_create_schema(
+        required_properties=["meeting_id", "title"],
+        optional_properties=[
+            "description",
+            "default_time",
+        ],
+    )
+    permission = Permissions.Projector.CAN_MANAGE
+
+    def update_instance(self, instance: dict[str, Any]) -> dict[str, Any]:
+        # set default_time if needed and countdown_time
+        if instance.get("default_time") is None:
+            meeting = self.datastore.get(
+                fqid_from_collection_and_id("meeting", instance["meeting_id"]),
+                ["projector_countdown_default_time"],
+                lock_result=False,
+            )
+            instance["default_time"] = meeting.get("projector_countdown_default_time")
+        instance["countdown_time"] = instance["default_time"]
+        return instance

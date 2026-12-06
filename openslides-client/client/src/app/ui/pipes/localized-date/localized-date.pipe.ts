@@ -1,0 +1,30 @@
+import { ChangeDetectorRef, inject, Pipe, PipeTransform } from '@angular/core';
+import { TimeZoneService } from '@app/site/services/time-zone.service';
+import { TZDate, tzName } from '@date-fns/tz';
+import { DateFnsConfigurationService, FormatPipe } from 'ngx-date-fns';
+
+@Pipe({
+    name: `localizedDate`,
+    pure: false,
+    standalone: false
+})
+export class LocalizedDatePipe implements PipeTransform {
+    private inputDate = inject(DateFnsConfigurationService);
+    private timeZone = inject(TimeZoneService);
+    private cd = inject(ChangeDetectorRef);
+    private formatter = new FormatPipe(this.inputDate, this.cd);
+
+    public transform(value: any, dateFormat = `PPp`): any {
+        if (!value && value !== 0) {
+            return ``;
+        }
+
+        const timezone = this.timeZone.getActiveMeetingTZ();
+        const date = new TZDate(value * 1000, timezone);
+        const result = this.formatter.transform(date, dateFormat);
+        if (timezone !== new Intl.DateTimeFormat().resolvedOptions().timeZone) {
+            return result + ` ${tzName(timezone, date, 'short')}`;
+        }
+        return result;
+    }
+}

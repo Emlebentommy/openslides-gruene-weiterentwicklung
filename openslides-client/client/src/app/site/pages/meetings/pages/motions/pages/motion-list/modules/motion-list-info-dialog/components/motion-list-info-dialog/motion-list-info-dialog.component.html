@@ -1,0 +1,60 @@
+<!-- Template for dialog for quick editing -->
+<h1 mat-dialog-title>{{ 'Edit details for' | translate }} {{ infoDialog.title }}</h1>
+<mat-dialog-content class="os-form-card-mobile">
+    <!-- Category -->
+    @if (categoriesObservable | async; as categories) {
+        @if (categories.length > 0) {
+            <mat-form-field>
+                <mat-label>{{ 'Category' | translate }}</mat-label>
+                <mat-select [(ngModel)]="infoDialog.update.category_id">
+                    <mat-option [value]="null">-</mat-option>
+                    @for (category of categories; track category) {
+                        <mat-option [value]="category.id">
+                            {{ category.getTitle() }}
+                        </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        }
+    }
+    <!-- Motion block -->
+    @if (motionBlocksObservable | async; as motionBlocks) {
+        @if (motionBlocks.length > 0) {
+            <mat-form-field>
+                <mat-label>{{ 'Motion block' | translate }}</mat-label>
+                <mat-select [(ngModel)]="infoDialog.update.block_id">
+                    <mat-option [value]="null">-</mat-option>
+                    @for (block of motionBlocks; track block) {
+                        <mat-option [value]="block.id">
+                            {{ block.getTitle() }}
+                        </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        }
+    }
+    <!-- Tag -->
+    @if (tagsObservable | async; as tags) {
+        @if (tags.length > 0) {
+            <mat-form-field>
+                <mat-label>{{ 'Tags' | translate }}</mat-label>
+                <mat-select multiple [(ngModel)]="infoDialog.update.tag_ids">
+                    @for (tag of tags; track tag) {
+                        <mat-option [value]="tag.id">
+                            {{ tag.getTitle() }}
+                        </mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        }
+    }
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button color="accent" mat-button type="submit" [mat-dialog-close]="infoDialog">
+        <span>{{ 'Save' | translate }}</span>
+    </button>
+    <button mat-button type="button" [mat-dialog-close]="null">
+        <span>{{ 'Cancel' | translate }}</span>
+    </button>
+</mat-dialog-actions>

@@ -1,0 +1,178 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-19 10:54+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Acceptance"
+msgstr ""
+
+msgid "Adjournment"
+msgstr ""
+
+msgid "Admin"
+msgstr ""
+
+msgid "Complex Workflow"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Dear {name},\n"
+"\n"
+"this is your personal OpenSlides login:\n"
+"\n"
+"{url}\n"
+"Username: {username}\n"
+"Password: {password}\n"
+"\n"
+"\n"
+"This email was generated automatically."
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Default projector"
+msgstr ""
+
+msgid "Delegates"
+msgstr ""
+
+msgid "Deleted user"
+msgstr ""
+
+msgid "Elections"
+msgstr ""
+
+msgid ""
+"Invalid date for column {{field}}: Got {{content}}; expected format YYYY-"
+"MM-DD"
+msgstr ""
+
+msgid ""
+"Invalid format for column {{field}}: Got {{content}}; expected boolean "
+"(e.g. '1' for yes, '0' for no)"
+msgstr ""
+
+msgid ""
+"Invalid format for column {{field}}: Got {{content}}; expected decimal "
+"number with point separation (e.g. 1.234567)"
+msgstr ""
+
+msgid ""
+"Invalid format for column {{field}}: Got {{content}}; expected integer "
+"(i.e. a natural number)"
+msgstr ""
+
+msgid "Motions"
+msgstr ""
+
+msgid "No concernment"
+msgstr ""
+
+msgid "No decision"
+msgstr ""
+
+msgid "OpenSlides access data"
+msgstr ""
+
+msgid "Presentation and assembly system"
+msgstr ""
+
+msgid "Public"
+msgstr ""
+
+msgid "Referral to"
+msgstr ""
+
+msgid "Rejection"
+msgstr ""
+
+msgid "Reset your OpenSlides password"
+msgstr ""
+
+msgid "Simple Workflow"
+msgstr ""
+
+msgid "Space for your welcome text."
+msgstr ""
+
+msgid "Speaking time"
+msgstr ""
+
+msgid "Staff"
+msgstr ""
+
+msgid "The assembly may decide:"
+msgstr ""
+
+msgid "Voting"
+msgstr ""
+
+msgid "Welcome to OpenSlides"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"You are receiving this email because you have requested a new password "
+"for your OpenSlides account.\n"
+"\n"
+"Please open the following link and choose a new password:\n"
+"{url}/login/forget-password-confirm?user_id={user_id}&token={token}\n"
+"\n"
+"The link will be valid for 10 minutes."
+msgstr ""
+
+msgid "[Place for your welcome and help text.]"
+msgstr ""
+
+msgid "accepted"
+msgstr ""
+
+msgid "adjourned"
+msgstr ""
+
+msgid "in progress"
+msgstr ""
+
+msgid "name"
+msgstr ""
+
+msgid "not concerned"
+msgstr ""
+
+msgid "not decided"
+msgstr ""
+
+msgid "not permitted"
+msgstr ""
+
+msgid "permitted"
+msgstr ""
+
+msgid "referred to"
+msgstr ""
+
+msgid "rejected"
+msgstr ""
+
+msgid "submitted"
+msgstr ""
+
+msgid "withdrawn"
+msgstr ""
+

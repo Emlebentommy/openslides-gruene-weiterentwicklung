@@ -1,0 +1,25 @@
+import { inject, Service } from '@angular/core';
+import { Router } from '@angular/router';
+import { FileExportService } from '@app/gateways/export/file-export.service/file-export.service';
+import { ExportMeetingPresenterService } from '@app/gateways/presenter/export-meeting-presenter.service';
+import { ViewMeeting } from '@app/site/pages/meetings/view-models/view-meeting';
+
+import { AccountFilterService } from '../../../accounts/services/common/account-filter.service';
+
+@Service()
+export class MeetingService {
+    private router = inject(Router);
+    private accountFilterService = inject(AccountFilterService);
+    private exporter = inject(FileExportService);
+    private exportMeetingPresenter = inject(ExportMeetingPresenterService);
+
+    public async navigateToMeetingUsers(meeting: ViewMeeting): Promise<void> {
+        await this.router.navigate([`accounts`, `meeting`, meeting.id]);
+        this.accountFilterService.clearAllFilters();
+    }
+
+    public async exportMeeting(meeting: ViewMeeting): Promise<void> {
+        const jsonBlob = await this.exportMeetingPresenter.call({ meeting_id: meeting.id });
+        this.exporter.saveFile(JSON.stringify(jsonBlob), `${meeting.name}.json`);
+    }
+}

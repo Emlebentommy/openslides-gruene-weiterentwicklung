@@ -1,0 +1,58 @@
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Identifiable } from '@app/domain/interfaces';
+import { ViewMediafile } from '@app/site/pages/meetings/pages/mediafiles';
+import { MediafileCommonService } from '@app/site/pages/meetings/pages/mediafiles/services/mediafile-common.service';
+import { MediafileControllerService } from '@app/site/pages/meetings/pages/mediafiles/services/mediafile-controller.service';
+import { UploadSuccessEvent } from '@app/ui/modules/media-upload-content/media-upload-content.component';
+import { Observable } from 'rxjs';
+
+@Component({
+    selector: `os-organization-mediafile-upload`,
+    templateUrl: `./organization-mediafile-upload.component.html`,
+    styleUrls: [`./organization-mediafile-upload.component.scss`],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
+})
+export class OrganizationMediafileUploadComponent implements OnInit {
+    /**
+     * Determine if uploading should happen parallel or synchronously.
+     * Synchronous uploading might be necessary if we see that stuff breaks
+     */
+    public parallel = false;
+
+    public directoryId: number | null = null;
+
+    public directoriesObservable: Observable<ViewMediafile[]> | null = null;
+
+    public get uploadFn(): (file: any) => Promise<Identifiable> {
+        return file => this.repo.createFile(file);
+    }
+
+    public constructor(
+        private route: ActivatedRoute,
+        private repo: MediafileControllerService,
+        private commonService: MediafileCommonService
+    ) {}
+
+    public ngOnInit(): void {
+        this.directoriesObservable = this.repo.getDirectoryListObservable();
+        this.directoryId = this.route.snapshot.url.length > 0 ? +this.route.snapshot.url[0].path : null;
+    }
+
+    /**
+     * Handler for successful uploads
+     */
+    public uploadSuccess(event: UploadSuccessEvent): void {
+        this.commonService.navigateToDirectoryPage(this.repo.getViewModel(event.parentId));
+    }
+
+    /**
+     * Handler for upload errors
+     *
+     * @param error
+     */
+    public showError(error: string): void {
+        throw new Error(error);
+    }
+}

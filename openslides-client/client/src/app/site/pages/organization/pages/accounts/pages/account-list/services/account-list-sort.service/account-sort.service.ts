@@ -1,0 +1,39 @@
+import { ProviderToken, Service } from '@angular/core';
+import { BaseRepository } from '@app/gateways/repositories/base-repository';
+import { UserRepositoryService } from '@app/gateways/repositories/users';
+import { BaseSortListService, OsSortingOption } from '@app/site/base/base-sort.service';
+import { ViewUser } from '@app/site/pages/meetings/view-models/view-user';
+import { _ } from '@ngx-translate/core';
+
+@Service()
+export class AccountSortService extends BaseSortListService<ViewUser> {
+    protected storageKey = `MemberList`;
+
+    protected repositoryToken: ProviderToken<BaseRepository<any, any>> = UserRepositoryService;
+
+    private staticSortOptions: OsSortingOption<ViewUser>[] = [
+        { property: `full_name`, label: _(`Full name`), baseKeys: [`first_name`, `last_name`, `title`] },
+        { property: [`first_name`, `last_name`], label: _(`Given name`) },
+        { property: [`last_name`, `first_name`], label: _(`Surname`) },
+        { property: `username`, label: _(`Username`) },
+        { property: `member_number`, label: _(`Membership number`) },
+        { property: `is_active`, label: _(`Is active`) },
+        { property: `default_vote_weight`, label: _(`Vote weight`) },
+        { property: `gender_name`, label: _(`Gender`) },
+        { property: `id`, label: _(`Sequential number`) },
+        { property: `numberOfMeetings`, label: _(`Amount of meetings`), baseKeys: [`meeting_ids`] },
+        { property: `last_email_sent`, label: _(`Last email sent`) },
+        { property: `last_login`, label: _(`Last login`) }
+    ];
+
+    public constructor() {
+        super({
+            sortProperty: [`first_name`, `last_name`],
+            sortAscending: true
+        });
+    }
+
+    protected getSortOptions(): OsSortingOption<ViewUser>[] {
+        return this.staticSortOptions;
+    }
+}

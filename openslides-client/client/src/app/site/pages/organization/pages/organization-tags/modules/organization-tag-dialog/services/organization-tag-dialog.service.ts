@@ -1,0 +1,35 @@
+import { Injectable } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { HtmlColor } from '@app/domain/definitions/key-types';
+import { mediumDialogSettings } from '@app/infrastructure/utils/dialog-settings';
+import { BaseDialogService } from '@app/ui/base/base-dialog-service';
+
+import { ViewOrganizationTag } from '../../../view-models/view-organization-tag';
+import { OrganizationTagDialogComponent } from '../components/organization-tag-dialog.component';
+
+export interface OrganizationTagDialogData {
+    organizationTag?: ViewOrganizationTag;
+    defaultColor: HtmlColor;
+    getRandomColor: () => HtmlColor;
+}
+
+interface OrganizationTagDialogResult {
+    name: string;
+    color: HtmlColor;
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+export class OrganizationTagDialogService extends BaseDialogService<
+    OrganizationTagDialogComponent,
+    OrganizationTagDialogData,
+    OrganizationTagDialogResult
+> {
+    public async open(
+        data: OrganizationTagDialogData
+    ): Promise<MatDialogRef<OrganizationTagDialogComponent, OrganizationTagDialogResult>> {
+        const module = await import(`../organization-tag-dialog.module`);
+        return this.dialog.open(module.OrganizationTagDialogModule.getComponent(), { ...mediumDialogSettings, data });
+    }
+}

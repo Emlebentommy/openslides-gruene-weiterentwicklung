@@ -1,0 +1,5 @@
+db-data/
+secrets/
+osmanage*
+docker-compose.yml
+docker-compose.yml.tmpl

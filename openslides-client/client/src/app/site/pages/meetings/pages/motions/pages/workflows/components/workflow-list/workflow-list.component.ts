@@ -1,0 +1,84 @@
+import { ChangeDetectionStrategy, Component, OnInit, TemplateRef } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { infoDialogSettings } from '@app/infrastructure/utils/dialog-settings';
+import { BaseMeetingListViewComponent } from '@app/site/pages/meetings/base/base-meeting-list-view.component';
+import { PromptService } from '@app/ui/modules/prompt-dialog';
+import { TranslateService } from '@ngx-translate/core';
+
+import { MotionWorkflowControllerService } from '../../../../modules/workflows/services/motion-workflow-controller.service/motion-workflow-controller.service';
+import { ViewMotionWorkflow } from '../../../../modules/workflows/view-models/view-motion-workflow';
+import { WorkflowExportService } from '../../services/workflow-export.service/workflow-export.service';
+
+const WORKFLOW_LIST_STORAGE_INDEX = `workflows`;
+
+@Component({
+    selector: `os-workflow-list`,
+    templateUrl: `./workflow-list.component.html`,
+    styleUrls: [`./workflow-list.component.scss`],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
+})
+export class WorkflowListComponent extends BaseMeetingListViewComponent<ViewMotionWorkflow> implements OnInit {
+    /**
+     * Holds the new workflow title
+     */
+    public newWorkflowTitle = ``;
+
+    /**
+     * Define extra filter properties
+     */
+    public filterProps = [`name`, `states`];
+
+    public constructor(
+        protected override translate: TranslateService,
+        private dialog: MatDialog,
+        public workflowRepo: MotionWorkflowControllerService,
+        private promptService: PromptService,
+        private exporter: WorkflowExportService
+    ) {
+        super();
+        this.canMultiSelect = true;
+        this.listStorageIndex = WORKFLOW_LIST_STORAGE_INDEX;
+    }
+
+    /**
+     * Init. Observe the repository
+     */
+    public ngOnInit(): void {
+        super.setTitle(`Workflows`);
+    }
+
+    /**
+     * Main Event handler. Create new Workflow
+     *
+     * @param templateRef The reference to the dialog
+     */
+    public onNewButton(templateRef: TemplateRef<string>): void {
+        this.newWorkflowTitle = ``;
+        const dialogRef = this.dialog.open(templateRef, infoDialogSettings);
+
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this.workflowRepo.create({ name: result });
+            }
+        });
+    }
+
+    /**
+     * Click delete button for workflow
+     *
+     * @param selected the selected workflow
+     */
+    public async onDeleteWorkflow(selected: ViewMotionWorkflow): Promise<void> {
+        const title = this.translate.instant(`Are you sure you want to delete this workflow?`);
+        const content = selected.getTitle();
+        if (await this.promptService.open(title, content)) {
+            this.workflowRepo.delete(selected);
+        }
+    }
+
+    public async exportWorkflows(): Promise<void> {
+        // await this.instant(getAllWorkflowStates(this.activeMeetingId!), `all_workflow_states`);
+        this.exporter.exportWorkflows(...this.selectedRows.map(entry => this.workflowRepo.getViewModel(entry.id)!));
+    }
+}

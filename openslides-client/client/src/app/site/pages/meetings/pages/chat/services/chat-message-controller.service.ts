@@ -1,0 +1,26 @@
+import { inject, Service } from '@angular/core';
+import { Identifiable } from '@app/domain/interfaces';
+import { ChatMessage } from '@app/domain/models/chat/chat-message';
+import { ChatMessageRepositoryService } from '@app/gateways/repositories/chat/chat-message-repository.service';
+import { BaseMeetingControllerService } from '@app/site/pages/meetings/base/base-meeting-controller.service';
+
+import { ViewChatMessage } from '../view-models/view-chat-message';
+
+@Service()
+export class ChatMessageControllerService extends BaseMeetingControllerService<ViewChatMessage, ChatMessage> {
+    protected repo: ChatMessageRepositoryService = inject(ChatMessageRepositoryService);
+
+    public baseModelCtor = ChatMessage;
+
+    public create(chatMessage: Partial<ChatMessage>): Promise<Identifiable[]> {
+        return this.repo.create(chatMessage);
+    }
+
+    public update(chatMessage: Partial<ChatMessage> & Identifiable): Promise<void> {
+        return this.repo.update(chatMessage);
+    }
+
+    public delete(chatMessage: Identifiable): Promise<void> {
+        return this.repo.delete(chatMessage.id);
+    }
+}

@@ -1,0 +1,327 @@
+import { inject, Service } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Id } from '@app/domain/definitions/key-types';
+import { ModelRequest } from '@app/domain/interfaces/model-request';
+import { HttpStreamEndpointService } from '@app/gateways/http-stream';
+import { formatQueryParams } from '@app/infrastructure/definitions/http';
+import { djb2hash } from '@app/infrastructure/utils';
+import { fqidFromCollectionAndId } from '@app/infrastructure/utils/transform-functions';
+import { SharedWorkerService } from '@app/openslides-main-module/services/shared-worker.service';
+import {
+    AutoupdateCleanupCache,
+    AutoupdateCloseStream,
+    AutoupdateOpenStream,
+    AutoupdateReceiveData,
+    AutoupdateReceiveDataContent,
+    AutoupdateReceiveError,
+    AutoupdateReconnectInactive,
+    AutoupdateSetConnectionStatus,
+    AutoupdateSetEndpoint,
+    AutoupdateSetStreamId,
+    AutoupdateStatus
+} from '@app/worker/autoupdate/interfaces-autoupdate';
+import { TranslateService } from '@ngx-translate/core';
+import { Observable, Subscriber } from 'rxjs';
+
+import { GlobalHeadbarService } from '../../modules/global-headbar/global-headbar.service';
+import { SpinnerService } from '../../modules/global-spinner/services/spinner.service';
+import { UpdateService } from '../../modules/site-wrapper/services/update.service';
+import { AuthService } from '../auth.service';
+import { AuthTokenService } from '../auth-token.service';
+import { ConnectionStatusService } from '../connection-status.service';
+import { SUBSCRIPTION_SUFFIX } from '../model-request.service';
+
+@Service()
+export class AutoupdateCommunicationService {
+    private autoupdateDataObservable: Observable<AutoupdateReceiveDataContent>;
+    private openResolvers = new Map<string, ((value: number | PromiseLike<number>) => void)[]>();
+    private endpointName: string;
+    private autoupdateEndpointStatus: `healthy` | `unhealthy` = `healthy`;
+    private unhealtyTimeout: any;
+    private tryReconnectOpen = false;
+    private subscriptionsWithData = new Set<string>();
+
+    private authTokenService = inject(AuthTokenService);
+    private authService = inject(AuthService);
+    private sharedWorker = inject(SharedWorkerService);
+    private endpointService = inject(HttpStreamEndpointService);
+    private matSnackBar = inject(MatSnackBar);
+    private translate = inject(TranslateService);
+    private connectionStatusService = inject(ConnectionStatusService);
+    private updateService = inject(UpdateService);
+    private headbarService = inject(GlobalHeadbarService);
+
+    public constructor() {
+        this.autoupdateDataObservable = new Observable(dataSubscription => {
+            this.sharedWorker.listenTo(`autoupdate`).subscribe(msg => {
+                switch (msg?.action) {
+                    case `receive-data`:
+                        this.handleReceiveData(msg as AutoupdateReceiveData, dataSubscription);
+                        break;
+                    case `receive-error`:
+                        this.handleReceiveError(msg as AutoupdateReceiveError);
+                        break;
+                    case `set-streamid`:
+                        this.handleSetStreamId(msg as AutoupdateSetStreamId);
+                        break;
+                    case `status`:
+                        this.handleStatus(msg as AutoupdateStatus);
+                        break;
+                    case `set-connection-mode`:
+                        this.handleSetConnectionMode(msg.content as string);
+                        break;
+                }
+            });
+        });
+
+        this.authTokenService.accessTokenObservable.subscribe(() => {
+            if (this.endpointName) {
+                this.setEndpoint();
+            }
+        });
+
+        if (window.localStorage.getItem(`DEBUG_MODE`)) {
+            this.enableDebugUtils();
+        }
+
+        this.registerConnectionStatusListener();
+    }
+
+    /**
+     * Enable the debug utilities of the shared worker
+     */
+    public enableDebugUtils(): void {
+        this.sharedWorker.sendMessage(`autoupdate`, {
+            action: `enable-debug`
+        });
+    }
+
+    /**
+     * Updates the endpoint used by the worker.
+     * If no name is specified the last name this method was
+     * called with will be used.
+     *
+     * @param name Name of the endpoint inside endpointService
+     */
+    public setEndpoint(name?: string): void {
+        this.endpointName = name || this.endpointName;
+        const config = this.endpointService.getEndpoint(this.endpointName);
+
+        this.sharedWorker.sendMessage(`autoupdate`, {
+            action: `set-endpoint`,
+            params: {
+                url: config.url,
+                healthUrl: config.healthUrl,
+                method: config.method
+            }
+        } as AutoupdateSetEndpoint);
+    }
+
+    /**
+     * Tells the worker to open a new autoupdate subscription
+     *
+     * @param streamId The desired stream id (might be changed by worker)
+     * @param description A description of the request
+     * @param request The request data
+     * @param params Additional url params
+     */
+    public open(streamId: Id | null, description: string, request: ModelRequest, params = {}): Promise<Id> {
+        return new Promise((resolve, reject) => {
+            const requestHash = djb2hash(JSON.stringify(request));
+            if (this.openResolvers.has(requestHash)) {
+                this.openResolvers.get(requestHash).push(resolve);
+            } else {
+                this.openResolvers.set(requestHash, [resolve]);
+            }
+            this.sharedWorker
+                .sendMessage(`autoupdate`, {
+                    action: `open`,
+                    params: {
+                        streamId,
+                        description,
+                        queryParams: formatQueryParams(params),
+                        requestHash: requestHash,
+                        request
+                    }
+                } as AutoupdateOpenStream)
+                .catch(reject);
+        });
+    }
+
+    /**
+     * Tells the worker the subscription is not needed anymore
+     *
+     * @param streamId Id of the stream
+     */
+    public close(streamId: Id): void {
+        this.sharedWorker.sendMessage(`autoupdate`, {
+            action: `close`,
+            params: {
+                streamId
+            }
+        } as AutoupdateCloseStream);
+    }
+
+    /**
+     * Notifies the worker about deleted fqids
+     *
+     * @param streamId Id of the stream
+     * @param deletedData map op collections and ids to be deleted
+     */
+    public cleanupCollections(streamId: Id, deletedData: Record<string, Id[]>): void {
+        const deletedFqids: string[] = [];
+        for (const coll of Object.keys(deletedData)) {
+            for (const id of deletedData[coll]) {
+                deletedFqids.push(fqidFromCollectionAndId(coll, id));
+            }
+        }
+
+        if (deletedFqids.length) {
+            this.sharedWorker.sendMessage(`autoupdate`, {
+                action: `cleanup-cache`,
+                params: {
+                    streamId,
+                    deletedFqids
+                }
+            } as AutoupdateCleanupCache);
+        }
+    }
+
+    /**
+     * @returns Observable containing messages from autoupdate
+     */
+    public listen(): Observable<AutoupdateReceiveDataContent> {
+        return this.autoupdateDataObservable;
+    }
+
+    /**
+     * @returns Observable containing messages from autoupdate
+     */
+    public listenShouldReconnect(): Observable<any> {
+        return this.sharedWorker.restartObservable;
+    }
+
+    public hasReceivedDataForSubscription(description: string): boolean {
+        return this.subscriptionsWithData.has(description);
+    }
+
+    private registerConnectionStatusListener(): void {
+        addEventListener(`offline`, () => {
+            this.sharedWorker.sendMessage(`autoupdate`, {
+                action: `set-connection-status`,
+                params: { status: `offline` }
+            } as AutoupdateSetConnectionStatus);
+        });
+
+        addEventListener(`online`, () => {
+            this.sharedWorker.sendMessage(`autoupdate`, {
+                action: `set-connection-status`,
+                params: { status: `online` }
+            } as AutoupdateSetConnectionStatus);
+        });
+    }
+
+    private handleReceiveData(data: AutoupdateReceiveData, dataSubscription: Subscriber<any>): void {
+        dataSubscription.next(data.content);
+        if (data.content?.streamIdDescriptions) {
+            for (const id of Object.keys(data.content.streamIdDescriptions)) {
+                this.subscriptionsWithData.add(data.content.streamIdDescriptions[id].replace(SUBSCRIPTION_SUFFIX, ``));
+            }
+        }
+        if (this.tryReconnectOpen) {
+            this.matSnackBar.dismiss();
+            this.tryReconnectOpen = false;
+        }
+    }
+
+    private handleReceiveError(data: AutoupdateReceiveError): void {
+        if (data.content.data?.reason === `Logout`) {
+            if (this.authService.isAuthenticated) {
+                this.authService.logout();
+            }
+            return;
+        } else if (data.content.data?.terminate) {
+            if (SpinnerService.isConnectionStable) {
+                this.tryReconnectOpen = true;
+                this.matSnackBar
+                    .open(
+                        this.translate.instant(`Error talking to autoupdate service`),
+                        this.translate.instant(`Try reconnect`),
+                        {
+                            duration: 0
+                        }
+                    )
+                    .onAction()
+                    .subscribe(() => {
+                        this.tryReconnectOpen = false;
+                        this.sharedWorker.sendMessage(`autoupdate`, {
+                            action: `reconnect-inactive`
+                        } as AutoupdateReconnectInactive);
+                    });
+            }
+        } else if (data.content.data?.reason === `HTTP error`) {
+            console.error(data.content.data);
+            const error = data.content?.data?.error;
+            if (error.code === 403) {
+                this.setEndpoint();
+            }
+        }
+
+        this.updateService.checkForUpdate().then((hasUpdate: boolean) => {
+            if (hasUpdate) {
+                if (!SpinnerService.isConnectionStable) {
+                    this.updateService.applyUpdate();
+                }
+
+                this.matSnackBar
+                    .open(
+                        this.translate.instant(`You are using an incompatible client version.`),
+                        this.translate.instant(`Reload page`),
+                        {
+                            duration: 0
+                        }
+                    )
+                    .onAction()
+                    .subscribe(() => {
+                        this.updateService.applyUpdate();
+                    });
+            }
+        });
+    }
+
+    private handleSetConnectionMode(mode: string): void {
+        if (mode === `longpolling`) {
+            this.headbarService.longpolling = true;
+        }
+    }
+
+    private handleSetStreamId(data: AutoupdateSetStreamId): void {
+        if (!this.openResolvers.has(data.content?.requestHash)) {
+            return;
+        }
+
+        this.openResolvers.get(data.content.requestHash).forEach(r => r(data.content?.streamId));
+        this.openResolvers.delete(data.content.requestHash);
+    }
+
+    private handleStatus(data: AutoupdateStatus): void {
+        if (this.autoupdateEndpointStatus === data.content.status) {
+            return;
+        }
+
+        this.autoupdateEndpointStatus = data.content.status;
+
+        if (this.autoupdateEndpointStatus === `unhealthy`) {
+            this.unhealtyTimeout = setTimeout(() => {
+                this.connectionStatusService.goOffline({
+                    reason: this.translate.instant(`Autoupdate unhealthy`),
+                    isOnlineFn: () => {
+                        return this.autoupdateEndpointStatus === `healthy`;
+                    }
+                });
+            }, 1000);
+        } else {
+            clearTimeout(this.unhealtyTimeout);
+        }
+    }
+}

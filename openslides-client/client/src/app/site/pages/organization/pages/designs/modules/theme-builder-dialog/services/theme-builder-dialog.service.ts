@@ -1,0 +1,12 @@
+import { Service } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { mediumDialogSettings } from '@app/infrastructure/utils/dialog-settings';
+import { BaseDialogService } from '@app/ui/base/base-dialog-service';
+
+@Service()
+export class ThemeBuilderDialogService extends BaseDialogService {
+    public async open(data: any): Promise<MatDialogRef<any, any>> {
+        const module = await import(`../theme-builder-dialog.module`);
+        return this.dialog.open(module.ThemeBuilderDialogModule.getComponent(), { ...mediumDialogSettings, data });
+    }
+}

@@ -1,0 +1,47 @@
+import { Service } from '@angular/core';
+import { Identifiable } from '@app/domain/interfaces';
+import { BaseModel } from '@app/domain/models/base/base-model';
+import { Action } from '@app/gateways/actions';
+import { BaseHasMeetingUserViewModel } from '@app/site/pages/meetings/base/base-has-meeting-user-view-model';
+
+import { BaseMeetingRelatedRepository } from '../base-meeting-related-repository';
+
+interface MotionMeetingUserActions {
+    CREATE: string;
+    DELETE: string;
+    SORT: string;
+}
+
+@Service()
+export abstract class BaseMotionMeetingUserRepositoryService<
+    V extends BaseHasMeetingUserViewModel<M>,
+    M extends BaseModel
+> extends BaseMeetingRelatedRepository<V, M> {
+    protected abstract actionDefs: MotionMeetingUserActions;
+    protected abstract sortPayloadField: string;
+
+    public getTitle = (model: V): string => model?.user?.getTitle() || this.translate.instant(`Deleted user`);
+
+    public create(motion: Identifiable, ...meetingUsers: Identifiable[]): Action<Identifiable[]> {
+        const payload = meetingUsers.map(user => ({
+            meeting_user_id: user.id,
+            motion_id: motion.id
+        }));
+        return this.createAction(this.actionDefs.CREATE, payload);
+    }
+
+    public delete(...models: Identifiable[]): Action<void> {
+        const payload = models.map(model => ({
+            id: model.id
+        }));
+        return this.createAction(this.actionDefs.DELETE, payload);
+    }
+
+    public sort(models: Identifiable[], motion: Identifiable): Action<void> {
+        const payload = {
+            [this.sortPayloadField]: models.map(model => model.id),
+            motion_id: motion.id
+        };
+        return this.createAction(this.actionDefs.SORT, payload);
+    }
+}

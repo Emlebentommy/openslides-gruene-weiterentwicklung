@@ -1,0 +1,37 @@
+import { Service } from '@angular/core';
+import { Identifiable } from '@app/domain/interfaces';
+import { MotionComment } from '@app/domain/models/motions/motion-comment';
+import { ViewMotionComment } from '@app/site/pages/meetings/pages/motions';
+
+import { BaseMeetingRelatedRepository } from '../../base-meeting-related-repository';
+import { MotionCommentAction } from './motion-comment.action';
+
+@Service()
+export class MotionCommentRepositoryService extends BaseMeetingRelatedRepository<ViewMotionComment, MotionComment> {
+    public baseModelCtor = MotionComment;
+
+    public getTitle = (): string => `Comment`;
+
+    public getVerboseName = (plural = false): string => this.translate.instant(plural ? `Comments` : `Comment`);
+
+    public async create(partialModel: Partial<MotionComment>): Promise<Identifiable> {
+        const payload = {
+            comment: partialModel.comment,
+            section_id: partialModel.section_id,
+            motion_id: partialModel.motion_id
+        };
+        return this.sendActionToBackend(MotionCommentAction.CREATE, payload);
+    }
+
+    public async update(update: Partial<MotionComment>, viewModel: Identifiable): Promise<void> {
+        const payload = {
+            comment: update.comment,
+            id: viewModel.id
+        };
+        return this.sendActionToBackend(MotionCommentAction.UPDATE, payload);
+    }
+
+    public async delete(viewModel: Identifiable): Promise<void> {
+        return this.sendActionToBackend(MotionCommentAction.DELETE, { id: viewModel.id });
+    }
+}

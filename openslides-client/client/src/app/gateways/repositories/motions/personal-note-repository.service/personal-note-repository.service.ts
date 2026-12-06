@@ -1,0 +1,49 @@
+import { Service } from '@angular/core';
+import { Fqid } from '@app/domain/definitions/key-types';
+import { Identifiable } from '@app/domain/interfaces';
+import { PersonalNote } from '@app/domain/models/motions/personal-note';
+import { Action } from '@app/gateways/actions';
+import { BaseMeetingRelatedRepository } from '@app/gateways/repositories/base-meeting-related-repository';
+import { ViewPersonalNote } from '@app/site/pages/meetings/pages/motions';
+
+import { PersonalNoteAction } from './personal-note.action';
+
+@Service()
+export class PersonalNoteRepositoryService extends BaseMeetingRelatedRepository<ViewPersonalNote, PersonalNote> {
+    public baseModelCtor = PersonalNote;
+
+    public getTitle = (): string => this.getVerboseName();
+
+    public getVerboseName = (plural = false): string =>
+        this.translate.instant(plural ? `Personal notes` : `Personal note`);
+
+    public create(personalNote: Partial<PersonalNote>, content_object_id: Fqid): Action<Identifiable> {
+        if (personalNote.star === undefined && personalNote.note === undefined) {
+            throw new Error(`At least one of note or starhas to be given!`);
+        }
+        return this.createAction(PersonalNoteAction.CREATE, [
+            {
+                content_object_id,
+                star: personalNote.star,
+                note: personalNote.note
+            }
+        ]);
+    }
+
+    public update(update: Partial<PersonalNote>, personalNote: Identifiable): Action<void> {
+        return this.createAction(PersonalNoteAction.UPDATE, [
+            {
+                id: personalNote.id,
+                star: update.star,
+                note: update.note
+            }
+        ]);
+    }
+
+    public delete(model: PersonalNote): Action<void> {
+        const payload: Identifiable = {
+            id: model.id
+        };
+        return this.createAction(PersonalNoteAction.DELETE, [payload]);
+    }
+}

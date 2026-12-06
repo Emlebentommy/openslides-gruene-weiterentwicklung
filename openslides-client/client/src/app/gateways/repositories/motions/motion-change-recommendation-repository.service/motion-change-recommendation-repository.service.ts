@@ -1,0 +1,52 @@
+import { Service } from '@angular/core';
+import { Identifiable } from '@app/domain/interfaces';
+import { MotionChangeRecommendation } from '@app/domain/models/motions/motion-change-recommendation';
+import { ViewMotionChangeRecommendation } from '@app/site/pages/meetings/pages/motions';
+
+import { BaseMeetingRelatedRepository } from '../../base-meeting-related-repository';
+import { MotionChangeRecommendationAction } from './motion-change-recommendation.action';
+
+@Service()
+export class MotionChangeRecommendationRepositoryService extends BaseMeetingRelatedRepository<
+    ViewMotionChangeRecommendation,
+    MotionChangeRecommendation
+> {
+    public baseModelCtor = MotionChangeRecommendation;
+
+    public getTitle = (): string => this.getVerboseName();
+
+    public getVerboseName = (plural = false): string =>
+        this.translate.instant(plural ? `Change recommendations` : `Change recommendation`);
+
+    public create(model: Partial<MotionChangeRecommendation>, firstLine = 1): Promise<Identifiable> {
+        const payload = {
+            internal: model.internal,
+            line_from: model.line_from! - firstLine + 1,
+            line_to: model.line_to! - firstLine + 1,
+            motion_id: model.motion_id,
+            other_description: model.other_description,
+            rejected: model.rejected,
+            text: model.text,
+            type: model.type
+        };
+        return this.sendActionToBackend(MotionChangeRecommendationAction.CREATE, payload);
+    }
+
+    public update(update: any, viewModel: Identifiable): Promise<void> {
+        const payload = {
+            id: viewModel.id,
+            internal: update.internal,
+            line_from: update.line_from,
+            line_to: update.line_to,
+            other_description: update.other_description,
+            rejected: update.rejected,
+            text: update.text,
+            type: update.type
+        };
+        return this.sendActionToBackend(MotionChangeRecommendationAction.UPDATE, payload);
+    }
+
+    public delete(viewModel: Identifiable): Promise<void> {
+        return this.sendActionToBackend(MotionChangeRecommendationAction.DELETE, { id: viewModel.id });
+    }
+}

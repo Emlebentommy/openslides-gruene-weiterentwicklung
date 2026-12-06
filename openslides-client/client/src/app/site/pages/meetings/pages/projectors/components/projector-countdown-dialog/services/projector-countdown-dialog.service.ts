@@ -1,0 +1,29 @@
+import { Service } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { infoDialogSettings } from '@app/infrastructure/utils/dialog-settings';
+import { BaseDialogService } from '@app/ui/base/base-dialog-service';
+
+import { ProjectorCountdownDialogComponent } from '../components/projector-countdown-dialog/projector-countdown-dialog.component';
+import { CountdownDialogData } from '../definitions';
+
+@Service()
+export class ProjectorCountdownDialogService extends BaseDialogService<
+    ProjectorCountdownDialogComponent,
+    Partial<CountdownDialogData>,
+    Partial<CountdownDialogData>
+> {
+    public async open({
+        description = ``,
+        title = ``,
+        duration = ``,
+        count = 0
+    }: Partial<CountdownDialogData>): Promise<
+        MatDialogRef<ProjectorCountdownDialogComponent, Partial<CountdownDialogData>>
+    > {
+        const module = await import(`../projector-countdown-dialog.module`).then(m => m.ProjectorCountdownDialogModule);
+        return this.dialog.open(module.getComponent(), {
+            data: { description, title, count, duration },
+            ...infoDialogSettings
+        });
+    }
+}
