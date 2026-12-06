@@ -27,22 +27,25 @@ docker/secrets/*.env
 /integration/node_modules
 
 # Old OS3 files and folders
+# Grüne-Weiterentwicklung: Die folgenden Namensmuster sind auf das Wurzel-
+# verzeichnis beschränkt ("/"), weil sie sonst den eingebetteten Quellcode
+# (z. B. openslides-client/client, openslides-backend/tests) ausblenden.
 .coverage
 .mypy_cache
-Compodoc
+/Compodoc
 __pycache__
-bower_components
-client
-make
-openslides_*
-openslides
-personal_data
-tests
+/bower_components
+/client
+/make
+/openslides_*
+/openslides
+/personal_data
+/tests
 .launch/
 .venv/
 .virtualenv/
 .vscode/
-client/package-lock.json
-server/
+/client/package-lock.json
+/server/
 # OS3+-Submodules
 /autoupdate/
