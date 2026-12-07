@@ -158,6 +158,7 @@ var collectionMap = map[string]Restricter{
 	Gender{}.Name():                       Gender{},
 	Group{}.Name():                        Group{},
 	GrueneCustomPage{}.Name():             GrueneCustomPage{}, // GRUENE: Eigene Seiten (Wunsch 5)
+	GrueneSherpaRule{}.Name():             GrueneSherpaRule{}, // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
 	HistoryEntry{}.Name():                 HistoryEntry{},
 	HistoryPosition{}.Name():              HistoryPosition{},
 	ImportPreview{}.Name():                ImportPreview{},

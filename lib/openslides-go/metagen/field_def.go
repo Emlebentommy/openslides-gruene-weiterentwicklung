@@ -29,6 +29,7 @@ var RelationFields = map[string]string{
 	"group/used_as_poll_default_id":                                          "meeting/poll_default_group_ids",
 	"group/used_as_topic_poll_default_id":                                    "meeting/topic_poll_default_group_ids",
 	"gruene_custom_page/meeting_id":                                          "meeting/gruene_custom_page_ids",
+	"gruene_sherpa_rule/meeting_id":                                          "meeting/gruene_sherpa_rule_ids",
 	"history_entry/meeting_id":                                               "meeting/relevant_history_entry_ids",
 	"history_entry/position_id":                                              "history_position/entry_ids",
 	"history_position/user_id":                                               "user/history_position_ids",
@@ -220,6 +221,8 @@ var RelationListFields = map[string]string{
 	"committee/user_ids":                                            "user/committee_ids",
 	"gender/user_ids":                                               "user/gender_id",
 	"group/gruene_custom_page_ids":                                  "gruene_custom_page/group_ids",
+	"group/gruene_sherpa_meeting_user_ids":                          "meeting_user/gruene_sherpa_group_ids",
+	"group/gruene_sherpa_rule_ids":                                  "gruene_sherpa_rule/group_ids",
 	"group/meeting_mediafile_access_group_ids":                      "meeting_mediafile/access_group_ids",
 	"group/meeting_mediafile_inherited_access_group_ids":            "meeting_mediafile/inherited_access_group_ids",
 	"group/meeting_user_ids":                                        "meeting_user/group_ids",
@@ -230,6 +233,7 @@ var RelationListFields = map[string]string{
 	"group/write_comment_section_ids":                               "motion_comment_section/write_group_ids",
 	"gruene_custom_page/group_ids":                                  "group/gruene_custom_page_ids",
 	"gruene_custom_page/meeting_mediafile_ids":                      "meeting_mediafile/gruene_custom_page_ids",
+	"gruene_sherpa_rule/group_ids":                                  "group/gruene_sherpa_rule_ids",
 	"history_position/entry_ids":                                    "history_entry/position_id",
 	"list_of_speakers/projection_ids":                               "projection/content_object_id",
 	"list_of_speakers/speaker_ids":                                  "speaker/list_of_speakers_id",
@@ -260,6 +264,7 @@ var RelationListFields = map[string]string{
 	"meeting/forwarded_motion_ids":                                  "motion/origin_meeting_id",
 	"meeting/group_ids":                                             "group/meeting_id",
 	"meeting/gruene_custom_page_ids":                                "gruene_custom_page/meeting_id",
+	"meeting/gruene_sherpa_rule_ids":                                "gruene_sherpa_rule/meeting_id",
 	"meeting/list_of_speakers_ids":                                  "list_of_speakers/meeting_id",
 	"meeting/mediafile_ids":                                         "mediafile/owner_id",
 	"meeting/meeting_mediafile_ids":                                 "meeting_mediafile/meeting_id",
@@ -306,6 +311,7 @@ var RelationListFields = map[string]string{
 	"meeting_user/assignment_candidate_ids":                         "assignment_candidate/meeting_user_id",
 	"meeting_user/chat_message_ids":                                 "chat_message/meeting_user_id",
 	"meeting_user/group_ids":                                        "group/meeting_user_ids",
+	"meeting_user/gruene_sherpa_group_ids":                          "group/gruene_sherpa_meeting_user_ids",
 	"meeting_user/motion_editor_ids":                                "motion_editor/meeting_user_id",
 	"meeting_user/motion_submitter_ids":                             "motion_submitter/meeting_user_id",
 	"meeting_user/motion_supporter_ids":                             "motion_supporter/meeting_user_id",
@@ -538,6 +544,8 @@ var RestrictionModes = map[string]string{
 	"group/weight":                                       "A",
 	"group/write_chat_group_ids":                         "A",
 	"group/write_comment_section_ids":                    "A",
+	"group/gruene_sherpa_meeting_user_ids":               "B",
+	"group/gruene_sherpa_rule_ids":                       "B",
 
 	// gruene_custom_page
 	"gruene_custom_page/content":               "A",
@@ -549,6 +557,13 @@ var RestrictionModes = map[string]string{
 	"gruene_custom_page/published":             "A",
 	"gruene_custom_page/title":                 "A",
 	"gruene_custom_page/weight":                "A",
+
+	// gruene_sherpa_rule
+	"gruene_sherpa_rule/conditions": "A",
+	"gruene_sherpa_rule/group_ids":  "A",
+	"gruene_sherpa_rule/id":         "A",
+	"gruene_sherpa_rule/meeting_id": "A",
+	"gruene_sherpa_rule/name":       "A",
 
 	// history_entry
 	"history_entry/entries":           "A",
@@ -680,6 +695,9 @@ var RestrictionModes = map[string]string{
 	"meeting/gruene_custom_page_ids":                                "B",
 	"meeting/gruene_notify_admins_new_application":                  "B",
 	"meeting/gruene_notify_admins_new_motion":                       "B",
+	"meeting/gruene_sherpa_rule_ids":                                "B",
+	"meeting/gruene_sherpa_sync_result":                             "B",
+	"meeting/gruene_sherpa_synced_at":                               "B",
 	"meeting/imported_at":                                           "B",
 	"meeting/list_of_speakers_allow_multiple_speakers":              "B",
 	"meeting/list_of_speakers_amount_last_on_projector":             "B",
@@ -902,6 +920,7 @@ var RestrictionModes = map[string]string{
 	"meeting_user/meeting_id":                       "C",
 	"meeting_user/user_id":                          "C",
 	"meeting_user/comment":                          "D",
+	"meeting_user/gruene_sherpa_group_ids":          "D",
 	"meeting_user/locked_out":                       "E",
 
 	// motion

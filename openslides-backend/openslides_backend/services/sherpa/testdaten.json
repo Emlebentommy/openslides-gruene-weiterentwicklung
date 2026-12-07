@@ -1,0 +1,6080 @@
+{
+ "description": "Erfundene Testdaten für die Sherpa-Anbindung. Alle Personen sind frei erfunden. Erzeugt mit gruene/sherpa/testdaten-erzeugen.py, bitte nicht von Hand ändern.",
+ "genders": [
+  {
+   "key": "female",
+   "name": "weiblich"
+  },
+  {
+   "key": "male",
+   "name": "männlich"
+  },
+  {
+   "key": "diverse",
+   "name": "divers"
+  },
+  {
+   "key": "none",
+   "name": "keine Angabe"
+  }
+ ],
+ "units": [
+  {
+   "key": "bv",
+   "name": "Bundesverband",
+   "type": "Bundesverband"
+  },
+  {
+   "key": "gj-bv",
+   "name": "Grüne Jugend Bundesverband",
+   "type": "Grüne Jugend"
+  },
+  {
+   "key": "lv-th",
+   "name": "LV Thüringen",
+   "type": "Landesverband",
+   "parent": "bv"
+  },
+  {
+   "key": "gj-th",
+   "name": "Grüne Jugend Thüringen",
+   "type": "Grüne Jugend",
+   "parent": "gj-bv"
+  },
+  {
+   "key": "kv-erfurt",
+   "name": "KV Erfurt",
+   "type": "Kreisverband",
+   "parent": "lv-th"
+  },
+  {
+   "key": "kv-jena",
+   "name": "KV Jena",
+   "type": "Kreisverband",
+   "parent": "lv-th"
+  },
+  {
+   "key": "kv-weimar",
+   "name": "KV Weimar",
+   "type": "Kreisverband",
+   "parent": "lv-th"
+  },
+  {
+   "key": "kv-gotha",
+   "name": "KV Gotha",
+   "type": "Kreisverband",
+   "parent": "lv-th"
+  },
+  {
+   "key": "kv-ilm-kreis",
+   "name": "KV Ilm-Kreis",
+   "type": "Kreisverband",
+   "parent": "lv-th"
+  },
+  {
+   "key": "lv-sn",
+   "name": "LV Sachsen",
+   "type": "Landesverband",
+   "parent": "bv"
+  },
+  {
+   "key": "gj-sn",
+   "name": "Grüne Jugend Sachsen",
+   "type": "Grüne Jugend",
+   "parent": "gj-bv"
+  },
+  {
+   "key": "kv-leipzig",
+   "name": "KV Leipzig",
+   "type": "Kreisverband",
+   "parent": "lv-sn"
+  },
+  {
+   "key": "kv-dresden",
+   "name": "KV Dresden",
+   "type": "Kreisverband",
+   "parent": "lv-sn"
+  },
+  {
+   "key": "kv-chemnitz",
+   "name": "KV Chemnitz",
+   "type": "Kreisverband",
+   "parent": "lv-sn"
+  },
+  {
+   "key": "kv-goerlitz",
+   "name": "KV Görlitz",
+   "type": "Kreisverband",
+   "parent": "lv-sn"
+  },
+  {
+   "key": "lv-he",
+   "name": "LV Hessen",
+   "type": "Landesverband",
+   "parent": "bv"
+  },
+  {
+   "key": "gj-he",
+   "name": "Grüne Jugend Hessen",
+   "type": "Grüne Jugend",
+   "parent": "gj-bv"
+  },
+  {
+   "key": "kv-frankfurt",
+   "name": "KV Frankfurt",
+   "type": "Kreisverband",
+   "parent": "lv-he"
+  },
+  {
+   "key": "kv-kassel",
+   "name": "KV Kassel",
+   "type": "Kreisverband",
+   "parent": "lv-he"
+  },
+  {
+   "key": "kv-darmstadt",
+   "name": "KV Darmstadt",
+   "type": "Kreisverband",
+   "parent": "lv-he"
+  },
+  {
+   "key": "kv-marburg-biedenkopf",
+   "name": "KV Marburg-Biedenkopf",
+   "type": "Kreisverband",
+   "parent": "lv-he"
+  },
+  {
+   "key": "lv-be",
+   "name": "LV Berlin",
+   "type": "Landesverband",
+   "parent": "bv"
+  },
+  {
+   "key": "gj-be",
+   "name": "Grüne Jugend Berlin",
+   "type": "Grüne Jugend",
+   "parent": "gj-bv"
+  },
+  {
+   "key": "kv-friedrichshain-kreuzberg",
+   "name": "KV Friedrichshain-Kreuzberg",
+   "type": "Kreisverband",
+   "parent": "lv-be"
+  },
+  {
+   "key": "kv-pankow",
+   "name": "KV Pankow",
+   "type": "Kreisverband",
+   "parent": "lv-be"
+  },
+  {
+   "key": "kv-neukoelln",
+   "name": "KV Neukölln",
+   "type": "Kreisverband",
+   "parent": "lv-be"
+  }
+ ],
+ "roles": [
+  {
+   "key": "bv-vorstand",
+   "name": "Bundesvorstand",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-th-vorstand",
+   "name": "Landesvorstand LV Thüringen",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-th-sprecher",
+   "name": "Landessprecher*innen LV Thüringen",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-erfurt-vorstand",
+   "name": "Kreisvorstand KV Erfurt",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-erfurt-sprecher",
+   "name": "Sprecher*innen KV Erfurt",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-jena-vorstand",
+   "name": "Kreisvorstand KV Jena",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-jena-sprecher",
+   "name": "Sprecher*innen KV Jena",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-weimar-vorstand",
+   "name": "Kreisvorstand KV Weimar",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-weimar-sprecher",
+   "name": "Sprecher*innen KV Weimar",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-gotha-vorstand",
+   "name": "Kreisvorstand KV Gotha",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-gotha-sprecher",
+   "name": "Sprecher*innen KV Gotha",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-ilm-kreis-vorstand",
+   "name": "Kreisvorstand KV Ilm-Kreis",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-ilm-kreis-sprecher",
+   "name": "Sprecher*innen KV Ilm-Kreis",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-sn-vorstand",
+   "name": "Landesvorstand LV Sachsen",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-sn-sprecher",
+   "name": "Landessprecher*innen LV Sachsen",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-leipzig-vorstand",
+   "name": "Kreisvorstand KV Leipzig",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-leipzig-sprecher",
+   "name": "Sprecher*innen KV Leipzig",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-dresden-vorstand",
+   "name": "Kreisvorstand KV Dresden",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-dresden-sprecher",
+   "name": "Sprecher*innen KV Dresden",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-chemnitz-vorstand",
+   "name": "Kreisvorstand KV Chemnitz",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-chemnitz-sprecher",
+   "name": "Sprecher*innen KV Chemnitz",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-goerlitz-vorstand",
+   "name": "Kreisvorstand KV Görlitz",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-goerlitz-sprecher",
+   "name": "Sprecher*innen KV Görlitz",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-he-vorstand",
+   "name": "Landesvorstand LV Hessen",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-he-sprecher",
+   "name": "Landessprecher*innen LV Hessen",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-frankfurt-vorstand",
+   "name": "Kreisvorstand KV Frankfurt",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-frankfurt-sprecher",
+   "name": "Sprecher*innen KV Frankfurt",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-kassel-vorstand",
+   "name": "Kreisvorstand KV Kassel",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-kassel-sprecher",
+   "name": "Sprecher*innen KV Kassel",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-darmstadt-vorstand",
+   "name": "Kreisvorstand KV Darmstadt",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-darmstadt-sprecher",
+   "name": "Sprecher*innen KV Darmstadt",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-marburg-biedenkopf-vorstand",
+   "name": "Kreisvorstand KV Marburg-Biedenkopf",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-marburg-biedenkopf-sprecher",
+   "name": "Sprecher*innen KV Marburg-Biedenkopf",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-be-vorstand",
+   "name": "Landesvorstand LV Berlin",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lv-be-sprecher",
+   "name": "Landessprecher*innen LV Berlin",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-friedrichshain-kreuzberg-vorstand",
+   "name": "Kreisvorstand KV Friedrichshain-Kreuzberg",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-friedrichshain-kreuzberg-sprecher",
+   "name": "Sprecher*innen KV Friedrichshain-Kreuzberg",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-pankow-vorstand",
+   "name": "Kreisvorstand KV Pankow",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-pankow-sprecher",
+   "name": "Sprecher*innen KV Pankow",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-neukoelln-vorstand",
+   "name": "Kreisvorstand KV Neukölln",
+   "category": "Vorstände"
+  },
+  {
+   "key": "kv-neukoelln-sprecher",
+   "name": "Sprecher*innen KV Neukölln",
+   "category": "Vorstände"
+  },
+  {
+   "key": "lag-th-europa",
+   "name": "LAG Europa (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-th-europa-sprecher",
+   "name": "Sprecher*innen LAG Europa (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-th-frieden-internationales",
+   "name": "LAG Frieden & Internationales (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-th-frieden-internationales-sprecher",
+   "name": "Sprecher*innen LAG Frieden & Internationales (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-th-soziales",
+   "name": "LAG Soziales (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-th-soziales-sprecher",
+   "name": "Sprecher*innen LAG Soziales (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-th-digitales",
+   "name": "LAG Digitales (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-th-digitales-sprecher",
+   "name": "Sprecher*innen LAG Digitales (Thüringen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-europa",
+   "name": "LAG Europa (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-europa-sprecher",
+   "name": "Sprecher*innen LAG Europa (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-frieden-internationales",
+   "name": "LAG Frieden & Internationales (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-frieden-internationales-sprecher",
+   "name": "Sprecher*innen LAG Frieden & Internationales (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-soziales",
+   "name": "LAG Soziales (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-soziales-sprecher",
+   "name": "Sprecher*innen LAG Soziales (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-digitales",
+   "name": "LAG Digitales (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-sn-digitales-sprecher",
+   "name": "Sprecher*innen LAG Digitales (Sachsen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-europa",
+   "name": "LAG Europa (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-europa-sprecher",
+   "name": "Sprecher*innen LAG Europa (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-frieden-internationales",
+   "name": "LAG Frieden & Internationales (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-frieden-internationales-sprecher",
+   "name": "Sprecher*innen LAG Frieden & Internationales (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-soziales",
+   "name": "LAG Soziales (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-soziales-sprecher",
+   "name": "Sprecher*innen LAG Soziales (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-digitales",
+   "name": "LAG Digitales (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-he-digitales-sprecher",
+   "name": "Sprecher*innen LAG Digitales (Hessen)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-europa",
+   "name": "LAG Europa (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-europa-sprecher",
+   "name": "Sprecher*innen LAG Europa (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-frieden-internationales",
+   "name": "LAG Frieden & Internationales (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-frieden-internationales-sprecher",
+   "name": "Sprecher*innen LAG Frieden & Internationales (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-soziales",
+   "name": "LAG Soziales (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-soziales-sprecher",
+   "name": "Sprecher*innen LAG Soziales (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-digitales",
+   "name": "LAG Digitales (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "lag-be-digitales-sprecher",
+   "name": "Sprecher*innen LAG Digitales (Berlin)",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-europa",
+   "name": "BAG Europa",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-europa-sprecher",
+   "name": "Sprecher*innen BAG Europa",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-europa-stellv-sprecher",
+   "name": "stellv. Sprecher*innen BAG Europa",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-frieden-internationales",
+   "name": "BAG Frieden & Internationales",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-frieden-internationales-sprecher",
+   "name": "Sprecher*innen BAG Frieden & Internationales",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-frieden-internationales-stellv-sprecher",
+   "name": "stellv. Sprecher*innen BAG Frieden & Internationales",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-energie",
+   "name": "BAG Energie",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-energie-sprecher",
+   "name": "Sprecher*innen BAG Energie",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-energie-stellv-sprecher",
+   "name": "stellv. Sprecher*innen BAG Energie",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-digitales-medien",
+   "name": "BAG Digitales & Medien",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-digitales-medien-sprecher",
+   "name": "Sprecher*innen BAG Digitales & Medien",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-digitales-medien-stellv-sprecher",
+   "name": "stellv. Sprecher*innen BAG Digitales & Medien",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-frauenpolitik",
+   "name": "BAG Frauenpolitik",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-frauenpolitik-sprecher",
+   "name": "Sprecher*innen BAG Frauenpolitik",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "bag-frauenpolitik-stellv-sprecher",
+   "name": "stellv. Sprecher*innen BAG Frauenpolitik",
+   "category": "Arbeitsgemeinschaften"
+  },
+  {
+   "key": "mdb",
+   "name": "Abgeordnete Bundestag",
+   "category": "Mandate"
+  },
+  {
+   "key": "mdep",
+   "name": "Abgeordnete Europäisches Parlament",
+   "category": "Mandate"
+  },
+  {
+   "key": "mdl-th",
+   "name": "Abgeordnete Landtag Thüringen",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-erfurt",
+   "name": "Kommunales Mandat KV Erfurt",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-jena",
+   "name": "Kommunales Mandat KV Jena",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-weimar",
+   "name": "Kommunales Mandat KV Weimar",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-gotha",
+   "name": "Kommunales Mandat KV Gotha",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-ilm-kreis",
+   "name": "Kommunales Mandat KV Ilm-Kreis",
+   "category": "Mandate"
+  },
+  {
+   "key": "mdl-sn",
+   "name": "Abgeordnete Landtag Sachsen",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-leipzig",
+   "name": "Kommunales Mandat KV Leipzig",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-dresden",
+   "name": "Kommunales Mandat KV Dresden",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-chemnitz",
+   "name": "Kommunales Mandat KV Chemnitz",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-goerlitz",
+   "name": "Kommunales Mandat KV Görlitz",
+   "category": "Mandate"
+  },
+  {
+   "key": "mdl-he",
+   "name": "Abgeordnete Landtag Hessen",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-frankfurt",
+   "name": "Kommunales Mandat KV Frankfurt",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-kassel",
+   "name": "Kommunales Mandat KV Kassel",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-darmstadt",
+   "name": "Kommunales Mandat KV Darmstadt",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-marburg-biedenkopf",
+   "name": "Kommunales Mandat KV Marburg-Biedenkopf",
+   "category": "Mandate"
+  },
+  {
+   "key": "mdl-be",
+   "name": "Abgeordnete Landtag Berlin",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-friedrichshain-kreuzberg",
+   "name": "Kommunales Mandat KV Friedrichshain-Kreuzberg",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-pankow",
+   "name": "Kommunales Mandat KV Pankow",
+   "category": "Mandate"
+  },
+  {
+   "key": "kommunal-neukoelln",
+   "name": "Kommunales Mandat KV Neukölln",
+   "category": "Mandate"
+  },
+  {
+   "key": "bdk-delegiert-erfurt",
+   "name": "Delegierte BDK (KV Erfurt)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-erfurt",
+   "name": "Ersatzdelegierte BDK (KV Erfurt)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-jena",
+   "name": "Delegierte BDK (KV Jena)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-jena",
+   "name": "Ersatzdelegierte BDK (KV Jena)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-weimar",
+   "name": "Delegierte BDK (KV Weimar)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-weimar",
+   "name": "Ersatzdelegierte BDK (KV Weimar)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-gotha",
+   "name": "Delegierte BDK (KV Gotha)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-gotha",
+   "name": "Ersatzdelegierte BDK (KV Gotha)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-ilm-kreis",
+   "name": "Delegierte BDK (KV Ilm-Kreis)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-ilm-kreis",
+   "name": "Ersatzdelegierte BDK (KV Ilm-Kreis)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-leipzig",
+   "name": "Delegierte BDK (KV Leipzig)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-leipzig",
+   "name": "Ersatzdelegierte BDK (KV Leipzig)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-dresden",
+   "name": "Delegierte BDK (KV Dresden)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-dresden",
+   "name": "Ersatzdelegierte BDK (KV Dresden)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-chemnitz",
+   "name": "Delegierte BDK (KV Chemnitz)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-chemnitz",
+   "name": "Ersatzdelegierte BDK (KV Chemnitz)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-goerlitz",
+   "name": "Delegierte BDK (KV Görlitz)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-goerlitz",
+   "name": "Ersatzdelegierte BDK (KV Görlitz)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-frankfurt",
+   "name": "Delegierte BDK (KV Frankfurt)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-frankfurt",
+   "name": "Ersatzdelegierte BDK (KV Frankfurt)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-kassel",
+   "name": "Delegierte BDK (KV Kassel)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-kassel",
+   "name": "Ersatzdelegierte BDK (KV Kassel)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-darmstadt",
+   "name": "Delegierte BDK (KV Darmstadt)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-darmstadt",
+   "name": "Ersatzdelegierte BDK (KV Darmstadt)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-marburg-biedenkopf",
+   "name": "Delegierte BDK (KV Marburg-Biedenkopf)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-marburg-biedenkopf",
+   "name": "Ersatzdelegierte BDK (KV Marburg-Biedenkopf)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-friedrichshain-kreuzberg",
+   "name": "Delegierte BDK (KV Friedrichshain-Kreuzberg)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-friedrichshain-kreuzberg",
+   "name": "Ersatzdelegierte BDK (KV Friedrichshain-Kreuzberg)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-pankow",
+   "name": "Delegierte BDK (KV Pankow)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-pankow",
+   "name": "Ersatzdelegierte BDK (KV Pankow)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-delegiert-neukoelln",
+   "name": "Delegierte BDK (KV Neukölln)",
+   "category": "Delegierte"
+  },
+  {
+   "key": "bdk-ersatz-neukoelln",
+   "name": "Ersatzdelegierte BDK (KV Neukölln)",
+   "category": "Delegierte"
+  }
+ ],
+ "members": [
+  {
+   "member_number": "1000001",
+   "sso_id": "065e28e2-1576-439a-8ca5-64d74f811c2c",
+   "gruenes_netz_name": "kim.busch",
+   "first_name": "Kim",
+   "last_name": "Busch",
+   "gender": "diverse",
+   "email": "kim.busch@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000002",
+   "sso_id": "e057829c-8969-4083-897b-5a9b25c74c20",
+   "gruenes_netz_name": "franziska.oeztuerk",
+   "first_name": "Franziska",
+   "last_name": "Öztürk",
+   "gender": "female",
+   "email": "franziska.oeztuerk@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-erfurt",
+    "bdk-ersatz-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000003",
+   "sso_id": "6088819c-3d10-4058-b43c-5f9c35d1bf4b",
+   "gruenes_netz_name": "lukas.kuhn",
+   "first_name": "Lukas",
+   "last_name": "Kuhn",
+   "gender": "male",
+   "email": "lukas.kuhn@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-digitales"
+   ]
+  },
+  {
+   "member_number": "1000004",
+   "sso_id": "20b5bf1d-66b2-443c-83f6-bc7b7cd0064c",
+   "gruenes_netz_name": "ali.brandt",
+   "first_name": "Ali",
+   "last_name": "Brandt",
+   "gender": "male",
+   "email": "ali.brandt@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000005",
+   "sso_id": "a7840a65-4073-4ecf-a60e-07d44a8199f2",
+   "gruenes_netz_name": "michael.rossi",
+   "first_name": "Michael",
+   "last_name": "Rossi",
+   "gender": "none",
+   "email": "michael.rossi@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-erfurt-vorstand",
+    "kv-erfurt-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000006",
+   "sso_id": "19d9d27f-2b4d-4d7e-92ec-259c1b8bf967",
+   "gruenes_netz_name": "aylin.bauer",
+   "first_name": "Aylin",
+   "last_name": "Bauer",
+   "gender": "female",
+   "email": "aylin.bauer@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-soziales",
+    "lag-th-soziales-sprecher",
+    "bag-europa",
+    "bdk-ersatz-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000007",
+   "sso_id": "ac4d2b15-60e0-4f0a-bd74-47ddddb06ce1",
+   "gruenes_netz_name": "sandra.wolf",
+   "first_name": "Sandra",
+   "last_name": "Wolf",
+   "gender": "female",
+   "email": "sandra.wolf@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000008",
+   "sso_id": "d917ac9e-c26a-48be-9d7d-caad151dc8b2",
+   "gruenes_netz_name": "mehmet.vogel",
+   "first_name": "Mehmet",
+   "last_name": "Vogel",
+   "gender": "male",
+   "email": "mehmet.vogel@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000009",
+   "sso_id": "5217cd7d-00ab-4381-ae14-5139a6585a7d",
+   "gruenes_netz_name": "pawel.kuhn",
+   "first_name": "Pawel",
+   "last_name": "Kuhn",
+   "gender": "male",
+   "email": "pawel.kuhn@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000010",
+   "sso_id": "95b605b6-4183-457e-94c7-85440eb0fa4b",
+   "gruenes_netz_name": "frank.haas",
+   "first_name": "Frank",
+   "last_name": "Haas",
+   "gender": "male",
+   "email": "frank.haas@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000011",
+   "sso_id": "152ae2e3-c60d-4e39-8867-ac75cfa8f74e",
+   "gruenes_netz_name": "moritz.jaeger",
+   "first_name": "Moritz",
+   "last_name": "Jäger",
+   "gender": "male",
+   "email": "moritz.jaeger@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000012",
+   "sso_id": "20ef6591-2025-4606-8b08-8d234939ce3e",
+   "gruenes_netz_name": "ida.ziegler",
+   "first_name": "Ida",
+   "last_name": "Ziegler",
+   "gender": "female",
+   "email": "ida.ziegler@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "bv-vorstand",
+    "lv-th-vorstand",
+    "bag-energie",
+    "bag-energie-sprecher",
+    "bdk-ersatz-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000013",
+   "sso_id": "534f8e92-dba3-40f9-ac32-131fb299334d",
+   "gruenes_netz_name": "frank.wolf",
+   "first_name": "Frank",
+   "last_name": "Wolf",
+   "gender": "male",
+   "email": "frank.wolf@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000014",
+   "sso_id": "8917188f-b35c-4d6f-a5ef-ad452d71f246",
+   "gruenes_netz_name": "markus.zimmermann",
+   "first_name": "Markus",
+   "last_name": "Zimmermann",
+   "gender": "male",
+   "email": "markus.zimmermann@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000015",
+   "sso_id": "47f6ef94-8e62-4e4f-b018-78ec3661c651",
+   "gruenes_netz_name": "zeynep.vogel",
+   "first_name": "Zeynep",
+   "last_name": "Vogel",
+   "gender": "female",
+   "email": "zeynep.vogel@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-th-frieden-internationales",
+    "bag-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000016",
+   "sso_id": "e7077939-bc0e-40ac-87d0-50ac9f67dce2",
+   "gruenes_netz_name": "michael.kuhn",
+   "first_name": "Michael",
+   "last_name": "Kuhn",
+   "gender": "male",
+   "email": "michael.kuhn@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000017",
+   "sso_id": "b313b8a6-9746-48a0-b304-d38962ea0fa4",
+   "gruenes_netz_name": "birgit.petrovic",
+   "first_name": "Birgit",
+   "last_name": "Petrović",
+   "gender": "female",
+   "email": "birgit.petrovic@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "mdl-th"
+   ]
+  },
+  {
+   "member_number": "1000018",
+   "sso_id": "8b1025d9-4abc-419e-af44-caf03f8c9154",
+   "gruenes_netz_name": "marie.peters",
+   "first_name": "Marie",
+   "last_name": "Peters",
+   "gender": "female",
+   "email": "marie.peters@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000019",
+   "sso_id": "b7239f0b-6647-4bda-ae0f-0122ba73b584",
+   "gruenes_netz_name": "philipp.baumann",
+   "first_name": "Philipp",
+   "last_name": "Baumann",
+   "gender": "male",
+   "email": "philipp.baumann@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000020",
+   "sso_id": "1597d945-9da6-4c46-853e-05813d7351ed",
+   "gruenes_netz_name": "pawel.schubert",
+   "first_name": "Pawel",
+   "last_name": "Schubert",
+   "gender": "male",
+   "email": "pawel.schubert@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000021",
+   "sso_id": "582e77f6-3ef5-4f2e-9c46-dddc8147b882",
+   "gruenes_netz_name": "simon.gross",
+   "first_name": "Simon",
+   "last_name": "Groß",
+   "gender": "male",
+   "email": "simon.gross@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000022",
+   "sso_id": "af50c7c2-c3f2-465a-8b67-5118558dd381",
+   "gruenes_netz_name": "paula.bauer",
+   "first_name": "Paula",
+   "last_name": "Bauer",
+   "gender": "female",
+   "email": "paula.bauer@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lv-th-vorstand",
+    "lv-th-sprecher",
+    "kv-erfurt-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000023",
+   "sso_id": "626c8174-4fbe-4f76-93f6-e52753ee6da2",
+   "gruenes_netz_name": "ronja.schulze",
+   "first_name": "Ronja",
+   "last_name": "Schulze",
+   "gender": "female",
+   "email": "ronja.schulze@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-erfurt-vorstand",
+    "lag-th-digitales",
+    "bdk-delegiert-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000024",
+   "sso_id": "13a6502c-19fc-47eb-a5ea-e73d518d1885",
+   "gruenes_netz_name": "paul.lindner",
+   "first_name": "Paul",
+   "last_name": "Lindner",
+   "gender": "male",
+   "email": "paul.lindner@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "lv-th-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000025",
+   "sso_id": "68e200e4-a525-4f13-9313-ffd8634e7e41",
+   "gruenes_netz_name": "omar.richter",
+   "first_name": "Omar",
+   "last_name": "Richter",
+   "gender": "male",
+   "email": "omar.richter@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-digitales"
+   ]
+  },
+  {
+   "member_number": "1000026",
+   "sso_id": "7f60eee4-ac4d-4784-8c1d-1672fdc40d38",
+   "gruenes_netz_name": "pawel.heinrich",
+   "first_name": "Pawel",
+   "last_name": "Heinrich",
+   "gender": "male",
+   "email": "pawel.heinrich@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-erfurt-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000027",
+   "sso_id": "29cdb180-5e03-42fe-9c4c-95a9125cadf0",
+   "gruenes_netz_name": "lea.petrovic",
+   "first_name": "Lea",
+   "last_name": "Petrović",
+   "gender": "female",
+   "email": "lea.petrovic@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-europa",
+    "lag-th-europa-sprecher",
+    "lag-th-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000028",
+   "sso_id": "94f13805-78a0-42a9-9263-3fe8a4f824e2",
+   "gruenes_netz_name": "ali.neumann",
+   "first_name": "Ali",
+   "last_name": "Neumann",
+   "gender": "male",
+   "email": "ali.neumann@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000029",
+   "sso_id": "0348a024-d3ba-4bfa-835f-b3af11813305",
+   "gruenes_netz_name": "lisa.vogel",
+   "first_name": "Lisa",
+   "last_name": "Vogel",
+   "gender": "female",
+   "email": "lisa.vogel@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-erfurt-vorstand",
+    "kv-erfurt-sprecher",
+    "bdk-delegiert-erfurt"
+   ]
+  },
+  {
+   "member_number": "1000030",
+   "sso_id": "74863707-9829-4301-84a9-ecc973846dab",
+   "gruenes_netz_name": "katharina.krause",
+   "first_name": "Katharina",
+   "last_name": "Krause",
+   "gender": "none",
+   "email": "katharina.krause@example.org",
+   "units": [
+    "kv-erfurt",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000031",
+   "sso_id": "b302e149-c0b4-449c-b025-5f935dbc1cc7",
+   "gruenes_netz_name": "uwe.nowak",
+   "first_name": "Uwe",
+   "last_name": "Nowak",
+   "gender": "male",
+   "email": "uwe.nowak@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-jena-vorstand",
+    "kv-jena-sprecher",
+    "kommunal-jena"
+   ]
+  },
+  {
+   "member_number": "1000032",
+   "sso_id": "6cf06526-7b05-4491-8bd4-216c08f4fcff",
+   "gruenes_netz_name": "lisa.frank",
+   "first_name": "Lisa",
+   "last_name": "Frank",
+   "gender": "female",
+   "email": "lisa.frank@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-jena-vorstand",
+    "lag-th-europa",
+    "bag-europa"
+   ]
+  },
+  {
+   "member_number": "1000033",
+   "sso_id": "e8d266d2-14ab-4ec3-a38d-f6e10a111e1c",
+   "gruenes_netz_name": "michael.sauer",
+   "first_name": "Michael",
+   "last_name": "Sauer",
+   "gender": "male",
+   "email": "michael.sauer@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000034",
+   "sso_id": "50a35055-6118-4307-89f5-2d05a49e5455",
+   "gruenes_netz_name": "marie.meyer",
+   "first_name": "Marie",
+   "last_name": "Meyer",
+   "gender": "female",
+   "email": "marie.meyer@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-jena-vorstand",
+    "bdk-ersatz-jena"
+   ]
+  },
+  {
+   "member_number": "1000035",
+   "sso_id": "8c1e5607-eace-497c-912f-6dc001143592",
+   "gruenes_netz_name": "philipp.koch",
+   "first_name": "Philipp",
+   "last_name": "Koch",
+   "gender": "male",
+   "email": "philipp.koch@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000036",
+   "sso_id": "052ad166-36d8-41b1-bb6b-fc041f8f6238",
+   "gruenes_netz_name": "noah.arnold",
+   "first_name": "Noah",
+   "last_name": "Arnold",
+   "gender": "male",
+   "email": "noah.arnold@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000037",
+   "sso_id": "09d3df44-7a52-411e-bb29-c1e437fc2c81",
+   "gruenes_netz_name": "monika.meyer",
+   "first_name": "Monika",
+   "last_name": "Meyer",
+   "gender": "female",
+   "email": "monika.meyer@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-jena-vorstand",
+    "lag-th-frieden-internationales",
+    "lag-th-frieden-internationales-sprecher",
+    "lag-th-digitales",
+    "lag-th-digitales-sprecher",
+    "bdk-delegiert-jena"
+   ]
+  },
+  {
+   "member_number": "1000038",
+   "sso_id": "747827e0-f88d-4620-b16b-c2ea5e8dc214",
+   "gruenes_netz_name": "sascha.kuhn",
+   "first_name": "Sascha",
+   "last_name": "Kuhn",
+   "gender": "diverse",
+   "email": "sascha.kuhn@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-soziales",
+    "bag-digitales-medien",
+    "bag-digitales-medien-stellv-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000039",
+   "sso_id": "858f1c71-eccc-4134-9f23-61ce093909a6",
+   "gruenes_netz_name": "ali.oeztuerk",
+   "first_name": "Ali",
+   "last_name": "Öztürk",
+   "gender": "male",
+   "email": "ali.oeztuerk@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-europa",
+    "lag-th-soziales",
+    "bdk-delegiert-jena"
+   ]
+  },
+  {
+   "member_number": "1000040",
+   "sso_id": "afaaf214-d3ba-4572-9af3-8d46ad5339a1",
+   "gruenes_netz_name": "uwe.rossi",
+   "first_name": "Uwe",
+   "last_name": "Rossi",
+   "gender": "male",
+   "email": "uwe.rossi@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000041",
+   "sso_id": "35ff4d91-35d4-41ad-9d7e-0d11d73285ff",
+   "gruenes_netz_name": "leon.lange",
+   "first_name": "Leon",
+   "last_name": "Lange",
+   "gender": "male",
+   "email": "leon.lange@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000042",
+   "sso_id": "932cd403-d241-49ce-9cb2-b1e3648fe4f4",
+   "gruenes_netz_name": "marie.albrecht",
+   "first_name": "Marie",
+   "last_name": "Albrecht",
+   "gender": "female",
+   "email": "marie.albrecht@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-th-europa",
+    "bdk-ersatz-jena"
+   ]
+  },
+  {
+   "member_number": "1000043",
+   "sso_id": "60588637-bc57-41b9-829c-8e8cb11aec08",
+   "gruenes_netz_name": "juergen.meyer",
+   "first_name": "Jürgen",
+   "last_name": "Meyer",
+   "gender": "male",
+   "email": "juergen.meyer@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000044",
+   "sso_id": "ef537ace-4a87-48fe-95c9-9622a0416a5b",
+   "gruenes_netz_name": "dieter.oeztuerk",
+   "first_name": "Dieter",
+   "last_name": "Öztürk",
+   "gender": "male",
+   "email": "dieter.oeztuerk@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000045",
+   "sso_id": "57e9b997-99fb-458a-8c1f-7d7ed8ada572",
+   "gruenes_netz_name": "jana.beck",
+   "first_name": "Jana",
+   "last_name": "Beck",
+   "gender": "female",
+   "email": "jana.beck@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "bv-vorstand",
+    "lag-th-europa",
+    "kommunal-jena",
+    "bdk-delegiert-jena"
+   ]
+  },
+  {
+   "member_number": "1000046",
+   "sso_id": "3a357c90-e66e-48ec-8b03-13efdec9392b",
+   "gruenes_netz_name": "sebastian.lange",
+   "first_name": "Sebastian",
+   "last_name": "Lange",
+   "gender": "male",
+   "email": "sebastian.lange@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000047",
+   "sso_id": "15739b76-3880-432a-8b6c-8b0854307237",
+   "gruenes_netz_name": "irina.lange",
+   "first_name": "Irina",
+   "last_name": "Lange",
+   "gender": "female",
+   "email": "irina.lange@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-jena-vorstand",
+    "kv-jena-sprecher",
+    "lag-th-digitales",
+    "lag-th-digitales-sprecher",
+    "mdl-th"
+   ]
+  },
+  {
+   "member_number": "1000048",
+   "sso_id": "d21b403c-3b0d-4ca3-829c-ff184b2777b1",
+   "gruenes_netz_name": "petra.hoffmann",
+   "first_name": "Petra",
+   "last_name": "Hoffmann",
+   "gender": "female",
+   "email": "petra.hoffmann@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "bdk-ersatz-jena"
+   ]
+  },
+  {
+   "member_number": "1000049",
+   "sso_id": "6f232e59-c9bb-47a4-b028-83cdc99545c8",
+   "gruenes_netz_name": "martin.stein",
+   "first_name": "Martin",
+   "last_name": "Stein",
+   "gender": "male",
+   "email": "martin.stein@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-digitales",
+    "kommunal-jena"
+   ]
+  },
+  {
+   "member_number": "1000050",
+   "sso_id": "21d5b7c3-4857-4b93-bb92-d71af9aa91b5",
+   "gruenes_netz_name": "leon.pohl",
+   "first_name": "Leon",
+   "last_name": "Pohl",
+   "gender": "male",
+   "email": "leon.pohl@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000051",
+   "sso_id": "c58e1532-bb95-4f02-b3e3-1ecf94bb4667",
+   "gruenes_netz_name": "sandra.zimmermann",
+   "first_name": "Sandra",
+   "last_name": "Zimmermann",
+   "gender": "female",
+   "email": "sandra.zimmermann@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-frieden-internationales",
+    "bdk-delegiert-jena"
+   ]
+  },
+  {
+   "member_number": "1000052",
+   "sso_id": "45d249dd-a255-4797-9b27-057463ca2dcf",
+   "gruenes_netz_name": "thomas.schulze",
+   "first_name": "Thomas",
+   "last_name": "Schulze",
+   "gender": "male",
+   "email": "thomas.schulze@example.org",
+   "units": [
+    "kv-jena",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000053",
+   "sso_id": "042703e3-73fa-4ee5-b37b-94e068b77c80",
+   "gruenes_netz_name": "julia.jung",
+   "first_name": "Julia",
+   "last_name": "Jung",
+   "gender": "female",
+   "email": "julia.jung@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-weimar-vorstand",
+    "bag-digitales-medien",
+    "bag-digitales-medien-sprecher",
+    "mdb",
+    "kommunal-weimar"
+   ]
+  },
+  {
+   "member_number": "1000054",
+   "sso_id": "8234d103-babb-4704-8d0f-c7673d38a56e",
+   "gruenes_netz_name": "stefan.pohl",
+   "first_name": "Stefan",
+   "last_name": "Pohl",
+   "gender": "male",
+   "email": "stefan.pohl@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-soziales",
+    "lag-th-soziales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000055",
+   "sso_id": "bce2bc7e-2ec5-4e5f-ba04-5c8dd3a53788",
+   "gruenes_netz_name": "miriam.fischer",
+   "first_name": "Miriam",
+   "last_name": "Fischer",
+   "gender": "female",
+   "email": "miriam.fischer@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lv-th-vorstand",
+    "kv-weimar-vorstand",
+    "kv-weimar-sprecher",
+    "bdk-delegiert-weimar"
+   ]
+  },
+  {
+   "member_number": "1000056",
+   "sso_id": "d9b1ec52-fb72-4cde-a77f-00e27965d370",
+   "gruenes_netz_name": "clara.hahn",
+   "first_name": "Clara",
+   "last_name": "Hahn",
+   "gender": "female",
+   "email": "clara.hahn@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-soziales"
+   ]
+  },
+  {
+   "member_number": "1000057",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Clara",
+   "last_name": "Vogel",
+   "gender": "female",
+   "email": "clara.vogel@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-weimar",
+    "bdk-ersatz-weimar"
+   ]
+  },
+  {
+   "member_number": "1000058",
+   "sso_id": "4d0ac3a8-6ed9-48de-9ddc-dfb087165054",
+   "gruenes_netz_name": "frank.busch",
+   "first_name": "Frank",
+   "last_name": "Busch",
+   "gender": "male",
+   "email": "frank.busch@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000059",
+   "sso_id": "9032cdf6-b8b3-48ee-b880-a4d318c40f01",
+   "gruenes_netz_name": "jan.schroeder",
+   "first_name": "Jan",
+   "last_name": "Schröder",
+   "gender": "none",
+   "email": "jan.schroeder@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-th-soziales",
+    "kommunal-weimar"
+   ]
+  },
+  {
+   "member_number": "1000060",
+   "sso_id": "b4e04dc0-6bfd-4abb-9f93-6854b54b7e93",
+   "gruenes_netz_name": "zeynep.schroeder",
+   "first_name": "Zeynep",
+   "last_name": "Schröder",
+   "gender": "female",
+   "email": "zeynep.schroeder@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-weimar-vorstand",
+    "bdk-ersatz-weimar"
+   ]
+  },
+  {
+   "member_number": "1000061",
+   "sso_id": "da7f1cef-6cec-4b74-b980-aa9382a8dc29",
+   "gruenes_netz_name": "sarah.voigt",
+   "first_name": "Sarah",
+   "last_name": "Voigt",
+   "gender": "female",
+   "email": "sarah.voigt@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-europa",
+    "lag-th-soziales",
+    "bag-europa",
+    "bag-europa-stellv-sprecher",
+    "bdk-ersatz-weimar"
+   ]
+  },
+  {
+   "member_number": "1000062",
+   "sso_id": "d2c399ec-6fee-4bfa-9c5f-e807be420610",
+   "gruenes_netz_name": "andreas.bergmann",
+   "first_name": "Andreas",
+   "last_name": "Bergmann",
+   "gender": "male",
+   "email": "andreas.bergmann@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000063",
+   "sso_id": "b431ead4-5ff8-47ff-ab45-a588271a9d23",
+   "gruenes_netz_name": "christian.lehmann",
+   "first_name": "Christian",
+   "last_name": "Lehmann",
+   "gender": "male",
+   "email": "christian.lehmann@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-weimar-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000064",
+   "sso_id": "a0c3b563-9619-4636-b8f1-dfaca38b2739",
+   "gruenes_netz_name": "paul.fuchs",
+   "first_name": "Paul",
+   "last_name": "Fuchs",
+   "gender": "male",
+   "email": "paul.fuchs@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000065",
+   "sso_id": "deb4cb5f-a125-40f5-abb9-be2e6be01d5d",
+   "gruenes_netz_name": "simon.schmitz",
+   "first_name": "Simon",
+   "last_name": "Schmitz",
+   "gender": "male",
+   "email": "simon.schmitz@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000066",
+   "sso_id": "2673ee45-f966-4f24-8d45-7f121fa7423f",
+   "gruenes_netz_name": "mia.winter",
+   "first_name": "Mia",
+   "last_name": "Winter",
+   "gender": "female",
+   "email": "mia.winter@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-weimar-vorstand",
+    "kv-weimar-sprecher",
+    "mdl-th"
+   ]
+  },
+  {
+   "member_number": "1000067",
+   "sso_id": "66fc9a96-be13-4803-bad6-ea66331831a7",
+   "gruenes_netz_name": "omar.frank",
+   "first_name": "Omar",
+   "last_name": "Frank",
+   "gender": "male",
+   "email": "omar.frank@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-th-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000068",
+   "sso_id": "72043fb5-749c-4ba5-a20a-dacbe6ea7bb8",
+   "gruenes_netz_name": "jana.becker",
+   "first_name": "Jana",
+   "last_name": "Becker",
+   "gender": "female",
+   "email": "jana.becker@example.org",
+   "units": [
+    "kv-weimar",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lv-th-vorstand",
+    "lv-th-sprecher",
+    "bdk-delegiert-weimar"
+   ]
+  },
+  {
+   "member_number": "1000069",
+   "sso_id": "aec14bb9-2c6d-43d1-af38-7bba792094ba",
+   "gruenes_netz_name": "fabian.fuchs",
+   "first_name": "Fabian",
+   "last_name": "Fuchs",
+   "gender": "male",
+   "email": "fabian.fuchs@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-gotha-vorstand",
+    "kv-gotha-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000070",
+   "sso_id": "ceb2ba24-edf1-4099-900e-d9ad38ff8260",
+   "gruenes_netz_name": "frieda.ziegler",
+   "first_name": "Frieda",
+   "last_name": "Ziegler",
+   "gender": "female",
+   "email": "frieda.ziegler@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000071",
+   "sso_id": "a8dd6048-754b-4ae2-9730-864978812a1e",
+   "gruenes_netz_name": "wolfgang.kaiser",
+   "first_name": "Wolfgang",
+   "last_name": "Kaiser",
+   "gender": "male",
+   "email": "wolfgang.kaiser@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000072",
+   "sso_id": "5391f98e-3b8a-42b9-ab10-8643fa1d0a03",
+   "gruenes_netz_name": "daniel.koehler",
+   "first_name": "Daniel",
+   "last_name": "Köhler",
+   "gender": "male",
+   "email": "daniel.koehler@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-gotha-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000073",
+   "sso_id": "fd23acbe-b472-457e-ac51-40c4fb8ce316",
+   "gruenes_netz_name": "svenja.jung",
+   "first_name": "Svenja",
+   "last_name": "Jung",
+   "gender": "female",
+   "email": "svenja.jung@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-digitales",
+    "bag-europa",
+    "bag-europa-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000074",
+   "sso_id": "08b3aacc-8e56-475e-8280-cd60d2ee573c",
+   "gruenes_netz_name": "anna.schuster",
+   "first_name": "Anna",
+   "last_name": "Schuster",
+   "gender": "female",
+   "email": "anna.schuster@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-gotha-vorstand",
+    "kv-gotha-sprecher",
+    "bdk-delegiert-gotha"
+   ]
+  },
+  {
+   "member_number": "1000075",
+   "sso_id": "ddb891e8-bca3-49eb-bb73-49776abab8ea",
+   "gruenes_netz_name": "theresa.schroeder",
+   "first_name": "Theresa",
+   "last_name": "Schröder",
+   "gender": "female",
+   "email": "theresa.schroeder@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-gotha-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000076",
+   "sso_id": "a46254d7-9f4c-4ac6-91c2-ffbcf11f50a1",
+   "gruenes_netz_name": "merle.sauer",
+   "first_name": "Merle",
+   "last_name": "Sauer",
+   "gender": "female",
+   "email": "merle.sauer@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "mdb",
+    "kommunal-gotha",
+    "bdk-ersatz-gotha"
+   ]
+  },
+  {
+   "member_number": "1000077",
+   "sso_id": "298ed423-ae23-4747-ba17-fb5b31079c21",
+   "gruenes_netz_name": "anke.baumann",
+   "first_name": "Anke",
+   "last_name": "Baumann",
+   "gender": "female",
+   "email": "anke.baumann@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-gotha-vorstand",
+    "kommunal-gotha",
+    "bdk-delegiert-gotha"
+   ]
+  },
+  {
+   "member_number": "1000078",
+   "sso_id": "2cc560ae-ead4-42e3-958b-fb7e9e204dbf",
+   "gruenes_netz_name": "kerstin.sauer",
+   "first_name": "Kerstin",
+   "last_name": "Sauer",
+   "gender": "female",
+   "email": "kerstin.sauer@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "bdk-ersatz-gotha"
+   ]
+  },
+  {
+   "member_number": "1000079",
+   "sso_id": "37de5558-30a0-4df0-a149-13cf2fa0d8b9",
+   "gruenes_netz_name": "tim.vogel",
+   "first_name": "Tim",
+   "last_name": "Vogel",
+   "gender": "male",
+   "email": "tim.vogel@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000080",
+   "sso_id": "ea8b8a72-8910-4f6f-b123-c0329d9c253d",
+   "gruenes_netz_name": "thomas.schaefer",
+   "first_name": "Thomas",
+   "last_name": "Schäfer",
+   "gender": "male",
+   "email": "thomas.schaefer@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000081",
+   "sso_id": "91aa9b01-ac0c-483a-96a2-4335dc2f1f68",
+   "gruenes_netz_name": "paul.lorenz",
+   "first_name": "Paul",
+   "last_name": "Lorenz",
+   "gender": "male",
+   "email": "paul.lorenz@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv",
+    "gj-th",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-th-europa"
+   ]
+  },
+  {
+   "member_number": "1000082",
+   "sso_id": "372a445a-ebfc-4ebe-90b4-ed180c5a436b",
+   "gruenes_netz_name": "clara.heinrich",
+   "first_name": "Clara",
+   "last_name": "Heinrich",
+   "gender": "female",
+   "email": "clara.heinrich@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000083",
+   "sso_id": "7d8e1073-ec7e-4957-b396-3628aad9673b",
+   "gruenes_netz_name": "ali.heinrich",
+   "first_name": "Ali",
+   "last_name": "Heinrich",
+   "gender": "male",
+   "email": "ali.heinrich@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000084",
+   "sso_id": "24bc29b1-ef96-4c16-ac3c-63ecb2823002",
+   "gruenes_netz_name": "sarah.beck",
+   "first_name": "Sarah",
+   "last_name": "Beck",
+   "gender": "female",
+   "email": "sarah.beck@example.org",
+   "units": [
+    "kv-gotha",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-europa",
+    "lag-th-europa-sprecher",
+    "bag-europa",
+    "bag-europa-stellv-sprecher",
+    "kommunal-gotha",
+    "bdk-ersatz-gotha"
+   ]
+  },
+  {
+   "member_number": "1000085",
+   "sso_id": "41f28b1c-5e64-4f6d-b6cd-f99b697ee215",
+   "gruenes_netz_name": "ole.neumann",
+   "first_name": "Ole",
+   "last_name": "Neumann",
+   "gender": "male",
+   "email": "ole.neumann@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000086",
+   "sso_id": "b09a8d46-f219-4881-b2ac-bf7704e1b082",
+   "gruenes_netz_name": "frieda.stein",
+   "first_name": "Frieda",
+   "last_name": "Stein",
+   "gender": "female",
+   "email": "frieda.stein@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-ilm-kreis-vorstand",
+    "kv-ilm-kreis-sprecher",
+    "lag-th-frieden-internationales",
+    "bag-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000087",
+   "sso_id": "7dfce3dd-5843-41fe-95ef-8b4161e5ecdf",
+   "gruenes_netz_name": "selin.busch",
+   "first_name": "Selin",
+   "last_name": "Busch",
+   "gender": "female",
+   "email": "selin.busch@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-ilm-kreis-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000088",
+   "sso_id": "88011d13-1bdc-4067-be84-6d1f2c5e02f6",
+   "gruenes_netz_name": "mariam.klein",
+   "first_name": "Mariam",
+   "last_name": "Klein",
+   "gender": "female",
+   "email": "mariam.klein@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-digitales",
+    "kommunal-ilm-kreis"
+   ]
+  },
+  {
+   "member_number": "1000089",
+   "sso_id": "10fa0bfe-7158-42a9-84f8-9e8d0eb448c9",
+   "gruenes_netz_name": "luca.kuhn",
+   "first_name": "Luca",
+   "last_name": "Kuhn",
+   "gender": "diverse",
+   "email": "luca.kuhn@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000090",
+   "sso_id": "4983ff94-de4d-4d86-a97f-bf4978713783",
+   "gruenes_netz_name": "noa.mayer",
+   "first_name": "Noa",
+   "last_name": "Mayer",
+   "gender": "diverse",
+   "email": "noa.mayer@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "mdep",
+    "kommunal-ilm-kreis"
+   ]
+  },
+  {
+   "member_number": "1000091",
+   "sso_id": "4fdac15a-a057-4f44-ab88-4310b3057ba1",
+   "gruenes_netz_name": "frank.brandt",
+   "first_name": "Frank",
+   "last_name": "Brandt",
+   "gender": "male",
+   "email": "frank.brandt@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000092",
+   "sso_id": "adc779fe-e2d3-48f2-9523-d70fa451b3bd",
+   "gruenes_netz_name": "ute.schreiber",
+   "first_name": "Ute",
+   "last_name": "Schreiber",
+   "gender": "female",
+   "email": "ute.schreiber@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-ilm-kreis",
+    "bdk-ersatz-ilm-kreis"
+   ]
+  },
+  {
+   "member_number": "1000093",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Irina",
+   "last_name": "Schröder",
+   "gender": "female",
+   "email": "irina.schroeder@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000094",
+   "sso_id": "94442e5b-dbcc-41be-8c9b-6bb8d2666cab",
+   "gruenes_netz_name": "agnieszka.koehler",
+   "first_name": "Agnieszka",
+   "last_name": "Köhler",
+   "gender": "female",
+   "email": "agnieszka.koehler@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-frieden-internationales",
+    "lag-th-frieden-internationales-sprecher",
+    "bag-frieden-internationales",
+    "bdk-delegiert-ilm-kreis"
+   ]
+  },
+  {
+   "member_number": "1000095",
+   "sso_id": "a3d90f8c-cd45-4566-8097-e14cb33024d0",
+   "gruenes_netz_name": "greta.kuhn",
+   "first_name": "Greta",
+   "last_name": "Kuhn",
+   "gender": "female",
+   "email": "greta.kuhn@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-ilm-kreis-vorstand",
+    "kv-ilm-kreis-sprecher",
+    "bdk-ersatz-ilm-kreis"
+   ]
+  },
+  {
+   "member_number": "1000096",
+   "sso_id": "fd3e9aae-3172-4ae6-b2b9-20ec8248c1be",
+   "gruenes_netz_name": "katharina.schaefer",
+   "first_name": "Katharina",
+   "last_name": "Schäfer",
+   "gender": "female",
+   "email": "katharina.schaefer@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000097",
+   "sso_id": "14e83eae-6c83-4ea6-b072-452173c8ff60",
+   "gruenes_netz_name": "nele.mayer",
+   "first_name": "Nele",
+   "last_name": "Mayer",
+   "gender": "female",
+   "email": "nele.mayer@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lag-th-soziales"
+   ]
+  },
+  {
+   "member_number": "1000098",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Simon",
+   "last_name": "Sauer",
+   "gender": "male",
+   "email": "simon.sauer@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-ilm-kreis-vorstand",
+    "bdk-ersatz-ilm-kreis"
+   ]
+  },
+  {
+   "member_number": "1000099",
+   "sso_id": "a763f99e-fe8f-4872-af96-7211778a9f6f",
+   "gruenes_netz_name": "frieda.otto",
+   "first_name": "Frieda",
+   "last_name": "Otto",
+   "gender": "female",
+   "email": "frieda.otto@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "kv-ilm-kreis-vorstand",
+    "bag-frauenpolitik",
+    "bag-frauenpolitik-sprecher",
+    "bdk-delegiert-ilm-kreis"
+   ]
+  },
+  {
+   "member_number": "1000100",
+   "sso_id": "e30723c6-a097-45c4-9cc3-32a50a0275cc",
+   "gruenes_netz_name": "david.beck",
+   "first_name": "David",
+   "last_name": "Beck",
+   "gender": "male",
+   "email": "david.beck@example.org",
+   "units": [
+    "kv-ilm-kreis",
+    "lv-th",
+    "bv"
+   ],
+   "roles": [
+    "lv-th-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000101",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Max",
+   "last_name": "Seidel",
+   "gender": "male",
+   "email": "max.seidel@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000102",
+   "sso_id": "b7d7606c-b409-438a-9ff3-620835ba8c07",
+   "gruenes_netz_name": "omar.winkler",
+   "first_name": "Omar",
+   "last_name": "Winkler",
+   "gender": "male",
+   "email": "omar.winkler@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-frieden-internationales",
+    "lag-sn-soziales"
+   ]
+  },
+  {
+   "member_number": "1000103",
+   "sso_id": "793918c6-033e-4922-8422-4707fa7696fe",
+   "gruenes_netz_name": "ronja.oeztuerk",
+   "first_name": "Ronja",
+   "last_name": "Öztürk",
+   "gender": "female",
+   "email": "ronja.oeztuerk@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-leipzig-vorstand",
+    "kv-leipzig-sprecher",
+    "kommunal-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000104",
+   "sso_id": "c19de492-9e5d-40d5-9b51-c2f2c27127e1",
+   "gruenes_netz_name": "pawel.horn",
+   "first_name": "Pawel",
+   "last_name": "Horn",
+   "gender": "male",
+   "email": "pawel.horn@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-europa"
+   ]
+  },
+  {
+   "member_number": "1000105",
+   "sso_id": "59c17bbe-8cff-47e2-b355-6c3a911d3972",
+   "gruenes_netz_name": "lisa.keller",
+   "first_name": "Lisa",
+   "last_name": "Keller",
+   "gender": "none",
+   "email": "lisa.keller@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000106",
+   "sso_id": "23c5454f-8244-4a15-b6c4-30fc6ef6c71d",
+   "gruenes_netz_name": "petra.wagner",
+   "first_name": "Petra",
+   "last_name": "Wagner",
+   "gender": "female",
+   "email": "petra.wagner@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-leipzig-vorstand",
+    "kv-leipzig-sprecher",
+    "lag-sn-frieden-internationales",
+    "bag-frieden-internationales",
+    "bag-frieden-internationales-stellv-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000107",
+   "sso_id": "d022cc75-8640-4952-9bec-c5bd7b72b0aa",
+   "gruenes_netz_name": "moritz.neumann",
+   "first_name": "Moritz",
+   "last_name": "Neumann",
+   "gender": "male",
+   "email": "moritz.neumann@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000108",
+   "sso_id": "fc448352-1e19-495d-b3b0-acce4f966bc2",
+   "gruenes_netz_name": "florian.werner",
+   "first_name": "Florian",
+   "last_name": "Werner",
+   "gender": "male",
+   "email": "florian.werner@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000109",
+   "sso_id": "79d158c8-228e-422e-9900-ad6104cab76f",
+   "gruenes_netz_name": "alex.pfeiffer",
+   "first_name": "Alex",
+   "last_name": "Pfeiffer",
+   "gender": "diverse",
+   "email": "alex.pfeiffer@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000110",
+   "sso_id": "cd914883-5de0-4a0e-8122-160ec3f8c8c1",
+   "gruenes_netz_name": "mehmet.brandt",
+   "first_name": "Mehmet",
+   "last_name": "Brandt",
+   "gender": "male",
+   "email": "mehmet.brandt@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000111",
+   "sso_id": "ee9ddc5a-ced0-448e-adc0-080f3f02d449",
+   "gruenes_netz_name": "marie.lehmann",
+   "first_name": "Marie",
+   "last_name": "Lehmann",
+   "gender": "female",
+   "email": "marie.lehmann@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-leipzig-vorstand",
+    "bdk-delegiert-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000112",
+   "sso_id": "54d7e368-f51a-434f-bdf3-bd70240fcddc",
+   "gruenes_netz_name": "matthias.herrmann",
+   "first_name": "Matthias",
+   "last_name": "Herrmann",
+   "gender": "male",
+   "email": "matthias.herrmann@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000113",
+   "sso_id": "2c85a84d-a450-413d-afdb-ea8bffb961cd",
+   "gruenes_netz_name": "anke.schaefer",
+   "first_name": "Anke",
+   "last_name": "Schäfer",
+   "gender": "female",
+   "email": "anke.schaefer@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lv-sn-vorstand",
+    "lv-sn-sprecher",
+    "kv-leipzig-vorstand",
+    "lag-sn-soziales",
+    "lag-sn-soziales-sprecher",
+    "kommunal-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000114",
+   "sso_id": "8be3edf8-8266-4872-bdc2-5690c308c40e",
+   "gruenes_netz_name": "petra.seidel",
+   "first_name": "Petra",
+   "last_name": "Seidel",
+   "gender": "female",
+   "email": "petra.seidel@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "bag-frauenpolitik",
+    "bag-frauenpolitik-stellv-sprecher",
+    "bdk-delegiert-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000115",
+   "sso_id": "015460bb-77af-451a-afed-d3464bcc54e0",
+   "gruenes_netz_name": "anna.schmitz",
+   "first_name": "Anna",
+   "last_name": "Schmitz",
+   "gender": "female",
+   "email": "anna.schmitz@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-soziales",
+    "lag-sn-soziales-sprecher",
+    "kommunal-leipzig",
+    "bdk-delegiert-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000116",
+   "sso_id": "5bdc7737-ccc0-48ae-9fe8-ff499941281f",
+   "gruenes_netz_name": "pawel.koenig",
+   "first_name": "Pawel",
+   "last_name": "König",
+   "gender": "male",
+   "email": "pawel.koenig@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000117",
+   "sso_id": "a3b7850c-1f54-4edf-95df-113a70088c83",
+   "gruenes_netz_name": "sam.guenther",
+   "first_name": "Sam",
+   "last_name": "Günther",
+   "gender": "diverse",
+   "email": "sam.guenther@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "bdk-ersatz-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000118",
+   "sso_id": "ab75780f-c7de-489d-b591-925e1bc06b18",
+   "gruenes_netz_name": "uwe.nowak2",
+   "first_name": "Uwe",
+   "last_name": "Nowak",
+   "gender": "male",
+   "email": "uwe.nowak2@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000119",
+   "sso_id": "b8bb8532-e1e5-4d77-94d5-44cd763443ec",
+   "gruenes_netz_name": "nele.koehler",
+   "first_name": "Nele",
+   "last_name": "Köhler",
+   "gender": "female",
+   "email": "nele.koehler@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000120",
+   "sso_id": "bf9a08d6-c9ea-41ca-98ea-79fb6cf4899f",
+   "gruenes_netz_name": "monika.oeztuerk",
+   "first_name": "Monika",
+   "last_name": "Öztürk",
+   "gender": "female",
+   "email": "monika.oeztuerk@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-sn-soziales",
+    "bdk-ersatz-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000121",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Tim",
+   "last_name": "Brandt",
+   "gender": "male",
+   "email": "tim.brandt@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-leipzig-vorstand",
+    "bdk-delegiert-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000122",
+   "sso_id": "614d5679-0c9c-44a7-99e1-8d1f47ed01c7",
+   "gruenes_netz_name": "merle.schubert",
+   "first_name": "Merle",
+   "last_name": "Schubert",
+   "gender": "female",
+   "email": "merle.schubert@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-frieden-internationales",
+    "bdk-ersatz-leipzig"
+   ]
+  },
+  {
+   "member_number": "1000123",
+   "sso_id": "06f2e68f-089d-428a-b67e-8956fbeab180",
+   "gruenes_netz_name": "stefan.braun",
+   "first_name": "Stefan",
+   "last_name": "Braun",
+   "gender": "male",
+   "email": "stefan.braun@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000124",
+   "sso_id": "e42099bd-c835-4ed5-8870-b885e5f45293",
+   "gruenes_netz_name": "lukas.weber",
+   "first_name": "Lukas",
+   "last_name": "Weber",
+   "gender": "male",
+   "email": "lukas.weber@example.org",
+   "units": [
+    "kv-leipzig",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000125",
+   "sso_id": "1add2242-e08b-4680-bad5-4124aaaff70b",
+   "gruenes_netz_name": "noah.fuchs",
+   "first_name": "Noah",
+   "last_name": "Fuchs",
+   "gender": "male",
+   "email": "noah.fuchs@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-dresden-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000126",
+   "sso_id": "e68d61cf-3680-4cae-83fe-552e5ac79d2f",
+   "gruenes_netz_name": "michael.bergmann",
+   "first_name": "Michael",
+   "last_name": "Bergmann",
+   "gender": "male",
+   "email": "michael.bergmann@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000127",
+   "sso_id": "c095face-f83e-495c-aab8-1c1e4262c530",
+   "gruenes_netz_name": "petra.wolf",
+   "first_name": "Petra",
+   "last_name": "Wolf",
+   "gender": "female",
+   "email": "petra.wolf@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lv-sn-vorstand",
+    "kv-dresden-vorstand",
+    "bag-digitales-medien",
+    "bag-digitales-medien-stellv-sprecher",
+    "kommunal-dresden",
+    "bdk-ersatz-dresden"
+   ]
+  },
+  {
+   "member_number": "1000128",
+   "sso_id": "4bb620d2-63fe-4d5c-b9be-65d3b3c55562",
+   "gruenes_netz_name": "sascha.schmid",
+   "first_name": "Sascha",
+   "last_name": "Schmid",
+   "gender": "diverse",
+   "email": "sascha.schmid@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-dresden-vorstand",
+    "kv-dresden-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000129",
+   "sso_id": "f21715e7-f4e7-4edb-9372-21260092d869",
+   "gruenes_netz_name": "can.kowalski",
+   "first_name": "Can",
+   "last_name": "Kowalski",
+   "gender": "male",
+   "email": "can.kowalski@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000130",
+   "sso_id": "4b925ff8-e4f4-493c-a053-e2731d07e162",
+   "gruenes_netz_name": "christian.schroeder",
+   "first_name": "Christian",
+   "last_name": "Schröder",
+   "gender": "male",
+   "email": "christian.schroeder@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000131",
+   "sso_id": "79811dd8-34dd-48fb-b816-b59e12564e2b",
+   "gruenes_netz_name": "jan.lang",
+   "first_name": "Jan",
+   "last_name": "Lang",
+   "gender": "male",
+   "email": "jan.lang@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-digitales"
+   ]
+  },
+  {
+   "member_number": "1000132",
+   "sso_id": "8e0bf316-4010-409c-afa0-5a5a8de534c1",
+   "gruenes_netz_name": "can.demir",
+   "first_name": "Can",
+   "last_name": "Demir",
+   "gender": "male",
+   "email": "can.demir@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-digitales"
+   ]
+  },
+  {
+   "member_number": "1000133",
+   "sso_id": "d4bfd6c1-8dfe-46f4-ae9e-09eb6d05da01",
+   "gruenes_netz_name": "wolfgang.boehm",
+   "first_name": "Wolfgang",
+   "last_name": "Böhm",
+   "gender": "male",
+   "email": "wolfgang.boehm@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-dresden"
+   ]
+  },
+  {
+   "member_number": "1000134",
+   "sso_id": "f94849da-175a-4a6f-bb24-5a20d817f3cb",
+   "gruenes_netz_name": "leon.braun",
+   "first_name": "Leon",
+   "last_name": "Braun",
+   "gender": "male",
+   "email": "leon.braun@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-dresden"
+   ]
+  },
+  {
+   "member_number": "1000135",
+   "sso_id": "ded948e2-78ac-4a27-b1d3-42817fe0a8d9",
+   "gruenes_netz_name": "sabine.fischer",
+   "first_name": "Sabine",
+   "last_name": "Fischer",
+   "gender": "female",
+   "email": "sabine.fischer@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000136",
+   "sso_id": "c5b02e50-12e9-4088-8433-b189e10a6275",
+   "gruenes_netz_name": "max.krueger",
+   "first_name": "Max",
+   "last_name": "Krüger",
+   "gender": "male",
+   "email": "max.krueger@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "bag-energie",
+    "bag-energie-stellv-sprecher",
+    "bdk-ersatz-dresden"
+   ]
+  },
+  {
+   "member_number": "1000137",
+   "sso_id": "06e0e143-f956-4fb1-8c54-2debb8d6951a",
+   "gruenes_netz_name": "sarah.kaiser",
+   "first_name": "Sarah",
+   "last_name": "Kaiser",
+   "gender": "female",
+   "email": "sarah.kaiser@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "bag-frauenpolitik",
+    "bag-frauenpolitik-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000138",
+   "sso_id": "d2ed48a2-f41b-4334-a956-c51c5ba0d31a",
+   "gruenes_netz_name": "frieda.sommer",
+   "first_name": "Frieda",
+   "last_name": "Sommer",
+   "gender": "female",
+   "email": "frieda.sommer@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-dresden-vorstand",
+    "kv-dresden-sprecher",
+    "lag-sn-digitales",
+    "kommunal-dresden",
+    "bdk-delegiert-dresden"
+   ]
+  },
+  {
+   "member_number": "1000139",
+   "sso_id": "7fbaa5f2-cb2d-4d3b-bef4-79e38581cbb3",
+   "gruenes_netz_name": "nele.oeztuerk",
+   "first_name": "Nele",
+   "last_name": "Öztürk",
+   "gender": "none",
+   "email": "nele.oeztuerk@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000140",
+   "sso_id": "22b7353d-f2fe-4c6c-a8e8-983459e183bb",
+   "gruenes_netz_name": "agnieszka.heinrich",
+   "first_name": "Agnieszka",
+   "last_name": "Heinrich",
+   "gender": "female",
+   "email": "agnieszka.heinrich@example.org",
+   "units": [
+    "kv-dresden",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-dresden-vorstand",
+    "lag-sn-europa",
+    "lag-sn-europa-sprecher",
+    "lag-sn-soziales",
+    "bag-europa",
+    "bdk-ersatz-dresden"
+   ]
+  },
+  {
+   "member_number": "1000141",
+   "sso_id": "cdc17677-1db6-4b4c-9b3e-9b70f69eb7e9",
+   "gruenes_netz_name": "theresa.yilmaz",
+   "first_name": "Theresa",
+   "last_name": "Yılmaz",
+   "gender": "female",
+   "email": "theresa.yilmaz@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-chemnitz-vorstand",
+    "kv-chemnitz-sprecher",
+    "mdl-sn",
+    "kommunal-chemnitz"
+   ]
+  },
+  {
+   "member_number": "1000142",
+   "sso_id": "8471ee62-515b-419f-8e76-cbd49d2ed4f1",
+   "gruenes_netz_name": "emil.fischer",
+   "first_name": "Emil",
+   "last_name": "Fischer",
+   "gender": "male",
+   "email": "emil.fischer@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000143",
+   "sso_id": "510c50c8-db94-4762-9943-c773a7163091",
+   "gruenes_netz_name": "marie.keller",
+   "first_name": "Marie",
+   "last_name": "Keller",
+   "gender": "female",
+   "email": "marie.keller@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lv-sn-vorstand",
+    "lag-sn-europa",
+    "bag-europa",
+    "kommunal-chemnitz",
+    "bdk-ersatz-chemnitz"
+   ]
+  },
+  {
+   "member_number": "1000144",
+   "sso_id": "b65cdf0b-b8a0-4211-a8a3-8271b7709c0a",
+   "gruenes_netz_name": "heike.braun",
+   "first_name": "Heike",
+   "last_name": "Braun",
+   "gender": "female",
+   "email": "heike.braun@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "bv-vorstand",
+    "kv-chemnitz-vorstand",
+    "bdk-delegiert-chemnitz"
+   ]
+  },
+  {
+   "member_number": "1000145",
+   "sso_id": "ac68c67e-b14b-4977-aab8-fae419107bc5",
+   "gruenes_netz_name": "julia.schreiber",
+   "first_name": "Julia",
+   "last_name": "Schreiber",
+   "gender": "none",
+   "email": "julia.schreiber@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-europa",
+    "lag-sn-digitales"
+   ]
+  },
+  {
+   "member_number": "1000146",
+   "sso_id": "92c1c948-4fac-4154-ba4c-d8eacec8d19c",
+   "gruenes_netz_name": "svenja.schmitt",
+   "first_name": "Svenja",
+   "last_name": "Schmitt",
+   "gender": "female",
+   "email": "svenja.schmitt@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000147",
+   "sso_id": "be4bf917-30b2-4e86-ad86-7564014cfe46",
+   "gruenes_netz_name": "emma.mayer",
+   "first_name": "Emma",
+   "last_name": "Mayer",
+   "gender": "female",
+   "email": "emma.mayer@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-soziales",
+    "lag-sn-digitales",
+    "lag-sn-digitales-sprecher",
+    "kommunal-chemnitz"
+   ]
+  },
+  {
+   "member_number": "1000148",
+   "sso_id": "a3b33e59-8ccb-4462-a55a-fb0d48676c23",
+   "gruenes_netz_name": "sabine.zimmermann",
+   "first_name": "Sabine",
+   "last_name": "Zimmermann",
+   "gender": "female",
+   "email": "sabine.zimmermann@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-chemnitz-vorstand",
+    "lag-sn-digitales",
+    "lag-sn-digitales-sprecher",
+    "bdk-ersatz-chemnitz"
+   ]
+  },
+  {
+   "member_number": "1000149",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Simon",
+   "last_name": "König",
+   "gender": "male",
+   "email": "simon.koenig@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-sn-frieden-internationales",
+    "lag-sn-frieden-internationales-sprecher",
+    "bag-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000150",
+   "sso_id": "4b44b012-1fe3-4c02-8b66-2e5427b0df42",
+   "gruenes_netz_name": "markus.busch",
+   "first_name": "Markus",
+   "last_name": "Busch",
+   "gender": "male",
+   "email": "markus.busch@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-chemnitz"
+   ]
+  },
+  {
+   "member_number": "1000151",
+   "sso_id": "b864bcc0-b201-4307-a45d-8998a9539994",
+   "gruenes_netz_name": "omar.weiss",
+   "first_name": "Omar",
+   "last_name": "Weiß",
+   "gender": "male",
+   "email": "omar.weiss@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000152",
+   "sso_id": "ff395966-ddcf-41c2-9b23-239d3334021b",
+   "gruenes_netz_name": "andreas.mayer",
+   "first_name": "Andreas",
+   "last_name": "Mayer",
+   "gender": "male",
+   "email": "andreas.mayer@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-chemnitz-vorstand",
+    "kv-chemnitz-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000153",
+   "sso_id": "ae15d0c3-f995-4b94-8dc7-16e061987fe6",
+   "gruenes_netz_name": "tim.sauer",
+   "first_name": "Tim",
+   "last_name": "Sauer",
+   "gender": "male",
+   "email": "tim.sauer@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000154",
+   "sso_id": "4a584f31-dfc6-4670-ac08-fbbb900a166c",
+   "gruenes_netz_name": "marie.mayer",
+   "first_name": "Marie",
+   "last_name": "Mayer",
+   "gender": "female",
+   "email": "marie.mayer@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-chemnitz-vorstand",
+    "bdk-ersatz-chemnitz"
+   ]
+  },
+  {
+   "member_number": "1000155",
+   "sso_id": "f3df9e49-1439-459f-bebe-a37102fe962b",
+   "gruenes_netz_name": "uwe.herrmann",
+   "first_name": "Uwe",
+   "last_name": "Herrmann",
+   "gender": "male",
+   "email": "uwe.herrmann@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000156",
+   "sso_id": "e3dbec5e-a738-4e48-938f-fbd89e382856",
+   "gruenes_netz_name": "luca.otto",
+   "first_name": "Luca",
+   "last_name": "Otto",
+   "gender": "diverse",
+   "email": "luca.otto@example.org",
+   "units": [
+    "kv-chemnitz",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "mdl-sn"
+   ]
+  },
+  {
+   "member_number": "1000157",
+   "sso_id": "107cb802-24cd-4c41-b54d-7f55c16f2853",
+   "gruenes_netz_name": "greta.horn",
+   "first_name": "Greta",
+   "last_name": "Horn",
+   "gender": "female",
+   "email": "greta.horn@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-goerlitz-vorstand",
+    "kv-goerlitz-sprecher",
+    "lag-sn-europa"
+   ]
+  },
+  {
+   "member_number": "1000158",
+   "sso_id": "bc1cec20-85bc-42b3-90dd-fca23a1d9bee",
+   "gruenes_netz_name": "zeynep.becker",
+   "first_name": "Zeynep",
+   "last_name": "Becker",
+   "gender": "female",
+   "email": "zeynep.becker@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lv-sn-vorstand",
+    "lv-sn-sprecher",
+    "lag-sn-frieden-internationales",
+    "bdk-ersatz-goerlitz"
+   ]
+  },
+  {
+   "member_number": "1000159",
+   "sso_id": "d2f55fbc-0a8c-4f33-ba46-2fd201ebe93a",
+   "gruenes_netz_name": "daniel.sauer",
+   "first_name": "Daniel",
+   "last_name": "Sauer",
+   "gender": "male",
+   "email": "daniel.sauer@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000160",
+   "sso_id": "43705932-8626-456c-864f-399a222d4779",
+   "gruenes_netz_name": "emil.moeller",
+   "first_name": "Emil",
+   "last_name": "Möller",
+   "gender": "male",
+   "email": "emil.moeller@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000161",
+   "sso_id": "c1c16895-e533-4348-baa0-bb3245acbff9",
+   "gruenes_netz_name": "wolfgang.arnold",
+   "first_name": "Wolfgang",
+   "last_name": "Arnold",
+   "gender": "male",
+   "email": "wolfgang.arnold@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-goerlitz-vorstand",
+    "lag-sn-soziales",
+    "kommunal-goerlitz"
+   ]
+  },
+  {
+   "member_number": "1000162",
+   "sso_id": "bdb7c98a-aa0e-45c3-881d-bf69f70486f0",
+   "gruenes_netz_name": "lisa.heinrich",
+   "first_name": "Lisa",
+   "last_name": "Heinrich",
+   "gender": "female",
+   "email": "lisa.heinrich@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "bag-europa"
+   ]
+  },
+  {
+   "member_number": "1000163",
+   "sso_id": "254e2427-d0f0-4a08-bb6d-084e123d7c4a",
+   "gruenes_netz_name": "franziska.fuchs",
+   "first_name": "Franziska",
+   "last_name": "Fuchs",
+   "gender": "female",
+   "email": "franziska.fuchs@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv",
+    "gj-sn",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-goerlitz-vorstand",
+    "lag-sn-europa",
+    "lag-sn-europa-sprecher",
+    "lag-sn-frieden-internationales",
+    "lag-sn-soziales",
+    "bdk-ersatz-goerlitz"
+   ]
+  },
+  {
+   "member_number": "1000164",
+   "sso_id": "f2d4a3a2-da00-4f2a-ac8e-31c666a0a257",
+   "gruenes_netz_name": "felix.mueller",
+   "first_name": "Felix",
+   "last_name": "Müller",
+   "gender": "male",
+   "email": "felix.mueller@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000165",
+   "sso_id": "7508212d-b6b1-47be-bfcc-5d11ef57a77f",
+   "gruenes_netz_name": "florian.engel",
+   "first_name": "Florian",
+   "last_name": "Engel",
+   "gender": "male",
+   "email": "florian.engel@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000166",
+   "sso_id": "e0a25a96-f94b-4bc1-9514-5eacbcb6b2e7",
+   "gruenes_netz_name": "greta.keller",
+   "first_name": "Greta",
+   "last_name": "Keller",
+   "gender": "female",
+   "email": "greta.keller@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-digitales",
+    "mdl-sn",
+    "bdk-delegiert-goerlitz"
+   ]
+  },
+  {
+   "member_number": "1000167",
+   "sso_id": "d9f9f5bc-cb3b-4ff0-bd8b-f3ce3e47c0c7",
+   "gruenes_netz_name": "david.albrecht",
+   "first_name": "David",
+   "last_name": "Albrecht",
+   "gender": "male",
+   "email": "david.albrecht@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000168",
+   "sso_id": "a70711de-bfcf-44cd-aba5-4be0d2f83a43",
+   "gruenes_netz_name": "ben.kowalski",
+   "first_name": "Ben",
+   "last_name": "Kowalski",
+   "gender": "male",
+   "email": "ben.kowalski@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-europa"
+   ]
+  },
+  {
+   "member_number": "1000169",
+   "sso_id": "f6a527f9-794a-4995-bbf3-7f36a1c3938d",
+   "gruenes_netz_name": "ronja.demir",
+   "first_name": "Ronja",
+   "last_name": "Demir",
+   "gender": "female",
+   "email": "ronja.demir@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "kv-goerlitz-vorstand",
+    "kv-goerlitz-sprecher",
+    "kommunal-goerlitz",
+    "bdk-ersatz-goerlitz"
+   ]
+  },
+  {
+   "member_number": "1000170",
+   "sso_id": "451b1382-9212-4bb5-9f20-b0c14c2fe6d6",
+   "gruenes_netz_name": "sarah.boehm",
+   "first_name": "Sarah",
+   "last_name": "Böhm",
+   "gender": "female",
+   "email": "sarah.boehm@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lv-sn-vorstand",
+    "kv-goerlitz-vorstand",
+    "lag-sn-europa",
+    "lag-sn-frieden-internationales",
+    "lag-sn-frieden-internationales-sprecher",
+    "bag-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000171",
+   "sso_id": "89c73181-2590-4d4c-8681-2ce2c6548c58",
+   "gruenes_netz_name": "selin.lang",
+   "first_name": "Selin",
+   "last_name": "Lang",
+   "gender": "female",
+   "email": "selin.lang@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lag-sn-digitales",
+    "bag-energie",
+    "bag-energie-sprecher",
+    "bdk-delegiert-goerlitz"
+   ]
+  },
+  {
+   "member_number": "1000172",
+   "sso_id": "2c6d582a-5cb1-49bc-bd2b-65a0503873e2",
+   "gruenes_netz_name": "frieda.kaiser",
+   "first_name": "Frieda",
+   "last_name": "Kaiser",
+   "gender": "female",
+   "email": "frieda.kaiser@example.org",
+   "units": [
+    "kv-goerlitz",
+    "lv-sn",
+    "bv"
+   ],
+   "roles": [
+    "lv-sn-vorstand",
+    "kommunal-goerlitz"
+   ]
+  },
+  {
+   "member_number": "1000173",
+   "sso_id": "559daec5-e5ba-427a-9a74-975d49378814",
+   "gruenes_netz_name": "irina.frank",
+   "first_name": "Irina",
+   "last_name": "Frank",
+   "gender": "female",
+   "email": "irina.frank@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000174",
+   "sso_id": "ecb91f6a-8e74-4cf4-a577-954a8180a0ae",
+   "gruenes_netz_name": "carolin.krueger",
+   "first_name": "Carolin",
+   "last_name": "Krüger",
+   "gender": "female",
+   "email": "carolin.krueger@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-he-europa",
+    "lag-he-europa-sprecher",
+    "mdb"
+   ]
+  },
+  {
+   "member_number": "1000175",
+   "sso_id": "e59793f2-3d87-48a5-a530-0f2d1ea7865f",
+   "gruenes_netz_name": "miriam.hofmann",
+   "first_name": "Miriam",
+   "last_name": "Hofmann",
+   "gender": "female",
+   "email": "miriam.hofmann@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000176",
+   "sso_id": "d693cbbf-b0c7-4a98-be52-d28b3fd8ac13",
+   "gruenes_netz_name": "dieter.peters",
+   "first_name": "Dieter",
+   "last_name": "Peters",
+   "gender": "male",
+   "email": "dieter.peters@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "bdk-delegiert-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000177",
+   "sso_id": "7e36e644-f3b5-43cd-95ec-b4644206522e",
+   "gruenes_netz_name": "zeynep.graf",
+   "first_name": "Zeynep",
+   "last_name": "Graf",
+   "gender": "female",
+   "email": "zeynep.graf@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-he-digitales"
+   ]
+  },
+  {
+   "member_number": "1000178",
+   "sso_id": "116609e7-a1f8-4cdc-9556-184833921180",
+   "gruenes_netz_name": "frieda.fuchs",
+   "first_name": "Frieda",
+   "last_name": "Fuchs",
+   "gender": "female",
+   "email": "frieda.fuchs@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "bv-vorstand",
+    "kv-frankfurt-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000179",
+   "sso_id": "a22fb70f-7148-4f04-b454-10e9e886b36d",
+   "gruenes_netz_name": "kerstin.schulze",
+   "first_name": "Kerstin",
+   "last_name": "Schulze",
+   "gender": "female",
+   "email": "kerstin.schulze@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-frankfurt-vorstand",
+    "lag-he-soziales",
+    "lag-he-soziales-sprecher",
+    "mdep"
+   ]
+  },
+  {
+   "member_number": "1000180",
+   "sso_id": "c1b34255-840b-4972-b6fc-f2c9d484780e",
+   "gruenes_netz_name": "anke.schaefer2",
+   "first_name": "Anke",
+   "last_name": "Schäfer",
+   "gender": "female",
+   "email": "anke.schaefer2@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-europa",
+    "lag-he-frieden-internationales",
+    "bag-europa",
+    "kommunal-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000181",
+   "sso_id": "86667dba-6187-4b6e-86d2-5e44c8f70f17",
+   "gruenes_netz_name": "franziska.wolf",
+   "first_name": "Franziska",
+   "last_name": "Wolf",
+   "gender": "female",
+   "email": "franziska.wolf@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000182",
+   "sso_id": "840a6bc6-e4ed-4531-a1ef-853bae86225a",
+   "gruenes_netz_name": "merle.kraus",
+   "first_name": "Merle",
+   "last_name": "Kraus",
+   "gender": "female",
+   "email": "merle.kraus@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-frankfurt-vorstand",
+    "kommunal-frankfurt",
+    "bdk-ersatz-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000183",
+   "sso_id": "1df8c54a-d5b9-4653-a56d-f90ccc485f1d",
+   "gruenes_netz_name": "zeynep.winkler",
+   "first_name": "Zeynep",
+   "last_name": "Winkler",
+   "gender": "female",
+   "email": "zeynep.winkler@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-frankfurt-vorstand",
+    "kv-frankfurt-sprecher",
+    "lag-he-europa",
+    "lag-he-digitales",
+    "lag-he-digitales-sprecher",
+    "bdk-ersatz-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000184",
+   "sso_id": "91b68b45-74ea-408f-be3f-795e69df1f5a",
+   "gruenes_netz_name": "david.engel",
+   "first_name": "David",
+   "last_name": "Engel",
+   "gender": "male",
+   "email": "david.engel@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-frieden-internationales",
+    "lag-he-frieden-internationales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000185",
+   "sso_id": "51359446-b7ba-43c8-bf1f-f198ce557eaa",
+   "gruenes_netz_name": "tobias.hoffmann",
+   "first_name": "Tobias",
+   "last_name": "Hoffmann",
+   "gender": "male",
+   "email": "tobias.hoffmann@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000186",
+   "sso_id": "d957ccd9-9f39-4403-841b-8d4b67c485b2",
+   "gruenes_netz_name": "aylin.kaiser",
+   "first_name": "Aylin",
+   "last_name": "Kaiser",
+   "gender": "female",
+   "email": "aylin.kaiser@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-frankfurt-vorstand",
+    "kv-frankfurt-sprecher",
+    "bdk-ersatz-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000187",
+   "sso_id": "cd739051-7106-463b-a836-45b5ec8dc045",
+   "gruenes_netz_name": "peter.becker",
+   "first_name": "Peter",
+   "last_name": "Becker",
+   "gender": "male",
+   "email": "peter.becker@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000188",
+   "sso_id": "f5d25440-8449-46d7-ab43-9c612bd292d6",
+   "gruenes_netz_name": "emil.schmitt",
+   "first_name": "Emil",
+   "last_name": "Schmitt",
+   "gender": "male",
+   "email": "emil.schmitt@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-he-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000189",
+   "sso_id": "4f27631e-5710-4860-bf35-ef816935a47e",
+   "gruenes_netz_name": "elias.mueller",
+   "first_name": "Elias",
+   "last_name": "Müller",
+   "gender": "male",
+   "email": "elias.mueller@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000190",
+   "sso_id": "ca01bd67-b141-47d3-ac61-a55037107764",
+   "gruenes_netz_name": "svenja.haas",
+   "first_name": "Svenja",
+   "last_name": "Haas",
+   "gender": "female",
+   "email": "svenja.haas@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000191",
+   "sso_id": "1e19058b-c8cc-4557-b0de-44f8f37ef232",
+   "gruenes_netz_name": "nele.schuster",
+   "first_name": "Nele",
+   "last_name": "Schuster",
+   "gender": "female",
+   "email": "nele.schuster@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-frankfurt"
+   ]
+  },
+  {
+   "member_number": "1000192",
+   "sso_id": "0b649fb8-bc83-4094-82c7-373802f0aca9",
+   "gruenes_netz_name": "markus.richter",
+   "first_name": "Markus",
+   "last_name": "Richter",
+   "gender": "male",
+   "email": "markus.richter@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lv-he-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000193",
+   "sso_id": "eff7fe6e-e961-4634-b638-9d410f9d076d",
+   "gruenes_netz_name": "frank.jung",
+   "first_name": "Frank",
+   "last_name": "Jung",
+   "gender": "male",
+   "email": "frank.jung@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000194",
+   "sso_id": "2677adf3-c11c-49c6-99be-02f18c876fb3",
+   "gruenes_netz_name": "kai.oeztuerk",
+   "first_name": "Kai",
+   "last_name": "Öztürk",
+   "gender": "diverse",
+   "email": "kai.oeztuerk@example.org",
+   "units": [
+    "kv-frankfurt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-soziales"
+   ]
+  },
+  {
+   "member_number": "1000195",
+   "sso_id": "de483d3f-5f86-44a0-bb4a-1d95db9b5dc0",
+   "gruenes_netz_name": "svenja.seidel",
+   "first_name": "Svenja",
+   "last_name": "Seidel",
+   "gender": "female",
+   "email": "svenja.seidel@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lv-he-vorstand",
+    "lag-he-europa",
+    "bag-europa",
+    "kommunal-kassel",
+    "bdk-ersatz-kassel"
+   ]
+  },
+  {
+   "member_number": "1000196",
+   "sso_id": "7a0431ba-ee25-4893-b348-e574211f396e",
+   "gruenes_netz_name": "marie.boehm",
+   "first_name": "Marie",
+   "last_name": "Böhm",
+   "gender": "female",
+   "email": "marie.boehm@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-he-digitales",
+    "bdk-delegiert-kassel"
+   ]
+  },
+  {
+   "member_number": "1000197",
+   "sso_id": "9677e271-d656-4ca2-b463-182b3049b977",
+   "gruenes_netz_name": "laura.wolf",
+   "first_name": "Laura",
+   "last_name": "Wolf",
+   "gender": "female",
+   "email": "laura.wolf@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-kassel-vorstand",
+    "lag-he-europa",
+    "bdk-delegiert-kassel"
+   ]
+  },
+  {
+   "member_number": "1000198",
+   "sso_id": "fb9ce871-5043-4854-a768-28fed5e34327",
+   "gruenes_netz_name": "lisa.heinrich2",
+   "first_name": "Lisa",
+   "last_name": "Heinrich",
+   "gender": "female",
+   "email": "lisa.heinrich2@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-kassel-vorstand",
+    "lag-he-digitales",
+    "lag-he-digitales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000199",
+   "sso_id": "e40119c4-c61e-450e-ad95-aed1302f1c07",
+   "gruenes_netz_name": "jan.nguyen",
+   "first_name": "Jan",
+   "last_name": "Nguyen",
+   "gender": "male",
+   "email": "jan.nguyen@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-kassel"
+   ]
+  },
+  {
+   "member_number": "1000200",
+   "sso_id": "e21edf21-285a-422d-a97f-c1d956f7cc52",
+   "gruenes_netz_name": "sophie.beck",
+   "first_name": "Sophie",
+   "last_name": "Beck",
+   "gender": "female",
+   "email": "sophie.beck@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-kassel-vorstand",
+    "kv-kassel-sprecher",
+    "lag-he-europa",
+    "bdk-ersatz-kassel"
+   ]
+  },
+  {
+   "member_number": "1000201",
+   "sso_id": "0e33bb8e-02c5-4b4f-9815-2e824f443c00",
+   "gruenes_netz_name": "hannah.lindner",
+   "first_name": "Hannah",
+   "last_name": "Lindner",
+   "gender": "none",
+   "email": "hannah.lindner@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-kassel-vorstand",
+    "lag-he-soziales"
+   ]
+  },
+  {
+   "member_number": "1000202",
+   "sso_id": "5f42d470-a6cb-4578-a969-09cf57547374",
+   "gruenes_netz_name": "greta.stein",
+   "first_name": "Greta",
+   "last_name": "Stein",
+   "gender": "female",
+   "email": "greta.stein@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-frieden-internationales",
+    "bag-frieden-internationales",
+    "bag-frieden-internationales-stellv-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000203",
+   "sso_id": "15b974ee-5fde-4b0a-9890-568e626811fd",
+   "gruenes_netz_name": "tim.vogel2",
+   "first_name": "Tim",
+   "last_name": "Vogel",
+   "gender": "male",
+   "email": "tim.vogel2@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000204",
+   "sso_id": "d8de1629-7ac4-4132-af8e-668b335f8e84",
+   "gruenes_netz_name": "monika.yilmaz",
+   "first_name": "Monika",
+   "last_name": "Yılmaz",
+   "gender": "female",
+   "email": "monika.yilmaz@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-he-digitales",
+    "kommunal-kassel"
+   ]
+  },
+  {
+   "member_number": "1000205",
+   "sso_id": "4578577d-f387-4443-9cfe-747d428bc773",
+   "gruenes_netz_name": "birgit.oeztuerk",
+   "first_name": "Birgit",
+   "last_name": "Öztürk",
+   "gender": "female",
+   "email": "birgit.oeztuerk@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000206",
+   "sso_id": "1551d4a9-1c01-4afc-bbc1-207358ba5403",
+   "gruenes_netz_name": "sandra.vogt",
+   "first_name": "Sandra",
+   "last_name": "Vogt",
+   "gender": "female",
+   "email": "sandra.vogt@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-he-soziales",
+    "lag-he-soziales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000207",
+   "sso_id": "7cd93229-38c5-4d18-83d5-652513a1be5e",
+   "gruenes_netz_name": "greta.kuhn2",
+   "first_name": "Greta",
+   "last_name": "Kuhn",
+   "gender": "female",
+   "email": "greta.kuhn2@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-soziales",
+    "bdk-ersatz-kassel"
+   ]
+  },
+  {
+   "member_number": "1000208",
+   "sso_id": "8070f3b2-f05a-424f-a172-a1c23dae4084",
+   "gruenes_netz_name": "matthias.braun",
+   "first_name": "Matthias",
+   "last_name": "Braun",
+   "gender": "male",
+   "email": "matthias.braun@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000209",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Carolin",
+   "last_name": "Schumacher",
+   "gender": "female",
+   "email": "carolin.schumacher@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lv-he-vorstand",
+    "kv-kassel-vorstand",
+    "kv-kassel-sprecher",
+    "lag-he-frieden-internationales",
+    "lag-he-digitales"
+   ]
+  },
+  {
+   "member_number": "1000210",
+   "sso_id": "0af7f2af-a18c-49fd-878f-cdced411fd4c",
+   "gruenes_netz_name": "klaus.kaya",
+   "first_name": "Klaus",
+   "last_name": "Kaya",
+   "gender": "male",
+   "email": "klaus.kaya@example.org",
+   "units": [
+    "kv-kassel",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-soziales"
+   ]
+  },
+  {
+   "member_number": "1000211",
+   "sso_id": "13ff6166-2003-4b8a-b1a6-9040cfd00161",
+   "gruenes_netz_name": "julia.fischer",
+   "first_name": "Julia",
+   "last_name": "Fischer",
+   "gender": "female",
+   "email": "julia.fischer@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-darmstadt-vorstand",
+    "kv-darmstadt-sprecher",
+    "mdl-he"
+   ]
+  },
+  {
+   "member_number": "1000212",
+   "sso_id": "ddec4de0-bf55-46f4-b0f9-58a093f78746",
+   "gruenes_netz_name": "simon.keller",
+   "first_name": "Simon",
+   "last_name": "Keller",
+   "gender": "male",
+   "email": "simon.keller@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000213",
+   "sso_id": "5015f966-fafc-426f-9a6e-2efa559dcf39",
+   "gruenes_netz_name": "sarah.schmitt",
+   "first_name": "Sarah",
+   "last_name": "Schmitt",
+   "gender": "female",
+   "email": "sarah.schmitt@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-darmstadt-vorstand",
+    "mdl-he",
+    "bdk-ersatz-darmstadt"
+   ]
+  },
+  {
+   "member_number": "1000214",
+   "sso_id": "39d52d81-30f7-42c4-aa7b-1f3ce9c6fdef",
+   "gruenes_netz_name": "paul.bergmann",
+   "first_name": "Paul",
+   "last_name": "Bergmann",
+   "gender": "male",
+   "email": "paul.bergmann@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000215",
+   "sso_id": "f4c25e11-05b1-4ed9-b1b9-dadd5ca1dddf",
+   "gruenes_netz_name": "sebastian.schulz",
+   "first_name": "Sebastian",
+   "last_name": "Schulz",
+   "gender": "none",
+   "email": "sebastian.schulz@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000216",
+   "sso_id": "65f51750-0c64-4260-8ab0-751c4faefa06",
+   "gruenes_netz_name": "christian.hoffmann",
+   "first_name": "Christian",
+   "last_name": "Hoffmann",
+   "gender": "male",
+   "email": "christian.hoffmann@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000217",
+   "sso_id": "68899bdf-4852-4903-87ec-d57ae934f974",
+   "gruenes_netz_name": "tobias.boehm",
+   "first_name": "Tobias",
+   "last_name": "Böhm",
+   "gender": "male",
+   "email": "tobias.boehm@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "bv-vorstand",
+    "bdk-ersatz-darmstadt"
+   ]
+  },
+  {
+   "member_number": "1000218",
+   "sso_id": "a94c331d-6d6a-42c4-a527-7d8426d7fd14",
+   "gruenes_netz_name": "ida.engel",
+   "first_name": "Ida",
+   "last_name": "Engel",
+   "gender": "female",
+   "email": "ida.engel@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-darmstadt-vorstand",
+    "lag-he-europa",
+    "lag-he-europa-sprecher",
+    "bag-europa",
+    "bag-europa-sprecher",
+    "bag-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000219",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Mehmet",
+   "last_name": "Dietrich",
+   "gender": "male",
+   "email": "mehmet.dietrich@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-darmstadt",
+    "bdk-delegiert-darmstadt"
+   ]
+  },
+  {
+   "member_number": "1000220",
+   "sso_id": "9030624a-ef19-45c9-a412-bc55cfb32a08",
+   "gruenes_netz_name": "irina.schroeder2",
+   "first_name": "Irina",
+   "last_name": "Schröder",
+   "gender": "female",
+   "email": "irina.schroeder2@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-darmstadt-vorstand",
+    "kv-darmstadt-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000221",
+   "sso_id": "2ce85fc0-1def-4ad7-8f77-21f20d9c4a55",
+   "gruenes_netz_name": "ida.sommer",
+   "first_name": "Ida",
+   "last_name": "Sommer",
+   "gender": "female",
+   "email": "ida.sommer@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-darmstadt",
+    "bdk-ersatz-darmstadt"
+   ]
+  },
+  {
+   "member_number": "1000222",
+   "sso_id": "1cf779f7-b576-416e-a68b-adfabaa8711f",
+   "gruenes_netz_name": "svenja.schmidt",
+   "first_name": "Svenja",
+   "last_name": "Schmidt",
+   "gender": "female",
+   "email": "svenja.schmidt@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lv-he-vorstand",
+    "lv-he-sprecher",
+    "mdl-he",
+    "bdk-delegiert-darmstadt"
+   ]
+  },
+  {
+   "member_number": "1000223",
+   "sso_id": "c6e3cb00-71fb-450c-ba84-f71c191861e9",
+   "gruenes_netz_name": "selin.schaefer",
+   "first_name": "Selin",
+   "last_name": "Schäfer",
+   "gender": "female",
+   "email": "selin.schaefer@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lv-he-vorstand",
+    "lv-he-sprecher",
+    "kv-darmstadt-vorstand",
+    "lag-he-frieden-internationales",
+    "lag-he-frieden-internationales-sprecher",
+    "lag-he-soziales",
+    "bag-frieden-internationales",
+    "bag-frieden-internationales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000224",
+   "sso_id": "72b7f828-4023-4f55-a73e-ebfc4e6004fd",
+   "gruenes_netz_name": "noah.meier",
+   "first_name": "Noah",
+   "last_name": "Meier",
+   "gender": "male",
+   "email": "noah.meier@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-darmstadt"
+   ]
+  },
+  {
+   "member_number": "1000225",
+   "sso_id": "8c7643fb-9ac6-498a-84bf-1135ce7e0e57",
+   "gruenes_netz_name": "juergen.schneider",
+   "first_name": "Jürgen",
+   "last_name": "Schneider",
+   "gender": "male",
+   "email": "juergen.schneider@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000226",
+   "sso_id": "ad3ba80f-da27-4f3f-bda3-df8c0ca07d06",
+   "gruenes_netz_name": "niklas.graf",
+   "first_name": "Niklas",
+   "last_name": "Graf",
+   "gender": "male",
+   "email": "niklas.graf@example.org",
+   "units": [
+    "kv-darmstadt",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000227",
+   "sso_id": "c1a3938b-238a-43db-9bf6-6733fd37212f",
+   "gruenes_netz_name": "luise.kaya",
+   "first_name": "Luise",
+   "last_name": "Kaya",
+   "gender": "female",
+   "email": "luise.kaya@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-digitales",
+    "bdk-ersatz-marburg-biedenkopf"
+   ]
+  },
+  {
+   "member_number": "1000228",
+   "sso_id": "2a065a59-47c7-4725-9092-718ff7556796",
+   "gruenes_netz_name": "heike.stein",
+   "first_name": "Heike",
+   "last_name": "Stein",
+   "gender": "female",
+   "email": "heike.stein@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-marburg-biedenkopf-vorstand",
+    "kv-marburg-biedenkopf-sprecher",
+    "bdk-ersatz-marburg-biedenkopf"
+   ]
+  },
+  {
+   "member_number": "1000229",
+   "sso_id": "704b4cc3-92c7-48b7-83f0-d3d90242774b",
+   "gruenes_netz_name": "pawel.schmidt",
+   "first_name": "Pawel",
+   "last_name": "Schmidt",
+   "gender": "male",
+   "email": "pawel.schmidt@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000230",
+   "sso_id": "9e43fc94-f914-4033-ba9d-96bf4ba23571",
+   "gruenes_netz_name": "felix.vogt",
+   "first_name": "Felix",
+   "last_name": "Vogt",
+   "gender": "male",
+   "email": "felix.vogt@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000231",
+   "sso_id": "f1583d38-74c6-4343-82e7-04ce6b6f0ca3",
+   "gruenes_netz_name": "david.busch",
+   "first_name": "David",
+   "last_name": "Busch",
+   "gender": "male",
+   "email": "david.busch@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000232",
+   "sso_id": "e046f452-cf61-40a4-9769-15f9a866131d",
+   "gruenes_netz_name": "jona.schroeder",
+   "first_name": "Jona",
+   "last_name": "Schröder",
+   "gender": "none",
+   "email": "jona.schroeder@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-marburg-biedenkopf-vorstand",
+    "lag-he-europa",
+    "bag-europa",
+    "kommunal-marburg-biedenkopf"
+   ]
+  },
+  {
+   "member_number": "1000233",
+   "sso_id": "e1d503a9-bd82-424f-8ab3-5aa14db330f0",
+   "gruenes_netz_name": "david.nowak",
+   "first_name": "David",
+   "last_name": "Nowak",
+   "gender": "male",
+   "email": "david.nowak@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000234",
+   "sso_id": "59e6ed55-0261-4306-9f40-86e8e38e023a",
+   "gruenes_netz_name": "florian.hoffmann",
+   "first_name": "Florian",
+   "last_name": "Hoffmann",
+   "gender": "male",
+   "email": "florian.hoffmann@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000235",
+   "sso_id": "ee6668d7-b353-461c-8784-3f39d6c2684c",
+   "gruenes_netz_name": "renate.bauer",
+   "first_name": "Renate",
+   "last_name": "Bauer",
+   "gender": "female",
+   "email": "renate.bauer@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kv-marburg-biedenkopf-vorstand",
+    "kv-marburg-biedenkopf-sprecher",
+    "lag-he-soziales"
+   ]
+  },
+  {
+   "member_number": "1000236",
+   "sso_id": "ed717174-a768-40e7-ade1-6945cedeaf1d",
+   "gruenes_netz_name": "juergen.petrovic",
+   "first_name": "Jürgen",
+   "last_name": "Petrović",
+   "gender": "male",
+   "email": "juergen.petrovic@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000237",
+   "sso_id": "e4b6287f-6440-4dd9-8e54-4c229f61edd7",
+   "gruenes_netz_name": "hannes.ludwig",
+   "first_name": "Hannes",
+   "last_name": "Ludwig",
+   "gender": "male",
+   "email": "hannes.ludwig@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-he-digitales"
+   ]
+  },
+  {
+   "member_number": "1000238",
+   "sso_id": "110cbea1-da75-4eba-88ee-f390416eb38b",
+   "gruenes_netz_name": "olga.weiss",
+   "first_name": "Olga",
+   "last_name": "Weiß",
+   "gender": "female",
+   "email": "olga.weiss@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lag-he-frieden-internationales",
+    "bdk-delegiert-marburg-biedenkopf"
+   ]
+  },
+  {
+   "member_number": "1000239",
+   "sso_id": "d2b50464-9dba-4030-b54f-325dbb6d24b2",
+   "gruenes_netz_name": "anke.scholz",
+   "first_name": "Anke",
+   "last_name": "Scholz",
+   "gender": "female",
+   "email": "anke.scholz@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "lv-he-vorstand",
+    "kv-marburg-biedenkopf-vorstand",
+    "kommunal-marburg-biedenkopf",
+    "bdk-ersatz-marburg-biedenkopf"
+   ]
+  },
+  {
+   "member_number": "1000240",
+   "sso_id": "c6cf4d69-4db4-4bfb-9ba1-6b403a97b924",
+   "gruenes_netz_name": "moritz.kuhn",
+   "first_name": "Moritz",
+   "last_name": "Kuhn",
+   "gender": "male",
+   "email": "moritz.kuhn@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000241",
+   "sso_id": "3fba100e-7051-43e5-8b75-f13732b5b375",
+   "gruenes_netz_name": "anton.lange",
+   "first_name": "Anton",
+   "last_name": "Lange",
+   "gender": "male",
+   "email": "anton.lange@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv"
+   ],
+   "roles": [
+    "kommunal-marburg-biedenkopf",
+    "bdk-delegiert-marburg-biedenkopf"
+   ]
+  },
+  {
+   "member_number": "1000242",
+   "sso_id": "47661248-79ce-462f-b99c-960a17413e9b",
+   "gruenes_netz_name": "felix.franke",
+   "first_name": "Felix",
+   "last_name": "Franke",
+   "gender": "male",
+   "email": "felix.franke@example.org",
+   "units": [
+    "kv-marburg-biedenkopf",
+    "lv-he",
+    "bv",
+    "gj-he",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-marburg-biedenkopf-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000243",
+   "sso_id": "c627875d-6449-4308-8234-b3f40a7c4026",
+   "gruenes_netz_name": "mika.pfeiffer",
+   "first_name": "Mika",
+   "last_name": "Pfeiffer",
+   "gender": "diverse",
+   "email": "mika.pfeiffer@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-frieden-internationales",
+    "bag-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000244",
+   "sso_id": "a008671f-b651-4b0d-9905-4153a83127c7",
+   "gruenes_netz_name": "franziska.fischer",
+   "first_name": "Franziska",
+   "last_name": "Fischer",
+   "gender": "female",
+   "email": "franziska.fischer@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-digitales",
+    "lag-be-digitales-sprecher",
+    "kommunal-friedrichshain-kreuzberg"
+   ]
+  },
+  {
+   "member_number": "1000245",
+   "sso_id": "752bf50f-d086-4954-aeb8-2eec82374d96",
+   "gruenes_netz_name": "anna.braun",
+   "first_name": "Anna",
+   "last_name": "Braun",
+   "gender": "female",
+   "email": "anna.braun@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "bv-vorstand",
+    "kv-friedrichshain-kreuzberg-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000246",
+   "sso_id": "4557f492-76bf-4857-b844-23d33dd03003",
+   "gruenes_netz_name": "johanna.zimmermann",
+   "first_name": "Johanna",
+   "last_name": "Zimmermann",
+   "gender": "female",
+   "email": "johanna.zimmermann@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-be-europa",
+    "lag-be-europa-sprecher",
+    "lag-be-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000247",
+   "sso_id": "cbb56e92-d66b-4ffe-835b-d8652fe0eb95",
+   "gruenes_netz_name": "andreas.engel",
+   "first_name": "Andreas",
+   "last_name": "Engel",
+   "gender": "male",
+   "email": "andreas.engel@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-europa",
+    "lag-be-soziales",
+    "lag-be-digitales",
+    "bag-europa",
+    "bdk-ersatz-friedrichshain-kreuzberg"
+   ]
+  },
+  {
+   "member_number": "1000248",
+   "sso_id": "15b219db-e681-4822-a308-1ed4e10ebfa5",
+   "gruenes_netz_name": "kerstin.franke",
+   "first_name": "Kerstin",
+   "last_name": "Franke",
+   "gender": "female",
+   "email": "kerstin.franke@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000249",
+   "sso_id": "90c9f975-ed27-4ce2-9a27-57cdfb5b5814",
+   "gruenes_netz_name": "aylin.ludwig",
+   "first_name": "Aylin",
+   "last_name": "Ludwig",
+   "gender": "female",
+   "email": "aylin.ludwig@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-europa",
+    "bag-europa",
+    "mdb"
+   ]
+  },
+  {
+   "member_number": "1000250",
+   "sso_id": "c15ba31a-4d6a-4ba7-98b6-a0eebe7bd7f0",
+   "gruenes_netz_name": "selin.klein",
+   "first_name": "Selin",
+   "last_name": "Klein",
+   "gender": "female",
+   "email": "selin.klein@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-friedrichshain-kreuzberg-vorstand",
+    "kv-friedrichshain-kreuzberg-sprecher",
+    "lag-be-europa",
+    "bdk-ersatz-friedrichshain-kreuzberg"
+   ]
+  },
+  {
+   "member_number": "1000251",
+   "sso_id": "4c677b01-0924-4185-81a3-c391b605cff7",
+   "gruenes_netz_name": "theresa.schmitt",
+   "first_name": "Theresa",
+   "last_name": "Schmitt",
+   "gender": "female",
+   "email": "theresa.schmitt@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-friedrichshain-kreuzberg-vorstand",
+    "bdk-delegiert-friedrichshain-kreuzberg"
+   ]
+  },
+  {
+   "member_number": "1000252",
+   "sso_id": "1af21d0f-3629-4e6c-8347-e9fae59afd3f",
+   "gruenes_netz_name": "leon.ludwig",
+   "first_name": "Leon",
+   "last_name": "Ludwig",
+   "gender": "male",
+   "email": "leon.ludwig@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-frieden-internationales",
+    "lag-be-frieden-internationales-sprecher",
+    "lag-be-soziales"
+   ]
+  },
+  {
+   "member_number": "1000253",
+   "sso_id": "0f1ee651-112c-4149-b41b-49b2dcb8ff42",
+   "gruenes_netz_name": "christian.yilmaz",
+   "first_name": "Christian",
+   "last_name": "Yılmaz",
+   "gender": "male",
+   "email": "christian.yilmaz@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000254",
+   "sso_id": "9e339494-d373-4c78-a8fd-b02e6f0c377f",
+   "gruenes_netz_name": "stefan.becker",
+   "first_name": "Stefan",
+   "last_name": "Becker",
+   "gender": "male",
+   "email": "stefan.becker@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-friedrichshain-kreuzberg-vorstand",
+    "lag-be-soziales",
+    "kommunal-friedrichshain-kreuzberg"
+   ]
+  },
+  {
+   "member_number": "1000255",
+   "sso_id": "386d7bbc-b462-487d-a197-276c5e8bd498",
+   "gruenes_netz_name": "irina.kowalski",
+   "first_name": "Irina",
+   "last_name": "Kowalski",
+   "gender": "female",
+   "email": "irina.kowalski@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-soziales",
+    "lag-be-soziales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000256",
+   "sso_id": "95f2a7b4-4abe-4771-a149-52c0995e9b99",
+   "gruenes_netz_name": "theresa.vogel",
+   "first_name": "Theresa",
+   "last_name": "Vogel",
+   "gender": "female",
+   "email": "theresa.vogel@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-frieden-internationales",
+    "bag-frieden-internationales",
+    "kommunal-friedrichshain-kreuzberg",
+    "bdk-delegiert-friedrichshain-kreuzberg"
+   ]
+  },
+  {
+   "member_number": "1000257",
+   "sso_id": "e427f912-13c2-4967-a2cd-e6839e2e8d99",
+   "gruenes_netz_name": "agnieszka.lang",
+   "first_name": "Agnieszka",
+   "last_name": "Lang",
+   "gender": "female",
+   "email": "agnieszka.lang@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lv-be-vorstand",
+    "lv-be-sprecher",
+    "kv-friedrichshain-kreuzberg-vorstand",
+    "kv-friedrichshain-kreuzberg-sprecher",
+    "lag-be-europa",
+    "lag-be-europa-sprecher",
+    "bag-frieden-internationales",
+    "mdl-be"
+   ]
+  },
+  {
+   "member_number": "1000258",
+   "sso_id": "a7b1e978-954c-4f36-b138-ade1fff7b978",
+   "gruenes_netz_name": "miriam.nguyen",
+   "first_name": "Miriam",
+   "last_name": "Nguyen",
+   "gender": "female",
+   "email": "miriam.nguyen@example.org",
+   "units": [
+    "kv-friedrichshain-kreuzberg",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-be-soziales",
+    "bdk-ersatz-friedrichshain-kreuzberg"
+   ]
+  },
+  {
+   "member_number": "1000259",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Ida",
+   "last_name": "Fuchs",
+   "gender": "female",
+   "email": "ida.fuchs@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-soziales",
+    "lag-be-soziales-sprecher",
+    "bdk-delegiert-pankow"
+   ]
+  },
+  {
+   "member_number": "1000260",
+   "sso_id": "aff31871-8a1d-421d-a75e-9325f58a6b43",
+   "gruenes_netz_name": "fabian.richter",
+   "first_name": "Fabian",
+   "last_name": "Richter",
+   "gender": "male",
+   "email": "fabian.richter@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-pankow-vorstand",
+    "bag-frauenpolitik",
+    "bag-frauenpolitik-stellv-sprecher",
+    "bdk-ersatz-pankow"
+   ]
+  },
+  {
+   "member_number": "1000261",
+   "sso_id": "e4ae0386-f92e-4e70-992b-8a62123baf19",
+   "gruenes_netz_name": "florian.hartmann",
+   "first_name": "Florian",
+   "last_name": "Hartmann",
+   "gender": "male",
+   "email": "florian.hartmann@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000262",
+   "sso_id": "6df125b1-f084-4bf5-82f1-9f5419902ef1",
+   "gruenes_netz_name": "jonas.schreiber",
+   "first_name": "Jonas",
+   "last_name": "Schreiber",
+   "gender": "none",
+   "email": "jonas.schreiber@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000263",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Andreas",
+   "last_name": "Öztürk",
+   "gender": "male",
+   "email": "andreas.oeztuerk@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-digitales"
+   ]
+  },
+  {
+   "member_number": "1000264",
+   "sso_id": "9a5ee98b-763b-4356-a1d1-480fb2dfd563",
+   "gruenes_netz_name": "noa.sauer",
+   "first_name": "Noa",
+   "last_name": "Sauer",
+   "gender": "diverse",
+   "email": "noa.sauer@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-pankow-vorstand",
+    "kv-pankow-sprecher",
+    "kommunal-pankow"
+   ]
+  },
+  {
+   "member_number": "1000265",
+   "sso_id": "a132c5c4-2809-4e39-bff3-a4028057de79",
+   "gruenes_netz_name": "martin.kaya",
+   "first_name": "Martin",
+   "last_name": "Kaya",
+   "gender": "male",
+   "email": "martin.kaya@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "lv-be-vorstand",
+    "lag-be-soziales",
+    "lag-be-digitales",
+    "bag-energie",
+    "bag-energie-stellv-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000266",
+   "sso_id": "dc0bcb80-c2b5-4e1d-9a1a-2ba3a27b74c8",
+   "gruenes_netz_name": "andreas.keller",
+   "first_name": "Andreas",
+   "last_name": "Keller",
+   "gender": "male",
+   "email": "andreas.keller@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "lag-be-digitales",
+    "lag-be-digitales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000267",
+   "sso_id": "5254e62b-38fc-40c3-9e1a-7d656c113f45",
+   "gruenes_netz_name": "selin.graf",
+   "first_name": "Selin",
+   "last_name": "Graf",
+   "gender": "female",
+   "email": "selin.graf@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "mdl-be",
+    "bdk-ersatz-pankow"
+   ]
+  },
+  {
+   "member_number": "1000268",
+   "sso_id": "123d216f-7512-4cec-adfe-13990e860af1",
+   "gruenes_netz_name": "frank.schubert",
+   "first_name": "Frank",
+   "last_name": "Schubert",
+   "gender": "male",
+   "email": "frank.schubert@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "bdk-delegiert-pankow"
+   ]
+  },
+  {
+   "member_number": "1000269",
+   "sso_id": "84986fec-706b-461d-afc5-5887a34e2edd",
+   "gruenes_netz_name": "emma.hahn",
+   "first_name": "Emma",
+   "last_name": "Hahn",
+   "gender": "female",
+   "email": "emma.hahn@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-europa",
+    "lag-be-frieden-internationales",
+    "lag-be-frieden-internationales-sprecher",
+    "bag-frieden-internationales",
+    "bag-frieden-internationales-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000270",
+   "sso_id": "db0aba5a-ad70-435c-b8a9-0d53019d5e07",
+   "gruenes_netz_name": "daniel.bauer",
+   "first_name": "Daniel",
+   "last_name": "Bauer",
+   "gender": "male",
+   "email": "daniel.bauer@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000271",
+   "sso_id": "047fae99-2bc8-439f-8a89-07dd81f4d772",
+   "gruenes_netz_name": "sabine.bergmann",
+   "first_name": "Sabine",
+   "last_name": "Bergmann",
+   "gender": "female",
+   "email": "sabine.bergmann@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-pankow-vorstand",
+    "kommunal-pankow"
+   ]
+  },
+  {
+   "member_number": "1000272",
+   "sso_id": "0ab848f3-0992-441e-932d-b0087fe39be0",
+   "gruenes_netz_name": "luise.friedrich",
+   "first_name": "Luise",
+   "last_name": "Friedrich",
+   "gender": "female",
+   "email": "luise.friedrich@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "kv-pankow-vorstand",
+    "lag-be-frieden-internationales",
+    "bag-frieden-internationales",
+    "kommunal-pankow"
+   ]
+  },
+  {
+   "member_number": "1000273",
+   "sso_id": "84b9ddf7-358f-4839-bc5f-ad11c1b1a211",
+   "gruenes_netz_name": "andreas.guenther",
+   "first_name": "Andreas",
+   "last_name": "Günther",
+   "gender": "male",
+   "email": "andreas.guenther@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000274",
+   "sso_id": "4ddd9292-4394-4d32-a7e4-f4b940310adf",
+   "gruenes_netz_name": "zeynep.pfeiffer",
+   "first_name": "Zeynep",
+   "last_name": "Pfeiffer",
+   "gender": "female",
+   "email": "zeynep.pfeiffer@example.org",
+   "units": [
+    "kv-pankow",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lv-be-vorstand",
+    "kv-pankow-vorstand",
+    "kv-pankow-sprecher",
+    "lag-be-soziales",
+    "bdk-ersatz-pankow"
+   ]
+  },
+  {
+   "member_number": "1000275",
+   "sso_id": "90960489-ebf0-482a-a983-9e40b9b3818e",
+   "gruenes_netz_name": "elias.becker",
+   "first_name": "Elias",
+   "last_name": "Becker",
+   "gender": "male",
+   "email": "elias.becker@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000276",
+   "sso_id": "6308bc5e-adc5-4126-8a94-4f3e00765d71",
+   "gruenes_netz_name": "theresa.schmitz",
+   "first_name": "Theresa",
+   "last_name": "Schmitz",
+   "gender": "female",
+   "email": "theresa.schmitz@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-digitales"
+   ]
+  },
+  {
+   "member_number": "1000277",
+   "sso_id": "9e0a5ddd-881f-48e2-a15d-9a259f09a5a8",
+   "gruenes_netz_name": "ute.schmid",
+   "first_name": "Ute",
+   "last_name": "Schmid",
+   "gender": "female",
+   "email": "ute.schmid@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "mdb",
+    "mdl-be"
+   ]
+  },
+  {
+   "member_number": "1000278",
+   "sso_id": null,
+   "gruenes_netz_name": null,
+   "first_name": "Laura",
+   "last_name": "Schmitt",
+   "gender": "female",
+   "email": "laura.schmitt@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lv-be-vorstand",
+    "lv-be-sprecher",
+    "kommunal-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000279",
+   "sso_id": "3aec994d-1af0-465b-811a-12a7e595c042",
+   "gruenes_netz_name": "jan.lehmann",
+   "first_name": "Jan",
+   "last_name": "Lehmann",
+   "gender": "male",
+   "email": "jan.lehmann@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "bdk-delegiert-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000280",
+   "sso_id": "5b89cf7a-46ac-431b-a910-3f6feb9f49e0",
+   "gruenes_netz_name": "lea.busch",
+   "first_name": "Lea",
+   "last_name": "Busch",
+   "gender": "female",
+   "email": "lea.busch@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-neukoelln-vorstand",
+    "kv-neukoelln-sprecher",
+    "lag-be-europa",
+    "lag-be-digitales",
+    "bdk-ersatz-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000281",
+   "sso_id": "b5bbec4e-a761-48d1-a120-088dcc208f82",
+   "gruenes_netz_name": "irina.schaefer",
+   "first_name": "Irina",
+   "last_name": "Schäfer",
+   "gender": "female",
+   "email": "irina.schaefer@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-frieden-internationales"
+   ]
+  },
+  {
+   "member_number": "1000282",
+   "sso_id": "0fb27c21-5c8b-4478-b64e-5ecf511f9909",
+   "gruenes_netz_name": "anna.seidel",
+   "first_name": "Anna",
+   "last_name": "Seidel",
+   "gender": "female",
+   "email": "anna.seidel@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lv-be-vorstand",
+    "lag-be-digitales",
+    "kommunal-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000283",
+   "sso_id": "3ae87e74-8ff2-4640-91b1-adaddbb391fa",
+   "gruenes_netz_name": "merle.roth",
+   "first_name": "Merle",
+   "last_name": "Roth",
+   "gender": "female",
+   "email": "merle.roth@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-neukoelln-vorstand",
+    "kv-neukoelln-sprecher",
+    "kommunal-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000284",
+   "sso_id": "b21011d3-5a43-4445-9b79-af4dbf816e6d",
+   "gruenes_netz_name": "frieda.schmid",
+   "first_name": "Frieda",
+   "last_name": "Schmid",
+   "gender": "female",
+   "email": "frieda.schmid@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-neukoelln-vorstand",
+    "bag-digitales-medien",
+    "bag-digitales-medien-sprecher"
+   ]
+  },
+  {
+   "member_number": "1000285",
+   "sso_id": "2aa0cb7a-d7a5-4da2-9d0c-b80699a61b90",
+   "gruenes_netz_name": "katharina.weber",
+   "first_name": "Katharina",
+   "last_name": "Weber",
+   "gender": "female",
+   "email": "katharina.weber@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-neukoelln-vorstand",
+    "lag-be-europa",
+    "bdk-ersatz-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000286",
+   "sso_id": "e7c0984e-2b38-48fa-b59c-ab993db9f0ae",
+   "gruenes_netz_name": "luise.vogel",
+   "first_name": "Luise",
+   "last_name": "Vogel",
+   "gender": "female",
+   "email": "luise.vogel@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "lv-be-vorstand",
+    "bdk-delegiert-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000287",
+   "sso_id": "8b3e42d3-9a89-445a-bdca-1f8df8c08ae5",
+   "gruenes_netz_name": "charlie.seidel",
+   "first_name": "Charlie",
+   "last_name": "Seidel",
+   "gender": "diverse",
+   "email": "charlie.seidel@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "kv-neukoelln-vorstand"
+   ]
+  },
+  {
+   "member_number": "1000288",
+   "sso_id": "8748d48e-f982-48f1-9fa9-8122561ba8ca",
+   "gruenes_netz_name": "mehmet.schaefer",
+   "first_name": "Mehmet",
+   "last_name": "Schäfer",
+   "gender": "male",
+   "email": "mehmet.schaefer@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": []
+  },
+  {
+   "member_number": "1000289",
+   "sso_id": "15fbe42e-403b-43ae-833b-42a610dc94d9",
+   "gruenes_netz_name": "ida.hahn",
+   "first_name": "Ida",
+   "last_name": "Hahn",
+   "gender": "female",
+   "email": "ida.hahn@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv",
+    "gj-be",
+    "gj-bv"
+   ],
+   "roles": [
+    "bdk-ersatz-neukoelln"
+   ]
+  },
+  {
+   "member_number": "1000290",
+   "sso_id": "d4f247bf-6b71-4a92-8cfc-d9e670ad1ad4",
+   "gruenes_netz_name": "sebastian.gross",
+   "first_name": "Sebastian",
+   "last_name": "Groß",
+   "gender": "male",
+   "email": "sebastian.gross@example.org",
+   "units": [
+    "kv-neukoelln",
+    "lv-be",
+    "bv"
+   ],
+   "roles": [
+    "lag-be-frieden-internationales"
+   ]
+  }
+ ]
+}

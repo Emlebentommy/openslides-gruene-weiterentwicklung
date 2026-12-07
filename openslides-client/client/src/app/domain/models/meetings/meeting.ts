@@ -4,6 +4,7 @@ import { HasProperties } from '../../interfaces/has-properties';
 import { AgendaItemCreation, AgendaItemType } from '../agenda/agenda-item';
 import { GrueneApplicationField } from '../assignments/gruene-application'; // GRUENE: Wunsch 1
 import { BaseModel } from '../base/base-model';
+import { GrueneSherpaSyncResult } from '../gruene-sherpa/gruene-sherpa-rule'; // GRUENE: Wunsch 3
 import { ChangeRecoMode, LineNumberingMode } from '../motions/motions.constants';
 import { PollBackendDurationType, PollMethod, PollPercentBase, PollType } from '../poll/poll-constants';
 import { ApplauseType } from './applause';
@@ -260,6 +261,10 @@ export class Meeting extends BaseModel<Meeting> {
     public chat_group_ids!: Id[]; // (chat_group/meeting_id)[];
     public chat_message_ids!: Id[]; // (chat_message/meeting_id)[];
     public gruene_custom_page_ids!: Id[]; // (gruene_custom_page/meeting_id)[]; GRUENE: Eigene Seiten (Wunsch 5)
+    // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+    public gruene_sherpa_rule_ids!: Id[]; // (gruene_sherpa_rule/meeting_id)[];
+    public gruene_sherpa_synced_at!: number | null;
+    public gruene_sherpa_sync_result!: GrueneSherpaSyncResult | null;
     public poll_candidate_list_ids!: Id[]; // (poll_candidate_list/meeting_id)[];
     public poll_candidate_ids!: Id[]; // (poll_candidate/meeting_id)[];
     public user_ids!: Id[];
@@ -511,6 +516,9 @@ export class Meeting extends BaseModel<Meeting> {
         `chat_group_ids`,
         `chat_message_ids`,
         `gruene_custom_page_ids`, // GRUENE: Wunsch 5
+        `gruene_sherpa_rule_ids`, // GRUENE: Wunsch 3
+        `gruene_sherpa_synced_at`, // GRUENE: Wunsch 3
+        `gruene_sherpa_sync_result`, // GRUENE: Wunsch 3
         `structure_level_ids`,
         `logo_projector_main_id`,
         `logo_projector_header_id`,

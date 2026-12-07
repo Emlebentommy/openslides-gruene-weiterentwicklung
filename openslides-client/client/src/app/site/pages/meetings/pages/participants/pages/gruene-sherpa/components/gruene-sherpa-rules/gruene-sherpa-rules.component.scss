@@ -1,0 +1,116 @@
+// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+.gruene-warning,
+.gruene-hint,
+.gruene-count {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.gruene-warning {
+    font-weight: 500;
+}
+
+.gruene-sync-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gruene-sync-numbers,
+.gruene-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 4px;
+}
+
+.gruene-sync-number {
+    white-space: nowrap;
+}
+
+.gruene-rule-header,
+.gruene-actions,
+.gruene-condition {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.gruene-actions {
+    flex-wrap: wrap;
+}
+
+.gruene-spacer {
+    flex: 1 1 auto;
+}
+
+.gruene-rule-name {
+    flex: 1 1 320px;
+    max-width: 480px;
+}
+
+.gruene-conditions {
+    margin: 12px 0;
+    padding-left: 12px;
+    border-left: 3px solid rgba(128, 128, 128, 0.4);
+}
+
+.gruene-condition {
+    margin: 4px 0;
+}
+
+.gruene-type-field {
+    flex: 0 0 220px;
+}
+
+.gruene-values-field {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.gruene-and {
+    margin: 2px 0 2px 8px;
+    font-size: 0.85em;
+    font-weight: 500;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.gruene-groups-field {
+    width: 100%;
+    max-width: 640px;
+}
+
+.gruene-rule-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    min-height: 24px;
+}
+
+.gruene-hint {
+    opacity: 0.8;
+}
+
+.gruene-unknown {
+    font-style: italic;
+}
+
+.gruene-entry-meta {
+    margin-left: 8px;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+@media (max-width: 700px) {
+    .gruene-condition {
+        flex-wrap: wrap;
+    }
+
+    .gruene-type-field {
+        flex: 1 1 100%;
+    }
+}

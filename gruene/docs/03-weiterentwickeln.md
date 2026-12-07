@@ -208,6 +208,16 @@ Ablauf:
    Python-Modelle des Backends. Es gleicht die meta-Kopien in Client, Suche
    und Go-Bibliothek an und erzeugt den Go-Code in `lib/openslides-go`. Die
    erzeugte `schema_diff.sql` danach kurz ansehen.
+
+   Dabei prüft `gruene/scripts/views-pruefen.py`, ob die Migration jede
+   Datenbank-View neu anlegt, die sich geändert hat. Der Generator von
+   OpenSlides vergisst bei einer neuen n:m-Beziehung zwischen zwei
+   bestehenden Sammlungen die View einer Seite (so geschehen bei
+   `meeting_user.gruene_sherpa_group_ids`). Fehlt eine View, stürzt nach der
+   Migration der Autoupdate-Dienst ab („column … does not exist“). Das
+   Skript ergänzt fehlende Views am Ende von `schema_diff.sql` und meldet
+   das. Die Backend-Tests merken davon nichts, weil sie die Datenbank direkt
+   aus `schema_relational.sql` anlegen.
 6. Das Feld verwenden: in den Aktionen des Backends und im Client-Modell
    (`openslides-client/client/src/app/domain/models/…`). Damit der Client
    das Feld lädt, gehört es dort in `REQUESTABLE_FIELDS`. Neue Sammlungen

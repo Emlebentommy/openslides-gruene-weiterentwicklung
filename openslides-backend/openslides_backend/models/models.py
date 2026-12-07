@@ -547,6 +547,28 @@ class Group(Model):
             [],
         ),
     )
+    gruene_sherpa_rule_ids = fields.RelationListField(
+        to={"gruene_sherpa_rule": "group_ids"},
+        is_view_field=True,
+        is_primary=True,
+        write_fields=(
+            "nm_group_gruene_sherpa_rule_ids_gruene_sherpa_rule_t",
+            "group_id",
+            "gruene_sherpa_rule_id",
+            [],
+        ),
+    )
+    gruene_sherpa_meeting_user_ids = fields.RelationListField(
+        to={"meeting_user": "gruene_sherpa_group_ids"},
+        is_view_field=True,
+        is_primary=True,
+        write_fields=(
+            "nm_group_gsmui_meeting_user_t",
+            "group_id",
+            "meeting_user_id",
+            [],
+        ),
+    )
 
 
 class GrueneCustomPage(Model):
@@ -602,6 +624,33 @@ class GrueneCustomPage(Model):
     )
     meeting_id = fields.RelationField(
         to={"meeting": "gruene_custom_page_ids"}, required=True, constant=True
+    )
+
+
+class GrueneSherpaRule(Model):
+    collection = "gruene_sherpa_rule"
+    verbose_name = "gruene sherpa rule"
+
+    id = fields.IntegerField(required=True, constant=True)
+    name = fields.CharField(constraints={"maxLength": 256})
+    conditions = fields.JSONField(
+        constraints={
+            "description": "List of conditions that a member must all meet: {type: gender | unit | role, values: keys from the Sherpa catalog}. A member meets a condition if the member has any of its values."
+        }
+    )
+    group_ids = fields.RelationListField(
+        to={"group": "gruene_sherpa_rule_ids"},
+        is_view_field=True,
+        constraints={"description": "The groups that the members get."},
+        write_fields=(
+            "nm_group_gruene_sherpa_rule_ids_gruene_sherpa_rule_t",
+            "gruene_sherpa_rule_id",
+            "group_id",
+            [],
+        ),
+    )
+    meeting_id = fields.RelationField(
+        to={"meeting": "gruene_sherpa_rule_ids"}, required=True, constant=True
     )
 
 
@@ -1485,6 +1534,19 @@ class Meeting(Model, MeetingModelMixin):
         on_delete=fields.OnDelete.CASCADE,
         is_view_field=True,
     )
+    gruene_sherpa_rule_ids = fields.RelationListField(
+        to={"gruene_sherpa_rule": "meeting_id"},
+        on_delete=fields.OnDelete.CASCADE,
+        is_view_field=True,
+    )
+    gruene_sherpa_synced_at = fields.TimestampField(
+        constraints={"description": "Time of the last synchronization with Sherpa."}
+    )
+    gruene_sherpa_sync_result = fields.JSONField(
+        constraints={
+            "description": "Numbers of the last synchronization with Sherpa: created, added, changed, removed, unchanged."
+        }
+    )
 
 
 class MeetingMediafile(Model):
@@ -1689,6 +1751,16 @@ class MeetingUser(Model):
             "nm_meeting_user_structure_level_ids_structure_level_t",
             "meeting_user_id",
             "structure_level_id",
+            [],
+        ),
+    )
+    gruene_sherpa_group_ids = fields.RelationListField(
+        to={"group": "gruene_sherpa_meeting_user_ids"},
+        is_view_field=True,
+        write_fields=(
+            "nm_group_gsmui_meeting_user_t",
+            "meeting_user_id",
+            "group_id",
             [],
         ),
     )

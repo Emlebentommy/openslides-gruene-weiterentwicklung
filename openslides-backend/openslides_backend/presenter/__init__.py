@@ -13,4 +13,6 @@ from . import (  # noqa
     search_for_id_by_external_id,
     search_users,
 )
+
+from . import gruene_sherpa  # noqa  # isort: skip  # GRUENE: Wunsch 3
 from .presenter_interface import *  # noqa

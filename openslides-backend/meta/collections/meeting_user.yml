@@ -99,3 +99,11 @@ fields:
     equal_fields: meeting_id
     restriction_mode: A
     to: structure_level/meeting_user_ids
+  # GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3). Die Gruppen, in die
+  # der Abgleich die Person eingetragen hat. Nur aus diesen nimmt er sie
+  # wieder heraus.
+  gruene_sherpa_group_ids:
+    type: relation-list
+    to: group/gruene_sherpa_meeting_user_ids
+    equal_fields: meeting_id
+    restriction_mode: D

@@ -904,6 +904,8 @@ type Group struct {
 	DefaultGroupForMeetingID                 dsfetch.Maybe[int]
 	ExternalID                               string
 	GrueneCustomPageIDs                      []int
+	GrueneSherpaMeetingUserIDs               []int
+	GrueneSherpaRuleIDs                      []int
 	ID                                       int
 	MeetingID                                int
 	MeetingMediafileAccessGroupIDs           []int
@@ -925,6 +927,8 @@ type Group struct {
 	AnonymousGroupForMeeting                 *dsfetch.Maybe[Meeting]
 	DefaultGroupForMeeting                   *dsfetch.Maybe[Meeting]
 	GrueneCustomPageList                     []GrueneCustomPage
+	GrueneSherpaMeetingUserList              []MeetingUser
+	GrueneSherpaRuleList                     []GrueneSherpaRule
 	Meeting                                  *Meeting
 	MeetingMediafileAccessGroupList          []MeetingMediafile
 	MeetingMediafileInheritedAccessGroupList []MeetingMediafile
@@ -951,6 +955,8 @@ func (b *groupBuilder) lazy(ds *Fetch, id int) *Group {
 	ds.Group_DefaultGroupForMeetingID(id).Lazy(&c.DefaultGroupForMeetingID)
 	ds.Group_ExternalID(id).Lazy(&c.ExternalID)
 	ds.Group_GrueneCustomPageIDs(id).Lazy(&c.GrueneCustomPageIDs)
+	ds.Group_GrueneSherpaMeetingUserIDs(id).Lazy(&c.GrueneSherpaMeetingUserIDs)
+	ds.Group_GrueneSherpaRuleIDs(id).Lazy(&c.GrueneSherpaRuleIDs)
 	ds.Group_ID(id).Lazy(&c.ID)
 	ds.Group_MeetingID(id).Lazy(&c.MeetingID)
 	ds.Group_MeetingMediafileAccessGroupIDs(id).Lazy(&c.MeetingMediafileAccessGroupIDs)
@@ -1016,6 +1022,30 @@ func (b *groupBuilder) GrueneCustomPageList() *grueneCustomPageBuilder {
 			parent:   b,
 			idField:  "GrueneCustomPageIDs",
 			relField: "GrueneCustomPageList",
+			many:     true,
+		},
+	}
+}
+
+func (b *groupBuilder) GrueneSherpaMeetingUserList() *meetingUserBuilder {
+	return &meetingUserBuilder{
+		builder: builder[meetingUserBuilder, *meetingUserBuilder, MeetingUser]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneSherpaMeetingUserIDs",
+			relField: "GrueneSherpaMeetingUserList",
+			many:     true,
+		},
+	}
+}
+
+func (b *groupBuilder) GrueneSherpaRuleList() *grueneSherpaRuleBuilder {
+	return &grueneSherpaRuleBuilder{
+		builder: builder[grueneSherpaRuleBuilder, *grueneSherpaRuleBuilder, GrueneSherpaRule]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneSherpaRuleIDs",
+			relField: "GrueneSherpaRuleList",
 			many:     true,
 		},
 	}
@@ -1258,6 +1288,68 @@ func (b *grueneCustomPageBuilder) MeetingMediafileList() *meetingMediafileBuilde
 func (r *Fetch) GrueneCustomPage(ids ...int) *grueneCustomPageBuilder {
 	return &grueneCustomPageBuilder{
 		builder: builder[grueneCustomPageBuilder, *grueneCustomPageBuilder, GrueneCustomPage]{
+			ids:   ids,
+			fetch: r,
+		},
+	}
+}
+
+// GrueneSherpaRule has all fields from gruene_sherpa_rule.
+type GrueneSherpaRule struct {
+	Conditions json.RawMessage
+	GroupIDs   []int
+	ID         int
+	MeetingID  int
+	Name       string
+	GroupList  []Group
+	Meeting    *Meeting
+}
+
+type grueneSherpaRuleBuilder struct {
+	builder[grueneSherpaRuleBuilder, *grueneSherpaRuleBuilder, GrueneSherpaRule]
+}
+
+func (b *grueneSherpaRuleBuilder) lazy(ds *Fetch, id int) *GrueneSherpaRule {
+	c := GrueneSherpaRule{}
+	ds.GrueneSherpaRule_Conditions(id).Lazy(&c.Conditions)
+	ds.GrueneSherpaRule_GroupIDs(id).Lazy(&c.GroupIDs)
+	ds.GrueneSherpaRule_ID(id).Lazy(&c.ID)
+	ds.GrueneSherpaRule_MeetingID(id).Lazy(&c.MeetingID)
+	ds.GrueneSherpaRule_Name(id).Lazy(&c.Name)
+	return &c
+}
+
+func (b *grueneSherpaRuleBuilder) Preload(rel builderWrapperI) *grueneSherpaRuleBuilder {
+	b.builder.Preload(rel)
+	return b
+}
+
+func (b *grueneSherpaRuleBuilder) GroupList() *groupBuilder {
+	return &groupBuilder{
+		builder: builder[groupBuilder, *groupBuilder, Group]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GroupIDs",
+			relField: "GroupList",
+			many:     true,
+		},
+	}
+}
+
+func (b *grueneSherpaRuleBuilder) Meeting() *meetingBuilder {
+	return &meetingBuilder{
+		builder: builder[meetingBuilder, *meetingBuilder, Meeting]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "MeetingID",
+			relField: "Meeting",
+		},
+	}
+}
+
+func (r *Fetch) GrueneSherpaRule(ids ...int) *grueneSherpaRuleBuilder {
+	return &grueneSherpaRuleBuilder{
+		builder: builder[grueneSherpaRuleBuilder, *grueneSherpaRuleBuilder, GrueneSherpaRule]{
 			ids:   ids,
 			fetch: r,
 		},
@@ -1720,6 +1812,9 @@ type Meeting struct {
 	GrueneCustomPageIDs                          []int
 	GrueneNotifyAdminsNewApplication             bool
 	GrueneNotifyAdminsNewMotion                  bool
+	GrueneSherpaRuleIDs                          []int
+	GrueneSherpaSyncResult                       json.RawMessage
+	GrueneSherpaSyncedAt                         int
 	ID                                           int
 	ImportedAt                                   int
 	IsActiveInOrganizationID                     dsfetch.Maybe[int]
@@ -1917,6 +2012,7 @@ type Meeting struct {
 	ForwardedMotionList                          []Motion
 	GroupList                                    []Group
 	GrueneCustomPageList                         []GrueneCustomPage
+	GrueneSherpaRuleList                         []GrueneSherpaRule
 	IsActiveInOrganization                       *dsfetch.Maybe[Organization]
 	IsArchivedInOrganization                     *dsfetch.Maybe[Organization]
 	ListOfSpeakersCountdown                      *dsfetch.Maybe[ProjectorCountdown]
@@ -2071,6 +2167,9 @@ func (b *meetingBuilder) lazy(ds *Fetch, id int) *Meeting {
 	ds.Meeting_GrueneCustomPageIDs(id).Lazy(&c.GrueneCustomPageIDs)
 	ds.Meeting_GrueneNotifyAdminsNewApplication(id).Lazy(&c.GrueneNotifyAdminsNewApplication)
 	ds.Meeting_GrueneNotifyAdminsNewMotion(id).Lazy(&c.GrueneNotifyAdminsNewMotion)
+	ds.Meeting_GrueneSherpaRuleIDs(id).Lazy(&c.GrueneSherpaRuleIDs)
+	ds.Meeting_GrueneSherpaSyncResult(id).Lazy(&c.GrueneSherpaSyncResult)
+	ds.Meeting_GrueneSherpaSyncedAt(id).Lazy(&c.GrueneSherpaSyncedAt)
 	ds.Meeting_ID(id).Lazy(&c.ID)
 	ds.Meeting_ImportedAt(id).Lazy(&c.ImportedAt)
 	ds.Meeting_IsActiveInOrganizationID(id).Lazy(&c.IsActiveInOrganizationID)
@@ -2665,6 +2764,18 @@ func (b *meetingBuilder) GrueneCustomPageList() *grueneCustomPageBuilder {
 			parent:   b,
 			idField:  "GrueneCustomPageIDs",
 			relField: "GrueneCustomPageList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingBuilder) GrueneSherpaRuleList() *grueneSherpaRuleBuilder {
+	return &grueneSherpaRuleBuilder{
+		builder: builder[grueneSherpaRuleBuilder, *grueneSherpaRuleBuilder, GrueneSherpaRule]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneSherpaRuleIDs",
+			relField: "GrueneSherpaRuleList",
 			many:     true,
 		},
 	}
@@ -3705,6 +3816,7 @@ type MeetingUser struct {
 	ChatMessageIDs                []int
 	Comment                       string
 	GroupIDs                      []int
+	GrueneSherpaGroupIDs          []int
 	ID                            int
 	LockedOut                     bool
 	MeetingID                     int
@@ -3723,6 +3835,7 @@ type MeetingUser struct {
 	AssignmentCandidateList       []AssignmentCandidate
 	ChatMessageList               []ChatMessage
 	GroupList                     []Group
+	GrueneSherpaGroupList         []Group
 	Meeting                       *Meeting
 	MotionEditorList              []MotionEditor
 	MotionSubmitterList           []MotionSubmitter
@@ -3747,6 +3860,7 @@ func (b *meetingUserBuilder) lazy(ds *Fetch, id int) *MeetingUser {
 	ds.MeetingUser_ChatMessageIDs(id).Lazy(&c.ChatMessageIDs)
 	ds.MeetingUser_Comment(id).Lazy(&c.Comment)
 	ds.MeetingUser_GroupIDs(id).Lazy(&c.GroupIDs)
+	ds.MeetingUser_GrueneSherpaGroupIDs(id).Lazy(&c.GrueneSherpaGroupIDs)
 	ds.MeetingUser_ID(id).Lazy(&c.ID)
 	ds.MeetingUser_LockedOut(id).Lazy(&c.LockedOut)
 	ds.MeetingUser_MeetingID(id).Lazy(&c.MeetingID)
@@ -3801,6 +3915,18 @@ func (b *meetingUserBuilder) GroupList() *groupBuilder {
 			parent:   b,
 			idField:  "GroupIDs",
 			relField: "GroupList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingUserBuilder) GrueneSherpaGroupList() *groupBuilder {
+	return &groupBuilder{
+		builder: builder[groupBuilder, *groupBuilder, Group]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneSherpaGroupIDs",
+			relField: "GrueneSherpaGroupList",
 			many:     true,
 		},
 	}

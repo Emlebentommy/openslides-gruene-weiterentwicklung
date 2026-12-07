@@ -16,6 +16,7 @@ sich hier ein.
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
 | Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
+| Teilnehmende | [Teilnehmende über Sherpa-Regeln](#teilnehmende-über-sherpa-regeln) | Wunsch 3 |
 
 ## Individuelle Redezeit
 
@@ -652,3 +653,142 @@ dem Handy steht er im Menü (☰).
   Herunterladen ausliefert.
 - Tests: `openslides-backend/tests/system/action/gruene_custom_page/test_gruene_custom_page.py`,
   `gruene_custom_page_test.go` und `gruene-custom-page-logic.spec.ts`.
+
+## Teilnehmende über Sherpa-Regeln
+
+Teilnehmende kommen nicht mehr nur einzeln oder per CSV-Import in eine
+Veranstaltung, sondern auch über Regeln aus der Mitgliederdatenbank Sherpa,
+z. B. „alle Frauen aus dem Landesverband Thüringen“ oder „alle Mitglieder der
+Bundesarbeitsgemeinschaft Europa“. Die Regeln bleiben gespeichert. Ein
+regelmäßiger Abgleich hält die Teilnehmenden aktuell: Wer neu dazukommt, wird
+hinzugefügt, wer eine Regel nicht mehr erfüllt, wird entfernt.
+
+- **Wo:** Teilnehmende → Menü (⋮) → „Sherpa-Regeln“. Das braucht das Recht
+  „Darf Teilnehmende verwalten“.
+- **Regel:** Eine Regel hat einen Namen (frei wählbar), eine oder mehrere
+  Bedingungen und die Gruppen, die ihre Mitglieder in der Veranstaltung
+  bekommen.
+  - Eine **Bedingung** besteht aus einer Eigenschaft und einem oder mehreren
+    Werten. Eigenschaften sind „Gliederung“ (Bundesverband, Landesverbände,
+    Kreisverbände, Grüne Jugend), „Rolle, Funktion oder Mandat“ (z. B.
+    Landesvorstand, BAG Europa, Sprecher*innen BAG Europa, Delegierte,
+    Abgeordnete) und „Geschlecht“. Gliederungen und Rollen findet die
+    Suche im Feld, auch ohne Umlaute („thuringen“ findet „Thüringen“).
+  - **Verknüpfung:** Alle Bedingungen einer Regel müssen erfüllt sein (und).
+    Mehrere Werte in einer Bedingung bedeuten: mindestens einer davon (oder).
+    Wer mehrere Regeln erfüllt, bekommt die Gruppen aller dieser Regeln.
+  - **Beispiele:** „Gliederung: LV Thüringen“ und „Geschlecht: weiblich“ sind
+    alle Frauen aus Thüringen. „Rolle: BAG Europa“ sind alle Mitglieder der
+    Bundesarbeitsgemeinschaft Europa, „Rolle: Sprecher*innen BAG Europa,
+    stellv. Sprecher*innen BAG Europa“ nur ihre Sprecher*innen. Mitglieder
+    eines Kreisverbands gehören auch zu ihrem Landesverband und zum
+    Bundesverband.
+  - **Gruppen:** alle Gruppen der Veranstaltung außer der Admin-Gruppe und der
+    Gruppe für anonyme Nutzer*innen. Neue Regeln bekommen die Standardgruppe.
+  - Unter jeder Regel steht, wie viele Mitglieder aus Sherpa sie gerade
+    erfüllen.
+- **Speichern und abgleichen:** Änderungen an den Regeln werden erst mit
+  „Speichern und abgleichen“ wirksam. Vorher zeigt ein Fenster, was sich
+  ändert: neue Konten, hinzugefügte bestehende Konten, geänderte Gruppen und
+  entfernte Teilnehmende, jeweils mit Namen. Erst nach „Speichern und
+  abgleichen“ in diesem Fenster wird gespeichert und abgeglichen, beides
+  zusammen. „Nur speichern“ im selben Fenster speichert nur die Regeln; die
+  Teilnehmenden ändern sich dann erst beim nächsten Abgleich (automatisch
+  oder mit „Jetzt abgleichen“). „Änderungen verwerfen“ stellt den
+  gespeicherten Stand wieder her.
+- **Abgleich:** läuft automatisch alle 15 Minuten (siehe unten) und mit
+  „Jetzt abgleichen“, das vorher dieselbe Vorschau zeigt. Oben auf der Seite
+  stehen Zeit und Zahlen des letzten Abgleichs.
+  - Konten werden über die SSO-ID oder die Mitgliedsnummer gefunden. Fehlt ein
+    Konto, legt der Abgleich es an: Benutzername ist der GrünesNetz-Name (ist
+    er schon vergeben, mit angehängter Zahl), dazu Vor- und Nachname, E-Mail,
+    Geschlecht, Mitgliedsnummer und SSO-ID.
+  - Bei bestehenden Konten füllt der Abgleich nur leere Felder (Name, E-Mail,
+    Geschlecht, Mitgliedsnummer). Benutzername, Passwort und alles andere
+    bleiben, wie sie sind.
+  - Entfernt werden nur Gruppen, die über eine Regel kamen. Von Hand
+    vergebene Gruppen bleiben, auch bei Personen, die über eine Regel kamen.
+    Bleibt keine Gruppe übrig, verlässt die Person die Veranstaltung. Konten
+    werden nie gelöscht.
+  - Wer von Hand aus einer Regelgruppe genommen wird, bekommt sie beim
+    nächsten Abgleich zurück, solange die Person die Regel erfüllt. Wer
+    jemanden dauerhaft ausschließen will, ändert die Regel.
+  - Während einer Abstimmung gleicht OpenSlides nicht ab. Die Vorschau weist
+    darauf hin, Regeln lassen sich mit „Nur speichern“ trotzdem speichern.
+    Der automatische Abgleich holt den Abgleich nach dem Ende der Abstimmung
+    nach (spätestens 15 Minuten später).
+- **Veranstaltung klonen:** Die Regeln werden mitkopiert (mit den Gruppen
+  des Klons), und der Klon gleicht dann ebenfalls automatisch ab. Wer das
+  nicht will, löscht im Klon die Regeln.
+- **Anmeldung der neuen Konten:** Konten mit SSO-ID melden sich über das
+  GrünesNetz an und haben kein eigenes Passwort. Auf der Test-VM gibt es kein
+  SSO, diese Konten können sich dort nicht anmelden. Konten ohne SSO-ID
+  bekommen ein zufälliges Startpasswort, das wie üblich über die
+  Teilnehmendenliste verschickt oder gedruckt werden kann.
+- **Automatischer Abgleich auf dem Server:**
+
+  ```bash
+  gruene/scripts/instanz.sh sherpa-abgleich an      # alle 15 Minuten (cron)
+  gruene/scripts/instanz.sh sherpa-abgleich         # Stand und Protokoll
+  gruene/scripts/instanz.sh sherpa-abgleich jetzt   # sofort, alle Veranstaltungen
+  gruene/scripts/instanz.sh sherpa-abgleich aus
+  ```
+
+  Abgeglichen werden alle aktiven (nicht archivierten) Veranstaltungen mit
+  mindestens einer Regel. Das Protokoll steht in
+  `~/openslides-instanz/sherpa-abgleich.log`.
+- **Testdaten:** Auf der Test-VM gibt es keine Verbindung zu Sherpa. Das
+  Backend liest stattdessen 290 erfundene Mitglieder aus
+  `openslides-backend/openslides_backend/services/sherpa/testdaten.json`:
+  Kreisverbände in Thüringen, Sachsen, Hessen und Berlin, Grüne Jugend,
+  Vorstände, Landes- und Bundesarbeitsgemeinschaften mit Sprecher*innen,
+  Delegierte und Mandate. Neu erzeugen mit
+  `python3 gruene/sherpa/testdaten-erzeugen.py` (gleicher Startwert, gleiches
+  Ergebnis). Eingeschaltet ist das mit `GRUENE_SHERPA: testdaten` in
+  `gruene/instanz/config.yml`. Ohne diese Einstellung meldet die Seite
+  „Sherpa ist nicht angebunden“.
+- **Datenschutz:** Wer Teilnehmende verwalten darf, kann über Regeln
+  Mitglieder aus ganz Sherpa in die Veranstaltung holen und sieht ihre Namen
+  in der Vorschau. Für das Livesystem ist noch zu klären, wer Regeln anlegen
+  darf. Die Regeln selbst sehen nur Personen mit dem Recht „Darf Teilnehmende
+  verwalten“ (oder der Verwaltung der Organisation).
+
+**Technik** (für die Weiterentwicklung):
+
+- Neue Sammlung `gruene_sherpa_rule` mit `name`, `conditions` (JSON-Liste
+  `{type: gender | unit | role, values: [...]}`), `group_ids` und
+  `meeting_id`. Neue Felder `meeting.gruene_sherpa_synced_at`,
+  `meeting.gruene_sherpa_sync_result` und
+  `meeting_user.gruene_sherpa_group_ids` (die Gruppen, die über Regeln kamen;
+  Gegenfeld `group.gruene_sherpa_meeting_user_ids`). Migration
+  `mig_0907_gruene_sherpa_rules`.
+- Sherpa-Anbindung: `openslides-backend/openslides_backend/services/sherpa/`
+  mit der Schnittstelle `SherpaAdapter` (Katalog, Suche nach Bedingungen,
+  Suche nach GrünesNetz-Name) und dem Adapter für die Testdaten. Welcher
+  Adapter gilt, steuert die Umgebungsvariable `GRUENE_SHERPA`. Ein Adapter
+  für die echte Sherpa fehlt noch.
+- Backend: Aktionen `gruene_sherpa_rule.create`, `.update`, `.delete` und
+  `meeting.gruene_sherpa_sync` in
+  `openslides-backend/openslides_backend/action/actions/gruene_sherpa_rule/`
+  (die Berechnung des Abgleichs in `plan.py`), Presenter
+  `gruene_sherpa_catalog` und `gruene_sherpa_preview` in
+  `presenter/gruene_sherpa.py`. Beschreibung in
+  `openslides-backend/docs/actions/` und `docs/presenters/`.
+- Autoupdate: `openslides-autoupdate-service/internal/restrict/collection/gruene_sherpa_rule.go`
+  (Regeln und Regelgruppen sieht nur, wer Teilnehmende verwalten darf),
+  eingebunden in `collection.go`, `group.go` und `restrict.go`.
+- Client: `openslides-client/client/src/app/site/pages/meetings/pages/participants/pages/gruene-sherpa/`
+  (Regel-Seite, Vorschau; Logik in `gruene-sherpa-logic.ts`), Modell in
+  `domain/models/gruene-sherpa/`, Repository in
+  `gateways/repositories/gruene-sherpa/`, Presenter in
+  `gateways/presenter/gruene-sherpa-presenter.service.ts`. Route in
+  `participants-routing.module.ts`, Menüeintrag in
+  `participant-list.component.html`, Beziehungen in `relations.ts`. Stellen
+  mit `GRUENE:`.
+- Zeitplan: `instanz.sh sherpa-abgleich` legt einen cron-Eintrag an, der
+  `instanz.sh sherpa-abgleich zeitplan` aufruft. Das liest die Veranstaltungen
+  aus der Datenbank und ruft je Veranstaltung
+  `osmanage action meeting.gruene_sherpa_sync` auf.
+- Tests: `openslides-backend/tests/system/action/gruene_sherpa_rule/`,
+  `tests/system/presenter/test_gruene_sherpa.py`,
+  `gruene_sherpa_rule_test.go` und `gruene-sherpa-logic.spec.ts`.

@@ -155,3 +155,15 @@ fields:
     to: gruene_custom_page/group_ids
     equal_fields: meeting_id
     restriction_mode: A
+  # GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3): Regeln, die in die
+  # Gruppe eintragen, und Teilnehmende, die der Abgleich eingetragen hat.
+  gruene_sherpa_rule_ids:
+    type: relation-list
+    to: gruene_sherpa_rule/group_ids
+    equal_fields: meeting_id
+    restriction_mode: B
+  gruene_sherpa_meeting_user_ids:
+    type: relation-list
+    to: meeting_user/gruene_sherpa_group_ids
+    equal_fields: meeting_id
+    restriction_mode: B

@@ -63,6 +63,13 @@ const routes: Routes = [
                 loadChildren: () =>
                     import(`./pages/mandate-check/mandate-check.routing.module`).then(m => m.MandateCheckRoutingModule)
             },
+            // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+            {
+                path: `sherpa`,
+                loadChildren: () =>
+                    import(`./pages/gruene-sherpa/gruene-sherpa.routing.module`).then(m => m.GrueneSherpaRoutingModule),
+                data: { meetingPermissions: [Permission.userCanManage] }
+            },
             {
                 path: ``,
                 loadChildren: () =>

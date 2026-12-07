@@ -1,0 +1,84 @@
+<h2 mat-dialog-title>{{ data.title | translate }}</h2>
+
+<mat-dialog-content class="gruene-preview">
+    @if (data.preview.vote_running) {
+        <p class="gruene-warning">
+            <mat-icon>warning</mat-icon>
+            @if (data.saveOnlyLabel) {
+                <span>
+                    {{
+                        'A vote is running. The rules can be saved now. The participants can be synchronized when the vote has ended.'
+                            | translate
+                    }}
+                </span>
+            } @else {
+                <span>
+                    {{ 'A vote is running. The participants can be synchronized when it has ended.' | translate }}
+                </span>
+            }
+        </p>
+    }
+
+    <dl class="gruene-numbers">
+        @for (entry of numbers; track entry[0]) {
+            <div class="gruene-number" [class.gruene-number-zero]="!data.preview[entry[0]]">
+                <dt>{{ entry[1] | translate }}</dt>
+                <dd>{{ data.preview[entry[0]] }}</dd>
+            </div>
+        }
+    </dl>
+
+    @if (!hasChanges) {
+        <p class="gruene-nothing">{{ 'Nothing changes in the meeting.' | translate }}</p>
+    }
+
+    @for (section of sections; track section.key) {
+        @if (section.persons.length) {
+            <h3>{{ section.label | translate }} ({{ section.persons.length }})</h3>
+            <ul class="gruene-persons">
+                @for (person of section.shown; track $index) {
+                    <li>
+                        <span class="gruene-person-name">{{ person.name }}</span>
+                        @if (person.member_number) {
+                            <span class="gruene-member-number">{{ person.member_number }}</span>
+                        }
+                        @for (id of person.added_group_ids; track id) {
+                            <span class="gruene-group gruene-group-added">+ {{ groupName(id) }}</span>
+                        }
+                        @for (id of person.removed_group_ids ?? []; track id) {
+                            <span class="gruene-group gruene-group-removed">− {{ groupName(id) }}</span>
+                        }
+                    </li>
+                }
+            </ul>
+            @if (section.persons.length > section.shown.length) {
+                <p class="gruene-more">{{ moreText(section) }}</p>
+            }
+        }
+    }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button type="button" [mat-dialog-close]="null">{{ 'Cancel' | translate }}</button>
+    @if (data.saveOnlyLabel) {
+        <button
+            class="gruene-save-only"
+            mat-stroked-button
+            type="button"
+            [mat-dialog-close]="'save'"
+            [matTooltip]="'The participants change with the next synchronization.' | translate"
+        >
+            {{ data.saveOnlyLabel | translate }}
+        </button>
+    }
+    <button
+        class="gruene-confirm"
+        color="accent"
+        mat-flat-button
+        type="button"
+        [disabled]="data.preview.vote_running"
+        [mat-dialog-close]="'sync'"
+    >
+        {{ data.confirmLabel | translate }}
+    </button>
+</mat-dialog-actions>

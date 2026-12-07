@@ -15,6 +15,9 @@ import (
 // Organization managers can see all groups.
 //
 // Mode A: The user can see the group.
+//
+// Mode B (GRUENE, Wunsch 3): The user has the organization management level
+// can_manage_users or user.can_manage in the meeting.
 type Group struct{}
 
 // Name returns the collection name.
@@ -37,6 +40,8 @@ func (g Group) Modes(mode string) FieldRestricter {
 	switch mode {
 	case "A":
 		return g.see
+	case "B": // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3), gruene_sherpa_rule.go
+		return g.grueneModeB
 	}
 	return nil
 }

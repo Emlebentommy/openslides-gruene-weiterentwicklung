@@ -565,3 +565,164 @@ msgstr "Baustein {{number}} nimmt nur Bilder an."
 
 msgid "You may not use the file {{title}} in block {{number}}."
 msgstr "Sie dürfen die Datei „{{title}}“ in Baustein {{number}} nicht verwenden."
+
+# Wunsch 3: Teilnehmende über Sherpa-Regeln
+
+msgid "Sherpa rules"
+msgstr "Sherpa-Regeln"
+
+msgid "Sherpa rule"
+msgstr "Sherpa-Regel"
+
+msgid "Members of the member database Sherpa who meet all conditions of a rule become participants of this meeting and get the groups of the rule. Several values of a condition mean: at least one of them. A member who meets several rules gets the groups of all of them."
+msgstr "Mitglieder aus der Mitgliederdatenbank Sherpa, die alle Bedingungen einer Regel erfüllen, werden Teilnehmende dieser Veranstaltung und erhalten die Gruppen der Regel. Mehrere Werte in einer Bedingung bedeuten: mindestens einer davon. Wer mehrere Regeln erfüllt, erhält die Gruppen aller dieser Regeln."
+
+msgid "The synchronization runs automatically every 15 minutes, never during a vote. It only removes participants who came through a rule and no longer meet any rule. Groups that were given by hand stay."
+msgstr "Der Abgleich läuft automatisch alle 15 Minuten, aber nie während einer Abstimmung. Er entfernt nur Teilnehmende, die über eine Regel hinzugekommen sind und keine Regel mehr erfüllen. Von Hand vergebene Gruppen bleiben erhalten."
+
+msgid "The data of Sherpa could not be loaded."
+msgstr "Die Daten aus Sherpa konnten nicht geladen werden."
+
+msgid "Sherpa is not connected. The rules cannot be changed now."
+msgstr "Sherpa ist nicht angebunden. Die Regeln können zurzeit nicht geändert werden."
+
+msgid "Last synchronization"
+msgstr "Letzter Abgleich"
+
+msgid "Not synchronized yet."
+msgstr "Noch nicht abgeglichen."
+
+msgid "Synchronize now"
+msgstr "Jetzt abgleichen"
+
+msgid "Name of the rule"
+msgstr "Name der Regel"
+
+msgid "Rule"
+msgstr "Regel"
+
+msgid "Delete rule"
+msgstr "Regel löschen"
+
+msgid "Property"
+msgstr "Eigenschaft"
+
+msgid "Organizational unit"
+msgstr "Gliederung"
+
+msgid "Role, function or mandate"
+msgstr "Rolle, Funktion oder Mandat"
+
+msgid "This entry does not exist in Sherpa."
+msgstr "Diesen Eintrag gibt es in Sherpa nicht."
+
+msgid "Remove condition"
+msgstr "Bedingung entfernen"
+
+msgid "Add condition"
+msgstr "Bedingung hinzufügen"
+
+msgid "Members who meet the rule get these groups in the meeting."
+msgstr "Mitglieder, die die Regel erfüllen, erhalten diese Gruppen in der Veranstaltung."
+
+msgid "Choose at least one entry for each condition."
+msgstr "Bitte für jede Bedingung mindestens einen Eintrag wählen."
+
+msgid "1 member of Sherpa meets all conditions."
+msgstr "1 Mitglied aus Sherpa erfüllt alle Bedingungen."
+
+msgid "{{count}} members of Sherpa meet all conditions."
+msgstr "{{count}} Mitglieder aus Sherpa erfüllen alle Bedingungen."
+
+msgid "Choose at least one group."
+msgstr "Bitte mindestens eine Gruppe wählen."
+
+msgid "There are no rules yet."
+msgstr "Es gibt noch keine Regeln."
+
+msgid "When saving"
+msgstr "Beim Speichern"
+
+msgid "Members found"
+msgstr "Gefundene Mitglieder"
+
+msgid "New accounts"
+msgstr "Neue Konten"
+
+msgid "Existing accounts added"
+msgstr "Bestehende Konten hinzugefügt"
+
+msgid "Groups changed"
+msgstr "Gruppen geändert"
+
+msgid "Removed from the meeting"
+msgstr "Aus der Veranstaltung entfernt"
+
+msgid "Unchanged"
+msgstr "Unverändert"
+
+msgid "Add rule"
+msgstr "Regel hinzufügen"
+
+msgid "Discard changes"
+msgstr "Änderungen verwerfen"
+
+msgid "Discard all unsaved changes of the rules?"
+msgstr "Alle nicht gespeicherten Änderungen an den Regeln verwerfen?"
+
+msgid "Save and synchronize"
+msgstr "Speichern und abgleichen"
+
+msgid "Save rules and synchronize"
+msgstr "Regeln speichern und abgleichen"
+
+msgid "Synchronize with Sherpa"
+msgstr "Mit Sherpa abgleichen"
+
+msgid "Synchronize"
+msgstr "Abgleichen"
+
+msgid "The rules have been saved and the participants synchronized."
+msgstr "Die Regeln wurden gespeichert und die Teilnehmenden abgeglichen."
+
+msgid "The participants have been synchronized."
+msgstr "Die Teilnehmenden wurden abgeglichen."
+
+msgid "A vote is running. The participants can be synchronized when it has ended."
+msgstr "Es läuft eine Abstimmung. Die Teilnehmenden können abgeglichen werden, sobald sie beendet ist."
+
+msgid "A vote is running. The rules can be saved now. The participants can be synchronized when the vote has ended."
+msgstr "Es läuft eine Abstimmung. Die Regeln können jetzt gespeichert werden. Die Teilnehmenden können abgeglichen werden, sobald die Abstimmung beendet ist."
+
+msgid "Only save"
+msgstr "Nur speichern"
+
+msgid "The participants change with the next synchronization."
+msgstr "Die Teilnehmenden ändern sich erst beim nächsten Abgleich."
+
+msgid "The rules have been saved. The participants change with the next synchronization."
+msgstr "Die Regeln wurden gespeichert. Die Teilnehmenden ändern sich erst beim nächsten Abgleich."
+
+msgid "Nothing changes in the meeting."
+msgstr "In der Veranstaltung ändert sich nichts."
+
+msgid "and {{count}} more"
+msgstr "und {{count}} weitere"
+
+msgid "Sherpa is not connected."
+msgstr "Sherpa ist nicht angebunden."
+
+msgid "The Sherpa key {{key}} does not exist."
+msgstr "Den Sherpa-Schlüssel {{key}} gibt es nicht."
+
+msgid "The group {{id}} does not belong to this meeting."
+msgstr "Die Gruppe {{id}} gehört nicht zu dieser Veranstaltung."
+
+msgid "A rule must not add participants to the admin group or the group for anonymous users."
+msgstr "Eine Regel darf niemanden zur Admin-Gruppe oder zur Gruppe für anonyme Nutzer*innen hinzufügen."
+
+msgid "A meeting can have at most {{max}} Sherpa rules."
+msgstr "Eine Veranstaltung kann höchstens {{max}} Sherpa-Regeln haben."
+
+msgid "Participants cannot be synchronized with Sherpa while a vote is running."
+msgstr "Während einer Abstimmung können die Teilnehmenden nicht mit Sherpa abgeglichen werden."
