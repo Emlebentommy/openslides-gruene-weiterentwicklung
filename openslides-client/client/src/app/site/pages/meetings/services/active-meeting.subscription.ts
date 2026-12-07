@@ -70,6 +70,11 @@ export function getActiveMeetingSubscriptionConfig(id: Id, settingsKeys: string[
                     idField: `point_of_order_category_ids`,
                     fieldset: FULL_FIELDSET
                 },
+                // GRUENE: Eigene Seiten (Wunsch 5), for the menu
+                {
+                    idField: `gruene_custom_page_ids`,
+                    fieldset: [`title`, `icon`, `weight`, `published`, `group_ids`, `meeting_id`]
+                },
                 {
                     idField: `group_ids`,
                     fieldset: [

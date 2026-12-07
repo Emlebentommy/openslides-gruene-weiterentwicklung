@@ -1,0 +1,102 @@
+// GRUENE: Eigene Seiten (Wunsch 5). No view encapsulation, so that the
+// styles also reach the formatted text; all classes start with gruene-.
+.gruene-page-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .gruene-block {
+        min-width: 0;
+    }
+
+    .gruene-text {
+        overflow-wrap: anywhere;
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    figcaption {
+        margin-top: 6px;
+        font-size: 90%;
+        opacity: 0.8;
+    }
+
+    .gruene-image {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: 4px;
+    }
+
+    .gruene-video {
+        display: block;
+        width: 100%;
+        max-height: 80vh;
+        border-radius: 4px;
+        background: #000;
+    }
+
+    .gruene-audio {
+        width: 100%;
+    }
+
+    .gruene-gallery {
+        display: grid;
+        gap: 16px;
+        align-items: start;
+
+        .gruene-gallery-item {
+            text-align: center;
+
+            img {
+                display: block;
+                width: 100%;
+                aspect-ratio: 3 / 2;
+                object-fit: contain;
+                box-sizing: border-box;
+                padding: 8px;
+                border-radius: 4px;
+                background: rgba(127, 127, 127, 0.08);
+            }
+        }
+    }
+
+    .gruene-iframe {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid rgba(127, 127, 127, 0.3);
+        border-radius: 4px;
+    }
+
+    .gruene-file-link,
+    .gruene-iframe-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .gruene-iframe-link {
+        margin-top: 4px;
+        font-size: 90%;
+
+        .mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    .gruene-missing,
+    .gruene-empty {
+        font-style: italic;
+        opacity: 0.7;
+    }
+}

@@ -259,6 +259,7 @@ export class Meeting extends BaseModel<Meeting> {
     public assignment_candidate_ids!: Id[]; // (assignment_candidate/meeting_id)[];
     public chat_group_ids!: Id[]; // (chat_group/meeting_id)[];
     public chat_message_ids!: Id[]; // (chat_message/meeting_id)[];
+    public gruene_custom_page_ids!: Id[]; // (gruene_custom_page/meeting_id)[]; GRUENE: Eigene Seiten (Wunsch 5)
     public poll_candidate_list_ids!: Id[]; // (poll_candidate_list/meeting_id)[];
     public poll_candidate_ids!: Id[]; // (poll_candidate/meeting_id)[];
     public user_ids!: Id[];
@@ -509,6 +510,7 @@ export class Meeting extends BaseModel<Meeting> {
         `personal_note_ids`,
         `chat_group_ids`,
         `chat_message_ids`,
+        `gruene_custom_page_ids`, // GRUENE: Wunsch 5
         `structure_level_ids`,
         `logo_projector_main_id`,
         `logo_projector_header_id`,

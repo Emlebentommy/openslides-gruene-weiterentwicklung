@@ -8,6 +8,7 @@ import { OpenSlidesInjector } from '@app/infrastructure/utils/di/openslides-inje
 import { AgendaAppConfig } from '@app/site/pages/meetings/pages/agenda/agenda.config';
 import { AssignmentsAppConfig } from '@app/site/pages/meetings/pages/assignments/assignments.config';
 import { ChatAppConfig } from '@app/site/pages/meetings/pages/chat/chat.config';
+import { GrueneCustomPagesAppConfig } from '@app/site/pages/meetings/pages/gruene-custom-pages/gruene-custom-pages.config'; // GRUENE
 import { HistoryAppConfig } from '@app/site/pages/meetings/pages/history/history.config';
 import { HomeAppConfig } from '@app/site/pages/meetings/pages/home/home.config';
 import { MediafileAppConfig } from '@app/site/pages/meetings/pages/mediafiles/mediafiles.config';
@@ -55,6 +56,7 @@ const appConfigs: AppConfig[] = [
     AutopilotAppConfig,
     MeetingSettingsAppConfig,
     ChatAppConfig,
+    GrueneCustomPagesAppConfig, // GRUENE: Eigene Seiten (Wunsch 5)
     ActionWorkerAppConfig,
     MeetingUserAppConfig,
     GendersAppConfig

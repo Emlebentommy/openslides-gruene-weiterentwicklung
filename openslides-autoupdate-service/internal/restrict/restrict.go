@@ -483,6 +483,7 @@ var collectionOrder = map[string]int{
 	"projection":                       11,
 	"projector_countdown":              12,
 	"projector_message":                13,
+	"gruene_custom_page":               13, // GRUENE: Eigene Seiten (Wunsch 5), vor meeting_mediafile
 	"meeting_mediafile":                14,
 	"mediafile":                        15,
 	"tag":                              16,

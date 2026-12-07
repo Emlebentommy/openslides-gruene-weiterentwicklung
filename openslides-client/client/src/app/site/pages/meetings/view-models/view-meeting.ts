@@ -24,6 +24,7 @@ import { ViewAssignment } from '../pages/assignments/view-models/view-assignment
 import { ViewAssignmentCandidate } from '../pages/assignments/view-models/view-assignment-candidate';
 import { ViewChatGroup } from '../pages/chat/view-models/view-chat-group';
 import { ViewChatMessage } from '../pages/chat/view-models/view-chat-message';
+import type { ViewGrueneCustomPage } from '../pages/gruene-custom-pages/view-models/view-gruene-custom-page'; // GRUENE
 import { ViewMediafile } from '../pages/mediafiles/view-models/view-mediafile';
 import { ViewMeetingMediafile } from '../pages/mediafiles/view-models/view-meeting-mediafile';
 import { ViewMotionCategory } from '../pages/motions/modules/categories/view-models/view-motion-category';
@@ -209,6 +210,7 @@ interface IMeetingRelations {
     assignment_candidates: ViewAssignmentCandidate[];
     chat_groups: ViewChatGroup[];
     chat_messages: ViewChatMessage[];
+    gruene_custom_pages: ViewGrueneCustomPage[]; // GRUENE: Eigene Seiten (Wunsch 5)
     committee: ViewCommittee;
     template_meeting_for_committee?: ViewCommittee;
     default_meeting_for_committee?: ViewCommittee;

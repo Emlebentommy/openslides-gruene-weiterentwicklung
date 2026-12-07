@@ -10,6 +10,7 @@ import { HasMeeting } from '../../../view-models/has-meeting';
 import { ViewMeeting } from '../../../view-models/view-meeting';
 import { HasListOfSpeakers } from '../../agenda/modules/list-of-speakers/view-models/has-list-of-speakers';
 import type { ViewAssignmentCandidate } from '../../assignments/view-models/view-assignment-candidate'; // GRUENE
+import type { ViewGrueneCustomPage } from '../../gruene-custom-pages/view-models/view-gruene-custom-page'; // GRUENE
 import { ViewGroup } from '../../participants/modules/groups/view-models/view-group';
 import { HasAttachmentMeetingMediafiles } from './has-attachment';
 import { ViewMediafile } from './view-mediafile';
@@ -66,6 +67,7 @@ interface IMeetingMediafileRelations {
     attachments: (BaseViewModel & HasAttachmentMeetingMediafiles)[];
     mediafile?: ViewMediafile;
     gruene_application_candidate?: ViewAssignmentCandidate; // GRUENE: Bewerbungen (Wunsch 1)
+    gruene_custom_pages?: ViewGrueneCustomPage[]; // GRUENE: Eigene Seiten (Wunsch 5)
 }
 export interface ViewMeetingMediafile
     extends

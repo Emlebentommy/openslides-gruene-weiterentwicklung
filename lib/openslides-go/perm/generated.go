@@ -11,6 +11,7 @@ const (
 	AssignmentCanNominateSelf             TPermission = "assignment.can_nominate_self"
 	AssignmentCanSee                      TPermission = "assignment.can_see"
 	ChatCanManage                         TPermission = "chat.can_manage"
+	GrueneCustomPageCanManage             TPermission = "gruene_custom_page.can_manage"
 	ListOfSpeakersCanBeSpeaker            TPermission = "list_of_speakers.can_be_speaker"
 	ListOfSpeakersCanManage               TPermission = "list_of_speakers.can_manage"
 	ListOfSpeakersCanManageModeratorNotes TPermission = "list_of_speakers.can_manage_moderator_notes"
@@ -57,6 +58,7 @@ var derivatePerms = map[TPermission][]TPermission{
 	"assignment.can_nominate_self":                {"assignment.can_see"},
 	"assignment.can_see":                          {},
 	"chat.can_manage":                             {},
+	"gruene_custom_page.can_manage":               {},
 	"list_of_speakers.can_be_speaker":             {},
 	"list_of_speakers.can_manage":                 {"list_of_speakers.can_see"},
 	"list_of_speakers.can_manage_moderator_notes": {"list_of_speakers.can_see_moderator_notes"},

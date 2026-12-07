@@ -1509,6 +1509,15 @@ func (r *Fetch) Group_ExternalID(groupID int) *ValueString {
 	return &ValueString{fetch: r, key: key}
 }
 
+func (r *Fetch) Group_GrueneCustomPageIDs(groupID int) *ValueIntSlice {
+	key, err := dskey.FromParts("group", groupID, "gruene_custom_page_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
 func (r *Fetch) Group_ID(groupID int) *ValueInt {
 	key, err := dskey.FromParts("group", groupID, "id")
 	if err != nil {
@@ -1660,6 +1669,87 @@ func (r *Fetch) Group_WriteCommentSectionIDs(groupID int) *ValueIntSlice {
 	}
 
 	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneCustomPage_Content(grueneCustomPageID int) *ValueJSON {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "content")
+	if err != nil {
+		return &ValueJSON{err: err}
+	}
+
+	return &ValueJSON{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneCustomPage_GroupIDs(grueneCustomPageID int) *ValueIntSlice {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "group_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneCustomPage_ID(grueneCustomPageID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneCustomPage_Icon(grueneCustomPageID int) *ValueString {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "icon")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneCustomPage_MeetingID(grueneCustomPageID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "meeting_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneCustomPage_MeetingMediafileIDs(grueneCustomPageID int) *ValueIntSlice {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "meeting_mediafile_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneCustomPage_Published(grueneCustomPageID int) *ValueBool {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "published")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneCustomPage_Title(grueneCustomPageID int) *ValueString {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "title")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneCustomPage_Weight(grueneCustomPageID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "weight")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
 }
 
 func (r *Fetch) HistoryEntry_Entries(historyEntryID int) *ValueStringSlice {
@@ -2047,6 +2137,15 @@ func (r *Fetch) MeetingMediafile_GrueneApplicationField(meetingMediafileID int) 
 	}
 
 	return &ValueString{fetch: r, key: key}
+}
+
+func (r *Fetch) MeetingMediafile_GrueneCustomPageIDs(meetingMediafileID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting_mediafile", meetingMediafileID, "gruene_custom_page_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
 }
 
 func (r *Fetch) MeetingMediafile_ID(meetingMediafileID int) *ValueInt {
@@ -3226,6 +3325,15 @@ func (r *Fetch) Meeting_GrueneApplicationsEnabled(meetingID int) *ValueBool {
 	}
 
 	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneCustomPageIDs(meetingID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_custom_page_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
 }
 
 func (r *Fetch) Meeting_GrueneNotifyAdminsNewApplication(meetingID int) *ValueBool {

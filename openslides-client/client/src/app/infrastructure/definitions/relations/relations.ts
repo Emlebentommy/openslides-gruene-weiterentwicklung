@@ -38,6 +38,7 @@ import { ViewAssignment } from '../../../site/pages/meetings/pages/assignments/v
 import { ViewAssignmentCandidate } from '../../../site/pages/meetings/pages/assignments/view-models/view-assignment-candidate';
 import { ViewChatGroup } from '../../../site/pages/meetings/pages/chat/view-models/view-chat-group';
 import { ViewChatMessage } from '../../../site/pages/meetings/pages/chat/view-models/view-chat-message';
+import { ViewGrueneCustomPage } from '../../../site/pages/meetings/pages/gruene-custom-pages/view-models/view-gruene-custom-page'; // GRUENE
 import { HasAttachmentMeetingMediafiles } from '../../../site/pages/meetings/pages/mediafiles/view-models/has-attachment';
 import { ViewMediafile } from '../../../site/pages/meetings/pages/mediafiles/view-models/view-mediafile';
 import { ViewMotionCategory } from '../../../site/pages/meetings/pages/motions/modules/categories/view-models/view-motion-category';
@@ -1110,6 +1111,31 @@ export const RELATIONS: Relation[] = [
         BViewModel: ViewGroup,
         AField: `write_groups`,
         BField: `write_chat_groups`
+    }),
+    // GRUENE: Eigene Seiten (Wunsch 5)
+    ...makeM2O({
+        OViewModel: ViewMeeting,
+        MViewModel: ViewGrueneCustomPage,
+        OField: `gruene_custom_pages`,
+        MField: `meeting`,
+        OIdField: `gruene_custom_page_ids`,
+        isFullList: true
+    }),
+    ...makeM2M({
+        AViewModel: ViewGrueneCustomPage,
+        BViewModel: ViewGroup,
+        AField: `groups`,
+        BField: `gruene_custom_pages`,
+        AIdField: `group_ids`,
+        BIdField: `gruene_custom_page_ids`
+    }),
+    ...makeM2M({
+        AViewModel: ViewGrueneCustomPage,
+        BViewModel: ViewMeetingMediafile,
+        AField: `meeting_mediafiles`,
+        BField: `gruene_custom_pages`,
+        AIdField: `meeting_mediafile_ids`,
+        BIdField: `gruene_custom_page_ids`
     }),
     // ########## Projector
     ...makeM2O({

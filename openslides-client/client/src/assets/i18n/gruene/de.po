@@ -339,3 +339,229 @@ msgstr "Der Typ eines Felds der Bewerbung muss text, markup, image oder pdf sein
 
 msgid "{{flag}} of an application field must be true or false."
 msgstr "{{flag}} eines Felds der Bewerbung muss true oder false sein."
+
+# GRUENE: Eigene Seiten (Wunsch 5)
+msgid "Custom pages"
+msgstr "Eigene Seiten"
+
+msgid "Custom page"
+msgstr "Eigene Seite"
+
+msgid "New custom page"
+msgstr "Neue eigene Seite"
+
+msgid "Edit custom page"
+msgstr "Eigene Seite bearbeiten"
+
+msgid "Can manage custom pages"
+msgstr "Darf eigene Seiten verwalten"
+
+msgid ""
+"Can create, edit, publish, sort and delete the custom pages of the meeting and sees all of them, also unpublished pages and pages for other groups.\n"
+"\n"
+"Note: Everybody who can see a page can also see and download the files shown on it."
+msgstr ""
+"Darf die eigenen Seiten der Veranstaltung anlegen, bearbeiten, veröffentlichen, sortieren und löschen und sieht alle Seiten, auch unveröffentlichte und Seiten für andere Gruppen.\n"
+"\n"
+"Hinweis: Wer eine Seite sehen darf, darf auch die darauf gezeigten Dateien sehen und herunterladen."
+
+msgid "Drag the pages to change their order in the menu."
+msgstr "Ziehen Sie die Seiten, um ihre Reihenfolge im Menü zu ändern."
+
+msgid "Drag to sort"
+msgstr "Zum Sortieren ziehen"
+
+msgid "Draft"
+msgstr "Entwurf"
+
+msgid "Everybody in the meeting"
+msgstr "Alle in der Veranstaltung"
+
+msgid "There are no custom pages yet. Create the first one with the plus button."
+msgstr "Es gibt noch keine eigenen Seiten. Legen Sie die erste mit dem Plus-Knopf an."
+
+msgid "There are no custom pages."
+msgstr "Es gibt keine eigenen Seiten."
+
+msgid "Withdraw publication"
+msgstr "Veröffentlichung zurückziehen"
+
+msgid "Publish page"
+msgstr "Seite veröffentlichen"
+
+msgid "Are you sure you want to delete this page?"
+msgstr "Möchten Sie diese Seite wirklich löschen?"
+
+msgid "This page is not published. Only people who can manage custom pages see it."
+msgstr "Diese Seite ist nicht veröffentlicht. Nur wer eigene Seiten verwalten darf, sieht sie."
+
+msgid "This page does not exist or you may not see it."
+msgstr "Diese Seite gibt es nicht oder Sie dürfen sie nicht sehen."
+
+msgid "You may not manage custom pages."
+msgstr "Sie dürfen keine eigenen Seiten verwalten."
+
+msgid "Menu icon"
+msgstr "Symbol im Menü"
+
+msgid "Standard icon"
+msgstr "Standardsymbol"
+
+msgid "Visible for"
+msgstr "Sichtbar für"
+
+msgid "Without a group the page is visible to everybody who can see the meeting."
+msgstr "Ohne Gruppe sehen alle die Seite, die die Veranstaltung sehen."
+
+msgid "Published (shown in the menu)"
+msgstr "Veröffentlicht (im Menü sichtbar)"
+
+msgid "Blocks"
+msgstr "Bausteine"
+
+msgid "Add block"
+msgstr "Baustein hinzufügen"
+
+msgid "Remove block"
+msgstr "Baustein entfernen"
+
+msgid "Picture gallery"
+msgstr "Bildergalerie"
+
+msgid "HTML code"
+msgstr "HTML-Code"
+
+msgid "Embedded web page"
+msgstr "Eingebettete Webseite"
+
+msgid "Pictures, videos, audio files and PDFs are shown on the page, other files can be downloaded."
+msgstr "Bilder, Videos, Audiodateien und PDFs erscheinen auf der Seite, andere Dateien lassen sich herunterladen."
+
+msgid "Caption"
+msgstr "Beschriftung"
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "Small pictures"
+msgstr "Kleine Bilder"
+
+msgid "Medium pictures"
+msgstr "Mittelgroße Bilder"
+
+msgid "Large pictures"
+msgstr "Große Bilder"
+
+msgid "Link (optional)"
+msgstr "Link (optional)"
+
+msgid "Add picture"
+msgstr "Bild hinzufügen"
+
+msgid "Remove picture"
+msgstr "Bild entfernen"
+
+msgid "Upload the pictures under Files first."
+msgstr "Laden Sie die Bilder zuerst unter „Dateien“ hoch."
+
+msgid "The code runs separated from OpenSlides. It may contain styles and scripts, but it cannot access OpenSlides or the login of the participants."
+msgstr "Der Code läuft abgeschottet von OpenSlides. Er darf Styles und Skripte enthalten, kommt aber nicht an OpenSlides oder die Anmeldung der Teilnehmenden."
+
+msgid "Height in pixels"
+msgstr "Höhe in Pixeln"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "Address of the web page"
+msgstr "Adresse der Webseite"
+
+msgid "Some websites do not allow to be embedded. A link below the frame opens the page in a new tab."
+msgstr "Manche Webseiten lassen sich nicht einbetten. Ein Link unter dem Rahmen öffnet die Seite dann in einem neuen Tab."
+
+msgid "Description for screen readers"
+msgstr "Beschreibung für Screenreader"
+
+msgid "The page has no blocks yet. Add text, files, a picture gallery, HTML code or an embedded web page."
+msgstr "Die Seite hat noch keine Bausteine. Fügen Sie Text, Dateien, eine Bildergalerie, HTML-Code oder eine eingebettete Webseite hinzu."
+
+msgid "The file is not available."
+msgstr "Die Datei ist nicht verfügbar."
+
+msgid "The file could not be loaded."
+msgstr "Die Datei konnte nicht geladen werden."
+
+msgid "Open in a new tab"
+msgstr "In neuem Tab öffnen"
+
+msgid "This page has no content yet."
+msgstr "Diese Seite hat noch keinen Inhalt."
+
+msgid "Embedded content"
+msgstr "Eingebetteter Inhalt"
+
+msgid "A page needs a title."
+msgstr "Eine Seite braucht einen Titel."
+
+msgid "The icon {{icon}} is not valid."
+msgstr "Das Symbol {{icon}} ist ungültig."
+
+msgid "The content of a page must be a list of blocks."
+msgstr "Der Inhalt einer Seite muss eine Liste von Bausteinen sein."
+
+msgid "A page can have at most {{max}} blocks."
+msgstr "Eine Seite kann höchstens {{max}} Bausteine haben."
+
+msgid "Block {{number}} is not valid."
+msgstr "Baustein {{number}} ist ungültig."
+
+msgid "Block {{number}} has an unknown type: {{type}}"
+msgstr "Baustein {{number}} hat einen unbekannten Typ: {{type}}"
+
+msgid "Block {{number}} has unknown properties: {{properties}}"
+msgstr "Baustein {{number}} hat unbekannte Eigenschaften: {{properties}}"
+
+msgid "The text of block {{number}} is too long (at most {{max}} characters)."
+msgstr "Der Text von Baustein {{number}} ist zu lang (höchstens {{max}} Zeichen)."
+
+msgid "Block {{number}} needs a file."
+msgstr "Baustein {{number}} braucht eine Datei."
+
+msgid "Block {{number}} can have at most {{max}} pictures."
+msgstr "Baustein {{number}} kann höchstens {{max}} Bilder haben."
+
+msgid "The size of block {{number}} must be small, medium or large."
+msgstr "Die Größe von Baustein {{number}} muss klein, mittel oder groß sein."
+
+msgid "The code of block {{number}} is too long (at most {{max}} characters)."
+msgstr "Der Code von Baustein {{number}} ist zu lang (höchstens {{max}} Zeichen)."
+
+msgid "Block {{number}} needs an address."
+msgstr "Baustein {{number}} braucht eine Adresse."
+
+msgid "The title in block {{number}} is too long (at most {{max}} characters)."
+msgstr "Die Beschreibung in Baustein {{number}} ist zu lang (höchstens {{max}} Zeichen)."
+
+msgid "The caption in block {{number}} is too long (at most {{max}} characters)."
+msgstr "Die Beschriftung in Baustein {{number}} ist zu lang (höchstens {{max}} Zeichen)."
+
+msgid "The height in block {{number}} must be between {{min}} and {{max}} pixels."
+msgstr "Die Höhe in Baustein {{number}} muss zwischen {{min}} und {{max}} Pixeln liegen."
+
+msgid "The address in block {{number}} must start with http:// or https://."
+msgstr "Die Adresse in Baustein {{number}} muss mit http:// oder https:// beginnen."
+
+msgid "The address in block {{number}} is too long (at most {{max}} characters)."
+msgstr "Die Adresse in Baustein {{number}} ist zu lang (höchstens {{max}} Zeichen)."
+
+msgid "The file {{id}} in block {{number}} does not exist in this meeting."
+msgstr "Die Datei {{id}} in Baustein {{number}} gibt es in dieser Veranstaltung nicht."
+
+msgid "The file in block {{number}} is a folder."
+msgstr "Die Datei in Baustein {{number}} ist ein Ordner."
+
+msgid "Block {{number}} only accepts pictures."
+msgstr "Baustein {{number}} nimmt nur Bilder an."
+
+msgid "You may not use the file {{title}} in block {{number}}."
+msgstr "Sie dürfen die Datei „{{title}}“ in Baustein {{number}} nicht verwenden."

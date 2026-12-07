@@ -52,6 +52,7 @@ from ...util.crypto import get_random_password
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
 from ...util.typing import ActionData, ActionResultElement, ActionResults
+from ..gruene_custom_page.content import gruene_replace_content_ids  # GRUENE: Wunsch 5
 from ..meeting_user.helper_mixin import MeetingUserHelperMixin
 from ..motion.update import EXTENSION_REFERENCE_IDS_PATTERN
 from ..user.user_mixins import LimitOfUserMixin, UsernameMixin
@@ -551,6 +552,14 @@ class MeetingImport(
                 entry[field] = EXTENSION_REFERENCE_IDS_PATTERN.sub(
                     replace_fn, entry[field]
                 )
+        # GRUENE: Eigene Seiten (Wunsch 5), Dateien in den Bausteinen
+        elif collection == "gruene_custom_page" and field == "content":
+            content = entry[field]
+            replaced = gruene_replace_content_ids(
+                content.obj if isinstance(content, Jsonb) else content,
+                self.replace_map["meeting_mediafile"],
+            )
+            entry[field] = Jsonb(replaced) if isinstance(content, Jsonb) else replaced
         else:
             if isinstance(model_field, RelationField):
                 target_collection = model_field.get_target_collection()

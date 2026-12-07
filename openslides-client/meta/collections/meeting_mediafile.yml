@@ -64,6 +64,12 @@ fields:
     type: string
     maxLength: 40
     restriction_mode: A
+  # GRUENE: Eigene Seiten (Wunsch 5), Seiten, die die Datei zeigen.
+  gruene_custom_page_ids:
+    type: relation-list
+    to: gruene_custom_page/meeting_mediafile_ids
+    equal_fields: meeting_id
+    restriction_mode: A
   # Reverse relations for meetings, if a mediafile is used as a special resource
   used_as_logo_projector_main_in_meeting_id:
     type: relation

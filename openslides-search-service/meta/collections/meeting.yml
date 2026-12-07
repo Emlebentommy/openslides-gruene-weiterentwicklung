@@ -1198,3 +1198,9 @@ fields:
     type: boolean
     default: false
     restriction_mode: B
+  # GRUENE: Eigene Seiten (Wunsch 5).
+  gruene_custom_page_ids:
+    type: relation-list
+    to: gruene_custom_page/meeting_id
+    on_delete: CASCADE
+    restriction_mode: B

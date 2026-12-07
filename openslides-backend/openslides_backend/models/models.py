@@ -383,6 +383,7 @@ class Group(Model):
                 "assignment.can_nominate_self",
                 "assignment.can_see",
                 "chat.can_manage",
+                "gruene_custom_page.can_manage",
                 "list_of_speakers.can_be_speaker",
                 "list_of_speakers.can_manage",
                 "list_of_speakers.can_see",
@@ -534,6 +535,73 @@ class Group(Model):
     )
     meeting_id = fields.RelationField(
         to={"meeting": "group_ids"}, required=True, constant=True
+    )
+    gruene_custom_page_ids = fields.RelationListField(
+        to={"gruene_custom_page": "group_ids"},
+        is_view_field=True,
+        is_primary=True,
+        write_fields=(
+            "nm_group_gruene_custom_page_ids_gruene_custom_page_t",
+            "group_id",
+            "gruene_custom_page_id",
+            [],
+        ),
+    )
+
+
+class GrueneCustomPage(Model):
+    collection = "gruene_custom_page"
+    verbose_name = "gruene custom page"
+
+    id = fields.IntegerField(required=True, constant=True)
+    title = fields.CharField(required=True, constraints={"maxLength": 256})
+    icon = fields.CharField(
+        constraints={
+            "maxLength": 64,
+            "description": "Name of a Material icon for the menu entry.",
+        }
+    )
+    weight = fields.IntegerField(default=10000)
+    published = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "Unpublished pages can only be seen by users with gruene_custom_page.can_manage."
+        },
+    )
+    content = fields.JSONField(
+        constraints={
+            "description": "List of the blocks of the page. Each block is an object with a type (text, media, gallery, html or iframe) and its properties."
+        }
+    )
+    group_ids = fields.RelationListField(
+        to={"group": "gruene_custom_page_ids"},
+        is_view_field=True,
+        constraints={
+            "description": "The groups that can see the page. Empty means everybody who can see the meeting."
+        },
+        write_fields=(
+            "nm_group_gruene_custom_page_ids_gruene_custom_page_t",
+            "gruene_custom_page_id",
+            "group_id",
+            [],
+        ),
+    )
+    meeting_mediafile_ids = fields.RelationListField(
+        to={"meeting_mediafile": "gruene_custom_page_ids"},
+        is_view_field=True,
+        is_primary=True,
+        constraints={
+            "description": "The files shown on the page. The backend sets them from content."
+        },
+        write_fields=(
+            "nm_gruene_custom_page_meeting_mediafile_ids_meeting_mediafile_t",
+            "gruene_custom_page_id",
+            "meeting_mediafile_id",
+            [],
+        ),
+    )
+    meeting_id = fields.RelationField(
+        to={"meeting": "gruene_custom_page_ids"}, required=True, constant=True
     )
 
 
@@ -1412,6 +1480,11 @@ class Meeting(Model, MeetingModelMixin):
         }
     )
     gruene_notify_admins_new_application = fields.BooleanField(default=False)
+    gruene_custom_page_ids = fields.RelationListField(
+        to={"gruene_custom_page": "meeting_id"},
+        on_delete=fields.OnDelete.CASCADE,
+        is_view_field=True,
+    )
 
 
 class MeetingMediafile(Model):
@@ -1488,6 +1561,16 @@ class MeetingMediafile(Model):
         to={"assignment_candidate": "gruene_application_meeting_mediafile_ids"}
     )
     gruene_application_field = fields.CharField(constraints={"maxLength": 40})
+    gruene_custom_page_ids = fields.RelationListField(
+        to={"gruene_custom_page": "meeting_mediafile_ids"},
+        is_view_field=True,
+        write_fields=(
+            "nm_gruene_custom_page_meeting_mediafile_ids_meeting_mediafile_t",
+            "meeting_mediafile_id",
+            "gruene_custom_page_id",
+            [],
+        ),
+    )
     used_as_logo_projector_main_in_meeting_id = fields.RelationField(
         to={"meeting": "logo_projector_main_id"}, is_view_field=True
     )

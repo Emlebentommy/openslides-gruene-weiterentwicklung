@@ -1,0 +1,88 @@
+<os-head-bar [hasMainButton]="canManage" [mainActionTooltip]="'New custom page' | translate" (mainEvent)="create()">
+    <div class="title-slot">
+        <h2>{{ 'Custom pages' | translate }}</h2>
+    </div>
+</os-head-bar>
+
+<mat-card class="os-card spacer-bottom-60">
+    <mat-card-content>
+        @if (canManage && pages.length > 1) {
+            <p class="gruene-list-hint">{{ 'Drag the pages to change their order in the menu.' | translate }}</p>
+        }
+        <div
+            cdkDropList
+            class="gruene-page-list"
+            [cdkDropListData]="pages"
+            [cdkDropListDisabled]="!canManage"
+            (cdkDropListDropped)="onDrop($event)"
+        >
+            @for (page of pages; track page.id) {
+                <div cdkDrag class="gruene-page-row" [cdkDragData]="page">
+                    @if (canManage) {
+                        <mat-icon cdkDragHandle class="gruene-drag-handle" [matTooltip]="'Drag to sort' | translate">
+                            drag_indicator
+                        </mat-icon>
+                    }
+                    <mat-icon class="gruene-page-icon">{{ icon(page) }}</mat-icon>
+                    <div class="gruene-page-info">
+                        <a class="gruene-page-title" [routerLink]="[page.id]">{{ page.title }}</a>
+                        <div class="gruene-page-meta">
+                            @if (!page.published) {
+                                <span class="gruene-chip gruene-chip-draft">
+                                    <mat-icon>visibility_off</mat-icon>
+                                    {{ 'Draft' | translate }}
+                                </span>
+                            }
+                            @for (name of groupNames(page); track name) {
+                                <span class="gruene-chip">
+                                    <mat-icon>group</mat-icon>
+                                    {{ name }}
+                                </span>
+                            } @empty {
+                                <span class="gruene-chip">
+                                    <mat-icon>public</mat-icon>
+                                    {{ 'Everybody in the meeting' | translate }}
+                                </span>
+                            }
+                        </div>
+                    </div>
+                    @if (canManage) {
+                        <button
+                            mat-icon-button
+                            [matMenuTriggerData]="{ page: page }"
+                            [matMenuTriggerFor]="pageMenu"
+                            [matTooltip]="'More' | translate"
+                        >
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                    }
+                </div>
+            } @empty {
+                <p class="gruene-list-empty">
+                    @if (canManage) {
+                        {{ 'There are no custom pages yet. Create the first one with the plus button.' | translate }}
+                    } @else {
+                        {{ 'There are no custom pages.' | translate }}
+                    }
+                </p>
+            }
+        </div>
+    </mat-card-content>
+</mat-card>
+
+<mat-menu #pageMenu="matMenu">
+    <ng-template let-page="page" matMenuContent>
+        <a mat-menu-item [routerLink]="[page.id, 'edit']">
+            <mat-icon>edit</mat-icon>
+            <span>{{ 'Edit' | translate }}</span>
+        </a>
+        <button mat-menu-item (click)="togglePublished(page)">
+            <mat-icon>{{ page.published ? 'visibility_off' : 'visibility' }}</mat-icon>
+            <span>{{ (page.published ? 'Withdraw publication' : 'Publish page') | translate }}</span>
+        </button>
+        <button class="red-warning-text" mat-menu-item (click)="delete(page)">
+            <mat-icon>delete</mat-icon>
+            <span>{{ 'Delete' | translate }}</span>
+        </button>
+    </ng-template>
+</mat-menu>
