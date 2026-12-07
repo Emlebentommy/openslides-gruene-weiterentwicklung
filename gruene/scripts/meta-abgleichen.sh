@@ -30,17 +30,18 @@ done
 abweichend=0
 for ziel in "${KOPIEN[@]}"; do
   [[ "$ziel" == "$QUELLE" ]] && continue
-  if diff -rq "$REPO_ROOT/$QUELLE" "$REPO_ROOT/$ziel" >/dev/null 2>&1; then
+  if diff -rq -x __pycache__ "$REPO_ROOT/$QUELLE" "$REPO_ROOT/$ziel" >/dev/null 2>&1; then
     echo "gleich:      $ziel"
     continue
   fi
   abweichend=1
   if [[ -n "$PRUEFEN" ]]; then
     echo "ABWEICHEND:  $ziel"
-    diff -rq "$REPO_ROOT/$QUELLE" "$REPO_ROOT/$ziel" | sed 's/^/    /' || true
+    diff -rq -x __pycache__ "$REPO_ROOT/$QUELLE" "$REPO_ROOT/$ziel" | sed 's/^/    /' || true
   else
     rm -rf "${REPO_ROOT:?}/$ziel"
     cp -a "$REPO_ROOT/$QUELLE" "$REPO_ROOT/$ziel"
+    find "$REPO_ROOT/$ziel" -type d -name __pycache__ -prune -exec rm -rf {} +
     echo "aktualisiert: $ziel"
   fi
 done

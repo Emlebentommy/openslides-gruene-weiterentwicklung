@@ -1,0 +1,63 @@
+# Testumgebung für die Backend-Tests, genutzt von gruene/scripts/backend-tests.sh.
+#
+# Unterschiede zu openslides-backend/dev/docker-compose.dev.yml:
+# - Der Auth-Dienst wird aus diesem Repo gebaut statt von GitHub (main).
+# - Es werden keine Ports nach außen geöffnet, damit die Tests neben der
+#   laufenden Instanz (Port 8000, 127.0.0.1:9002) laufen können.
+name: gruene-backend-tests
+
+services:
+  backend:
+    build:
+      context: ../../openslides-backend
+      target: dev
+      args:
+        CONTEXT: dev
+    image: openslides-backend-dev
+    user: "${USER_ID:-1000}:${GROUP_ID:-1000}"
+    command: sleep infinity
+    volumes:
+      - ../../openslides-backend/openslides_backend:/app/openslides_backend
+      - ../../openslides-backend/tests:/app/tests
+      - ../../openslides-backend/cli:/app/cli
+      - ../../openslides-backend/data:/app/data
+      - ../../openslides-backend/meta:/app/meta
+      - ../../openslides-backend/requirements:/app/requirements
+      - ../../openslides-backend/scripts:/app/scripts
+    environment:
+      - AUTH_HOST=auth
+      - MESSAGE_BUS_HOST=redis
+      - CACHE_HOST=redis
+      - DATABASE_HOST=postgres
+    depends_on:
+      - postgres
+      - auth
+
+  auth:
+    build:
+      context: ../../openslides-auth-service
+      target: dev
+      args:
+        CONTEXT: dev
+    image: gruene/openslides-auth-dev
+    environment:
+      - DATABASE_HOST=postgres
+      - PGPASSWORD=openslides
+      - OPENSLIDES_DEVELOPMENT=1
+      - ACTION_HOST=backend
+      - ACTION_PORT=9002
+      - MESSAGE_BUS_HOST=redis
+      - CACHE_HOST=redis
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:17.10
+    environment:
+      - POSTGRES_USER=openslides
+      - POSTGRES_PASSWORD=openslides
+      - POSTGRES_DB=openslides
+
+  redis:
+    image: redis:alpine

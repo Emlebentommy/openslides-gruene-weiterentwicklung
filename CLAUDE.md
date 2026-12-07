@@ -18,6 +18,11 @@ main repo has its submodules vendored in. User-facing docs are in German
     images for the rest.
   - `scripts/upstream-sync.sh <tag>`: imports an upstream release as a
     snapshot commit on branch `upstream`.
+  - `scripts/datenmodell.sh`: regenerates everything derived from the data
+    model (migration SQL, relational schema, `models.py`, meta copies, Go
+    code). Run `vorbereiten` before editing the yml, `erzeugen` after.
+  - `scripts/backend-tests.sh [pytest args]`: backend tests in their own
+    compose project (`testumgebung/backend.yml`), no published ports.
   - `vm/`: VM bootstrap (`vm-bootstrap.sh`, Multipass `cloud-init.yaml`).
 
 ## Branch model
@@ -35,6 +40,16 @@ main repo has its submodules vendored in. User-facing docs are in German
 - Root `.gitignore`: its OS3 patterns are anchored to `/`, because otherwise
   they would hide vendored sources such as `openslides-client/client`.
 - Root `make run-tests` relies on git submodules and does nothing here. Run
-  tests per service instead, e.g. `cd openslides-backend && make run-tests`.
+  backend tests with `gruene/scripts/backend-tests.sh` (upstream
+  `make run-tests` in `openslides-backend` clashes with the running instance's
+  ports), client tests with `cd openslides-client && make run-tests`.
+- Data model: our fields and collections are prefixed `gruene_`. Our
+  migrations use the reserved range `mig_0900_gruene_*` to `mig_0999_gruene_*`.
+  Migrations are tracked per index, so later upstream numbers still run, but
+  only `instanz.sh aktualisieren` applies them. Workflow and reasons:
+  `gruene/docs/03-weiterentwickeln.md`.
+- Client texts stay English in code. German translations of our texts go to
+  `openslides-client/client/src/assets/i18n/gruene/de.po`, which is loaded on
+  top of `de.po`. Do not edit `de.po`.
 - If you change `lib/openslides-go`, `instanz.sh` rebuilds all Go services
   against it (`prod-gowork` target).
