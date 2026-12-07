@@ -95,6 +95,31 @@
                         </mat-checkbox>
                     </div>
                 </div>
+                <!-- GRUENE: Interaktiver Projektor (Wunsch 7) -->
+                <h3>{{ 'Interactive projector' | translate }}</h3>
+                <div>
+                    <div>
+                        <mat-checkbox formControlName="gruene_interactive">
+                            <span>{{ 'Viewers can zoom and scroll in their own view' | translate }}</span>
+                        </mat-checkbox>
+                        <mat-hint class="hint-checkbox">
+                            <span>
+                                {{
+                                    'This only changes the view in the browser of the viewer. What is projected stays the same for everybody.'
+                                        | translate
+                                }}
+                            </span>
+                        </mat-hint>
+                    </div>
+                    @if (updateForm.value.gruene_interactive) {
+                        <div>
+                            <mat-checkbox formControlName="gruene_interactive_reset">
+                                <span>{{ 'Reset the own view on every new projection' | translate }}</span>
+                            </mat-checkbox>
+                        </div>
+                    }
+                </div>
+                <!-- /GRUENE -->
                 <!-- projection defaults -->
                 <h3>{{ 'Projection defaults' | translate }}</h3>
                 <mat-form-field>

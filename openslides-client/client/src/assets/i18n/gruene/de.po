@@ -87,3 +87,17 @@ msgstr "Alle Mitglieder der Admin-Gruppe mit gültiger E-Mail-Adresse bekommen b
 
 msgid "Optimize projector for projection"
 msgstr "Projektor für Projektion optimieren"
+
+# Wunsch 7: Interaktiver Projektor
+
+msgid "Interactive projector"
+msgstr "Interaktiver Projektor"
+
+msgid "Viewers can zoom and scroll in their own view"
+msgstr "Zuschauende können in ihrer eigenen Ansicht zoomen und scrollen"
+
+msgid "This only changes the view in the browser of the viewer. What is projected stays the same for everybody."
+msgstr "Das ändert nur die Ansicht im Browser der zuschauenden Person. Was projiziert wird, bleibt für alle gleich."
+
+msgid "Reset the own view on every new projection"
+msgstr "Eigene Ansicht bei jeder neuen Projektion zurücksetzen"

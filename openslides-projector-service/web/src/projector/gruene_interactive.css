@@ -1,0 +1,110 @@
+/* GRUENE: Interaktiver Projektor (Wunsch 7), see gruene_interactive.js. */
+
+/* Show the mouse pointer while the viewer uses the projector, also in the
+   fullscreen projector of the client, which hides it. */
+#projector-container.gruene-active.gruene-cursor {
+  cursor: auto;
+}
+
+/* Own scroll position: every projected slide scrolls like a normal page. The
+   overlays stay in place, because they are positioned relative to #slides. */
+#projector-container.gruene-own-scroll #slides > .slide {
+  max-height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+#projector-container.gruene-own-scroll projector-pdf-viewer #pdf-container {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.gruene-toolbar {
+  position: absolute;
+  right: calc(8px * var(--gruene-ui-scale, 1));
+  bottom: calc(8px * var(--gruene-ui-scale, 1));
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 24px;
+  background-color: rgb(33 33 33 / 88%);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 40%);
+  color: #fff;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: auto;
+  transform: scale(var(--gruene-ui-scale, 1));
+  transform-origin: right bottom;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+#projector-container.gruene-active .gruene-toolbar,
+.gruene-toolbar:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* With an own view, the button back to the projected view stays visible. */
+#projector-container.gruene-own-view .gruene-toolbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#projector-container.gruene-own-view:not(.gruene-active) .gruene-toolbar:not(:focus-within) > :not(.gruene-reset) {
+  display: none;
+}
+
+.gruene-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gruene-toolbar button:hover:not(:disabled) {
+  background-color: rgb(255 255 255 / 18%);
+}
+
+.gruene-toolbar button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.gruene-toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.gruene-toolbar .material-icons {
+  font-size: 24px;
+}
+
+#projector-container.gruene-own-view .gruene-toolbar .gruene-reset {
+  background-color: var(--projector-header-background-color, #317796);
+}
+
+.gruene-zoom-level {
+  min-width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gruene-separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background-color: rgb(255 255 255 / 30%);
+}

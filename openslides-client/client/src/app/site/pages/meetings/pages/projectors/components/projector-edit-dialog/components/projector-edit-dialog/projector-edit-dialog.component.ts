@@ -161,6 +161,8 @@ export class ProjectorEditDialogComponent extends BaseUiComponent implements OnI
             show_logo: [],
             show_clock: [],
             is_internal: [],
+            gruene_interactive: [false], // GRUENE: Interaktiver Projektor (Wunsch 7)
+            gruene_interactive_reset: [false], // GRUENE: Wunsch 7
             projectiondefault_ids: [[]]
         });
 

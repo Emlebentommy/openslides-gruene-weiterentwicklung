@@ -2539,6 +2539,18 @@ class Projector(Model):
     show_title = fields.BooleanField(default=True)
     show_logo = fields.BooleanField(default=True)
     show_clock = fields.BooleanField(default=True)
+    gruene_interactive = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "Viewers can zoom and scroll the content in their own view of this projector."
+        },
+    )
+    gruene_interactive_reset = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "Resets the own view of the viewers (zoom and scroll) on every new projection."
+        },
+    )
     sequential_number = fields.IntegerField(
         required=True,
         read_only=True,

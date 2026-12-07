@@ -1197,6 +1197,8 @@ var RestrictionModes = map[string]string{
 	"projector/chyron_font_color_2":       "A",
 	"projector/color":                     "A",
 	"projector/current_projection_ids":    "A",
+	"projector/gruene_interactive":        "A",
+	"projector/gruene_interactive_reset":  "A",
 	"projector/header_background_color":   "A",
 	"projector/header_font_color":         "A",
 	"projector/header_h1_color":           "A",

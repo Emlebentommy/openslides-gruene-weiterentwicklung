@@ -1,0 +1,25 @@
+# GRUENE: Deutsche Übersetzungen der Texte des Grüne-Forks im Projektor.
+# Geladen von pkg/i18n/gruene.go zusätzlich zu default.po.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+# Wunsch 7: Interaktiver Projektor
+msgid "Own view, only in this browser"
+msgstr "Eigene Ansicht, nur in diesem Browser"
+
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+msgid "Scroll up"
+msgstr "Nach oben scrollen"
+
+msgid "Scroll down"
+msgstr "Nach unten scrollen"
+
+msgid "Back to the projected view"
+msgstr "Zurück zur projizierten Ansicht"

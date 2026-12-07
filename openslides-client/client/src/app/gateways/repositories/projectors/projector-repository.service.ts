@@ -61,6 +61,8 @@ export class ProjectorRepositoryService extends BaseMeetingRelatedRepository<Vie
             show_title: projector.show_title,
             show_logo: projector.show_logo,
             show_clock: projector.show_clock,
+            gruene_interactive: projector.gruene_interactive, // GRUENE: Interaktiver Projektor (Wunsch 7)
+            gruene_interactive_reset: projector.gruene_interactive_reset, // GRUENE: Wunsch 7
             is_internal: projector.is_internal
         };
     }

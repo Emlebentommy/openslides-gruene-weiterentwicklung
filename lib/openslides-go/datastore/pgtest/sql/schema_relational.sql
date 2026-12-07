@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '72827bec85f0e19b5daf1784330bdd37'
+-- MODELS_YML_CHECKSUM = '1b1d608387d27c5fc95f74c0618e855f'
 
 
 -- ENUM definitions
@@ -2200,6 +2200,10 @@ CREATE TABLE projector_t (
         CONSTRAINT default_projector_show_logo DEFAULT True,
     show_clock boolean
         CONSTRAINT default_projector_show_clock DEFAULT True,
+    gruene_interactive boolean
+        CONSTRAINT default_projector_gruene_interactive DEFAULT False,
+    gruene_interactive_reset boolean
+        CONSTRAINT default_projector_gruene_interactive_reset DEFAULT False,
     sequential_number integer
         CONSTRAINT required_projector_sequential_number NOT NULL,
     CONSTRAINT unique_projector_sequential_number_meeting_id UNIQUE (sequential_number, meeting_id) DEFERRABLE,
@@ -2223,6 +2227,8 @@ CREATE TABLE projector_t (
 
 
 
+comment on column projector_t.gruene_interactive is 'Viewers can zoom and scroll the content in their own view of this projector.';
+comment on column projector_t.gruene_interactive_reset is 'Resets the own view of the viewers (zoom and scroll) on every new projection.';
 comment on column projector_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 

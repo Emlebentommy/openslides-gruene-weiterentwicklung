@@ -36,6 +36,9 @@ class ProjectorUpdate(UpdateAction):
             "show_title",
             "show_logo",
             "show_clock",
+            # GRUENE: Interaktiver Projektor (Wunsch 7)
+            "gruene_interactive",
+            "gruene_interactive_reset",
             *Meeting.reverse_default_projectors(),
         ],
     )

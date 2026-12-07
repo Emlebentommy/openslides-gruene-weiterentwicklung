@@ -14,6 +14,7 @@ func NewLocale(lang language.Tag) *ProjectorLocale {
 	langName, _ := lang.Base()
 	locale := gotext.NewLocale("locale", langName.String())
 	locale.AddDomain("default")
+	addGrueneDomain(locale) // GRUENE: locale/<lang>/gruene.po
 
 	return &ProjectorLocale{
 		locale: locale,
