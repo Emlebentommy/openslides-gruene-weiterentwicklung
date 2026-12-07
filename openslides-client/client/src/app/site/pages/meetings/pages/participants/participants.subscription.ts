@@ -138,7 +138,8 @@ export const getStructureLevelListSubscriptionConfig: SubscriptionConfigGenerato
         follow: [
             {
                 idField: `structure_level_ids`,
-                fieldset: [`color`, `id`, `meeting_id`, `name`]
+                // GRUENE: gruene_delegate_seats, Kontingent der Stimmkarte (Wunsch 8)
+                fieldset: [`color`, `id`, `meeting_id`, `name`, `gruene_delegate_seats`]
             }
         ]
     },

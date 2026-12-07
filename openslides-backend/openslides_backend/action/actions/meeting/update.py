@@ -27,6 +27,9 @@ from ..assignment_candidate.gruene_application import (  # GRUENE: Wunsch 1
     gruene_meeting_update_application_fields,
 )
 from ..group.create import GroupCreate
+from ..gruene_vote_card.settings import (  # GRUENE: Wunsch 8
+    gruene_vote_card_check_meeting_update,
+)
 from .mixins import GetMeetingIdFromIdMixin, MeetingCheckTimesMixin
 
 meeting_settings_keys = [
@@ -177,6 +180,10 @@ meeting_settings_keys = [
     "gruene_applications_enabled",  # GRUENE: Wunsch 1
     "gruene_application_fields",  # GRUENE: Wunsch 1
     "gruene_notify_admins_new_application",  # GRUENE: Wunsch 1
+    "gruene_vote_card_enabled",  # GRUENE: Wunsch 8
+    "gruene_vote_card_delegate_group_ids",  # GRUENE: Wunsch 8
+    "gruene_vote_card_substitute_group_ids",  # GRUENE: Wunsch 8
+    "gruene_vote_card_gender_quota",  # GRUENE: Wunsch 8
 ]
 
 
@@ -330,6 +337,8 @@ class MeetingUpdate(
                 "assignment_poll_default_group_ids",
                 "topic_poll_default_group_ids",
                 "motion_poll_default_group_ids",
+                "gruene_vote_card_delegate_group_ids",  # GRUENE: Wunsch 8
+                "gruene_vote_card_substitute_group_ids",  # GRUENE: Wunsch 8
             ],
             anonymous_group_id,
         )
@@ -342,6 +351,9 @@ class MeetingUpdate(
         if (translations := instance.get("custom_translations")) is not None:
             instance["custom_translations"] = Jsonb(translations)
         gruene_meeting_update_application_fields(self, instance)  # GRUENE: Wunsch 1
+        gruene_vote_card_check_meeting_update(
+            self.datastore, instance
+        )  # GRUENE: Wunsch 8
 
         instance = super().update_instance(instance)
         return instance

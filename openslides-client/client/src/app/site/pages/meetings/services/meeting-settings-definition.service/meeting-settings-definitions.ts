@@ -1102,6 +1102,44 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                     }
                 ]
             },
+            // GRUENE: Stimmkarte (Wunsch 8)
+            {
+                label: _(`Vote card`),
+                settings: [
+                    {
+                        key: `gruene_vote_card_enabled`,
+                        label: _(`Enable vote card`),
+                        type: `boolean`,
+                        helpText: _(
+                            `Shows the page "Vote card" in the menu. Delegates transfer their vote card there to a substitute delegate of their structure level and take it back. Requires vote delegations; the substitute delegate votes for the delegate and must be present.`
+                        )
+                    },
+                    {
+                        key: `gruene_vote_card_delegate_group_ids`,
+                        label: _(`Groups of the delegates`),
+                        type: `groups`,
+                        indentation: 1,
+                        disable: settings => !settings.gruene_vote_card_enabled
+                    },
+                    {
+                        key: `gruene_vote_card_substitute_group_ids`,
+                        label: _(`Groups of the substitute delegates`),
+                        type: `groups`,
+                        indentation: 1,
+                        disable: settings => !settings.gruene_vote_card_enabled
+                    },
+                    {
+                        key: `gruene_vote_card_gender_quota`,
+                        label: _(`Minimum gender quota`),
+                        type: `boolean`,
+                        indentation: 1,
+                        helpText: _(
+                            `A transfer is only possible if afterwards at least half of the vote cards of the structure level are held by women, or if the number of women does not go down. Taking back is always possible, except during a vote.`
+                        ),
+                        disable: settings => !settings.gruene_vote_card_enabled
+                    }
+                ]
+            },
             {
                 label: _(`Email`),
                 settings: [

@@ -912,6 +912,8 @@ type Group struct {
 	GrueneCustomPageIDs                      []int
 	GrueneSherpaMeetingUserIDs               []int
 	GrueneSherpaRuleIDs                      []int
+	GrueneVoteCardDelegateForMeetingID       dsfetch.Maybe[int]
+	GrueneVoteCardSubstituteForMeetingID     dsfetch.Maybe[int]
 	ID                                       int
 	MeetingID                                int
 	MeetingMediafileAccessGroupIDs           []int
@@ -935,6 +937,8 @@ type Group struct {
 	GrueneCustomPageList                     []GrueneCustomPage
 	GrueneSherpaMeetingUserList              []MeetingUser
 	GrueneSherpaRuleList                     []GrueneSherpaRule
+	GrueneVoteCardDelegateForMeeting         *dsfetch.Maybe[Meeting]
+	GrueneVoteCardSubstituteForMeeting       *dsfetch.Maybe[Meeting]
 	Meeting                                  *Meeting
 	MeetingMediafileAccessGroupList          []MeetingMediafile
 	MeetingMediafileInheritedAccessGroupList []MeetingMediafile
@@ -963,6 +967,8 @@ func (b *groupBuilder) lazy(ds *Fetch, id int) *Group {
 	ds.Group_GrueneCustomPageIDs(id).Lazy(&c.GrueneCustomPageIDs)
 	ds.Group_GrueneSherpaMeetingUserIDs(id).Lazy(&c.GrueneSherpaMeetingUserIDs)
 	ds.Group_GrueneSherpaRuleIDs(id).Lazy(&c.GrueneSherpaRuleIDs)
+	ds.Group_GrueneVoteCardDelegateForMeetingID(id).Lazy(&c.GrueneVoteCardDelegateForMeetingID)
+	ds.Group_GrueneVoteCardSubstituteForMeetingID(id).Lazy(&c.GrueneVoteCardSubstituteForMeetingID)
 	ds.Group_ID(id).Lazy(&c.ID)
 	ds.Group_MeetingID(id).Lazy(&c.MeetingID)
 	ds.Group_MeetingMediafileAccessGroupIDs(id).Lazy(&c.MeetingMediafileAccessGroupIDs)
@@ -1053,6 +1059,28 @@ func (b *groupBuilder) GrueneSherpaRuleList() *grueneSherpaRuleBuilder {
 			idField:  "GrueneSherpaRuleIDs",
 			relField: "GrueneSherpaRuleList",
 			many:     true,
+		},
+	}
+}
+
+func (b *groupBuilder) GrueneVoteCardDelegateForMeeting() *meetingBuilder {
+	return &meetingBuilder{
+		builder: builder[meetingBuilder, *meetingBuilder, Meeting]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneVoteCardDelegateForMeetingID",
+			relField: "GrueneVoteCardDelegateForMeeting",
+		},
+	}
+}
+
+func (b *groupBuilder) GrueneVoteCardSubstituteForMeeting() *meetingBuilder {
+	return &meetingBuilder{
+		builder: builder[meetingBuilder, *meetingBuilder, Meeting]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneVoteCardSubstituteForMeetingID",
+			relField: "GrueneVoteCardSubstituteForMeeting",
 		},
 	}
 }
@@ -1821,6 +1849,10 @@ type Meeting struct {
 	GrueneSherpaRuleIDs                          []int
 	GrueneSherpaSyncResult                       json.RawMessage
 	GrueneSherpaSyncedAt                         int
+	GrueneVoteCardDelegateGroupIDs               []int
+	GrueneVoteCardEnabled                        bool
+	GrueneVoteCardGenderQuota                    bool
+	GrueneVoteCardSubstituteGroupIDs             []int
 	ID                                           int
 	ImportedAt                                   int
 	IsActiveInOrganizationID                     dsfetch.Maybe[int]
@@ -2019,6 +2051,8 @@ type Meeting struct {
 	GroupList                                    []Group
 	GrueneCustomPageList                         []GrueneCustomPage
 	GrueneSherpaRuleList                         []GrueneSherpaRule
+	GrueneVoteCardDelegateGroupList              []Group
+	GrueneVoteCardSubstituteGroupList            []Group
 	IsActiveInOrganization                       *dsfetch.Maybe[Organization]
 	IsArchivedInOrganization                     *dsfetch.Maybe[Organization]
 	ListOfSpeakersCountdown                      *dsfetch.Maybe[ProjectorCountdown]
@@ -2176,6 +2210,10 @@ func (b *meetingBuilder) lazy(ds *Fetch, id int) *Meeting {
 	ds.Meeting_GrueneSherpaRuleIDs(id).Lazy(&c.GrueneSherpaRuleIDs)
 	ds.Meeting_GrueneSherpaSyncResult(id).Lazy(&c.GrueneSherpaSyncResult)
 	ds.Meeting_GrueneSherpaSyncedAt(id).Lazy(&c.GrueneSherpaSyncedAt)
+	ds.Meeting_GrueneVoteCardDelegateGroupIDs(id).Lazy(&c.GrueneVoteCardDelegateGroupIDs)
+	ds.Meeting_GrueneVoteCardEnabled(id).Lazy(&c.GrueneVoteCardEnabled)
+	ds.Meeting_GrueneVoteCardGenderQuota(id).Lazy(&c.GrueneVoteCardGenderQuota)
+	ds.Meeting_GrueneVoteCardSubstituteGroupIDs(id).Lazy(&c.GrueneVoteCardSubstituteGroupIDs)
 	ds.Meeting_ID(id).Lazy(&c.ID)
 	ds.Meeting_ImportedAt(id).Lazy(&c.ImportedAt)
 	ds.Meeting_IsActiveInOrganizationID(id).Lazy(&c.IsActiveInOrganizationID)
@@ -2782,6 +2820,30 @@ func (b *meetingBuilder) GrueneSherpaRuleList() *grueneSherpaRuleBuilder {
 			parent:   b,
 			idField:  "GrueneSherpaRuleIDs",
 			relField: "GrueneSherpaRuleList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingBuilder) GrueneVoteCardDelegateGroupList() *groupBuilder {
+	return &groupBuilder{
+		builder: builder[groupBuilder, *groupBuilder, Group]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneVoteCardDelegateGroupIDs",
+			relField: "GrueneVoteCardDelegateGroupList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingBuilder) GrueneVoteCardSubstituteGroupList() *groupBuilder {
+	return &groupBuilder{
+		builder: builder[groupBuilder, *groupBuilder, Group]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneVoteCardSubstituteGroupIDs",
+			relField: "GrueneVoteCardSubstituteGroupList",
 			many:     true,
 		},
 	}
@@ -7211,6 +7273,7 @@ func (r *Fetch) Speaker(ids ...int) *speakerBuilder {
 type StructureLevel struct {
 	Color                            string
 	DefaultTime                      int
+	GrueneDelegateSeats              int
 	ID                               int
 	MeetingID                        int
 	MeetingUserIDs                   []int
@@ -7229,6 +7292,7 @@ func (b *structureLevelBuilder) lazy(ds *Fetch, id int) *StructureLevel {
 	c := StructureLevel{}
 	ds.StructureLevel_Color(id).Lazy(&c.Color)
 	ds.StructureLevel_DefaultTime(id).Lazy(&c.DefaultTime)
+	ds.StructureLevel_GrueneDelegateSeats(id).Lazy(&c.GrueneDelegateSeats)
 	ds.StructureLevel_ID(id).Lazy(&c.ID)
 	ds.StructureLevel_MeetingID(id).Lazy(&c.MeetingID)
 	ds.StructureLevel_MeetingUserIDs(id).Lazy(&c.MeetingUserIDs)

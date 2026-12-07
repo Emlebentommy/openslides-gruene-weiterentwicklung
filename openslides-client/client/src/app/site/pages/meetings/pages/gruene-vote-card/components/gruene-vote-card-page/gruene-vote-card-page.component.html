@@ -1,0 +1,329 @@
+<os-head-bar [nav]="false">
+    <div class="title-slot">
+        <h2>{{ 'Vote card' | translate }}</h2>
+    </div>
+    <div class="menu-slot">
+        <button mat-icon-button [disabled]="loading" [matTooltip]="'Reload' | translate" (click)="reload()">
+            <mat-icon>refresh</mat-icon>
+        </button>
+    </div>
+</os-head-bar>
+
+<div class="gruene-vote-card spacer-bottom-60">
+    @if (loading) {
+        <mat-card class="os-card">
+            <mat-card-content class="gruene-center">
+                <mat-spinner diameter="32"></mat-spinner>
+            </mat-card-content>
+        </mat-card>
+    } @else if (failed || !data) {
+        <mat-card class="os-card">
+            <mat-card-content>
+                <p>{{ 'The vote card could not be loaded.' | translate }}</p>
+                <button color="primary" mat-flat-button (click)="reload()">{{ 'Reload' | translate }}</button>
+            </mat-card-content>
+        </mat-card>
+    } @else if (!data.enabled) {
+        <mat-card class="os-card">
+            <mat-card-content>
+                <p>{{ 'The vote card is not enabled in this meeting.' | translate }}</p>
+                @if (data.can_manage) {
+                    <p class="gruene-hint">
+                        {{ 'You can enable it in the settings under Participants > Vote card.' | translate }}
+                    </p>
+                }
+            </mat-card-content>
+        </mat-card>
+    } @else {
+        <!-- Hints for the participant management -->
+        @if (data.can_manage) {
+            @if (!data.groups_configured) {
+                <div class="gruene-banner gruene-banner-warn" data-cy="grueneVoteCardHintGroups">
+                    <mat-icon>warning</mat-icon>
+                    <span>
+                        {{
+                            'No group of delegates is set. Choose the groups in the settings under Participants > Vote card.'
+                                | translate
+                        }}
+                    </span>
+                </div>
+            }
+            @if (!data.delegations_enabled) {
+                <div class="gruene-banner gruene-banner-warn" data-cy="grueneVoteCardHintDelegations">
+                    <mat-icon>warning</mat-icon>
+                    <span>
+                        {{
+                            'Vote delegation is switched off. Without it, vote cards cannot be transferred. Switch it on in the settings under Participants > Vote delegation.'
+                                | translate
+                        }}
+                    </span>
+                </div>
+            }
+            @if (!data.forbid_delegator_to_vote) {
+                <div class="gruene-banner" data-cy="grueneVoteCardHintForbid">
+                    <mat-icon>info</mat-icon>
+                    <span>
+                        {{
+                            'Delegates who transferred their vote card can still vote themselves. To prevent this, switch on "Restrict delegation principals from voting" under Participants > Vote delegation.'
+                                | translate
+                        }}
+                    </span>
+                </div>
+            }
+        }
+        @if (data.poll_running) {
+            <div class="gruene-banner gruene-banner-warn" data-cy="grueneVoteCardPollRunning">
+                <mat-icon>how_to_vote</mat-icon>
+                <span>
+                    {{
+                        'A vote is running. Until it ends, vote cards cannot be transferred or taken back.' | translate
+                    }}
+                </span>
+            </div>
+        }
+
+        <!-- My vote card -->
+        @if (own; as me) {
+            <mat-card class="os-card gruene-own" data-cy="grueneVoteCardOwn">
+                <mat-card-content>
+                    <h3>{{ 'My vote card' | translate }}</h3>
+                    <p class="gruene-hint">
+                        {{ roleText(me.role) | translate }}
+                        @if (ownLevelNames()) {
+                            · {{ ownLevelNames() }}
+                        }
+                    </p>
+                    @if (me.role === 'delegate') {
+                        @if (me.vote_delegated_to) {
+                            <p class="gruene-status" data-cy="grueneVoteCardOwnStatus">
+                                <mat-icon>swap_horiz</mat-icon>
+                                <span>{{ holderText(me) }}</span>
+                            </p>
+                            <button
+                                color="primary"
+                                data-cy="grueneVoteCardRevoke"
+                                mat-flat-button
+                                [disabled]="busy || !!me.revoke_problem"
+                                (click)="revoke(me)"
+                            >
+                                <mat-icon>undo</mat-icon>
+                                {{ 'Take back vote card' | translate }}
+                            </button>
+                            @if (me.revoke_problem) {
+                                <p class="gruene-problem">{{ problemText(me.revoke_problem) }}</p>
+                            }
+                        } @else {
+                            <p class="gruene-status" data-cy="grueneVoteCardOwnStatus">
+                                <mat-icon>how_to_vote</mat-icon>
+                                <span>{{ 'You hold your vote card.' | translate }}</span>
+                            </p>
+                            @if (me.transfer_problem) {
+                                <p class="gruene-problem">{{ problemText(me.transfer_problem) }}</p>
+                            } @else if (targets(me).length) {
+                                <p>
+                                    {{
+                                        'You can transfer it to a substitute delegate of your structure level:'
+                                            | translate
+                                    }}
+                                </p>
+                                <div class="gruene-targets">
+                                    @for (target of targets(me); track target.member.meeting_user_id) {
+                                        <div class="gruene-target" data-cy="grueneVoteCardTarget">
+                                            <div class="gruene-person">
+                                                <span class="gruene-name">{{ target.member.name }}</span>
+                                                <span class="gruene-meta">
+                                                    {{ genderText(target.member) | translate }} ·
+                                                    @if (target.member.present) {
+                                                        {{ 'present' | translate }}
+                                                    } @else {
+                                                        {{ 'absent' | translate }}
+                                                    }
+                                                </span>
+                                                @if (target.problem) {
+                                                    <span class="gruene-problem">
+                                                        {{ problemText(target.problem) }}
+                                                    </span>
+                                                }
+                                            </div>
+                                            <button
+                                                data-cy="grueneVoteCardTransfer"
+                                                mat-stroked-button
+                                                [disabled]="busy || !!target.problem"
+                                                (click)="transfer(me, target.member)"
+                                            >
+                                                {{ 'Transfer' | translate }}
+                                            </button>
+                                        </div>
+                                    }
+                                </div>
+                            } @else {
+                                <p class="gruene-problem">
+                                    {{ 'Your structure level has no substitute delegates.' | translate }}
+                                </p>
+                            }
+                        }
+                    } @else {
+                        @if (me.vote_delegations_from.length) {
+                            <p class="gruene-status" data-cy="grueneVoteCardOwnStatus">
+                                <mat-icon>how_to_vote</mat-icon>
+                                <span>{{ heldCardsText(me) }}</span>
+                            </p>
+                            @if (!me.present) {
+                                <p class="gruene-problem">
+                                    {{ 'You are not present. To vote, you must be present.' | translate }}
+                                </p>
+                            }
+                        } @else {
+                            <p class="gruene-status" data-cy="grueneVoteCardOwnStatus">
+                                <span>{{ 'You hold no vote card at the moment.' | translate }}</span>
+                            </p>
+                        }
+                    }
+                </mat-card-content>
+            </mat-card>
+        }
+
+        <!-- Structure levels -->
+        @for (level of levels; track level.id) {
+            <mat-card class="os-card" data-cy="grueneVoteCardLevel">
+                <mat-card-content>
+                    <div class="gruene-level-head">
+                        @if (level.color) {
+                            <span class="gruene-level-color" [style.background]="level.color"></span>
+                        }
+                        <h3>{{ level.name }}</h3>
+                    </div>
+                    <div class="gruene-chips">
+                        <span class="gruene-chip">{{ seatsText(level) }}</span>
+                        <span class="gruene-chip">
+                            {{ 'Substitute delegates' | translate }}: {{ substituteCount(level) }}
+                        </span>
+                        @if (data.gender_quota) {
+                            <span
+                                class="gruene-chip"
+                                data-cy="grueneVoteCardQuota"
+                                [class.gruene-chip-warn]="quotaMissed(level)"
+                            >
+                                {{ quotaText(level) }}
+                            </span>
+                        }
+                    </div>
+                    @for (warning of levelWarnings(level); track warning) {
+                        <p class="gruene-problem">
+                            <mat-icon>warning</mat-icon>
+                            {{ warning | translate }}
+                        </p>
+                    }
+                    <ng-container *ngTemplateOutlet="memberList; context: { members: level.members }"></ng-container>
+                </mat-card-content>
+            </mat-card>
+        }
+
+        <!-- Without structure level -->
+        @if (withoutLevel.length) {
+            <mat-card class="os-card" data-cy="grueneVoteCardWithoutLevel">
+                <mat-card-content>
+                    <h3>{{ 'Without structure level' | translate }}</h3>
+                    <p class="gruene-hint">
+                        {{
+                            'Assign a structure level in the form of the participant. Without one, the vote card cannot be transferred.'
+                                | translate
+                        }}
+                    </p>
+                    <ng-container *ngTemplateOutlet="memberList; context: { members: withoutLevel }"></ng-container>
+                </mat-card-content>
+            </mat-card>
+        }
+
+        @if (!levels.length && !withoutLevel.length && !own) {
+            <mat-card class="os-card">
+                <mat-card-content>
+                    @if (data.can_see_all) {
+                        <p>{{ 'There are no delegates or substitute delegates yet.' | translate }}</p>
+                    } @else {
+                        <p>{{ 'You are neither a delegate nor a substitute delegate in this meeting.' | translate }}</p>
+                    }
+                </mat-card-content>
+            </mat-card>
+        }
+    }
+</div>
+
+<ng-template #memberList let-members="members">
+    <div class="gruene-members">
+        @for (member of members; track member.meeting_user_id) {
+            <div class="gruene-member" data-cy="grueneVoteCardMember" [class.gruene-member-own]="isOwn(member)">
+                <div class="gruene-person">
+                    <span class="gruene-name">
+                        {{ member.name }}
+                        @if (member.several_structure_levels) {
+                            <mat-icon
+                                class="gruene-warn-icon"
+                                [matTooltip]="
+                                    'Has several structure levels. The vote card needs exactly one.' | translate
+                                "
+                            >
+                                warning
+                            </mat-icon>
+                        }
+                    </span>
+                    <span class="gruene-meta">
+                        <span class="gruene-role" [class.gruene-role-delegate]="member.role === 'delegate'">
+                            {{ roleText(member.role) | translate }}
+                        </span>
+                        · {{ genderText(member) | translate }} ·
+                        @if (member.present) {
+                            <span class="gruene-present">{{ 'present' | translate }}</span>
+                        } @else {
+                            <span class="gruene-absent">{{ 'absent' | translate }}</span>
+                        }
+                    </span>
+                    <span class="gruene-card-status" data-cy="grueneVoteCardStatus">{{ statusText(member) }}</span>
+                </div>
+                @if (data?.can_manage && member.can_act) {
+                    @if (member.vote_delegated_to) {
+                        <button
+                            data-cy="grueneVoteCardRevokeFor"
+                            mat-stroked-button
+                            [disabled]="busy || !!member.revoke_problem"
+                            [matTooltip]="problemText(member.revoke_problem)"
+                            (click)="revoke(member)"
+                        >
+                            {{ 'Take back' | translate }}
+                        </button>
+                    } @else {
+                        <button
+                            data-cy="grueneVoteCardTransferFor"
+                            mat-stroked-button
+                            [disabled]="busy || !!member.transfer_problem || !targets(member).length"
+                            [matMenuTriggerData]="{ delegate: member }"
+                            [matMenuTriggerFor]="transferMenu"
+                            [matTooltip]="problemText(member.transfer_problem)"
+                        >
+                            {{ 'Transfer' | translate }}
+                            <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+                        </button>
+                    }
+                }
+            </div>
+        }
+    </div>
+</ng-template>
+
+<mat-menu #transferMenu="matMenu">
+    <ng-template let-delegate="delegate" matMenuContent>
+        @for (target of targets(delegate); track target.member.meeting_user_id) {
+            <button
+                data-cy="grueneVoteCardTransferTo"
+                mat-menu-item
+                [disabled]="!!target.problem"
+                (click)="transfer(delegate, target.member)"
+            >
+                <span>{{ target.member.name }}</span>
+                @if (target.problem) {
+                    <span class="gruene-menu-problem">({{ problemText(target.problem) }})</span>
+                }
+            </button>
+        }
+    </ng-template>
+</mat-menu>

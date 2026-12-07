@@ -584,6 +584,12 @@ class Group(Model):
             [],
         ),
     )
+    gruene_vote_card_delegate_for_meeting_id = fields.RelationField(
+        to={"meeting": "gruene_vote_card_delegate_group_ids"}
+    )
+    gruene_vote_card_substitute_for_meeting_id = fields.RelationField(
+        to={"meeting": "gruene_vote_card_substitute_group_ids"}
+    )
 
 
 class GrueneCustomPage(Model):
@@ -1561,6 +1567,19 @@ class Meeting(Model, MeetingModelMixin):
         constraints={
             "description": "Numbers of the last synchronization with Sherpa: created, added, changed, removed, unchanged."
         }
+    )
+    gruene_vote_card_enabled = fields.BooleanField(default=False)
+    gruene_vote_card_delegate_group_ids = fields.RelationListField(
+        to={"group": "gruene_vote_card_delegate_for_meeting_id"}, is_view_field=True
+    )
+    gruene_vote_card_substitute_group_ids = fields.RelationListField(
+        to={"group": "gruene_vote_card_substitute_for_meeting_id"}, is_view_field=True
+    )
+    gruene_vote_card_gender_quota = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "At least half of the vote cards of a structure level must stay with women."
+        },
     )
 
 
@@ -2933,6 +2952,7 @@ class StructureLevel(Model):
         to={"structure_level_list_of_speakers": "structure_level_id"},
         is_view_field=True,
     )
+    gruene_delegate_seats = fields.IntegerField(constraints={"minimum": 0})
     meeting_id = fields.RelationField(
         to={"meeting": "structure_level_ids"}, required=True, constant=True
     )

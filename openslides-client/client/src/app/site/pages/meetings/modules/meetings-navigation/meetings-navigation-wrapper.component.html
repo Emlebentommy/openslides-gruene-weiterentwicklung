@@ -66,6 +66,22 @@
                     </a>
                 }
             }
+            <!-- GRUENE: Stimmkarte (Wunsch 8) -->
+            @if (grueneVoteCardVisibleObservable | async) {
+                <a
+                    animate.enter="nav-slide-in"
+                    animate.leave="nav-slide-out"
+                    class="foreground-icon nav-item"
+                    data-cy="grueneVoteCardMenu"
+                    mat-menu-item
+                    routerLink="vote-card"
+                    routerLinkActive="active"
+                    (click)="mobileAutoCloseNav()"
+                >
+                    <mat-icon matListItemIcon>badge</mat-icon>
+                    <span class="nav-row-text" matListItemTitle>{{ 'Vote card' | translate }}</span>
+                </a>
+            }
             <!-- GRUENE: Eigene Seiten (Wunsch 5) -->
             @if (grueneCustomPagesObservable | async; as grueneCustomPages) {
                 @if (grueneCustomPages.length) {

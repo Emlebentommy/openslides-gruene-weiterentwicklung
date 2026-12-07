@@ -23,3 +23,8 @@ The given `gender` must be present in `organization/genders`.
 The user must not be the anonymous.
 
 The request user fulfills the conditions for editing his own delegations, if he has the permission user.can_edit_own_delegation.
+
+GRUENE (Wunsch 8): If the vote card of the meeting is enabled, delegates and
+substitute delegates cannot change their own delegations here. They transfer
+their vote card with `meeting_user.gruene_vote_card_transfer`, which checks the
+rules of the vote card.

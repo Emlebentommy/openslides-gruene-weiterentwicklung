@@ -12,6 +12,7 @@ export class StructureLevel extends BaseModel<StructureLevel> {
     public readonly name!: string;
     public readonly color: string;
     public readonly default_time: number;
+    public readonly gruene_delegate_seats: number | null; // GRUENE: Kontingent der Stimmkarte (Wunsch 8)
 
     // Relations
     public meeting_id!: Id;
@@ -27,6 +28,7 @@ export class StructureLevel extends BaseModel<StructureLevel> {
         `name`,
         `color`,
         `default_time`,
+        `gruene_delegate_seats`, // GRUENE: Wunsch 8
         `meeting_user_ids`,
         `structure_level_list_of_speakers_ids`,
         `meeting_id`

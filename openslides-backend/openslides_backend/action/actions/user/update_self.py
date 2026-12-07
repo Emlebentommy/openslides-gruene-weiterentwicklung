@@ -9,6 +9,9 @@ from ...mixins.meeting_user_helper import get_meeting_user
 from ...mixins.send_email_mixin import EmailCheckMixin
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
+from ..gruene_vote_card.settings import (  # GRUENE: Wunsch 8
+    gruene_vote_card_check_self_delegation,
+)
 from .user_mixins import UpdateHistoryMixin, UserMixin, check_gender_exists
 
 
@@ -39,6 +42,9 @@ class UserUpdateSelf(EmailCheckMixin, UpdateAction, UserMixin, UpdateHistoryMixi
         return instance
 
     def meeting_user_set_data(self, instance: dict[str, Any]) -> None:
+        gruene_vote_card_check_self_delegation(
+            self.datastore, instance
+        )  # GRUENE: Wunsch 8
         if (deleg := set(instance.get("vote_delegations_from_ids", []))) and len(
             deleg.difference(
                 (
