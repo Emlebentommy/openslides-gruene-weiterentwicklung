@@ -26,6 +26,7 @@ import { MEETING_RELATED_FORM_CONTROLS } from '../../../../../../services/common
 import { ParticipantListSortService } from '../../../../../participant-list/services/participant-list-sort/participant-list-sort.service';
 import { StructureLevelControllerService } from '../../../../../structure-levels/services/structure-level-controller.service';
 import { ViewStructureLevel } from '../../../../../structure-levels/view-models/view-structure-level';
+import { grueneNetzNameLookup } from '../gruene-netz-name/gruene-netz-name'; // GRUENE: Wunsch 4
 
 @Component({
     selector: `os-participant-create-wizard`,
@@ -44,6 +45,9 @@ export class ParticipantCreateWizardComponent extends BaseMeetingComponent imple
     private account: User = null;
 
     public participantSubscriptionConfig = getParticipantMinimalSubscriptionConfig(this.activeMeetingId);
+
+    // GRUENE: Teilnehmende über den GrünesNetz-Namen hinzufügen (Wunsch 4)
+    public readonly grueneNetzName = grueneNetzNameLookup();
 
     public readonly additionalFormControls = {
         structure_level_ids: [``],
@@ -231,6 +235,14 @@ export class ParticipantCreateWizardComponent extends BaseMeetingComponent imple
     }
 
     public async onChooseAccount(reverse = false): Promise<void> {
+        // GRUENE: With a GrünesNetz name, the step "Choice" shows the Sherpa
+        // member with this name instead of searching accounts (Wunsch 4).
+        const grueneFound = await this.grueneNetzName.lookup(this.activeMeetingId!);
+        if (grueneFound !== null) {
+            this._suitableAccountList = [];
+            this.goToStep(grueneFound ? this.CHOOSE_PARTICIPANT_STEP : this.FILL_FORM_PARTICIPANT_STEP);
+            return;
+        }
         if (this._accountId) {
             for (const item of Object.keys(this.createUserForm.controls)) {
                 if (!this.createUserForm.value[item]) {

@@ -1,0 +1,25 @@
+// GRUENE: Teilnehmende über den GrünesNetz-Namen hinzufügen (Wunsch 4)
+:host {
+    display: block;
+    margin-bottom: 60px;
+}
+
+.gruene-member {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px;
+}
+
+.gruene-member-name {
+    font-weight: 500;
+}
+
+.gruene-member-status {
+    margin-top: 4px;
+}
+
+.gruene-member-in-meeting {
+    font-weight: 500;
+}

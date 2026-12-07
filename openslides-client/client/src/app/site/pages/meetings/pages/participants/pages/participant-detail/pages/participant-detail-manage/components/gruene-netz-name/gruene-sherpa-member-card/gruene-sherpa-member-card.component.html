@@ -1,0 +1,27 @@
+<!-- GRUENE: Teilnehmende über den GrünesNetz-Namen hinzufügen (Wunsch 4) -->
+<h3>{{ 'Member found in Sherpa' | translate }}</h3>
+<div class="gruene-member" data-cy="grueneSherpaMember">
+    <div class="gruene-member-data">
+        <div class="gruene-member-name">{{ name }}</div>
+        @if (member.email) {
+            <div class="subtitle">{{ member.email }}</div>
+        }
+        <div class="subtitle">
+            GrünesNetz: {{ member.gruenes_netz_name }} · {{ 'Membership number' | translate }}:
+            {{ member.member_number }}
+        </div>
+        <div class="gruene-member-status" data-cy="grueneSherpaMemberStatus">
+            @if (account) {
+                <div>{{ 'Existing account' | translate }}: {{ account.username }}</div>
+                @if (account.in_meeting) {
+                    <div class="gruene-member-in-meeting">{{ 'Already in this meeting' | translate }}</div>
+                }
+            } @else {
+                <div>{{ 'No account yet. OpenSlides creates it when you select the person.' | translate }}</div>
+            }
+        </div>
+    </div>
+    <button color="primary" mat-flat-button type="button" [disabled]="busy" (click)="select()">
+        {{ 'Select' | translate }}
+    </button>
+</div>

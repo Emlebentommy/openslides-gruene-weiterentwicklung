@@ -92,6 +92,11 @@
                                 }
                             </mat-form-field>
                         </div>
+                        <!-- GRUENE: Teilnehmende über den GrünesNetz-Namen hinzufügen (Wunsch 4) -->
+                        <os-gruene-netz-name-field
+                            [lookup]="grueneNetzName"
+                            [meetingId]="activeMeetingId!"
+                        ></os-gruene-netz-name-field>
                     </mat-card-content>
                 </mat-card>
             </ng-template>
@@ -99,6 +104,14 @@
         <mat-step [optional]="true">
             <ng-template matStepLabel>{{ 'Choice' | translate }}</ng-template>
             <ng-template matStepContent>
+                <!-- GRUENE: Teilnehmende über den GrünesNetz-Namen hinzufügen (Wunsch 4) -->
+                @if (grueneNetzName.found) {
+                    <os-gruene-sherpa-member-card
+                        [lookup]="grueneNetzName.found"
+                        [meetingId]="activeMeetingId!"
+                        (accountSelected)="grueneNetzName.clear(); onAccountSelected($event)"
+                    ></os-gruene-sherpa-member-card>
+                }
                 @if (suitableAccountList.length) {
                     <h3>{{ 'Suitable accounts found' | translate }}</h3>
                     <mat-list class="spacer-bottom-60">
