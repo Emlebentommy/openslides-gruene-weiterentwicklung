@@ -1,0 +1,19 @@
+.gruene-draft-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: rgba(255, 152, 0, 0.2);
+}
+
+.gruene-page-heading {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.gruene-page-missing {
+    font-style: italic;
+    opacity: 0.8;
+}

@@ -20,6 +20,9 @@ assignment:
     can_see:
 chat:
   can_manage:
+# GRUENE: Eigene Seiten (Wunsch 5)
+gruene_custom_page:
+  can_manage:
 list_of_speakers:
   can_manage:
     can_see:

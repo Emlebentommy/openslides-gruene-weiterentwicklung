@@ -76,6 +76,15 @@ const routes: Routes = [
                 loadChildren: () => import(`./pages/chat/chat.module`).then(m => m.ChatModule),
                 canLoad: [PermissionGuard]
             },
+            // GRUENE: Eigene Seiten (Wunsch 5). Which pages someone sees, the autoupdate service decides.
+            {
+                path: `custom-pages`,
+                loadChildren: () =>
+                    import(`./pages/gruene-custom-pages/gruene-custom-pages.routes`).then(
+                        m => m.GRUENE_CUSTOM_PAGES_ROUTES
+                    ),
+                canLoad: [PermissionGuard]
+            },
             {
                 path: `history`,
                 loadChildren: () => import(`./pages/history/history.module`).then(m => m.HistoryModule),

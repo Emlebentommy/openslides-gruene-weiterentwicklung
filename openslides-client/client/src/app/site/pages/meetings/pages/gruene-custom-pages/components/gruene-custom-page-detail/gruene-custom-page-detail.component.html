@@ -1,0 +1,31 @@
+<os-head-bar
+    mainButtonIcon="edit"
+    prevUrl=".."
+    [hasMainButton]="canManage && !!page"
+    [mainActionTooltip]="'Edit' | translate"
+    [nav]="!canManage"
+    (mainEvent)="edit()"
+>
+    <div class="title-slot">
+        <h2>{{ page?.title }}</h2>
+    </div>
+</os-head-bar>
+
+<mat-card class="os-card spacer-bottom-60">
+    <mat-card-content>
+        @if (page) {
+            @if (!page.published) {
+                <div class="gruene-draft-hint">
+                    <mat-icon>visibility_off</mat-icon>
+                    <span>
+                        {{ 'This page is not published. Only people who can manage custom pages see it.' | translate }}
+                    </span>
+                </div>
+            }
+            <h1 class="gruene-page-heading">{{ page.title }}</h1>
+            <os-gruene-custom-page-blocks [blocks]="page.content" />
+        } @else if (loaded) {
+            <p class="gruene-page-missing">{{ 'This page does not exist or you may not see it.' | translate }}</p>
+        }
+    </mat-card-content>
+</mat-card>

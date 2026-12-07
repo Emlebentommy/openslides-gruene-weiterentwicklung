@@ -21,6 +21,10 @@ import { Observable, Subscription } from 'rxjs';
 
 import { ChatService } from '../../pages/chat/services/chat.service';
 import { ChatNotificationService } from '../../pages/chat/services/chat-notification.service';
+// GRUENE: Eigene Seiten (Wunsch 5)
+import { grueneMenuIcon } from '../../pages/gruene-custom-pages/gruene-custom-page-logic';
+import { GrueneCustomPageMenuService } from '../../pages/gruene-custom-pages/services/gruene-custom-page-menu.service';
+import type { ViewGrueneCustomPage } from '../../pages/gruene-custom-pages/view-models/view-gruene-custom-page';
 import { InteractionModule } from '../../pages/interaction/interaction.module';
 import { LoadFontService } from '../../services/load-font.service';
 
@@ -71,6 +75,11 @@ export class MeetingsNavigationWrapperComponent extends BaseMeetingComponent imp
         return this.chatNotificationService.allChatGroupsNotificationsObservable;
     }
 
+    // GRUENE: Eigene Seiten (Wunsch 5)
+    public get grueneCustomPagesObservable(): Observable<ViewGrueneCustomPage[]> {
+        return this.grueneCustomPageMenu.pagesObservable;
+    }
+
     private _loadFontService = inject(LoadFontService); // just to initialize this service
     private _notifyService = inject(NotifyService); // just to initialize this service
     private vp = inject(ViewPortService);
@@ -78,6 +87,7 @@ export class MeetingsNavigationWrapperComponent extends BaseMeetingComponent imp
     private chatNotificationService = inject(ChatNotificationService);
     private chatService = inject(ChatService);
     private operator = inject(OperatorService);
+    private grueneCustomPageMenu = inject(GrueneCustomPageMenuService); // GRUENE: Wunsch 5
 
     public ngOnInit(): void {
         this.subscriptions.push(...this.getRouterSubscriptions());
@@ -103,6 +113,11 @@ export class MeetingsNavigationWrapperComponent extends BaseMeetingComponent imp
         if (this.vp.isMobile) {
             this.sideNav()?.close();
         }
+    }
+
+    // GRUENE: Eigene Seiten (Wunsch 5)
+    public grueneMenuIcon(icon: string | null | undefined): string {
+        return grueneMenuIcon(icon);
     }
 
     public isRouteExact(route: string): boolean {

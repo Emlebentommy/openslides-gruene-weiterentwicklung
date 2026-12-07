@@ -903,6 +903,7 @@ type Group struct {
 	AnonymousGroupForMeetingID               dsfetch.Maybe[int]
 	DefaultGroupForMeetingID                 dsfetch.Maybe[int]
 	ExternalID                               string
+	GrueneCustomPageIDs                      []int
 	ID                                       int
 	MeetingID                                int
 	MeetingMediafileAccessGroupIDs           []int
@@ -923,6 +924,7 @@ type Group struct {
 	AdminGroupForMeeting                     *dsfetch.Maybe[Meeting]
 	AnonymousGroupForMeeting                 *dsfetch.Maybe[Meeting]
 	DefaultGroupForMeeting                   *dsfetch.Maybe[Meeting]
+	GrueneCustomPageList                     []GrueneCustomPage
 	Meeting                                  *Meeting
 	MeetingMediafileAccessGroupList          []MeetingMediafile
 	MeetingMediafileInheritedAccessGroupList []MeetingMediafile
@@ -948,6 +950,7 @@ func (b *groupBuilder) lazy(ds *Fetch, id int) *Group {
 	ds.Group_AnonymousGroupForMeetingID(id).Lazy(&c.AnonymousGroupForMeetingID)
 	ds.Group_DefaultGroupForMeetingID(id).Lazy(&c.DefaultGroupForMeetingID)
 	ds.Group_ExternalID(id).Lazy(&c.ExternalID)
+	ds.Group_GrueneCustomPageIDs(id).Lazy(&c.GrueneCustomPageIDs)
 	ds.Group_ID(id).Lazy(&c.ID)
 	ds.Group_MeetingID(id).Lazy(&c.MeetingID)
 	ds.Group_MeetingMediafileAccessGroupIDs(id).Lazy(&c.MeetingMediafileAccessGroupIDs)
@@ -1002,6 +1005,18 @@ func (b *groupBuilder) DefaultGroupForMeeting() *meetingBuilder {
 			parent:   b,
 			idField:  "DefaultGroupForMeetingID",
 			relField: "DefaultGroupForMeeting",
+		},
+	}
+}
+
+func (b *groupBuilder) GrueneCustomPageList() *grueneCustomPageBuilder {
+	return &grueneCustomPageBuilder{
+		builder: builder[grueneCustomPageBuilder, *grueneCustomPageBuilder, GrueneCustomPage]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneCustomPageIDs",
+			relField: "GrueneCustomPageList",
+			many:     true,
 		},
 	}
 }
@@ -1160,6 +1175,89 @@ func (b *groupBuilder) WriteCommentSectionList() *motionCommentSectionBuilder {
 func (r *Fetch) Group(ids ...int) *groupBuilder {
 	return &groupBuilder{
 		builder: builder[groupBuilder, *groupBuilder, Group]{
+			ids:   ids,
+			fetch: r,
+		},
+	}
+}
+
+// GrueneCustomPage has all fields from gruene_custom_page.
+type GrueneCustomPage struct {
+	Content              json.RawMessage
+	GroupIDs             []int
+	ID                   int
+	Icon                 string
+	MeetingID            int
+	MeetingMediafileIDs  []int
+	Published            bool
+	Title                string
+	Weight               int
+	GroupList            []Group
+	Meeting              *Meeting
+	MeetingMediafileList []MeetingMediafile
+}
+
+type grueneCustomPageBuilder struct {
+	builder[grueneCustomPageBuilder, *grueneCustomPageBuilder, GrueneCustomPage]
+}
+
+func (b *grueneCustomPageBuilder) lazy(ds *Fetch, id int) *GrueneCustomPage {
+	c := GrueneCustomPage{}
+	ds.GrueneCustomPage_Content(id).Lazy(&c.Content)
+	ds.GrueneCustomPage_GroupIDs(id).Lazy(&c.GroupIDs)
+	ds.GrueneCustomPage_ID(id).Lazy(&c.ID)
+	ds.GrueneCustomPage_Icon(id).Lazy(&c.Icon)
+	ds.GrueneCustomPage_MeetingID(id).Lazy(&c.MeetingID)
+	ds.GrueneCustomPage_MeetingMediafileIDs(id).Lazy(&c.MeetingMediafileIDs)
+	ds.GrueneCustomPage_Published(id).Lazy(&c.Published)
+	ds.GrueneCustomPage_Title(id).Lazy(&c.Title)
+	ds.GrueneCustomPage_Weight(id).Lazy(&c.Weight)
+	return &c
+}
+
+func (b *grueneCustomPageBuilder) Preload(rel builderWrapperI) *grueneCustomPageBuilder {
+	b.builder.Preload(rel)
+	return b
+}
+
+func (b *grueneCustomPageBuilder) GroupList() *groupBuilder {
+	return &groupBuilder{
+		builder: builder[groupBuilder, *groupBuilder, Group]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GroupIDs",
+			relField: "GroupList",
+			many:     true,
+		},
+	}
+}
+
+func (b *grueneCustomPageBuilder) Meeting() *meetingBuilder {
+	return &meetingBuilder{
+		builder: builder[meetingBuilder, *meetingBuilder, Meeting]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "MeetingID",
+			relField: "Meeting",
+		},
+	}
+}
+
+func (b *grueneCustomPageBuilder) MeetingMediafileList() *meetingMediafileBuilder {
+	return &meetingMediafileBuilder{
+		builder: builder[meetingMediafileBuilder, *meetingMediafileBuilder, MeetingMediafile]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "MeetingMediafileIDs",
+			relField: "MeetingMediafileList",
+			many:     true,
+		},
+	}
+}
+
+func (r *Fetch) GrueneCustomPage(ids ...int) *grueneCustomPageBuilder {
+	return &grueneCustomPageBuilder{
+		builder: builder[grueneCustomPageBuilder, *grueneCustomPageBuilder, GrueneCustomPage]{
 			ids:   ids,
 			fetch: r,
 		},
@@ -1619,6 +1717,7 @@ type Meeting struct {
 	GroupIDs                                     []int
 	GrueneApplicationFields                      json.RawMessage
 	GrueneApplicationsEnabled                    bool
+	GrueneCustomPageIDs                          []int
 	GrueneNotifyAdminsNewApplication             bool
 	GrueneNotifyAdminsNewMotion                  bool
 	ID                                           int
@@ -1817,6 +1916,7 @@ type Meeting struct {
 	FontRegular                                  *dsfetch.Maybe[MeetingMediafile]
 	ForwardedMotionList                          []Motion
 	GroupList                                    []Group
+	GrueneCustomPageList                         []GrueneCustomPage
 	IsActiveInOrganization                       *dsfetch.Maybe[Organization]
 	IsArchivedInOrganization                     *dsfetch.Maybe[Organization]
 	ListOfSpeakersCountdown                      *dsfetch.Maybe[ProjectorCountdown]
@@ -1968,6 +2068,7 @@ func (b *meetingBuilder) lazy(ds *Fetch, id int) *Meeting {
 	ds.Meeting_GroupIDs(id).Lazy(&c.GroupIDs)
 	ds.Meeting_GrueneApplicationFields(id).Lazy(&c.GrueneApplicationFields)
 	ds.Meeting_GrueneApplicationsEnabled(id).Lazy(&c.GrueneApplicationsEnabled)
+	ds.Meeting_GrueneCustomPageIDs(id).Lazy(&c.GrueneCustomPageIDs)
 	ds.Meeting_GrueneNotifyAdminsNewApplication(id).Lazy(&c.GrueneNotifyAdminsNewApplication)
 	ds.Meeting_GrueneNotifyAdminsNewMotion(id).Lazy(&c.GrueneNotifyAdminsNewMotion)
 	ds.Meeting_ID(id).Lazy(&c.ID)
@@ -2552,6 +2653,18 @@ func (b *meetingBuilder) GroupList() *groupBuilder {
 			parent:   b,
 			idField:  "GroupIDs",
 			relField: "GroupList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingBuilder) GrueneCustomPageList() *grueneCustomPageBuilder {
+	return &grueneCustomPageBuilder{
+		builder: builder[grueneCustomPageBuilder, *grueneCustomPageBuilder, GrueneCustomPage]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneCustomPageIDs",
+			relField: "GrueneCustomPageList",
 			many:     true,
 		},
 	}
@@ -3216,6 +3329,7 @@ type MeetingMediafile struct {
 	AttachmentIDs                          []string
 	GrueneApplicationCandidateID           dsfetch.Maybe[int]
 	GrueneApplicationField                 string
+	GrueneCustomPageIDs                    []int
 	ID                                     int
 	InheritedAccessGroupIDs                []int
 	IsPublic                               bool
@@ -3241,6 +3355,7 @@ type MeetingMediafile struct {
 	UsedAsLogoWebHeaderInMeetingID         dsfetch.Maybe[int]
 	AccessGroupList                        []Group
 	GrueneApplicationCandidate             *dsfetch.Maybe[AssignmentCandidate]
+	GrueneCustomPageList                   []GrueneCustomPage
 	InheritedAccessGroupList               []Group
 	ListOfSpeakers                         *dsfetch.Maybe[ListOfSpeakers]
 	Mediafile                              *Mediafile
@@ -3274,6 +3389,7 @@ func (b *meetingMediafileBuilder) lazy(ds *Fetch, id int) *MeetingMediafile {
 	ds.MeetingMediafile_AttachmentIDs(id).Lazy(&c.AttachmentIDs)
 	ds.MeetingMediafile_GrueneApplicationCandidateID(id).Lazy(&c.GrueneApplicationCandidateID)
 	ds.MeetingMediafile_GrueneApplicationField(id).Lazy(&c.GrueneApplicationField)
+	ds.MeetingMediafile_GrueneCustomPageIDs(id).Lazy(&c.GrueneCustomPageIDs)
 	ds.MeetingMediafile_ID(id).Lazy(&c.ID)
 	ds.MeetingMediafile_InheritedAccessGroupIDs(id).Lazy(&c.InheritedAccessGroupIDs)
 	ds.MeetingMediafile_IsPublic(id).Lazy(&c.IsPublic)
@@ -3324,6 +3440,18 @@ func (b *meetingMediafileBuilder) GrueneApplicationCandidate() *assignmentCandid
 			parent:   b,
 			idField:  "GrueneApplicationCandidateID",
 			relField: "GrueneApplicationCandidate",
+		},
+	}
+}
+
+func (b *meetingMediafileBuilder) GrueneCustomPageList() *grueneCustomPageBuilder {
+	return &grueneCustomPageBuilder{
+		builder: builder[grueneCustomPageBuilder, *grueneCustomPageBuilder, GrueneCustomPage]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneCustomPageIDs",
+			relField: "GrueneCustomPageList",
+			many:     true,
 		},
 	}
 }

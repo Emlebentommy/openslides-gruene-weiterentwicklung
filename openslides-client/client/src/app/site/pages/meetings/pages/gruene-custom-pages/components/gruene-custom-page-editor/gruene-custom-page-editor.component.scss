@@ -1,0 +1,131 @@
+.gruene-page-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    margin-bottom: 8px;
+
+    .gruene-title-field {
+        flex: 1 1 320px;
+    }
+
+    .gruene-icon-field {
+        flex: 0 1 240px;
+    }
+
+    .gruene-groups-field {
+        flex: 1 1 320px;
+        margin-bottom: 16px;
+    }
+
+    .gruene-published {
+        margin-bottom: 16px;
+    }
+}
+
+.gruene-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    .mat-icon {
+        margin-right: 0;
+    }
+}
+
+.gruene-mode {
+    margin: 8px 0 20px;
+
+    .mat-icon {
+        margin-right: 4px;
+        vertical-align: middle;
+    }
+}
+
+.gruene-block-editor {
+    margin-bottom: 20px;
+    padding: 8px 16px 16px;
+    border: 1px solid rgba(127, 127, 127, 0.35);
+    border-radius: 6px;
+}
+
+.gruene-block-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+
+    .gruene-block-title {
+        font-weight: 500;
+    }
+
+    .gruene-spacer {
+        flex: 1;
+    }
+}
+
+.gruene-full-width {
+    width: 100%;
+}
+
+.gruene-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+
+    .gruene-grow {
+        flex: 1 1 260px;
+    }
+}
+
+.gruene-height-field {
+    width: 200px;
+}
+
+.gruene-code {
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.gruene-gallery-item-editor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+
+    .gruene-item-file {
+        flex: 1 1 220px;
+    }
+
+    .gruene-item-caption {
+        flex: 1 1 200px;
+    }
+
+    .gruene-item-url {
+        flex: 1 1 240px;
+    }
+
+    .gruene-item-actions {
+        display: flex;
+        margin-bottom: 20px;
+    }
+}
+
+.gruene-hint {
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.gruene-add-block {
+    margin-top: 4px;
+}
+
+.gruene-preview-title {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.gruene-warning {
+    margin: 8px 0 12px;
+    color: #c62828;
+}

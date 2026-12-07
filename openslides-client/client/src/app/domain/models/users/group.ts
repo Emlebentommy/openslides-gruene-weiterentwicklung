@@ -25,6 +25,7 @@ export class Group extends BaseModel<Group> {
     public write_comment_section_ids!: Id[]; // (motion_comment_section/write_group_ids)[];
     public read_chat_group_ids!: Id[]; // (chat_group/read_group_ids)[];
     public write_chat_group_ids!: Id[]; // (chat_group/write_group_ids)[];
+    public gruene_custom_page_ids!: Id[]; // (gruene_custom_page/group_ids)[]; GRUENE: Eigene Seiten (Wunsch 5)
     public motion_poll_ids!: Id[]; // (motion_poll/entitled_group_ids)[];
     public assignment_poll_ids!: Id[]; // (assignment_poll/entitled_group_ids)[];
     public used_as_motion_poll_default_id!: Id; // meeting/motion_poll_default_group_ids;
@@ -63,6 +64,7 @@ export class Group extends BaseModel<Group> {
         `write_comment_section_ids`,
         `read_chat_group_ids`,
         `write_chat_group_ids`,
+        `gruene_custom_page_ids`, // GRUENE: Wunsch 5
         `used_as_motion_poll_default_id`,
         `used_as_assignment_poll_default_id`,
         `used_as_topic_poll_default_id`,

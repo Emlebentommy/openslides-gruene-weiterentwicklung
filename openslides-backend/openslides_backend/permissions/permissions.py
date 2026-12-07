@@ -23,6 +23,10 @@ class _Chat(Permission, StrEnum):
     CAN_MANAGE = "chat.can_manage"
 
 
+class _GrueneCustomPage(Permission, StrEnum):
+    CAN_MANAGE = "gruene_custom_page.can_manage"
+
+
 class _ListOfSpeakers(Permission, StrEnum):
     CAN_BE_SPEAKER = "list_of_speakers.can_be_speaker"
     CAN_MANAGE = "list_of_speakers.can_manage"
@@ -85,6 +89,7 @@ class Permissions:
     AgendaItem = _AgendaItem
     Assignment = _Assignment
     Chat = _Chat
+    GrueneCustomPage = _GrueneCustomPage
     ListOfSpeakers = _ListOfSpeakers
     Mediafile = _Mediafile
     Meeting = _Meeting
@@ -110,6 +115,7 @@ permission_parents: dict[Permission, list[Permission]] = {
     _Assignment.CAN_MANAGE_POLLS: [],
     _Assignment.CAN_NOMINATE_SELF: [],
     _Chat.CAN_MANAGE: [],
+    _GrueneCustomPage.CAN_MANAGE: [],
     _ListOfSpeakers.CAN_SEE: [_ListOfSpeakers.CAN_MANAGE],
     _ListOfSpeakers.CAN_MANAGE: [],
     _ListOfSpeakers.CAN_BE_SPEAKER: [],

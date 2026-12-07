@@ -335,6 +335,16 @@ Note: For privacy reasons, it is recommended to limit the rights to view the His
 
 Note: The chat menu item becomes visible to all participants, except admins, as soon as a chat has been created.`),
                 value: Permission.chatCanManage
+            },
+            // GRUENE: Eigene Seiten (Wunsch 5)
+            {
+                display_name: _(`Can manage custom pages`),
+                help_text: _(
+                    `Can create, edit, publish, sort and delete the custom pages of the meeting and sees all of them, also unpublished pages and pages for other groups.
+
+Note: Everybody who can see a page can also see and download the files shown on it.`
+                ),
+                value: Permission.grueneCustomPageCanManage
             }
         ]
     }

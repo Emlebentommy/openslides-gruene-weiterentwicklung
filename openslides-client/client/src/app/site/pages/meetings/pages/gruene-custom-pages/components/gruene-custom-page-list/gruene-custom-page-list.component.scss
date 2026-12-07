@@ -1,0 +1,77 @@
+.gruene-list-hint,
+.gruene-list-empty {
+    opacity: 0.8;
+}
+
+.gruene-page-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.gruene-page-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+    background: inherit;
+}
+
+.gruene-drag-handle {
+    cursor: move;
+    opacity: 0.6;
+}
+
+.gruene-page-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.gruene-page-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.gruene-page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.gruene-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: 85%;
+    line-height: 22px;
+    background: rgba(127, 127, 127, 0.15);
+
+    .mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.gruene-chip-draft {
+    background: rgba(255, 152, 0, 0.25);
+}
+
+.cdk-drag-preview {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cdk-drag-placeholder {
+    opacity: 0.3;
+}
+
+.cdk-drag-animating,
+.gruene-page-list.cdk-drop-list-dragging .gruene-page-row:not(.cdk-drag-placeholder) {
+    transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}

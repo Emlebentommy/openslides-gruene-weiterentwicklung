@@ -13,6 +13,7 @@ export enum Permission {
     assignmentCanNominateSelf = `assignment.can_nominate_self`,
     assignmentCanSee = `assignment.can_see`,
     chatCanManage = `chat.can_manage`,
+    grueneCustomPageCanManage = `gruene_custom_page.can_manage`,
     listOfSpeakersCanBeSpeaker = `list_of_speakers.can_be_speaker`,
     listOfSpeakersCanManage = `list_of_speakers.can_manage`,
     listOfSpeakersCanManageModeratorNotes = `list_of_speakers.can_manage_moderator_notes`,

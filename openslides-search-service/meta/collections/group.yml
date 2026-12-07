@@ -26,6 +26,8 @@ fields:
         - assignment.can_nominate_self
         - assignment.can_see
         - chat.can_manage
+        # GRUENE: Eigene Seiten (Wunsch 5)
+        - gruene_custom_page.can_manage
         - list_of_speakers.can_be_speaker
         - list_of_speakers.can_manage
         - list_of_speakers.can_see
@@ -147,3 +149,9 @@ fields:
     required: true
     restriction_mode: A
     constant: true
+  # GRUENE: Eigene Seiten (Wunsch 5), Gruppen, die eine Seite sehen.
+  gruene_custom_page_ids:
+    type: relation-list
+    to: gruene_custom_page/group_ids
+    equal_fields: meeting_id
+    restriction_mode: A

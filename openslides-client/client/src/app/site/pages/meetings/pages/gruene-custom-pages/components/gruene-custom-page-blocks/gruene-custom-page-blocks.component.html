@@ -1,0 +1,136 @@
+<div class="gruene-page-blocks">
+    @for (block of blocks() ?? []; track $index) {
+        <section class="gruene-block" [class]="'gruene-block-' + block.type">
+            @switch (block.type) {
+                @case ('text') {
+                    <div class="gruene-text" [innerHTML]="asText(block).text | trust: 'html'"></div>
+                }
+                @case ('media') {
+                    @let media = asMedia(block);
+                    @let mediaFile = getFile(media.meeting_mediafile_id);
+                    <figure class="gruene-media">
+                        @if (mediaFile) {
+                            @switch (kind(mediaFile)) {
+                                @case ('image') {
+                                    <img
+                                        class="gruene-image"
+                                        loading="lazy"
+                                        [alt]="media.caption || mediaFile.title"
+                                        [src]="mediaFile.url"
+                                    />
+                                }
+                                @case ('video') {
+                                    <video
+                                        class="gruene-video"
+                                        controls
+                                        preload="metadata"
+                                        [src]="mediaFile.url"
+                                    ></video>
+                                }
+                                @case ('audio') {
+                                    <audio
+                                        class="gruene-audio"
+                                        controls
+                                        preload="metadata"
+                                        [src]="mediaFile.url"
+                                    ></audio>
+                                }
+                                @case ('pdf') {
+                                    <os-gruene-custom-page-pdf
+                                        [filename]="fileName(mediaFile)"
+                                        [title]="mediaFile.title"
+                                        [url]="mediaFile.url"
+                                    />
+                                }
+                                @default {
+                                    <a
+                                        class="gruene-file-link"
+                                        target="_blank"
+                                        [attr.download]="fileName(mediaFile)"
+                                        [href]="mediaFile.url"
+                                    >
+                                        <mat-icon>{{ mediaFile.getIcon() }}</mat-icon>
+                                        <span>{{ mediaFile.title }}</span>
+                                    </a>
+                                }
+                            }
+                        } @else {
+                            <p class="gruene-missing">{{ 'The file is not available.' | translate }}</p>
+                        }
+                        @if (media.caption) {
+                            <figcaption>{{ media.caption }}</figcaption>
+                        }
+                    </figure>
+                }
+                @case ('gallery') {
+                    @let gallery = asGallery(block);
+                    <div
+                        class="gruene-gallery"
+                        [class]="'gruene-gallery-' + gallery.size"
+                        [style.grid-template-columns]="galleryColumns(gallery.size)"
+                    >
+                        @for (item of gallery.items; track $index) {
+                            @let picture = getFile(item.meeting_mediafile_id);
+                            @if (picture) {
+                                <figure class="gruene-gallery-item">
+                                    @if (item.url) {
+                                        <a rel="noopener noreferrer" target="_blank" [href]="item.url">
+                                            <img
+                                                loading="lazy"
+                                                [alt]="item.caption || picture.title"
+                                                [src]="picture.url"
+                                            />
+                                        </a>
+                                    } @else {
+                                        <img loading="lazy" [alt]="item.caption || picture.title" [src]="picture.url" />
+                                    }
+                                    @if (item.caption) {
+                                        <figcaption>{{ item.caption }}</figcaption>
+                                    }
+                                </figure>
+                            }
+                        }
+                    </div>
+                }
+                @case ('html') {
+                    @let html = asHtml(block);
+                    <os-gruene-custom-page-html-frame [code]="html.code" [fixedHeight]="html.height" />
+                }
+                @case ('iframe') {
+                    @let frame = asIframe(block);
+                    @if (isForeign(frame.url)) {
+                        <!-- Another origin: the page may keep its own origin, so that players and maps work. -->
+                        <iframe
+                            allow="fullscreen; picture-in-picture; encrypted-media"
+                            allowfullscreen
+                            class="gruene-iframe"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"
+                            [src]="frame.url | trust: 'resourceUrl'"
+                            [style.height.px]="iframeHeight(frame)"
+                            [title]="frame.title || ''"
+                        ></iframe>
+                    } @else {
+                        <!-- The own origin: without allow-same-origin, else the page could lift its sandbox. -->
+                        <iframe
+                            class="gruene-iframe"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+                            [src]="frame.url | trust: 'resourceUrl'"
+                            [style.height.px]="iframeHeight(frame)"
+                            [title]="frame.title || ''"
+                        ></iframe>
+                    }
+                    <a class="gruene-iframe-link" rel="noopener noreferrer" target="_blank" [href]="frame.url">
+                        <mat-icon>open_in_new</mat-icon>
+                        <span>{{ 'Open in a new tab' | translate }}</span>
+                    </a>
+                }
+            }
+        </section>
+    } @empty {
+        <p class="gruene-empty">{{ 'This page has no content yet.' | translate }}</p>
+    }
+</div>

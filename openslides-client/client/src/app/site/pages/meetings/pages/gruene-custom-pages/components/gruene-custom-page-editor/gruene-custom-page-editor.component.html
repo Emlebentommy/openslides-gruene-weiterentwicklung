@@ -1,0 +1,334 @@
+<os-head-bar
+    [editMode]="true"
+    [isSaveButtonEnabled]="canSave"
+    [nav]="false"
+    [saveAction]="saveAction"
+    (cancelEditEvent)="cancel()"
+>
+    <div class="title-slot">
+        <h2>{{ (isNew ? 'New custom page' : 'Edit custom page') | translate }}</h2>
+    </div>
+</os-head-bar>
+
+<mat-card class="os-card spacer-bottom-60">
+    <mat-card-content>
+        @if (!canManage) {
+            <p>{{ 'You may not manage custom pages.' | translate }}</p>
+        } @else if (isNew || loaded) {
+            <section class="gruene-page-settings">
+                <mat-form-field class="gruene-title-field">
+                    <mat-label>{{ 'Title' | translate }}</mat-label>
+                    <input matInput maxlength="256" required [(ngModel)]="title" />
+                </mat-form-field>
+
+                <mat-form-field class="gruene-icon-field">
+                    <mat-label>{{ 'Menu icon' | translate }}</mat-label>
+                    <mat-select [(ngModel)]="icon">
+                        <mat-select-trigger>
+                            <span class="gruene-option">
+                                <mat-icon>{{ menuIcon(icon) }}</mat-icon>
+                                <span>{{ icon || ('Standard icon' | translate) }}</span>
+                            </span>
+                        </mat-select-trigger>
+                        <mat-option value="">
+                            <span class="gruene-option">
+                                <mat-icon>{{ defaultIcon }}</mat-icon>
+                                <span>{{ 'Standard icon' | translate }}</span>
+                            </span>
+                        </mat-option>
+                        @for (name of icons; track name) {
+                            <mat-option [value]="name">
+                                <span class="gruene-option">
+                                    <mat-icon>{{ name }}</mat-icon>
+                                    <span>{{ name }}</span>
+                                </span>
+                            </mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field class="gruene-groups-field" subscriptSizing="dynamic">
+                    <mat-label>{{ 'Visible for' | translate }}</mat-label>
+                    <mat-select multiple [(ngModel)]="groupIds">
+                        @for (group of groups; track group.id) {
+                            <mat-option [value]="group.id">{{ group.name | translate }}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-hint>
+                        {{ 'Without a group the page is visible to everybody who can see the meeting.' | translate }}
+                    </mat-hint>
+                </mat-form-field>
+
+                <mat-checkbox class="gruene-published" [(ngModel)]="published">
+                    {{ 'Published (shown in the menu)' | translate }}
+                </mat-checkbox>
+            </section>
+
+            <mat-button-toggle-group class="gruene-mode" [ngModel]="mode" (ngModelChange)="setMode($event)">
+                <mat-button-toggle value="edit">
+                    <mat-icon>edit</mat-icon>
+                    <span>{{ 'Blocks' | translate }}</span>
+                </mat-button-toggle>
+                <mat-button-toggle value="preview">
+                    <mat-icon>visibility</mat-icon>
+                    <span>{{ 'Preview' | translate }}</span>
+                </mat-button-toggle>
+            </mat-button-toggle-group>
+
+            @if (mode === 'edit') {
+                @for (block of blocks; track block; let index = $index, last = $last) {
+                    <section class="gruene-block-editor">
+                        <header class="gruene-block-header">
+                            <mat-icon>{{ blockIcon(block.type) }}</mat-icon>
+                            <span class="gruene-block-title">
+                                {{ index + 1 }}. {{ blockLabel(block.type) | translate }}
+                            </span>
+                            <span class="gruene-spacer"></span>
+                            <button
+                                mat-icon-button
+                                type="button"
+                                [disabled]="index === 0"
+                                [matTooltip]="'Move up' | translate"
+                                (click)="moveBlock(index, index - 1)"
+                            >
+                                <mat-icon>arrow_upward</mat-icon>
+                            </button>
+                            <button
+                                mat-icon-button
+                                type="button"
+                                [disabled]="last"
+                                [matTooltip]="'Move down' | translate"
+                                (click)="moveBlock(index, index + 1)"
+                            >
+                                <mat-icon>arrow_downward</mat-icon>
+                            </button>
+                            <button
+                                mat-icon-button
+                                type="button"
+                                [matTooltip]="'Remove block' | translate"
+                                (click)="removeBlock(index)"
+                            >
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </header>
+
+                        @switch (block.type) {
+                            @case ('text') {
+                                <os-editor [formControl]="textControl(block)"></os-editor>
+                            }
+                            @case ('media') {
+                                @let media = asMedia(block);
+                                <mat-form-field class="gruene-full-width" subscriptSizing="dynamic">
+                                    <mat-label>{{ 'File' | translate }}</mat-label>
+                                    <mat-select required [(ngModel)]="media.meeting_mediafile_id">
+                                        <mat-select-trigger>
+                                            @let selectedFile = fileById(media.meeting_mediafile_id);
+                                            <span class="gruene-option">
+                                                <mat-icon>{{ selectedFile?.getIcon() }}</mat-icon>
+                                                <span>{{ selectedFile?.title }}</span>
+                                            </span>
+                                        </mat-select-trigger>
+                                        @for (file of files; track file.id) {
+                                            <mat-option [value]="file.id">
+                                                <span class="gruene-option">
+                                                    <mat-icon>{{ file.getIcon() }}</mat-icon>
+                                                    <span>{{ file.title }}</span>
+                                                </span>
+                                            </mat-option>
+                                        }
+                                    </mat-select>
+                                    <mat-hint>
+                                        {{
+                                            'Pictures, videos, audio files and PDFs are shown on the page, other files can be downloaded.'
+                                                | translate
+                                        }}
+                                    </mat-hint>
+                                </mat-form-field>
+                                @if (!hasFile(media.meeting_mediafile_id)) {
+                                    <p class="gruene-warning">{{ 'The file is not available.' | translate }}</p>
+                                }
+                                <mat-form-field class="gruene-full-width">
+                                    <mat-label>{{ 'Caption' | translate }}</mat-label>
+                                    <input matInput [maxlength]="maxCaptionLength" [(ngModel)]="media.caption" />
+                                </mat-form-field>
+                            }
+                            @case ('gallery') {
+                                @let gallery = asGallery(block);
+                                <mat-form-field>
+                                    <mat-label>{{ 'Size' | translate }}</mat-label>
+                                    <mat-select [(ngModel)]="gallery.size">
+                                        @for (size of gallerySizes; track size) {
+                                            <mat-option [value]="size">{{ sizeLabel(size) | translate }}</mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+                                @for (item of gallery.items; track item; let itemIndex = $index, lastItem = $last) {
+                                    <div class="gruene-gallery-item-editor">
+                                        <mat-form-field class="gruene-item-file">
+                                            <mat-label>
+                                                {{
+                                                    (hasFile(item.meeting_mediafile_id)
+                                                        ? 'Picture'
+                                                        : 'The file is not available.'
+                                                    ) | translate
+                                                }}
+                                            </mat-label>
+                                            <mat-select required [(ngModel)]="item.meeting_mediafile_id">
+                                                @for (file of images; track file.id) {
+                                                    <mat-option [value]="file.id">{{ file.title }}</mat-option>
+                                                }
+                                            </mat-select>
+                                        </mat-form-field>
+                                        <mat-form-field class="gruene-item-caption">
+                                            <mat-label>{{ 'Caption' | translate }}</mat-label>
+                                            <input matInput [maxlength]="maxCaptionLength" [(ngModel)]="item.caption" />
+                                        </mat-form-field>
+                                        <mat-form-field class="gruene-item-url">
+                                            <mat-label>{{ 'Link (optional)' | translate }}</mat-label>
+                                            <input
+                                                matInput
+                                                placeholder="https://"
+                                                type="url"
+                                                [maxlength]="maxUrlLength"
+                                                [(ngModel)]="item.url"
+                                            />
+                                        </mat-form-field>
+                                        <div class="gruene-item-actions">
+                                            <button
+                                                mat-icon-button
+                                                type="button"
+                                                [disabled]="itemIndex === 0"
+                                                [matTooltip]="'Move up' | translate"
+                                                (click)="moveItem(gallery, itemIndex, itemIndex - 1)"
+                                            >
+                                                <mat-icon>arrow_upward</mat-icon>
+                                            </button>
+                                            <button
+                                                mat-icon-button
+                                                type="button"
+                                                [disabled]="lastItem"
+                                                [matTooltip]="'Move down' | translate"
+                                                (click)="moveItem(gallery, itemIndex, itemIndex + 1)"
+                                            >
+                                                <mat-icon>arrow_downward</mat-icon>
+                                            </button>
+                                            <button
+                                                mat-icon-button
+                                                type="button"
+                                                [matTooltip]="'Remove picture' | translate"
+                                                (click)="removeItem(gallery, itemIndex)"
+                                            >
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                }
+                                <button mat-stroked-button type="button" (click)="addItem(gallery)">
+                                    <mat-icon>add_photo_alternate</mat-icon>
+                                    <span>{{ 'Add picture' | translate }}</span>
+                                </button>
+                                @if (!images.length) {
+                                    <p class="gruene-hint">
+                                        {{ 'Upload the pictures under Files first.' | translate }}
+                                    </p>
+                                }
+                            }
+                            @case ('html') {
+                                @let html = asHtml(block);
+                                <mat-form-field class="gruene-full-width" subscriptSizing="dynamic">
+                                    <mat-label>{{ 'HTML code' | translate }}</mat-label>
+                                    <textarea
+                                        cdkAutosizeMaxRows="30"
+                                        cdkAutosizeMinRows="6"
+                                        cdkTextareaAutosize
+                                        class="gruene-code"
+                                        matInput
+                                        spellcheck="false"
+                                        [(ngModel)]="html.code"
+                                    ></textarea>
+                                    <mat-hint>
+                                        {{
+                                            'The code runs separated from OpenSlides. It may contain styles and scripts, but it cannot access OpenSlides or the login of the participants.'
+                                                | translate
+                                        }}
+                                    </mat-hint>
+                                </mat-form-field>
+                                <mat-form-field class="gruene-height-field">
+                                    <mat-label>{{ 'Height in pixels' | translate }}</mat-label>
+                                    <input
+                                        matInput
+                                        type="number"
+                                        [max]="maxHeight"
+                                        [min]="minHeight"
+                                        [placeholder]="'automatic' | translate"
+                                        [(ngModel)]="html.height"
+                                    />
+                                </mat-form-field>
+                            }
+                            @case ('iframe') {
+                                @let frame = asIframe(block);
+                                <mat-form-field class="gruene-full-width" subscriptSizing="dynamic">
+                                    <mat-label>{{ 'Address of the web page' | translate }}</mat-label>
+                                    <input
+                                        matInput
+                                        placeholder="https://"
+                                        required
+                                        type="url"
+                                        [maxlength]="maxUrlLength"
+                                        [(ngModel)]="frame.url"
+                                    />
+                                    <mat-hint>
+                                        {{
+                                            'Some websites do not allow to be embedded. A link below the frame opens the page in a new tab.'
+                                                | translate
+                                        }}
+                                    </mat-hint>
+                                </mat-form-field>
+                                <div class="gruene-row">
+                                    <mat-form-field class="gruene-grow">
+                                        <mat-label>{{ 'Description for screen readers' | translate }}</mat-label>
+                                        <input matInput [maxlength]="maxIframeTitleLength" [(ngModel)]="frame.title" />
+                                    </mat-form-field>
+                                    <mat-form-field class="gruene-height-field">
+                                        <mat-label>{{ 'Height in pixels' | translate }}</mat-label>
+                                        <input
+                                            matInput
+                                            type="number"
+                                            [max]="maxHeight"
+                                            [min]="minHeight"
+                                            [(ngModel)]="frame.height"
+                                        />
+                                    </mat-form-field>
+                                </div>
+                            }
+                        }
+                    </section>
+                } @empty {
+                    <p class="gruene-hint">
+                        {{
+                            'The page has no blocks yet. Add text, files, a picture gallery, HTML code or an embedded web page.'
+                                | translate
+                        }}
+                    </p>
+                }
+                <button class="gruene-add-block" mat-stroked-button type="button" [matMenuTriggerFor]="addMenu">
+                    <mat-icon>add</mat-icon>
+                    <span>{{ 'Add block' | translate }}</span>
+                </button>
+                <mat-menu #addMenu="matMenu">
+                    @for (type of blockTypes; track type) {
+                        <button mat-menu-item type="button" (click)="addBlock(type)">
+                            <mat-icon>{{ blockIcon(type) }}</mat-icon>
+                            <span>{{ blockLabel(type) | translate }}</span>
+                        </button>
+                    }
+                </mat-menu>
+            } @else {
+                <div class="gruene-preview">
+                    <h1 class="gruene-preview-title">{{ title }}</h1>
+                    <os-gruene-custom-page-blocks [blocks]="previewBlocks" />
+                </div>
+            }
+        }
+    </mat-card-content>
+</mat-card>

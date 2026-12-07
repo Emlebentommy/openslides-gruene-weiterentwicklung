@@ -157,6 +157,7 @@ var collectionMap = map[string]Restricter{
 	Committee{}.Name():                    Committee{},
 	Gender{}.Name():                       Gender{},
 	Group{}.Name():                        Group{},
+	GrueneCustomPage{}.Name():             GrueneCustomPage{}, // GRUENE: Eigene Seiten (Wunsch 5)
 	HistoryEntry{}.Name():                 HistoryEntry{},
 	HistoryPosition{}.Name():              HistoryPosition{},
 	ImportPreview{}.Name():                ImportPreview{},

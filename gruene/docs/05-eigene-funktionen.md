@@ -15,6 +15,7 @@ sich hier ein.
 | Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
+| Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
 
 ## Individuelle Redezeit
 
@@ -537,3 +538,117 @@ die Admins der Veranstaltung fest.
 - Tests: `openslides-backend/tests/system/action/assignment_candidate/test_gruene_application.py`,
   `gruene_assignment_candidate_test.go` und die Client-Tests
   `gruene-application*.spec.ts`.
+
+## Eigene Seiten
+
+Wer das Recht dazu hat, kann der Veranstaltung eigene Seiten hinzufügen, z. B.
+eine Sponsorenwand, einen Hilfebereich, eine Wegbeschreibung oder das
+Programm. Jede veröffentlichte Seite bekommt einen eigenen Eintrag in der
+Seitenleiste, unter den übrigen Einträgen und durch eine Linie getrennt. Auf
+dem Handy steht er im Menü (☰).
+
+- **Recht:** „Darf eigene Seiten verwalten“ (Teilnehmende → Gruppen, Bereich
+  „Allgemein“). Admins haben es immer. Wer es hat, sieht in der Seitenleiste
+  den Eintrag „Eigene Seiten“: die Liste aller Seiten der Veranstaltung, auch
+  der Entwürfe und der Seiten für andere Gruppen.
+- **Anlegen:** „Eigene Seiten“ → Plus-Knopf. Eine Seite hat
+  - einen Titel,
+  - ein Symbol für das Menü (Auswahl aus einer Liste, sonst ein
+    Standardsymbol),
+  - „Sichtbar für“: die Gruppen, die die Seite sehen. Ohne Gruppe sehen sie
+    alle, die die Veranstaltung sehen dürfen. Admins sehen alle Seiten,
+  - „Veröffentlicht (im Menü sichtbar)“: Erst dann erscheint die Seite im
+    Menü. Bis dahin ist sie ein Entwurf, den nur die Verwaltung sieht.
+- **Bausteine:** Der Inhalt besteht aus Bausteinen, die untereinander stehen.
+  „Baustein hinzufügen“ bietet:
+  - **Text:** formatierter Text mit dem Editor von OpenSlides, wie bei
+    Anträgen. Skripte im Text führt OpenSlides nicht aus.
+  - **Datei:** eine Datei aus „Dateien“, mit Beschriftung. Bilder, Videos und
+    Audiodateien erscheinen direkt auf der Seite, PDF-Dateien in der
+    PDF-Ansicht des Browsers mit einem Link zum Herunterladen darunter. Hat
+    der Browser keine PDF-Ansicht (oft auf dem Handy), steht nur der Link da.
+    Andere Dateien bietet die Seite zum Herunterladen an.
+  - **Bildergalerie:** mehrere Bilder als Raster, z. B. für eine
+    Sponsorenwand. Kleine, mittelgroße oder große Bilder, jedes mit
+    Beschriftung und auf Wunsch einem Link, der sich in einem neuen Tab
+    öffnet. Die Bilder erscheinen vollständig, nichts wird abgeschnitten.
+  - **HTML-Code:** eigener Code mit Styles und Skripten, z. B. ein FAQ zum
+    Aufklappen oder ein Widget. Die Höhe passt sich dem Inhalt an oder lässt
+    sich in Pixeln festlegen.
+  - **Eingebettete Webseite:** eine andere Webseite in einem Rahmen (iframe),
+    z. B. eine Karte oder ein Video. Höhe in Pixeln (vorgegeben 600) und eine
+    Beschreibung für Screenreader. Manche Webseiten verbieten das Einbetten.
+    Deshalb steht unter dem Rahmen immer „In neuem Tab öffnen“.
+
+  Die Pfeile verschieben einen Baustein, der Papierkorb entfernt ihn.
+  „Vorschau“ zeigt die Seite vor dem Speichern so, wie sie erscheinen wird.
+  Eine Seite hat bis zu 100 Bausteine, eine Galerie bis zu 100 Bilder.
+  Dateien und Bilder vorher unter „Dateien“ hochladen.
+- **Reihenfolge:** In der Liste „Eigene Seiten“ die Seiten am Griff links
+  neben dem Symbol ziehen. In dieser Reihenfolge stehen sie auch im Menü.
+- **Veröffentlichen, zurückziehen, löschen:** über das Menü (⋮) einer Seite in
+  der Liste. Löschen fragt vorher nach. Die Dateien der Seite bleiben unter
+  „Dateien“.
+- **Dateien:** Wer eine Seite sehen darf, darf auch die Dateien darauf sehen
+  und herunterladen. Das gilt auch ohne das Recht, Dateien zu sehen, und auch,
+  wenn der Ordner nur für bestimmte Gruppen freigegeben ist. Deshalb kann eine
+  Datei nur einbinden, wer sie selbst sehen darf. Ist die Seite zurückgezogen
+  oder gelöscht, gilt wieder nur die Freigabe unter „Dateien“. Wird eine Datei
+  gelöscht, steht auf der Seite „Die Datei ist nicht verfügbar.“, und der
+  Editor zeigt das auch an. Gespeichert werden kann die Seite erst wieder,
+  wenn der Baustein eine andere Datei hat oder entfernt ist.
+- **Sicherheit:** HTML-Code läuft in einem abgeschotteten Rahmen. Er kann
+  Skripte ausführen und Formulare abschicken, kommt aber nicht an OpenSlides,
+  die Cookies oder die Anmeldung der Teilnehmenden. Links darin öffnen sich in
+  einem neuen Tab. Eingebettete Webseiten anderer Anbieter laufen unter ihrer
+  eigenen Adresse und kommen ebenfalls nicht an OpenSlides. Trotzdem können
+  HTML-Code und eingebettete Webseiten beliebige Inhalte zeigen, auch
+  Formulare, die nach Passwörtern fragen. Gebt das Recht deshalb nur Personen,
+  denen ihr vertraut.
+- **Datenschutz:** Eingebettete Webseiten (z. B. Videos oder Karten) und
+  HTML-Code, der Inhalte von anderen Servern lädt, schicken beim Öffnen der
+  Seite die IP-Adresse der Teilnehmenden an diese Anbieter. Nutzt, wo es geht,
+  datenschutzfreundliche Varianten (z. B. `youtube-nocookie.com`) oder setzt
+  nur einen Link.
+- **Kopieren:** Wird die Veranstaltung kopiert (z. B. aus einer Vorlage) oder
+  importiert, kommen die Seiten mit. Ihre Bausteine zeigen dann auf die
+  kopierten Dateien.
+
+**Technik** (für die Weiterentwicklung):
+
+- Neue Sammlung `gruene_custom_page` mit `title`, `icon`, `weight`,
+  `published`, `content` (JSON-Liste der Bausteine), `group_ids`,
+  `meeting_mediafile_ids` und `meeting_id`. Gegenfelder
+  `meeting.gruene_custom_page_ids`, `group.gruene_custom_page_ids` und
+  `meeting_mediafile.gruene_custom_page_ids`. Neues Recht
+  `gruene_custom_page.can_manage` in `meta/permission.yml`, daraus erzeugt für
+  Backend, Client und Go. Migration `mig_0906_gruene_custom_pages`.
+- Backend: Aktionen `gruene_custom_page.create`, `.update`, `.delete` und
+  `.sort` in
+  `openslides-backend/openslides_backend/action/actions/gruene_custom_page/`,
+  die Prüfung der Bausteine in `content.py`. Beschreibung in
+  `openslides-backend/docs/actions/gruene_custom_page.*.md`.
+  `meeting_mediafile_ids` setzt das Backend aus den Bausteinen.
+  `meeting.import` und `meeting.clone` tragen die neuen Datei-IDs in die
+  Bausteine ein (`meeting/import_.py`, Stelle mit `GRUENE:`).
+- Autoupdate: `openslides-autoupdate-service/internal/restrict/collection/gruene_custom_page.go`
+  (wer Seiten und ihre Dateien sieht), eingebunden in `collection.go`,
+  `meeting_mediafile.go` und `restrict.go` (Seiten vor Dateien prüfen).
+- Client: `openslides-client/client/src/app/site/pages/meetings/pages/gruene-custom-pages/`
+  (Liste, Seite, Editor und Anzeige der Bausteine; Logik in
+  `gruene-custom-page-logic.ts`), Modell in
+  `domain/models/gruene-custom-pages/`, Repository in
+  `gateways/repositories/gruene-custom-pages/`. Menüeinträge in
+  `meetings-navigation-wrapper.component.*`, Route in
+  `meetings-routing.module.ts`, Beziehungen in `relations.ts`, Felder der
+  Seiten für das Menü in `active-meeting.subscription.ts`. Stellen mit
+  `GRUENE:`.
+- HTML-Code: Der Client setzt den Code als `srcdoc` in ein iframe mit
+  `sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"`
+  (ohne `allow-same-origin`) und hängt ein kleines Skript an, das die Höhe
+  per `postMessage` meldet (`gruene-custom-page-html-frame`). Fremde Webseiten
+  bekommen `allow-same-origin`, Adressen von OpenSlides selbst nicht. PDF-Dateien
+  lädt der Client als Blob, weil der Mediendienst Dateien nur zum
+  Herunterladen ausliefert.
+- Tests: `openslides-backend/tests/system/action/gruene_custom_page/test_gruene_custom_page.py`,
+  `gruene_custom_page_test.go` und `gruene-custom-page-logic.spec.ts`.

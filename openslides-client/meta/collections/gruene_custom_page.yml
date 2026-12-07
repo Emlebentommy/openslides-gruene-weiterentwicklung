@@ -1,0 +1,51 @@
+# GRUENE: Eigene Seiten (Wunsch 5). Eine Seite einer Veranstaltung mit eigenem
+# Eintrag in der Seitenleiste. Der Inhalt ist eine Liste von Bausteinen, siehe
+# openslides_backend/action/actions/gruene_custom_page/content.py.
+fields:
+  id:
+    type: number
+    restriction_mode: A
+    constant: true
+    required: true
+  title:
+    type: string
+    required: true
+    maxLength: 256
+    restriction_mode: A
+  icon:
+    type: string
+    maxLength: 64
+    description: Name of a Material icon for the menu entry.
+    restriction_mode: A
+  weight:
+    type: number
+    default: 10000
+    restriction_mode: A
+  published:
+    type: boolean
+    default: false
+    description: Unpublished pages can only be seen by users with gruene_custom_page.can_manage.
+    restriction_mode: A
+  content:
+    type: JSON
+    description: "List of the blocks of the page. Each block is an object with a type (text, media, gallery, html or iframe) and its properties."
+    restriction_mode: A
+  group_ids:
+    type: relation-list
+    to: group/gruene_custom_page_ids
+    equal_fields: meeting_id
+    description: The groups that can see the page. Empty means everybody who can see the meeting.
+    restriction_mode: A
+  meeting_mediafile_ids:
+    type: relation-list
+    to: meeting_mediafile/gruene_custom_page_ids
+    equal_fields: meeting_id
+    description: The files shown on the page. The backend sets them from content.
+    restriction_mode: A
+  meeting_id:
+    type: relation
+    reference: meeting
+    to: meeting/gruene_custom_page_ids
+    required: true
+    restriction_mode: A
+    constant: true

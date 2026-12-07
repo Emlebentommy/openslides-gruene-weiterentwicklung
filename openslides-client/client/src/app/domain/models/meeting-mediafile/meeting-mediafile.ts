@@ -28,6 +28,7 @@ export class MeetingMediafile extends BaseModel<MeetingMediafile> {
     // GRUENE: File of an application (Wunsch 1)
     public gruene_application_candidate_id?: Id; // assignment_candidate/gruene_application_meeting_mediafile_ids;
     public gruene_application_field?: string;
+    public gruene_custom_page_ids?: Id[]; // (gruene_custom_page/meeting_mediafile_ids)[]; GRUENE: Wunsch 5
 
     public constructor(input?: any) {
         super(MeetingMediafile.COLLECTION, input);
@@ -118,7 +119,8 @@ export class MeetingMediafile extends BaseModel<MeetingMediafile> {
         `used_as_font_projector_h1_in_meeting_id`,
         `used_as_font_projector_h2_in_meeting_id`,
         `gruene_application_candidate_id`, // GRUENE: Wunsch 1
-        `gruene_application_field`
+        `gruene_application_field`,
+        `gruene_custom_page_ids` // GRUENE: Wunsch 5
     ];
 }
 export interface MeetingMediafile

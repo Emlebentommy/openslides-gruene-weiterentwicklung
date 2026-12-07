@@ -20,6 +20,8 @@ import (
 //	    the user has groups in common with meeting_mediafile/inherited_access_group_ids.
 //	GRUENE: The meeting mediafile is a file of an application that the user can
 //	see (gruene_assignment_candidate.go).
+//	GRUENE: The meeting mediafile is shown on a custom page that the user can
+//	see (gruene_custom_page.go).
 //
 // Mode A: The user can see the meeting mediafile.
 type MeetingMediafile struct{}
@@ -120,7 +122,17 @@ func (m MeetingMediafile) see(ctx context.Context, ds *dsfetch.Fetch, meetingMed
 				return false, fmt.Errorf("checking application file: %w", err)
 			}
 
-			return applicationFile, nil
+			if applicationFile {
+				return true, nil
+			}
+
+			// GRUENE: Eigene Seiten (Wunsch 5)
+			customPageFile, err := grueneCanSeeCustomPageFile(ctx, ds, meetingMediafileID)
+			if err != nil {
+				return false, fmt.Errorf("checking custom page file: %w", err)
+			}
+
+			return customPageFile, nil
 		})
 	})
 }

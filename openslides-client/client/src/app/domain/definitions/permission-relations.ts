@@ -12,6 +12,7 @@ export const permissionChildren: PermissionsMap = {
     'assignment.can_nominate_self': [Permission.assignmentCanSee],
     'assignment.can_see': [],
     'chat.can_manage': [],
+    'gruene_custom_page.can_manage': [],
     'list_of_speakers.can_be_speaker': [],
     'list_of_speakers.can_manage': [Permission.listOfSpeakersCanSee],
     'list_of_speakers.can_manage_moderator_notes': [Permission.listOfSpeakersCanSeeModeratorNotes],
@@ -75,6 +76,7 @@ export const permissionParents: PermissionsMap = {
         Permission.assignmentCanNominateSelf
     ],
     'chat.can_manage': [],
+    'gruene_custom_page.can_manage': [],
     'list_of_speakers.can_be_speaker': [],
     'list_of_speakers.can_manage': [],
     'list_of_speakers.can_manage_moderator_notes': [],
