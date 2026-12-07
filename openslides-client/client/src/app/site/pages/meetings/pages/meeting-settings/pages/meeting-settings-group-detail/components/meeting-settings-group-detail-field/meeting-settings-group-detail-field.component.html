@@ -149,6 +149,11 @@
                         </div>
                     }
 
+                    <!-- GRUENE: Felder einer Bewerbung (Wunsch 1) -->
+                    @if (setting.type === 'gruene_application_fields') {
+                        <os-gruene-application-fields formControlName="value"></os-gruene-application-fields>
+                    }
+
                     <!-- Custom Translations -->
                     @if (setting.type === 'translations' || setting.type === 'ranking') {
                         <div>

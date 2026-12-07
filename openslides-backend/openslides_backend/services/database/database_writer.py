@@ -111,6 +111,14 @@ class DatabaseWriter(SqlQueryHelper):
         models_created_or_updated: dict[FullQualifiedId, dict[str, Any]] = defaultdict(
             dict
         )
+        # GRUENE: Defer the constraints before the first event, so that they
+        # also cover created models. Events are written in the order create,
+        # update, delete; a new model may take the unique title of a model
+        # deleted in the same request (Wunsch 1, replacing application files).
+        if defer_constraints:
+            with self.connection.cursor() as curs:
+                for constraint in defer_constraints:
+                    curs.execute(f"SET CONSTRAINTS {constraint} DEFERRED;")
         for event in events:
             if fqid := event.get("fqid"):
                 collection, id_ = collection_and_id_from_fqid(fqid)

@@ -349,14 +349,20 @@ func (r *Fetch) Assignment(ids ...int) *assignmentBuilder {
 
 // AssignmentCandidate has all fields from assignment_candidate.
 type AssignmentCandidate struct {
-	AssignmentID  int
-	ID            int
-	MeetingID     int
-	MeetingUserID dsfetch.Maybe[int]
-	Weight        int
-	Assignment    *Assignment
-	Meeting       *Meeting
-	MeetingUser   *dsfetch.Maybe[MeetingUser]
+	AssignmentID                          int
+	GrueneApplication                     json.RawMessage
+	GrueneApplicationMeetingMediafileIDs  []int
+	GrueneApplicationPrivate              json.RawMessage
+	GrueneApplicationSubmittedAt          int
+	GrueneApplicationUpdatedAt            int
+	ID                                    int
+	MeetingID                             int
+	MeetingUserID                         dsfetch.Maybe[int]
+	Weight                                int
+	Assignment                            *Assignment
+	GrueneApplicationMeetingMediafileList []MeetingMediafile
+	Meeting                               *Meeting
+	MeetingUser                           *dsfetch.Maybe[MeetingUser]
 }
 
 type assignmentCandidateBuilder struct {
@@ -366,6 +372,11 @@ type assignmentCandidateBuilder struct {
 func (b *assignmentCandidateBuilder) lazy(ds *Fetch, id int) *AssignmentCandidate {
 	c := AssignmentCandidate{}
 	ds.AssignmentCandidate_AssignmentID(id).Lazy(&c.AssignmentID)
+	ds.AssignmentCandidate_GrueneApplication(id).Lazy(&c.GrueneApplication)
+	ds.AssignmentCandidate_GrueneApplicationMeetingMediafileIDs(id).Lazy(&c.GrueneApplicationMeetingMediafileIDs)
+	ds.AssignmentCandidate_GrueneApplicationPrivate(id).Lazy(&c.GrueneApplicationPrivate)
+	ds.AssignmentCandidate_GrueneApplicationSubmittedAt(id).Lazy(&c.GrueneApplicationSubmittedAt)
+	ds.AssignmentCandidate_GrueneApplicationUpdatedAt(id).Lazy(&c.GrueneApplicationUpdatedAt)
 	ds.AssignmentCandidate_ID(id).Lazy(&c.ID)
 	ds.AssignmentCandidate_MeetingID(id).Lazy(&c.MeetingID)
 	ds.AssignmentCandidate_MeetingUserID(id).Lazy(&c.MeetingUserID)
@@ -385,6 +396,18 @@ func (b *assignmentCandidateBuilder) Assignment() *assignmentBuilder {
 			parent:   b,
 			idField:  "AssignmentID",
 			relField: "Assignment",
+		},
+	}
+}
+
+func (b *assignmentCandidateBuilder) GrueneApplicationMeetingMediafileList() *meetingMediafileBuilder {
+	return &meetingMediafileBuilder{
+		builder: builder[meetingMediafileBuilder, *meetingMediafileBuilder, MeetingMediafile]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneApplicationMeetingMediafileIDs",
+			relField: "GrueneApplicationMeetingMediafileList",
+			many:     true,
 		},
 	}
 }
@@ -1594,6 +1617,9 @@ type Meeting struct {
 	FontRegularID                                dsfetch.Maybe[int]
 	ForwardedMotionIDs                           []int
 	GroupIDs                                     []int
+	GrueneApplicationFields                      json.RawMessage
+	GrueneApplicationsEnabled                    bool
+	GrueneNotifyAdminsNewApplication             bool
 	GrueneNotifyAdminsNewMotion                  bool
 	ID                                           int
 	ImportedAt                                   int
@@ -1940,6 +1966,9 @@ func (b *meetingBuilder) lazy(ds *Fetch, id int) *Meeting {
 	ds.Meeting_FontRegularID(id).Lazy(&c.FontRegularID)
 	ds.Meeting_ForwardedMotionIDs(id).Lazy(&c.ForwardedMotionIDs)
 	ds.Meeting_GroupIDs(id).Lazy(&c.GroupIDs)
+	ds.Meeting_GrueneApplicationFields(id).Lazy(&c.GrueneApplicationFields)
+	ds.Meeting_GrueneApplicationsEnabled(id).Lazy(&c.GrueneApplicationsEnabled)
+	ds.Meeting_GrueneNotifyAdminsNewApplication(id).Lazy(&c.GrueneNotifyAdminsNewApplication)
 	ds.Meeting_GrueneNotifyAdminsNewMotion(id).Lazy(&c.GrueneNotifyAdminsNewMotion)
 	ds.Meeting_ID(id).Lazy(&c.ID)
 	ds.Meeting_ImportedAt(id).Lazy(&c.ImportedAt)
@@ -3185,6 +3214,8 @@ func (r *Fetch) Meeting(ids ...int) *meetingBuilder {
 type MeetingMediafile struct {
 	AccessGroupIDs                         []int
 	AttachmentIDs                          []string
+	GrueneApplicationCandidateID           dsfetch.Maybe[int]
+	GrueneApplicationField                 string
 	ID                                     int
 	InheritedAccessGroupIDs                []int
 	IsPublic                               bool
@@ -3209,6 +3240,7 @@ type MeetingMediafile struct {
 	UsedAsLogoProjectorMainInMeetingID     dsfetch.Maybe[int]
 	UsedAsLogoWebHeaderInMeetingID         dsfetch.Maybe[int]
 	AccessGroupList                        []Group
+	GrueneApplicationCandidate             *dsfetch.Maybe[AssignmentCandidate]
 	InheritedAccessGroupList               []Group
 	ListOfSpeakers                         *dsfetch.Maybe[ListOfSpeakers]
 	Mediafile                              *Mediafile
@@ -3240,6 +3272,8 @@ func (b *meetingMediafileBuilder) lazy(ds *Fetch, id int) *MeetingMediafile {
 	c := MeetingMediafile{}
 	ds.MeetingMediafile_AccessGroupIDs(id).Lazy(&c.AccessGroupIDs)
 	ds.MeetingMediafile_AttachmentIDs(id).Lazy(&c.AttachmentIDs)
+	ds.MeetingMediafile_GrueneApplicationCandidateID(id).Lazy(&c.GrueneApplicationCandidateID)
+	ds.MeetingMediafile_GrueneApplicationField(id).Lazy(&c.GrueneApplicationField)
 	ds.MeetingMediafile_ID(id).Lazy(&c.ID)
 	ds.MeetingMediafile_InheritedAccessGroupIDs(id).Lazy(&c.InheritedAccessGroupIDs)
 	ds.MeetingMediafile_IsPublic(id).Lazy(&c.IsPublic)
@@ -3279,6 +3313,17 @@ func (b *meetingMediafileBuilder) AccessGroupList() *groupBuilder {
 			idField:  "AccessGroupIDs",
 			relField: "AccessGroupList",
 			many:     true,
+		},
+	}
+}
+
+func (b *meetingMediafileBuilder) GrueneApplicationCandidate() *assignmentCandidateBuilder {
+	return &assignmentCandidateBuilder{
+		builder: builder[assignmentCandidateBuilder, *assignmentCandidateBuilder, AssignmentCandidate]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneApplicationCandidateID",
+			relField: "GrueneApplicationCandidate",
 		},
 	}
 }

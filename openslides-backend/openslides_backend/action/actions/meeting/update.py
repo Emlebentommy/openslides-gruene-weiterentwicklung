@@ -23,6 +23,9 @@ from ...mixins.send_email_mixin import EmailCheckMixin, EmailSenderCheckMixin
 from ...util.assert_belongs_to_meeting import assert_belongs_to_meeting
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
+from ..assignment_candidate.gruene_application import (  # GRUENE: Wunsch 1
+    gruene_meeting_update_application_fields,
+)
 from ..group.create import GroupCreate
 from .mixins import GetMeetingIdFromIdMixin, MeetingCheckTimesMixin
 
@@ -171,6 +174,9 @@ meeting_settings_keys = [
     "poll_default_backend",
     "poll_default_live_voting_enabled",
     "gruene_notify_admins_new_motion",  # GRUENE: Wunsch 9
+    "gruene_applications_enabled",  # GRUENE: Wunsch 1
+    "gruene_application_fields",  # GRUENE: Wunsch 1
+    "gruene_notify_admins_new_application",  # GRUENE: Wunsch 1
 ]
 
 
@@ -335,6 +341,7 @@ class MeetingUpdate(
 
         if (translations := instance.get("custom_translations")) is not None:
             instance["custom_translations"] = Jsonb(translations)
+        gruene_meeting_update_application_fields(self, instance)  # GRUENE: Wunsch 1
 
         instance = super().update_instance(instance)
         return instance

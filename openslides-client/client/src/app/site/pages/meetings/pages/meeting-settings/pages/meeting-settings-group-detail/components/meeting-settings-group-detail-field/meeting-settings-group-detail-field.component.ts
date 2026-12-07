@@ -382,6 +382,7 @@ export class MeetingSettingsGroupDetailFieldComponent extends BaseComponent impl
      */
     public isExcludedType(type: string): boolean {
         const excluded = [`boolean`, `markupText`, `text`, `translations`, `ranking`, `daterange`];
+        excluded.push(`gruene_application_fields`); // GRUENE: Bewerbungen (Wunsch 1)
         return excluded.includes(type);
     }
 

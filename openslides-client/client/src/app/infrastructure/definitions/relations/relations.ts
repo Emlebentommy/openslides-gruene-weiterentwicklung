@@ -1056,6 +1056,15 @@ export const RELATIONS: Relation[] = [
         OField: `candidates`,
         order: `weight`
     }),
+    // GRUENE: Files of an application (Wunsch 1)
+    ...makeM2O({
+        MViewModel: ViewMeetingMediafile,
+        OViewModel: ViewAssignmentCandidate,
+        MField: `gruene_application_candidate`,
+        OField: `gruene_application_meeting_mediafiles`,
+        MIdField: `gruene_application_candidate_id`,
+        OIdField: `gruene_application_meeting_mediafile_ids`
+    }),
     // ########## Mediafile
     ...makeM2O({
         MViewModel: ViewMediafile,

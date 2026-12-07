@@ -1,0 +1,93 @@
+<div class="gruene-application-fields">
+    <h4>{{ 'Fields of an application' | translate }}</h4>
+    <p class="gruene-hint">
+        {{
+            'Fields with "Only election managers" can only be seen by the election managers and the candidate. Pictures and PDF files are stored in the files of the meeting, in the folder "Applications".'
+                | translate
+        }}
+    </p>
+    @if (isDefault) {
+        <p class="gruene-hint">{{ 'The default fields are used.' | translate }}</p>
+    }
+
+    @for (field of fields; track field.key; let i = $index; let first = $first; let last = $last) {
+        <div class="gruene-field-row">
+            <mat-form-field class="label-input" subscriptSizing="dynamic">
+                <mat-label>{{ 'Label' | translate }}</mat-label>
+                <input
+                    matInput
+                    required
+                    [disabled]="disabled"
+                    [maxlength]="MAX_LABEL_LENGTH"
+                    [(ngModel)]="field.label"
+                    (ngModelChange)="emit()"
+                />
+                @if (isLabelInvalid(field)) {
+                    <mat-hint class="gruene-error">{{ 'Please enter a label.' | translate }}</mat-hint>
+                }
+            </mat-form-field>
+
+            <mat-form-field class="type-select" subscriptSizing="dynamic">
+                <mat-label>{{ 'Type' | translate }}</mat-label>
+                <mat-select [disabled]="disabled" [(ngModel)]="field.type" (ngModelChange)="emit()">
+                    @for (type of types; track type[0]) {
+                        <mat-option [value]="type[0]">{{ type[1] | translate }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-checkbox [disabled]="disabled" [(ngModel)]="field.required" (ngModelChange)="emit()">
+                {{ 'Required' | translate }}
+            </mat-checkbox>
+            <mat-checkbox [disabled]="disabled" [(ngModel)]="field.private" (ngModelChange)="emit()">
+                {{ 'Only election managers' | translate }}
+            </mat-checkbox>
+
+            <span class="row-buttons">
+                <button
+                    mat-icon-button
+                    type="button"
+                    [attr.aria-label]="'Move up' | translate"
+                    [disabled]="disabled || first"
+                    [matTooltip]="'Move up' | translate"
+                    (click)="move(i, -1)"
+                >
+                    <mat-icon>arrow_upward</mat-icon>
+                </button>
+                <button
+                    mat-icon-button
+                    type="button"
+                    [attr.aria-label]="'Move down' | translate"
+                    [disabled]="disabled || last"
+                    [matTooltip]="'Move down' | translate"
+                    (click)="move(i, 1)"
+                >
+                    <mat-icon>arrow_downward</mat-icon>
+                </button>
+                <button
+                    mat-icon-button
+                    type="button"
+                    [attr.aria-label]="'Delete' | translate"
+                    [disabled]="disabled || fields.length <= 1"
+                    [matTooltip]="'Delete' | translate"
+                    (click)="removeField(i)"
+                >
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </span>
+        </div>
+    }
+
+    <div class="gruene-field-actions">
+        <button mat-button type="button" [disabled]="disabled || fields.length >= MAX_FIELDS" (click)="addField()">
+            <mat-icon>add</mat-icon>
+            <span>{{ 'Add field' | translate }}</span>
+        </button>
+        @if (!isDefault) {
+            <button mat-button type="button" [disabled]="disabled" (click)="resetToDefault()">
+                <mat-icon>restart_alt</mat-icon>
+                <span>{{ 'Use default fields' | translate }}</span>
+            </button>
+        }
+    </div>
+</div>

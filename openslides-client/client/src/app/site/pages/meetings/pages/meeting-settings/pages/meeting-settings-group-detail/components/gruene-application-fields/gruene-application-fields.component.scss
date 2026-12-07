@@ -1,0 +1,41 @@
+.gruene-application-fields {
+    margin: 8px 0 16px;
+
+    .gruene-hint {
+        opacity: 0.8;
+        font-size: 90%;
+    }
+
+    .gruene-field-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+
+        .label-input {
+            flex: 1 1 240px;
+        }
+
+        .type-select {
+            flex: 0 1 180px;
+        }
+
+        .row-buttons {
+            margin-left: auto;
+            white-space: nowrap;
+        }
+    }
+
+    .gruene-error {
+        color: var(--theme-warn-500, #d32f2f);
+    }
+
+    .gruene-field-actions {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

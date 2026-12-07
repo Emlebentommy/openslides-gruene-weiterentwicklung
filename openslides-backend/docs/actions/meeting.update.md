@@ -242,3 +242,25 @@ Fork of Bündnis 90/Die Grünen. Additional field in group A:
 
 If it is set, `motion.create` sends an email to the admins of the meeting
 about every new motion, see `motion.create.md`.
+
+## GRUENE: Applications (Wunsch 1)
+Fork of Bündnis 90/Die Grünen. Additional fields in group A:
+```js
+{
+    gruene_applications_enabled: boolean;
+    gruene_application_fields: {
+        key: string;       // a-z, 0-9 and _, at most 40 characters, unique
+        label: string;     // at most 200 characters
+        type: "text" | "markup" | "image" | "pdf";
+        required?: boolean;
+        private?: boolean;
+    }[] | null;            // null: default fields
+    gruene_notify_admins_new_application: boolean;
+}
+```
+
+`gruene_application_fields` needs between 1 and 30 fields. If the private
+fields change, the saved texts of all applications of the meeting are moved
+between `assignment_candidate/gruene_application` and
+`assignment_candidate/gruene_application_private`. Texts of fields that do not
+exist any more count as private. See `assignment_candidate.gruene_save_application.md`.

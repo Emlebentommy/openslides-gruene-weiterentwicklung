@@ -9,6 +9,7 @@ import { BaseProjectableViewModel } from '../../../view-models/base-projectable-
 import { HasMeeting } from '../../../view-models/has-meeting';
 import { ViewMeeting } from '../../../view-models/view-meeting';
 import { HasListOfSpeakers } from '../../agenda/modules/list-of-speakers/view-models/has-list-of-speakers';
+import type { ViewAssignmentCandidate } from '../../assignments/view-models/view-assignment-candidate'; // GRUENE
 import { ViewGroup } from '../../participants/modules/groups/view-models/view-group';
 import { HasAttachmentMeetingMediafiles } from './has-attachment';
 import { ViewMediafile } from './view-mediafile';
@@ -64,6 +65,7 @@ interface IMeetingMediafileRelations {
     inherited_access_groups: ViewGroup[];
     attachments: (BaseViewModel & HasAttachmentMeetingMediafiles)[];
     mediafile?: ViewMediafile;
+    gruene_application_candidate?: ViewAssignmentCandidate; // GRUENE: Bewerbungen (Wunsch 1)
 }
 export interface ViewMeetingMediafile
     extends

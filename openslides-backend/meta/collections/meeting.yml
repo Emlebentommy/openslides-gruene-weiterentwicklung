@@ -1183,3 +1183,18 @@ fields:
     type: boolean
     default: false
     restriction_mode: B
+  # GRUENE: Bewerbungen direkt in OpenSlides (Wunsch 1). Ohne
+  # gruene_application_fields gelten die Standardfelder des Backends
+  # (action/actions/assignment_candidate/gruene_application.py).
+  gruene_applications_enabled:
+    type: boolean
+    default: false
+    restriction_mode: B
+  gruene_application_fields:
+    type: JSON
+    description: "List of the fields of an application: key, label, type (text, markup, image or pdf), required, private. Private fields can only be seen by election managers and the candidate."
+    restriction_mode: B
+  gruene_notify_admins_new_application:
+    type: boolean
+    default: false
+    restriction_mode: B

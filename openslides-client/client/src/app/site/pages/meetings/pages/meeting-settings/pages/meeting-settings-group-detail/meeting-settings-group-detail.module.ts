@@ -20,6 +20,7 @@ import { SearchSelectorModule } from '@app/ui/modules/search-selector';
 import { PipesModule } from '@app/ui/pipes';
 
 import { AllocationListComponent } from './components/allocation-list/allocation-list.component';
+import { GrueneApplicationFieldsComponent } from './components/gruene-application-fields/gruene-application-fields.component'; // GRUENE
 import { MeetingSettingsGroupDetailComponent } from './components/meeting-settings-group-detail/meeting-settings-group-detail.component';
 import { MeetingSettingsGroupDetailFieldComponent } from './components/meeting-settings-group-detail-field/meeting-settings-group-detail-field.component';
 import { MeetingSettingsGroupDetailMainComponent } from './components/meeting-settings-group-detail-main/meeting-settings-group-detail-main.component';
@@ -53,7 +54,8 @@ import { MeetingSettingsGroupDetailRoutingModule } from './meeting-settings-grou
         FormsModule,
         ReactiveFormsModule,
         DatepickerModule,
-        DirectivesModule
+        DirectivesModule,
+        GrueneApplicationFieldsComponent // GRUENE: Bewerbungen (Wunsch 1)
     ]
 })
 export class MeetingSettingsGroupDetailModule {}

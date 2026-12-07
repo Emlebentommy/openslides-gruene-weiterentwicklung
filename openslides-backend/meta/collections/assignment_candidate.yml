@@ -29,3 +29,24 @@ fields:
     required: true
     restriction_mode: A
     constant: true
+  # GRUENE: Bewerbungen direkt in OpenSlides (Wunsch 1)
+  gruene_application:
+    type: JSON
+    description: Values of the public text fields of the application, by the field keys of meeting/gruene_application_fields.
+    restriction_mode: A
+  gruene_application_private:
+    type: JSON
+    description: Values of the private text fields of the application. Only election managers and the candidate can see them.
+    restriction_mode: B
+  gruene_application_submitted_at:
+    type: timestamp
+    description: Time of the first submission of the application. Empty if the candidate has no application.
+    restriction_mode: A
+  gruene_application_updated_at:
+    type: timestamp
+    restriction_mode: A
+  gruene_application_meeting_mediafile_ids:
+    type: relation-list
+    to: meeting_mediafile/gruene_application_candidate_id
+    equal_fields: meeting_id
+    restriction_mode: A

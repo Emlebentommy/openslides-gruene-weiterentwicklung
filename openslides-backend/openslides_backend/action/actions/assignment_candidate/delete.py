@@ -6,6 +6,7 @@ from ....shared.patterns import fqid_from_collection_and_id
 from ...generics.delete import DeleteAction
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
+from .gruene_application import gruene_delete_application_files  # GRUENE
 from .mixins import PermissionMixin
 
 
@@ -42,4 +43,5 @@ class AssignmentCandidateDelete(PermissionMixin, DeleteAction):
                 raise ActionException(
                     "It is not permitted to remove a candidate from a finished assignment!"
                 )
+        gruene_delete_application_files(self, instance["id"])  # GRUENE: Wunsch 1
         return instance

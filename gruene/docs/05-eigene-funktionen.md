@@ -14,6 +14,7 @@ sich hier ein.
 | Projektor | [Projektor für Projektion optimieren](#projektor-für-projektion-optimieren) | Wunsch 12 |
 | Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
+| Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
 
 ## Individuelle Redezeit
 
@@ -173,8 +174,8 @@ der Antrag trotzdem eingereicht. Der Fehler steht im Protokoll
 [Test-Postfach](02-openslides-betreiben.md#test-postfach-für-e-mails) alle
 E-Mails ab.
 
-Benachrichtigungen über neue Bewerbungen kommen mit Wunsch 1 (Bewerbungen),
-weil es Bewerbungen in OpenSlides bisher nicht gibt.
+Benachrichtigungen über neue Bewerbungen auf Wahlen gibt es auch, siehe
+[Bewerbungen](#bewerbungen).
 
 **Technik** (für die Weiterentwicklung):
 
@@ -432,3 +433,107 @@ weitere Schaltflächen:
   Übersetzungen in `locale/de/gruene.po`.
 - Tests: `gruene_motion_comparison_test.go`, `gruene_interactive_test.go`,
   `gruene-compare-options.spec.ts`.
+
+## Bewerbungen
+
+Wer kandidieren möchte, kann sich direkt in OpenSlides auf eine Wahl bewerben:
+mit Texten, einem Bild und PDF-Dateien. Was zu einer Bewerbung gehört, legen
+die Admins der Veranstaltung fest.
+
+- **Einschalten:** Einstellungen → Wahlen → Bewerbungen → „Bewerbungen
+  einschalten“. Anfangs ist das aus. Dann steht in jeder Wahl „Bewerben“
+  statt „Füge mich hinzu“. Wer es wieder ausschaltet, blendet alles aus; die
+  Bewerbungen bleiben gespeichert.
+- **Felder festlegen:** Darunter unter „Felder einer Bewerbung“. Ohne eigene
+  Felder gelten die Standardfelder: Bewerbungstext (Pflicht), Bild, Politische
+  Vita, Votum, Transparenzerklärung und Bewerbung als PDF. Jedes Feld hat
+  - eine Bezeichnung (bis 200 Zeichen),
+  - einen Typ: einfacher Text, formatierter Text (mit Editor), Bild (JPG, PNG,
+    GIF oder WebP, bis 10 MB) oder PDF-Datei (bis 20 MB),
+  - „Erforderlich“: Ohne Inhalt in diesem Feld lässt sich die Bewerbung nicht
+    speichern,
+  - „Nur Wahlleitung“: Das Feld sehen nur Personen, die Wahlen verwalten
+    dürfen, und die Person, die sich bewirbt, z. B. für eine Telefonnummer.
+
+  Bis zu 30 Felder, mit den Pfeilen sortierbar. „Standardfelder verwenden“
+  stellt die Standardfelder wieder her. Die Felder gelten für alle Wahlen der
+  Veranstaltung.
+- **Bewerben:** In der Wahl „Bewerben“ wählen. Das dürfen alle mit dem Recht
+  „Darf selbst für Wahlen kandidieren“, solange die Wahl in der Phase „Offen“
+  ist. Das Formular zeigt die festgelegten Felder. Pflichtfelder haben einen
+  Stern, Felder mit Schloss sind „Nur Wahlleitung“. „Bewerbung einreichen“
+  trägt die Person als Kandidat*in ein und speichert die Bewerbung.
+- **Ändern und zurückziehen:** Danach stehen in der Wahl „Bewerbung
+  bearbeiten“ und „Bewerbung zurückziehen“, solange die Wahl offen ist.
+  Zurückziehen löscht die Kandidatur mit allen Texten und Dateien. Wer schon
+  ohne Bewerbung auf der Liste steht, z. B. weil die Wahlleitung die Person
+  eingetragen hat, sieht „Bewerbung vervollständigen“.
+- **Ansehen:** In der Liste der Kandidat*innen steht neben dem Namen ein
+  Symbol „Bewerbung ansehen“. Eingereichte Bewerbungen sehen alle, die die Wahl
+  sehen dürfen, Felder „Nur Wahlleitung“ aber nur die Wahlleitung und die
+  Person selbst. Die Ansicht zeigt, wann die Bewerbung eingereicht und zuletzt
+  geändert wurde. Bilder erscheinen direkt, PDF-Dateien öffnen sich per Klick.
+- **Wahlleitung:** Wer Wahlen verwalten darf, kann die Bewerbungen aller
+  Kandidat*innen bearbeiten, bis die Wahl abgeschlossen ist, z. B. für
+  Personen, die ihre Unterlagen per E-Mail geschickt haben: die Person wie
+  bisher als Kandidat*in eintragen, dann „Bewerbung ansehen“ → „Bewerbung
+  erstellen“. Im Verlauf der Wahl steht jedes Speichern als „Bewerbung
+  gespeichert“.
+- **Dateien:** Bilder und PDF-Dateien liegen in den Dateien der Veranstaltung
+  im Ordner „Bewerbungen“ und darin in einem Ordner je Wahl, mit Namen wie
+  „Anna Beispiel – Bild“. In der Dateiverwaltung sehen diese Ordner nur die
+  Admins. Wer eine Bewerbung sehen darf, kann ihre Dateien aber öffnen, auch
+  ohne das Recht, Dateien zu sehen. Eine neue Datei ersetzt die alte. Wird
+  eine Kandidatur zurückgezogen oder eine Wahl gelöscht, löscht OpenSlides die
+  Dateien mit. Den leeren Ordner einer gelöschten Wahl können Admins selbst
+  löschen.
+- **E-Mail an die Admins:** Mit „Admins per E-Mail über neue Bewerbungen
+  benachrichtigen“ (gleiche Stelle in den Einstellungen) bekommen die Admins
+  bei jeder neuen Bewerbung eine E-Mail mit dem Betreff „Neue Bewerbung in
+  ‹Veranstaltung›: ‹Name› (‹Wahl›)“ und einem Link zur Wahl, außer der Person,
+  die sich beworben hat. Änderungen an einer Bewerbung lösen keine E-Mail aus.
+  Empfänger*innen, Absender, Sprache und Link wie bei
+  [neuen Anträgen](#e-mail-an-die-admins-bei-neuen-anträgen).
+- **Felder später ändern:** Neue Felder gelten sofort für alle Bewerbungen.
+  Wird ein Feld nachträglich Pflicht, muss es eine bestehende Bewerbung erst
+  beim nächsten Speichern enthalten. Entfernte Felder verschwinden aus der
+  Anzeige. Ihre Inhalte bleiben gespeichert, zugänglich nur noch für die
+  Wahlleitung und die Person selbst; Dateien bleiben im Ordner
+  „Bewerbungen“.
+
+**Technik** (für die Weiterentwicklung):
+
+- Einstellungen `meeting.gruene_applications_enabled`,
+  `meeting.gruene_application_fields` (JSON-Liste der Felder, `null` heißt
+  Standardfelder) und `meeting.gruene_notify_admins_new_application`.
+  Die Bewerbung steht an `assignment_candidate`: `gruene_application`
+  (öffentliche Texte), `gruene_application_private` (Felder „Nur
+  Wahlleitung“, neuer Leserechte-Modus B), `gruene_application_submitted_at`
+  und `gruene_application_updated_at`. Dateien sind Mediendateien mit
+  `meeting_mediafile.gruene_application_candidate_id` und
+  `gruene_application_field`. Migration `mig_0905_gruene_applications`.
+- Backend: neue Aktion `assignment_candidate.gruene_save_application` in
+  `openslides-backend/openslides_backend/action/actions/assignment_candidate/gruene_application.py`,
+  Beschreibung in
+  `openslides-backend/docs/actions/assignment_candidate.gruene_save_application.md`.
+  `meeting.update` prüft die Felder (`update.py`), `assignment_candidate.delete`
+  löscht die Dateien mit (`delete.py`), die E-Mail nutzt den Versand aus
+  `motion/gruene_notify.py`. Stellen mit `GRUENE:`.
+- `openslides-backend/openslides_backend/services/database/database_writer.py`
+  (Stelle mit `GRUENE:`): Aufgeschobene Prüfungen der Datenbank gelten jetzt
+  ab dem ersten Ereignis eines Schreibvorgangs. Nötig, weil eine neue Datei
+  den Titel der ersetzten bekommt und OpenSlides Anlegen vor Löschen schreibt.
+- Fehlermeldungen mit Werten (z. B. Feldnamen) schickt das Backend mit
+  `message_args`, damit der Client sie übersetzen kann.
+- Autoupdate: `openslides-autoupdate-service/internal/restrict/collection/gruene_assignment_candidate.go`
+  (Modus B und Sichtbarkeit der Dateien), eingebunden in
+  `assignment_candidate.go` und `meeting_mediafile.go`.
+- Client: `openslides-client/client/src/app/site/pages/meetings/pages/assignments/modules/gruene-application/`
+  (Dienst, Formular, Ansicht; Logik des Formulars in
+  `gruene-application-form.ts`), Feld-Editor
+  `meeting-settings/pages/meeting-settings-group-detail/components/gruene-application-fields/`,
+  Schaltflächen in `assignment-detail.component.*`, Felder in
+  `domain/models/assignments/gruene-application.ts`. Stellen mit `GRUENE:`.
+- Tests: `openslides-backend/tests/system/action/assignment_candidate/test_gruene_application.py`,
+  `gruene_assignment_candidate_test.go` und die Client-Tests
+  `gruene-application*.spec.ts`.

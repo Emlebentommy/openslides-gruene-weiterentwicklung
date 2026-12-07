@@ -42,6 +42,7 @@ export class MeetingSettingsDefinitionService {
     public getDefaultValueForType(setting: SettingsInput): any {
         switch (setting.type) {
             case `integer`:
+            case `gruene_application_fields`: // GRUENE: null = default fields (Wunsch 1)
                 return null;
             case `boolean`:
                 return false;
