@@ -1385,6 +1385,7 @@ class Meeting(Model, MeetingModelMixin):
     relevant_history_entry_ids = fields.RelationListField(
         to={"history_entry": "meeting_id"}, is_view_field=True
     )
+    gruene_notify_admins_new_motion = fields.BooleanField(default=False)
 
 
 class MeetingMediafile(Model):

@@ -160,3 +160,23 @@ The three fields are added to the whitelist above, so everyone who may create
 the motion may submit it for a party body. `gruene_body_contact` has the
 restriction mode F: only users with `motion.can_manage` and the submitters of
 the motion can see it.
+
+## GRUENE: Email to the admins (Wunsch 9)
+Fork of Bündnis 90/Die Grünen. If `meeting/gruene_notify_admins_new_motion` is
+set, each member of the admin group of the meeting with a valid email address
+gets an email about every motion or amendment created by this action. The
+request user and inactive users are left out. An address used by several
+users gets one email.
+
+The email contains title, number, submitters (the party body if set, never its
+contact details), the lead motion of an amendment and a link to the motion, if
+`organization/url` is set. In the subject, line breaks become blanks and the
+number and title are cut after 150 characters. It is German if the meeting language is `de`,
+otherwise English. Sender name and reply-to come from
+`meeting/users_email_sender` and `meeting/users_email_replyto`, the address
+from `DEFAULT_FROM_EMAIL`.
+
+The data is collected in the transaction after the motions are written. The
+emails are sent after the commit, before the response. Errors are logged and
+never fail the action. Motions created by other actions (e.g. imports) and by
+`motion.create_forwarded` don't send emails.

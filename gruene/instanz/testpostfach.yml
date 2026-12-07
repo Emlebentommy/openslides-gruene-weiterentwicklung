@@ -1,0 +1,45 @@
+# Test-Postfach (Mailpit) für die VM.
+#
+# gruene/scripts/instanz.sh bindet diese Datei zusätzlich zur erzeugten
+# docker-compose.yml ein, solange das Test-Postfach eingeschaltet ist
+# ("instanz.sh testpostfach an"). Dann landen alle E-Mails von OpenSlides hier
+# statt bei den Empfänger*innen, auch wenn in lokal.yml ein echter
+# E-Mail-Server eingetragen ist.
+#
+# Weboberfläche: https://<IP-der-VM>:8025 mit dem Zertifikat der Instanz,
+# Benutzer "testpostfach", Passwort mit "instanz.sh testpostfach passwort".
+# Die Nachrichten liegen nur im Container und sind weg, sobald Mailpit neu
+# startet (z. B. bei "instanz.sh stopp" oder einem Neustart der VM).
+
+services:
+  testpostfach:
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    environment:
+      MP_LABEL: Test-Postfach OpenSlides
+      MP_UI_AUTH_FILE: /run/secrets/testpostfach_htpasswd
+      MP_UI_TLS_CERT: /run/secrets/cert_crt
+      MP_UI_TLS_KEY: /run/secrets/cert_key
+    ports:
+      - "8025:8025"
+    networks:
+      - email
+    secrets:
+      - testpostfach_htpasswd
+      - cert_crt
+      - cert_key
+
+  # SMTP ohne Verschlüsselung und ohne Anmeldung, nur im internen Netz "email".
+  backendAction:
+    environment: &testpostfach-email
+      EMAIL_HOST: testpostfach
+      EMAIL_PORT: "1025"
+      EMAIL_CONNECTION_SECURITY: NONE
+      EMAIL_HOST_USER: ""
+      EMAIL_HOST_PASSWORD: ""
+  backendManage:
+    environment: *testpostfach-email
+
+secrets:
+  testpostfach_htpasswd:
+    file: ./secrets/testpostfach_htpasswd

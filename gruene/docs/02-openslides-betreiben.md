@@ -23,6 +23,7 @@ gruene/scripts/instanz.sh <befehl>
 | `wiederherstellen <datei>` | Sicherung zurückspielen |
 | `zuruecksetzen` | **Alle** Daten löschen (fragt vorher nach) |
 | `konfig` | Nur die `docker-compose.yml` neu erzeugen, nichts starten |
+| `testpostfach an`, `testpostfach aus` | [Test-Postfach](#test-postfach-für-e-mails) ein- oder ausschalten. Ohne Zusatz zeigt `testpostfach` die Adresse an. |
 | `osmanage …` | Das offizielle Verwaltungswerkzeug aufrufen, z. B. `osmanage --help` |
 
 ## Erster Start
@@ -67,6 +68,7 @@ Organisationsverwaltung und kannst Sitzungen anlegen.
 | `~/openslides-instanz/docker-compose.yml` | Erzeugt, nicht von Hand ändern (wird bei jedem `start` neu geschrieben) |
 | `~/openslides-instanz/lokal.yml` | Deine eigenen Einstellungen (optional, siehe unten) |
 | `~/openslides-instanz/sicherungen/` | Sicherungen |
+| `~/openslides-instanz/testpostfach-an` | Schalter: Gibt es die Datei, ist das Test-Postfach eingeschaltet |
 | Docker-Volume `openslides-instanz_postgres-data` | Die Datenbank, inklusive hochgeladener Dateien |
 
 ## Eigene Einstellungen (`lokal.yml`)
@@ -95,6 +97,35 @@ services:
 
 Alle Möglichkeiten: `openslides-cli/contrib/example-config.yml` und
 [INSTALL.md](../../INSTALL.md) von OpenSlides.
+
+## Test-Postfach für E-Mails
+
+Zum Ausprobieren von E-Mails (Zugangsdaten, [Benachrichtigung über neue
+Anträge](05-eigene-funktionen.md#e-mail-an-die-admins-bei-neuen-anträgen))
+gibt es ein Test-Postfach ([Mailpit](https://mailpit.axllent.org/)). Es fängt
+**alle** E-Mails von OpenSlides ab. Nichts geht an die echten Adressen, auch
+wenn in `lokal.yml` ein E-Mail-Server eingetragen ist.
+
+```bash
+gruene/scripts/instanz.sh testpostfach an
+```
+
+Danach zeigt das Skript die Adresse der Weboberfläche an, auf der VM mit
+Multipass `https://<IP-der-VM>:8025`. Sie nutzt dasselbe selbst signierte
+Zertifikat wie OpenSlides, die Browser-Warnung also einmal bestätigen.
+Anmelden mit Benutzername **`testpostfach`** und dem Passwort aus
+`gruene/scripts/instanz.sh testpostfach passwort`. Bei VirtualBox braucht
+Port 8025 eine eigene Port-Weiterleitung wie Port 8000.
+
+- Die E-Mails liegen nur im Container. Sie sind weg, sobald das
+  Test-Postfach neu startet, z. B. bei `stopp`, `neustart`,
+  `testpostfach aus` oder einem Neustart der VM.
+- Ausschalten: `gruene/scripts/instanz.sh testpostfach aus`. Danach gilt
+  wieder der E-Mail-Server aus `lokal.yml`, falls einer eingetragen ist.
+- Technik: `gruene/instanz/testpostfach.yml` kommt zur erzeugten
+  `docker-compose.yml` dazu und leitet den Versand des Backends auf das
+  Test-Postfach um. Passwort und Prüfsumme liegen in
+  `~/openslides-instanz/secrets/`.
 
 ## Sicherungen
 
@@ -139,6 +170,7 @@ aus, bis du `instanz.sh start` aufrufst.
 | `permission denied … docker.sock` | Nach der Einrichtung einmal ab- und wieder anmelden. |
 | `port is already allocated` | Läuft noch der Entwicklungsmodus (`make dev`)? Erst `make dev-stop`, dann `instanz.sh start`. |
 | Bau des Clients bricht ab (`Killed`, `JavaScript heap out of memory`) | Zu wenig Arbeitsspeicher. VM mit mehr RAM betreiben (`multipass set local.openslides.memory=12G` bei gestoppter VM). |
+| E-Mails kommen nicht an | `gruene/scripts/instanz.sh logs backendAction` zeigt Fehler beim Versand. Zum Testen das [Test-Postfach](#test-postfach-für-e-mails) einschalten. |
 | Festplatte voll | `docker system df` zeigt den Verbrauch. `docker image prune` entfernt alte Images. |
 | Passwort von `superadmin` vergessen | `gruene/scripts/instanz.sh passwort` zeigt das ursprüngliche Passwort. Wurde es in OpenSlides geändert, setzt `gruene/scripts/instanz.sh osmanage set-password --user_id 1 --password 'NeuesPasswort'` ein neues. |
 | Alles kaputtgespielt | `instanz.sh zuruecksetzen` und dann `instanz.sh start` legt eine frische, leere Instanz an. |

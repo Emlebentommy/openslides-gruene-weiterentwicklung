@@ -3147,6 +3147,15 @@ func (r *Fetch) Meeting_GroupIDs(meetingID int) *ValueIntSlice {
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
+func (r *Fetch) Meeting_GrueneNotifyAdminsNewMotion(meetingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_notify_admins_new_motion")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
 func (r *Fetch) Meeting_ID(meetingID int) *ValueInt {
 	key, err := dskey.FromParts("meeting", meetingID, "id")
 	if err != nil {

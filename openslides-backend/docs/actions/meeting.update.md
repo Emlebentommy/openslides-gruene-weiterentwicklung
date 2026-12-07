@@ -231,3 +231,14 @@ The meetings `anonymous_group_id` may not be used for the `assignment_poll_defau
   if organization setting `require_duplicate_from` is false.
   Users with a OML of `can_manage_organization` can modify group G if the organization setting
   `require_duplicate_from` is true.
+
+## GRUENE: Email to the admins about new motions (Wunsch 9)
+Fork of Bündnis 90/Die Grünen. Additional field in group A:
+```js
+{
+    gruene_notify_admins_new_motion: boolean;
+}
+```
+
+If it is set, `motion.create` sends an email to the admins of the meeting
+about every new motion, see `motion.create.md`.

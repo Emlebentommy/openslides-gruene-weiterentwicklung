@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '9d44543752305354c62c30182afb482c'
+-- MODELS_YML_CHECKSUM = '72827bec85f0e19b5daf1784330bdd37'
 
 
 -- ENUM definitions
@@ -1550,7 +1550,9 @@ This email was generated automatically.',
     admin_group_id integer
         CONSTRAINT unique_meeting_admin_group_id UNIQUE DEFERRABLE,
     anonymous_group_id integer
-        CONSTRAINT unique_meeting_anonymous_group_id UNIQUE DEFERRABLE
+        CONSTRAINT unique_meeting_anonymous_group_id UNIQUE DEFERRABLE,
+    gruene_notify_admins_new_motion boolean
+        CONSTRAINT default_meeting_gruene_notify_admins_new_motion DEFAULT False
 );
 
 

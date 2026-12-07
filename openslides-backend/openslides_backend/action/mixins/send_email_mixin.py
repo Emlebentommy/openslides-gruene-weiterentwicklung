@@ -160,6 +160,11 @@ class EmailUtils:
         message.add_header("Message-ID", make_msgid(domain=EmailSettings.host))
         if reply_to:
             message.add_header("Reply-To", reply_to)
+        # GRUENE: Kopfzeilen erst nach 998 Zeichen umbrechen (Grenze aus RFC 5322).
+        # Beim Umbruch nach 78 Zeichen verliert Python 3.12 Leerzeichen zwischen
+        # Wörtern mit Umlauten und zerteilt kodierte Wörter, z. B. im Betreff.
+        # Erst hier, damit die Kodierung des Inhalts gleich bleibt.
+        message.policy = message.policy.clone(max_line_length=998)
         return client.send_message(message)
 
     @staticmethod

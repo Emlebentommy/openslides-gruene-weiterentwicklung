@@ -900,6 +900,20 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                         disable: settings => !settings.motions_enable_origin_motion_display
                     }
                 ]
+            },
+            // GRUENE: E-Mail an die Admins bei neuen Anträgen (Wunsch 9)
+            {
+                label: _(`Notifications`),
+                settings: [
+                    {
+                        key: `gruene_notify_admins_new_motion`,
+                        label: _(`Notify admins by email about new motions`),
+                        type: `boolean`,
+                        helpText: _(
+                            `All members of the admin group with a valid email address get an email for each new motion and amendment, except the person who submitted it. Sender name and reply address are taken from the email settings of the participants.`
+                        )
+                    }
+                ]
             }
         ]
     },

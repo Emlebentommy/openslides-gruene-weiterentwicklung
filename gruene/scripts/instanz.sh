@@ -21,6 +21,14 @@ TEMPLATE="$REPO_ROOT/openslides-cli/contrib/docker-compose.yml.tmpl"
 OSMANAGE="$INSTANZ_DIR/osmanage"
 COMPOSE_DATEI="$INSTANZ_DIR/docker-compose.yml"
 
+# Test-Postfach (Mailpit): Ist die Schalter-Datei da, kommt die Compose-Datei
+# aus dem Repo zur erzeugten docker-compose.yml dazu.
+TESTPOSTFACH_KONFIG="$REPO_ROOT/gruene/instanz/testpostfach.yml"
+TESTPOSTFACH_SCHALTER="$INSTANZ_DIR/testpostfach-an"
+TESTPOSTFACH_PASSWORT="$INSTANZ_DIR/secrets/testpostfach"
+TESTPOSTFACH_HTPASSWD="$INSTANZ_DIR/secrets/testpostfach_htpasswd"
+TESTPOSTFACH_PORT=8025
+
 VERSION="$(tr -d '[:space:]' < "$REPO_ROOT/VERSION")"
 OFFIZIELLE_REGISTRY="ghcr.io/openslides/openslides"
 EIGENE_REGISTRY="gruene"
@@ -85,7 +93,9 @@ trap 'if [[ -n "$TMP_DIR" ]]; then rm -rf "$TMP_DIR"; fi' EXIT
 
 dc() {
   [[ -f "$COMPOSE_DATEI" ]] || fehler "Noch keine Instanz eingerichtet. Bitte zuerst: $0 start"
-  docker compose --project-directory "$INSTANZ_DIR" -f "$COMPOSE_DATEI" "$@"
+  local dateien=(-f "$COMPOSE_DATEI")
+  if [[ -f "$TESTPOSTFACH_SCHALTER" ]]; then dateien+=(-f "$TESTPOSTFACH_KONFIG"); fi
+  docker compose --project-directory "$INSTANZ_DIR" "${dateien[@]}" "$@"
 }
 
 pruefe_docker() {
@@ -318,6 +328,9 @@ zugang_anzeigen() {
   echo "  Benutzername:   superadmin"
   echo "  Passwort:       $0 passwort"
   echo "  (Das Zertifikat ist selbst signiert – die Browser-Warnung einmal bestätigen.)"
+  if [[ -f "$TESTPOSTFACH_SCHALTER" ]]; then
+    echo "  Test-Postfach:  eingeschaltet, Zugang mit: $0 testpostfach"
+  fi
 }
 
 cmd_start() {
@@ -430,6 +443,81 @@ cmd_zuruecksetzen() {
   info "Instanz geleert. Beim nächsten '$0 start' wird sie neu angelegt (Passwort bleibt gleich)."
 }
 
+# ------------------------------------------------------ Test-Postfach --
+
+testpostfach_zugang_anlegen() {
+  if [[ -s "$TESTPOSTFACH_PASSWORT" && -s "$TESTPOSTFACH_HTPASSWD" ]]; then return 0; fi
+  command -v openssl >/dev/null || fehler "openssl fehlt (Paket openssl)."
+  local passwort pruefsumme
+  passwort="$(openssl rand -base64 32 | tr -dc 'A-Za-z0-9')"
+  passwort="${passwort:0:20}"
+  pruefsumme="$(printf '%s\n' "$passwort" | openssl passwd -6 -stdin)"
+  (
+    umask 077
+    printf '%s\n' "$passwort" > "$TESTPOSTFACH_PASSWORT"
+    printf 'testpostfach:%s\n' "$pruefsumme" > "$TESTPOSTFACH_HTPASSWD"
+  )
+}
+
+openslides_laeuft() {
+  [[ -n "$(dc ps --quiet backendAction 2>/dev/null)" ]]
+}
+
+testpostfach_anzeigen() {
+  local ip
+  if [[ ! -f "$TESTPOSTFACH_SCHALTER" ]]; then
+    echo "Das Test-Postfach ist aus. Einschalten mit: $0 testpostfach an"
+    return 0
+  fi
+  ip="$(hostname -I 2>/dev/null | awk '{ print $1 }')"
+  echo
+  echo "${FETT}Test-Postfach (Mailpit)${NORMAL}: Alle E-Mails von OpenSlides landen hier."
+  echo "  In der VM:      https://localhost:${TESTPOSTFACH_PORT}"
+  if [[ "$ip" == 10.0.2.* ]]; then
+    echo "  Vom PC aus:     https://localhost:${TESTPOSTFACH_PORT} (braucht eine eigene Port-Weiterleitung)"
+  elif [[ -n "$ip" ]]; then
+    echo "  Vom PC aus:     https://${ip}:${TESTPOSTFACH_PORT}"
+  fi
+  echo "  Benutzername:   testpostfach"
+  echo "  Passwort:       $0 testpostfach passwort"
+}
+
+cmd_testpostfach() {
+  case "${1:-}" in
+    an)
+      pruefe_docker
+      [[ -f "$COMPOSE_DATEI" ]] || fehler "Noch keine Instanz eingerichtet. Bitte zuerst: $0 start"
+      testpostfach_zugang_anlegen
+      touch "$TESTPOSTFACH_SCHALTER"
+      if openslides_laeuft; then
+        info "Starte das Test-Postfach und leite die E-Mails von OpenSlides dorthin um …"
+        dc up --detach --remove-orphans
+      else
+        info "Eingeschaltet. Das Test-Postfach startet mit dem nächsten '$0 start'."
+      fi
+      testpostfach_anzeigen
+      ;;
+    aus)
+      pruefe_docker
+      if [[ -f "$TESTPOSTFACH_SCHALTER" ]]; then
+        rm -f "$TESTPOSTFACH_SCHALTER"
+        if openslides_laeuft; then
+          info "Entferne das Test-Postfach …"
+          dc up --detach --remove-orphans
+        fi
+      fi
+      info "Test-Postfach aus. E-Mails gehen wieder an den Server aus lokal.yml (falls eingetragen)."
+      ;;
+    passwort)
+      [[ -f "$TESTPOSTFACH_PASSWORT" ]] ||
+        fehler "Noch kein Test-Postfach eingerichtet. Bitte zuerst: $0 testpostfach an"
+      cat "$TESTPOSTFACH_PASSWORT"
+      ;;
+    "") testpostfach_anzeigen ;;
+    *) fehler "Aufruf: $0 testpostfach [an|aus|passwort]" ;;
+  esac
+}
+
 cmd_osmanage() {
   [[ -x "$OSMANAGE" ]] || fehler "osmanage fehlt noch. Bitte zuerst: $0 start"
   cd "$INSTANZ_DIR" && exec "$OSMANAGE" "$@"
@@ -451,6 +539,8 @@ ${FETT}Befehle:${NORMAL}
   sicherung                Datenbank sichern nach $INSTANZ_DIR/sicherungen/
   wiederherstellen <datei> Datenbank aus einer Sicherung zurückspielen
   zuruecksetzen            ALLE Daten löschen (fragt nach)
+  testpostfach [an|aus]    Test-Postfach für E-Mails (Mailpit): ein-/ausschalten, Zugang anzeigen
+  testpostfach passwort    Passwort der Weboberfläche des Test-Postfachs anzeigen
   osmanage <…>             OpenSlides-Verwaltungswerkzeug aufrufen, z. B.: osmanage --help
 
 ${FETT}Umgebungsvariablen:${NORMAL}
@@ -473,6 +563,7 @@ case "$befehl" in
   sicherung|backup) cmd_sicherung ;;
   wiederherstellen|restore) cmd_wiederherstellen "$@" ;;
   zuruecksetzen)    cmd_zuruecksetzen ;;
+  testpostfach)     cmd_testpostfach "$@" ;;
   osmanage)         cmd_osmanage "$@" ;;
   hilfe|help|-h|--help) hilfe ;;
   *) hilfe; exit 1 ;;

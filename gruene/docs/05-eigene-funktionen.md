@@ -9,6 +9,8 @@ sich hier ein.
 | Redeliste | [Individuelle Redezeit](#individuelle-redezeit) | Wunsch 10 |
 | Redeliste | [Countdown nach Kurzinterventionen und Zwischenfragen](#countdown-nach-kurzinterventionen-und-zwischenfragen) | Korrektur |
 | Anträge | [Anträge von Gremien](#anträge-von-gremien) | Wunsch 2 |
+| Anträge | [E-Mail an die Admins bei neuen Anträgen](#e-mail-an-die-admins-bei-neuen-anträgen) | Wunsch 9 |
+| E-Mail | [Umlaute im Betreff von E-Mails](#umlaute-im-betreff-von-e-mails) | Korrektur |
 
 ## Individuelle Redezeit
 
@@ -130,3 +132,77 @@ erlaubt.
 - Tests: `openslides-backend/tests/system/action/motion/test_gruene_body.py`,
   `gruene_motion_test.go` im Autoupdate- und im Projektor-Dienst und die
   Client-Tests `gruene-*.spec.ts`.
+
+## E-Mail an die Admins bei neuen Anträgen
+
+Die Admins einer Veranstaltung können sich per E-Mail benachrichtigen lassen,
+sobald ein neuer Antrag oder Änderungsantrag eingereicht wird.
+
+- **Einschalten:** Einstellungen → Anträge → Benachrichtigungen → „Admins per
+  E-Mail über neue Anträge benachrichtigen“. Anfangs ist das aus. Umstellen
+  dürfen alle mit dem Recht „Darf Einstellungen verwalten“.
+- **Empfänger*innen:** alle Mitglieder der Admin-Gruppe der Veranstaltung mit
+  gültiger E-Mail-Adresse, jede*r mit einer eigenen E-Mail. Keine E-Mail
+  bekommen die Person, die den Antrag eingereicht hat, und deaktivierte
+  Konten. Steht dieselbe Adresse bei mehreren Konten, geht nur eine E-Mail
+  hinaus.
+- **Inhalt:** Betreff „Neuer Antrag in ‹Veranstaltung›: ‹Nummer› ‹Titel›“
+  (bzw. „Neuer Änderungsantrag …“). Im Text stehen Titel, Nummer,
+  Antragsteller*innen, bei Änderungsanträgen der Antrag, zu dem er gehört, und
+  ein Link zum Antrag. Bei [Anträgen von Gremien](#anträge-von-gremien) steht
+  das Gremium als Antragsteller*in da, die Kontaktdaten nie. Im Betreff wird
+  ein Titel nach 150 Zeichen mit „…“ gekürzt, im Text steht er ganz. Die
+  E-Mail ist deutsch, wenn die Veranstaltung auf Deutsch eingestellt ist,
+  sonst englisch.
+- **Absender:** Absendername und Antwortadresse kommen aus Einstellungen →
+  Teilnehmende → E-Mail, wie bei den Zugangsdaten. Die Absenderadresse legt
+  der Server fest (`DEFAULT_FROM_EMAIL`, siehe
+  [OpenSlides betreiben](02-openslides-betreiben.md#eigene-einstellungen-lokalyml)).
+- **Link:** zeigt auf die OpenSlides-URL der Organisation (Organisation →
+  Einstellungen → Superadmin-Einstellungen → „OpenSlides-URL“). Steht dort
+  noch `https://example.com`, führt der Link ins Leere.
+- **Keine E-Mail** gibt es für Anträge, die durch Weiterleiten aus einer
+  anderen Veranstaltung oder durch einen Import entstehen.
+
+Klappt der Versand nicht, z. B. weil kein E-Mail-Server eingerichtet ist, wird
+der Antrag trotzdem eingereicht. Der Fehler steht im Protokoll
+(`gruene/scripts/instanz.sh logs backendAction`). Auf der VM fängt das
+[Test-Postfach](02-openslides-betreiben.md#test-postfach-für-e-mails) alle
+E-Mails ab.
+
+Benachrichtigungen über neue Bewerbungen kommen mit Wunsch 1 (Bewerbungen),
+weil es Bewerbungen in OpenSlides bisher nicht gibt.
+
+**Technik** (für die Weiterentwicklung):
+
+- Einstellung `meeting.gruene_notify_admins_new_motion` (Migration
+  `mig_0903_gruene_meeting_notify_new_motion`), in `meeting.update` freigegeben
+  (`update.py`, Stelle mit `GRUENE:`).
+- Backend: `openslides-backend/openslides_backend/action/actions/motion/gruene_notify.py`,
+  als Mixin in `create.py` eingebunden (Stelle mit `GRUENE:`). Die Daten
+  werden nach dem Schreiben noch in der Transaktion gesammelt, verschickt wird
+  nach dem Commit, kurz vor der Antwort an den Client. Ist der E-Mail-Server
+  nicht erreichbar, verzögert das die Antwort höchstens um `EMAIL_TIMEOUT`
+  Sekunden (Standard 5). Beschreibung in
+  `openslides-backend/docs/actions/motion.create.md` und `meeting.update.md`.
+- Client: Einstellung in `meeting-settings-definitions.ts`, Feld in
+  `meeting.ts` (Stellen mit `GRUENE:`).
+- Tests: `openslides-backend/tests/system/action/motion/test_gruene_notify.py`.
+
+## Umlaute im Betreff von E-Mails
+
+**Der Fehler in OpenSlides 4.3.9:** Ist der Betreff einer E-Mail länger als
+etwa 70 Zeichen und enthält er Umlaute, kann er verstümmelt ankommen:
+Leerzeichen zwischen Wörtern mit Umlauten fehlen („Mobilitätfür“), oder
+Zeichenfolgen wie `=?utf-8?q?=C` stehen im Betreff. Das betrifft alle E-Mails
+von OpenSlides, also auch die Zugangsdaten mit einem eigenen Betreff.
+
+Ursache ist ein Fehler in Python 3.12 beim Umbrechen langer Kopfzeilen.
+OpenSlides bricht Kopfzeilen jetzt erst nach 998 Zeichen um, der Grenze aus
+dem E-Mail-Standard. Bis dahin tritt der Fehler nicht auf. Am Inhalt der
+E-Mails ändert sich nichts.
+
+**Technik:** eine Zeile in `EmailUtils.send_email`
+(`openslides-backend/openslides_backend/action/mixins/send_email_mixin.py`,
+Stelle mit `GRUENE:`). Tests:
+`openslides-backend/tests/system/action/test_gruene_send_email.py`.

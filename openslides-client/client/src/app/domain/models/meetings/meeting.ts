@@ -143,6 +143,7 @@ export class Settings {
     public motions_export_follow_recommendation!: boolean;
     public motions_hide_metadata_background: boolean;
     public motions_create_enable_additional_submitter_text: boolean;
+    public gruene_notify_admins_new_motion!: boolean; // GRUENE: E-Mail an die Admins (Wunsch 9)
     public motions_enable_restricted_editor_for_manager: boolean;
     public motions_enable_restricted_editor_for_non_manager: boolean;
 
@@ -390,6 +391,7 @@ export class Meeting extends BaseModel<Meeting> {
         `motions_show_referring_motions`,
         `motions_show_sequential_number`,
         `motions_create_enable_additional_submitter_text`,
+        `gruene_notify_admins_new_motion`, // GRUENE: Wunsch 9
         `motions_recommendations_by`,
         `motions_block_slide_columns`,
         `motions_recommendation_text_mode`,
