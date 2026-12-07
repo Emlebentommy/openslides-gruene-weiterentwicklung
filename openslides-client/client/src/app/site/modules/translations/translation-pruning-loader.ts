@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { TranslateLoader } from '@ngx-translate/core';
 import pofile from 'pofile';
-import { Observable, of } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { forkJoin, Observable, of } from 'rxjs'; // GRUENE: forkJoin
+import { catchError, map } from 'rxjs/operators'; // GRUENE: catchError
 
 /**
  * Translation loader that replaces empty strings with nothing.
@@ -39,9 +39,18 @@ export class PruningTranslationLoader implements TranslateLoader {
             poUrl = `${this.prefix}de${this.suffix}`;
         }
 
-        return this.http
-            .get(poUrl, { responseType: `text` })
-            .pipe(map((content: string) => this.parse(content, lang === `1337`)));
+        // GRUENE: Texte der eigenen Weiterentwicklungen stehen in assets/i18n/gruene/<lang>.po.
+        // So erzeugen Updates der offiziellen Übersetzungsdateien keine Konflikte.
+        const gruenePoUrl = `${this.prefix}gruene/${lang === `1337` ? `de` : lang}${this.suffix}`;
+        return forkJoin([
+            this.http.get(poUrl, { responseType: `text` }),
+            this.http.get(gruenePoUrl, { responseType: `text` }).pipe(catchError(() => of(``)))
+        ]).pipe(
+            map(([content, grueneContent]: [string, string]) => ({
+                ...this.parse(content, lang === `1337`),
+                ...this.parse(grueneContent, lang === `1337`)
+            }))
+        );
     }
 
     private parse(content: string, t1337: boolean): any {
