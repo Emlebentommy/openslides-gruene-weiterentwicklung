@@ -12,6 +12,7 @@ from ...mixins.delegation_based_restriction_mixin import DelegationBasedRestrict
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
 from ..projector_countdown.mixins import CountdownCommand, CountdownControl
+from .gruene_los_countdown import gruene_after_speech_ended  # GRUENE
 
 
 @register_action("speaker.delete")
@@ -58,6 +59,7 @@ class SpeakerDeleteAction(
                 "point_of_order",
                 "unpause_time",
                 "structure_level_list_of_speakers_id",
+                "list_of_speakers_id",  # GRUENE: Redelisten-Countdown
             ],
         )
         if (
@@ -68,4 +70,7 @@ class SpeakerDeleteAction(
             self.decrease_structure_level_countdown(self.end_time, speaker)
         if speaker.get("begin_time") and not speaker.get("end_time"):
             self.control_los_countdown(speaker["meeting_id"], CountdownCommand.RESET)
+            # GRUENE: Countdown der Person, die weiterredet oder unterbrochen
+            # wartet, sonst wieder die normale Redezeit.
+            gruene_after_speech_ended(self, speaker, [i["id"] for i in self.instances])
         return super().update_instance(instance)

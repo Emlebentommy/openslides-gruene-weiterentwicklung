@@ -48,6 +48,8 @@ main repo has its submodules vendored in. User-facing docs are in German
   Migrations are tracked per index, so later upstream numbers still run, but
   only `instanz.sh aktualisieren` applies them. Workflow and reasons:
   `gruene/docs/03-weiterentwickeln.md`.
+- Describe every new feature or fix for users, in German, in
+  `gruene/docs/05-eigene-funktionen.md`.
 - Client texts stay English in code. German translations of our texts go to
   `openslides-client/client/src/assets/i18n/gruene/de.po`, which is loaded on
   top of `de.po`. Do not edit `de.po`.

@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '7ae6afab5662956d1db4ff1f33b1de51'
+-- MODELS_YML_CHECKSUM = 'dce1e140924503c3904cf71184550fcb'
 
 
 -- ENUM definitions
@@ -2234,6 +2234,7 @@ CREATE TABLE projector_countdown_t (
         CONSTRAINT default_projector_countdown_running DEFAULT False,
     meeting_id integer
         CONSTRAINT required_projector_countdown_meeting_id NOT NULL,
+    gruene_normal_default_time integer,
     CONSTRAINT unique_projector_countdown_meeting_id_title UNIQUE (meeting_id, title) DEFERRABLE
 );
 

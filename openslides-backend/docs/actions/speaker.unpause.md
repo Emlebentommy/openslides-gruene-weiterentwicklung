@@ -14,5 +14,9 @@ If `meeting/list_of_speakers_couple_countdown` is true, the countdown given by
 `meeting/list_of_speakers_countdown_id` must be *started* (see
 [Countdowns](https://github.com/OpenSlides/OpenSlides/wiki/Countdowns#start-a-countdown)).
 
+GRUENE: If another speaker of the list spoke during the pause (an interposed
+question), the countdown is set to the remaining time of this speaker instead.
+See `openslides_backend/action/actions/speaker/gruene_los_countdown.py`.
+
 ## Permission
 The request user needs `list_of_speakers.can_manage`.

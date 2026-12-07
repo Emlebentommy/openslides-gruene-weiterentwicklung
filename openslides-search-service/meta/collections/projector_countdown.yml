@@ -46,3 +46,9 @@ fields:
     restriction_mode: A
     required: true
     constant: true
+  # GRUENE: Normale Redezeit des Redelisten-Countdowns, solange default_time für
+  # eine Intervention oder Zwischenfrage vorübergehend abweicht. Leer, wenn
+  # default_time die normale Zeit ist.
+  gruene_normal_default_time:
+    type: number
+    restriction_mode: A

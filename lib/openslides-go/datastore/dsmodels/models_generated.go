@@ -6616,6 +6616,7 @@ type ProjectorCountdown struct {
 	CountdownTime                          float64
 	DefaultTime                            int
 	Description                            string
+	GrueneNormalDefaultTime                int
 	ID                                     int
 	MeetingID                              int
 	ProjectionIDs                          []int
@@ -6638,6 +6639,7 @@ func (b *projectorCountdownBuilder) lazy(ds *Fetch, id int) *ProjectorCountdown 
 	ds.ProjectorCountdown_CountdownTime(id).Lazy(&c.CountdownTime)
 	ds.ProjectorCountdown_DefaultTime(id).Lazy(&c.DefaultTime)
 	ds.ProjectorCountdown_Description(id).Lazy(&c.Description)
+	ds.ProjectorCountdown_GrueneNormalDefaultTime(id).Lazy(&c.GrueneNormalDefaultTime)
 	ds.ProjectorCountdown_ID(id).Lazy(&c.ID)
 	ds.ProjectorCountdown_MeetingID(id).Lazy(&c.MeetingID)
 	ds.ProjectorCountdown_ProjectionIDs(id).Lazy(&c.ProjectionIDs)

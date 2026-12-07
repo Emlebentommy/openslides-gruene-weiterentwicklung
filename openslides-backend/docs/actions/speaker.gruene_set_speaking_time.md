@@ -13,20 +13,26 @@ time of a speaker.
 When the speaker is called ([speaker.speak](speaker.speak.md)) and
 `meeting/list_of_speakers_couple_countdown` is true, the countdown given by
 `meeting/list_of_speakers_countdown_id` starts with `gruene_speaking_time`
-instead of its `default_time`. The `default_time` of the countdown stays
-unchanged, so the following speakers get the regular time again.
+instead of its `default_time`. This also applies to interventions and
+interposed questions. The `default_time` of the countdown stays unchanged, so
+the following speakers get the regular time again. Only if the regular time
+is 0 (a stopwatch), `default_time` becomes the individual time for this
+speech, so that clients show a countdown.
 
-If the speaker is currently speaking (`begin_time != None && end_time == None`),
-the coupled countdown is adjusted at once: the remaining time is
-`gruene_speaking_time` (or the countdown's `default_time` if `null` is given)
-minus the time already spoken (pauses excluded). A running countdown keeps
-running, a stopped one stays stopped. While another speaker of the same list
-speaks (interposed question), the countdown is left alone.
+If the coupled countdown currently belongs to the speaker, it is adjusted at
+once. It belongs to the speaker who is speaking, or, while nobody speaks, to
+the speaker who was interrupted last. The remaining time is
+`gruene_speaking_time` minus the time already spoken (pauses excluded). If
+`null` is given, the time the speaker would get without it is used instead:
+the intervention time, 0 for interposed questions, otherwise the regular
+time. A running countdown keeps running, a stopped one stays stopped.
 
-When a speaker with an individual time continues after a pause or an
-interposed question ([speaker.unpause](speaker.unpause.md)), the coupled
-countdown runs with the remaining time, computed the same way. Without an
-individual time, `speaker.unpause` behaves as before.
+While another speaker of the same list speaks (interposed question), the
+countdown is left alone. When the speaker continues
+([speaker.unpause](speaker.unpause.md)), the countdown runs with the remaining
+time, computed the same way. This is part of the GRUENE fix for the list of
+speakers countdown, see
+`openslides_backend/action/actions/speaker/gruene_los_countdown.py`.
 
 ## Permission
 The request user needs `list_of_speakers.can_manage`.

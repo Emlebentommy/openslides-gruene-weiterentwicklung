@@ -16,6 +16,7 @@ from ...generics.update import UpdateAction
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
 from ..projector_countdown.mixins import CountdownCommand, CountdownControl
+from .gruene_los_countdown import gruene_after_speech_ended  # GRUENE
 
 
 @register_action("speaker.end_speech")
@@ -76,6 +77,7 @@ class SpeakerEndSpeach(SingularActionMixin, CountdownControl, UpdateAction):
                 "meeting_id",
                 "structure_level_list_of_speakers_id",
                 "point_of_order",
+                "list_of_speakers_id",  # GRUENE: Redelisten-Countdown
             ],
         )
         if speaker.get("begin_time") is None or speaker.get("end_time") is not None:
@@ -93,4 +95,7 @@ class SpeakerEndSpeach(SingularActionMixin, CountdownControl, UpdateAction):
             self.decrease_structure_level_countdown(self.end_time, speaker)
 
         self.control_los_countdown(speaker["meeting_id"], CountdownCommand.RESET)
+        # GRUENE: Countdown der Person, die weiterredet oder unterbrochen wartet,
+        # sonst wieder die normale Redezeit.
+        gruene_after_speech_ended(self, speaker, [i["id"] for i in self.instances])
         return instance
