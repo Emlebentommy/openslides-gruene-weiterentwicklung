@@ -58,6 +58,9 @@ export class Organization extends BaseModel<Organization> {
     public gender_ids!: Id[]; // (gender/organization_id);
     public published_mediafile_ids!: Id[];
     public time_zone!: string;
+    // GRUENE: KI-Schnittstelle (Wunsch 13)
+    public gruene_ai_enabled!: boolean;
+    public gruene_ai_access_ids!: Id[]; // (gruene_ai_access/organization_id)[];
 
     public constructor(input?: any) {
         super(Organization.COLLECTION, input);
@@ -103,7 +106,9 @@ export class Organization extends BaseModel<Organization> {
         `users_email_replyto`,
         `users_email_subject`,
         `users_email_body`,
-        `url`
+        `url`,
+        `gruene_ai_enabled`, // GRUENE: KI-Schnittstelle (Wunsch 13)
+        `gruene_ai_access_ids` // GRUENE: KI-Schnittstelle (Wunsch 13)
     ];
 }
 

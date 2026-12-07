@@ -1734,6 +1734,96 @@ func (r *Fetch) Group_WriteCommentSectionIDs(groupID int) *ValueIntSlice {
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
+func (r *Fetch) GrueneAiAccess_CreatedAt(grueneAiAccessID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "created_at")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneAiAccess_ExpiresAt(grueneAiAccessID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "expires_at")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneAiAccess_ID(grueneAiAccessID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneAiAccess_LastUsedAt(grueneAiAccessID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "last_used_at")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneAiAccess_Name(grueneAiAccessID int) *ValueString {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "name")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneAiAccess_OrganizationID(grueneAiAccessID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "organization_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneAiAccess_ReadOnly(grueneAiAccessID int) *ValueBool {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "read_only")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneAiAccess_TokenHash(grueneAiAccessID int) *ValueString {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "token_hash")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneAiAccess_TokenHint(grueneAiAccessID int) *ValueString {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "token_hint")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneAiAccess_UserID(grueneAiAccessID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_ai_access", grueneAiAccessID, "user_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
 func (r *Fetch) GrueneCustomPage_Content(grueneCustomPageID int) *ValueJSON {
 	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "content")
 	if err != nil {
@@ -6619,6 +6709,24 @@ func (r *Fetch) Organization_GenderIDs(organizationID int) *ValueIntSlice {
 	}
 
 	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) Organization_GrueneAiAccessIDs(organizationID int) *ValueIntSlice {
+	key, err := dskey.FromParts("organization", organizationID, "gruene_ai_access_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) Organization_GrueneAiEnabled(organizationID int) *ValueBool {
+	key, err := dskey.FromParts("organization", organizationID, "gruene_ai_enabled")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
 }
 
 func (r *Fetch) Organization_ID(organizationID int) *ValueInt {

@@ -3,3 +3,9 @@
       service: action
       entryPoints:
         - main
+    # GRUENE: KI-Schnittstelle (Wunsch 13), MCP-Endpunkt im Aktionsdienst.
+    gruene-mcp:
+      rule: "Path(`/system/mcp`) || Path(`/system/mcp/`)"
+      service: action
+      entryPoints:
+        - main

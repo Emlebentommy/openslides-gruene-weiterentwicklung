@@ -522,4 +522,5 @@ var collectionOrder = map[string]int{
 	"gender":                           58,
 	"history_entry":                    59,
 	"history_position":                 60,
+	"gruene_ai_access":                 61, // GRUENE: KI-Schnittstelle (Wunsch 13)
 }

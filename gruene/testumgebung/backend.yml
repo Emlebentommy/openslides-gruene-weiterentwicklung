@@ -24,6 +24,8 @@ services:
       - ../../openslides-backend/meta:/app/meta
       - ../../openslides-backend/requirements:/app/requirements
       - ../../openslides-backend/scripts:/app/scripts
+      # Doku der Aktionen, die KI-Schnittstelle (Wunsch 13) liest sie.
+      - ../../openslides-backend/docs:/app/docs
     environment:
       - AUTH_HOST=auth
       - MESSAGE_BUS_HOST=redis

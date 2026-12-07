@@ -592,6 +592,56 @@ class Group(Model):
     )
 
 
+class GrueneAiAccess(Model):
+    collection = "gruene_ai_access"
+    verbose_name = "gruene ai access"
+
+    id = fields.IntegerField(required=True, constant=True)
+    name = fields.CharField(required=True, constraints={"maxLength": 256})
+    user_id = fields.IntegerField(
+        required=True,
+        constant=True,
+        constraints={
+            "description": "The superadmin whose rights the AI uses. Deliberately not a relation, so that merging users and exporting meetings are not affected."
+        },
+    )
+    token_hash = fields.CharField(
+        required=True,
+        constant=True,
+        constraints={
+            "description": "Hex encoded SHA-256 hash of the secret key. Nobody can read it."
+        },
+    )
+    token_hint = fields.CharField(
+        constant=True,
+        constraints={
+            "maxLength": 16,
+            "description": "The last characters of the key, so that people can recognize it.",
+        },
+    )
+    read_only = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "The AI may only read data and not execute actions."
+        },
+    )
+    expires_at = fields.TimestampField(
+        constraints={
+            "description": "The key stops working at this time. Empty means no expiry."
+        }
+    )
+    created_at = fields.TimestampField(constant=True)
+    last_used_at = fields.TimestampField(
+        constraints={"description": "Updated at most every few minutes."}
+    )
+    organization_id = fields.OrganizationField(
+        to={"organization": "gruene_ai_access_ids"},
+        required=True,
+        constant=True,
+        default=1,
+    )
+
+
 class GrueneCustomPage(Model):
     collection = "gruene_custom_page"
     verbose_name = "gruene custom page"
@@ -2491,6 +2541,15 @@ class Organization(Model):
         default="Dear {name},\n\nthis is your personal OpenSlides login:\n\n{url}\nUsername: {username}\nPassword: {password}\n\n\nThis email was generated automatically."
     )
     url = fields.CharField(default="https://example.com")
+    gruene_ai_enabled = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "Switches the AI interface (MCP, /system/mcp) on for all AI accesses. Only superadmins can change it."
+        },
+    )
+    gruene_ai_access_ids = fields.RelationListField(
+        to={"gruene_ai_access": "organization_id"}, is_view_field=True
+    )
 
 
 class OrganizationTag(Model):

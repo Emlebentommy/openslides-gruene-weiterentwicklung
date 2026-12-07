@@ -29,6 +29,7 @@
     "organization": {
         "1": {
             "id": 1,
+            "gruene_ai_enabled": false,
             "name": "Test Organization",
             "legal_notice": "<a href=\"http://www.openslides.org\">OpenSlides</a> is a free web based presentation and assembly system for visualizing and controlling agenda, motions and elections of an assembly.",
             "login_text": "Good Morning!",
@@ -265,6 +266,11 @@
     "meeting": {
         "1": {
             "id": 1,
+            "gruene_applications_enabled": false,
+            "gruene_notify_admins_new_application": false,
+            "gruene_notify_admins_new_motion": false,
+            "gruene_vote_card_enabled": false,
+            "gruene_vote_card_gender_quota": false,
             "is_active_in_organization_id": 1,
             "language": "en",
             "name": "OpenSlides Demo",
@@ -2382,6 +2388,8 @@
     "projector": {
         "1": {
             "id": 1,
+            "gruene_interactive": false,
+            "gruene_interactive_reset": false,
             "name": "Default projector",
             "is_internal": false,
             "scale": 0,
@@ -2427,6 +2435,8 @@
         },
         "2": {
             "id": 2,
+            "gruene_interactive": false,
+            "gruene_interactive_reset": false,
             "name": "Nebenprojektor",
             "is_internal": false,
             "scale": 0,

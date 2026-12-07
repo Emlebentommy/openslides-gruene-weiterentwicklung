@@ -70,6 +70,7 @@ import { ViewMeeting } from '../../../site/pages/meetings/view-models/view-meeti
 import { ViewUser } from '../../../site/pages/meetings/view-models/view-user';
 import { ViewCommittee } from '../../../site/pages/organization/pages/committees/view-models/view-committee';
 import { ViewTheme } from '../../../site/pages/organization/pages/designs/view-models/view-theme';
+import { ViewGrueneAiAccess } from '../../../site/pages/organization/pages/gruene-ai/view-models/view-gruene-ai-access'; // GRUENE
 import { HasOrganizationTags } from '../../../site/pages/organization/pages/organization-tags/view-models/has-organization-tags';
 import { ViewOrganizationTag } from '../../../site/pages/organization/pages/organization-tags/view-models/view-organization-tag';
 import { ViewOrganization } from '../../../site/pages/organization/view-models/view-organization';
@@ -178,6 +179,15 @@ export const RELATIONS: Relation[] = [
         MViewModel: ViewGender,
         OField: `genders`,
         MField: `organization`,
+        isFullList: true
+    }),
+    // GRUENE: KI-Schnittstelle (Wunsch 13)
+    ...makeM2O({
+        OViewModel: ViewOrganization,
+        MViewModel: ViewGrueneAiAccess,
+        OField: `gruene_ai_accesses`,
+        MField: `organization`,
+        OIdField: `gruene_ai_access_ids`,
         isFullList: true
     }),
     // ########## Organization tags

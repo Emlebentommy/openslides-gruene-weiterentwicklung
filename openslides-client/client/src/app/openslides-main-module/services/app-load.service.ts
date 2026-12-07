@@ -20,6 +20,7 @@ import { PollsAppConfig } from '@app/site/pages/meetings/pages/polls/polls.confi
 import { ProjectorAppConfig } from '@app/site/pages/meetings/pages/projectors/projector.config';
 import { MainMenuService } from '@app/site/pages/meetings/services/main-menu.service';
 import { GendersAppConfig } from '@app/site/pages/organization/pages/accounts/pages/gender/genders.config';
+import { GrueneAiAppConfig } from '@app/site/pages/organization/pages/gruene-ai/gruene-ai.config'; // GRUENE
 import { CollectionMapperService } from '@app/site/services/collection-mapper.service';
 import { FallbackRoutesService } from '@app/site/services/fallback-routes.service';
 import { ModelRequestBuilderService } from '@app/site/services/model-request-builder';
@@ -59,6 +60,7 @@ const appConfigs: AppConfig[] = [
     ChatAppConfig,
     GrueneCustomPagesAppConfig, // GRUENE: Eigene Seiten (Wunsch 5)
     GrueneSherpaAppConfig, // GRUENE: Sherpa-Regeln (Wunsch 3)
+    GrueneAiAppConfig, // GRUENE: KI-Schnittstelle (Wunsch 13)
     ActionWorkerAppConfig,
     MeetingUserAppConfig,
     GendersAppConfig

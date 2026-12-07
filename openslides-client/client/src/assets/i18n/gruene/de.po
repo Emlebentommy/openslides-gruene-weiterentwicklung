@@ -1020,3 +1020,146 @@ msgstr "Ihre Stimmkarte liegt bei {{name}}. {{name}} stimmt für Sie ab."
 
 msgid "You hold the vote card of {{name}} and vote for them."
 msgstr "Sie halten die Stimmkarte von {{name}} und stimmen an ihrer Stelle ab."
+
+# Wunsch 13: KI-Schnittstelle
+
+msgid "AI interface"
+msgstr "KI-Schnittstelle"
+
+msgid "AI access"
+msgstr "KI-Zugang"
+
+msgid "AI accesses"
+msgstr "KI-Zugänge"
+
+msgid "New AI access"
+msgstr "Neuer KI-Zugang"
+
+msgid "Edit AI access"
+msgstr "KI-Zugang bearbeiten"
+
+msgid "AI programs such as Claude can read and change data of OpenSlides through the AI interface (Model Context Protocol, MCP). Every AI access belongs to a superadmin. The AI acts with the rights of this person, and the history shows its changes under their name."
+msgstr "Über die KI-Schnittstelle (Model Context Protocol, MCP) können KI-Programme wie Claude Daten in OpenSlides lesen und ändern. Jeder KI-Zugang gehört zu einer Person mit Superadmin-Rechten. Die KI handelt mit den Rechten dieser Person, und die Chronik zeigt ihre Änderungen unter deren Namen."
+
+msgid "Switch on AI interface"
+msgstr "KI-Schnittstelle einschalten"
+
+msgid "Switched on. Switching off stops all AI accesses immediately."
+msgstr "Eingeschaltet. Ausschalten stoppt sofort alle KI-Zugänge."
+
+msgid "Switched off. No AI access works, not even with a valid key."
+msgstr "Ausgeschaltet. Kein KI-Zugang funktioniert, auch nicht mit gültigem Schlüssel."
+
+msgid "Address of the interface"
+msgstr "Adresse der Schnittstelle"
+
+msgid "Only read"
+msgstr "Nur lesen"
+
+msgid "Read and change"
+msgstr "Lesen und ändern"
+
+msgid "Valid until"
+msgstr "Gültig bis"
+
+msgid "Without time limit"
+msgstr "Ohne Ablaufdatum"
+
+msgid "Last used"
+msgstr "Zuletzt verwendet"
+
+msgid "Never used"
+msgstr "Noch nie verwendet"
+
+msgid "This AI access does not work."
+msgstr "Dieser KI-Zugang funktioniert nicht."
+
+msgid "The key has expired."
+msgstr "Der Schlüssel ist abgelaufen."
+
+msgid "The account is inactive."
+msgstr "Der Account ist inaktiv."
+
+msgid "The account is no longer superadmin."
+msgstr "Der Account hat keine Superadmin-Rechte mehr."
+
+msgid "you"
+msgstr "Sie"
+
+msgid "Revoke"
+msgstr "Widerrufen"
+
+msgid "There are no AI accesses yet. Create one with the plus button."
+msgstr "Es gibt noch keine KI-Zugänge. Legen Sie einen mit dem Plus-Knopf an."
+
+msgid "The AI never sees passwords or keys. It cannot grant organization rights, set passwords, change the login or manage AI accesses."
+msgstr "Passwörter und Schlüssel sieht die KI nie. Sie kann keine Organisationsrechte vergeben, keine Passwörter setzen, die Anmeldung nicht ändern und keine KI-Zugänge verwalten."
+
+msgid "Keys can only be created on a secure connection (HTTPS)."
+msgstr "Schlüssel lassen sich nur über eine sichere Verbindung (HTTPS) erzeugen."
+
+msgid "Are you sure you want to revoke this AI access?"
+msgstr "Wollen Sie diesen KI-Zugang wirklich widerrufen?"
+
+msgid "The key stops working immediately. This cannot be undone."
+msgstr "Der Schlüssel funktioniert sofort nicht mehr. Das lässt sich nicht rückgängig machen."
+
+msgid "Copied to clipboard."
+msgstr "In die Zwischenablage kopiert."
+
+msgid "Could not copy. Please select the text and copy it."
+msgstr "Kopieren hat nicht geklappt. Bitte markieren und kopieren Sie den Text selbst."
+
+msgid "For example the AI program and the device."
+msgstr "Zum Beispiel KI-Programm und Gerät."
+
+msgid "Please enter a name."
+msgstr "Bitte geben Sie einen Namen ein."
+
+msgid "Only read data"
+msgstr "Nur Daten lesen"
+
+msgid "The AI can read what you can read, except passwords and keys, but cannot change anything."
+msgstr "Die KI kann lesen, was Sie lesen können, außer Passwörtern und Schlüsseln. Ändern kann sie nichts."
+
+msgid "The AI can do what you can do as superadmin, except for protected steps such as setting passwords or granting organization rights."
+msgstr "Die KI kann, was Sie als Superadmin können, außer geschützten Schritten wie Passwörter setzen oder Organisationsrechte vergeben."
+
+msgid "Empty means valid without time limit."
+msgstr "Leer bedeutet: gültig ohne Ablaufdatum."
+
+msgid "The date must not be in the past."
+msgstr "Das Datum darf nicht in der Vergangenheit liegen."
+
+msgid "Create key"
+msgstr "Schlüssel erzeugen"
+
+msgid "Your new key"
+msgstr "Ihr neuer Schlüssel"
+
+msgid "Copy the key now. OpenSlides only stores a fingerprint and cannot show the key again. Treat it like a password: whoever has it can work in OpenSlides with your rights."
+msgstr "Kopieren Sie den Schlüssel jetzt. OpenSlides speichert nur einen Fingerabdruck und kann den Schlüssel nicht noch einmal zeigen. Behandeln Sie ihn wie ein Passwort: Wer ihn hat, kann mit Ihren Rechten in OpenSlides arbeiten."
+
+msgid "Key for"
+msgstr "Schlüssel für"
+
+msgid "Set up an AI program"
+msgstr "KI-Programm einrichten"
+
+msgid "Run this command in a terminal."
+msgstr "Führen Sie diesen Befehl in einem Terminal aus."
+
+msgid "Programs which connect over HTTP"
+msgstr "Programme, die sich über HTTP verbinden"
+
+msgid "For example the file .mcp.json of Claude Code or the MCP settings of Cursor."
+msgstr "Zum Beispiel die Datei .mcp.json von Claude Code oder die MCP-Einstellungen von Cursor."
+
+msgid "In the file claude_desktop_config.json. Needs Node.js."
+msgstr "In der Datei claude_desktop_config.json. Braucht Node.js."
+
+msgid "If OpenSlides uses its own certificate, the AI program must trust it. The instructions explain how."
+msgstr "Nutzt OpenSlides ein eigenes Zertifikat, muss das KI-Programm ihm vertrauen. Wie das geht, steht in der Anleitung."
+
+msgid "I have saved the key"
+msgstr "Ich habe den Schlüssel gespeichert"

@@ -11,6 +11,10 @@ from openslides_backend.shared.interfaces.env import Env
 from openslides_backend.shared.interfaces.logging import LoggingModule
 from openslides_backend.shared.interfaces.services import Services
 
+from ..gruene_ai.server import (  # GRUENE: KI-Schnittstelle (Wunsch 13)
+    gruene_ai_handle_request,
+    gruene_ai_is_mcp_path,
+)
 from ..services.auth.interface import AUTHENTICATION_HEADER
 from ..shared.env import is_truthy
 from ..shared.exceptions import ActionException, ViewException
@@ -151,6 +155,12 @@ class OpenSlidesBackendWSGIApplication(WSGIApplication):
         evaluates Response object (or HTTPException) as WSGI application.
         """
         request = Request(environ)
+        # GRUENE: KI-Schnittstelle (Wunsch 13). Der MCP-Endpunkt /system/mcp
+        # läuft im Aktionsdienst, siehe openslides_backend/gruene_ai/server.py.
+        if issubclass(self.view, ActionView) and gruene_ai_is_mcp_path(request.path):
+            return gruene_ai_handle_request(
+                self.env, self.logging, self.services, request
+            )(environ, start_response)
         response = self.dispatch_request(request)
         return response(environ, start_response)
 

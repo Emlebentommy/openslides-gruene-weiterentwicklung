@@ -1245,6 +1245,65 @@ func (r *Fetch) Group(ids ...int) *groupBuilder {
 	}
 }
 
+// GrueneAiAccess has all fields from gruene_ai_access.
+type GrueneAiAccess struct {
+	CreatedAt      int
+	ExpiresAt      int
+	ID             int
+	LastUsedAt     int
+	Name           string
+	OrganizationID int
+	ReadOnly       bool
+	TokenHash      string
+	TokenHint      string
+	UserID         int
+	Organization   *Organization
+}
+
+type grueneAiAccessBuilder struct {
+	builder[grueneAiAccessBuilder, *grueneAiAccessBuilder, GrueneAiAccess]
+}
+
+func (b *grueneAiAccessBuilder) lazy(ds *Fetch, id int) *GrueneAiAccess {
+	c := GrueneAiAccess{}
+	ds.GrueneAiAccess_CreatedAt(id).Lazy(&c.CreatedAt)
+	ds.GrueneAiAccess_ExpiresAt(id).Lazy(&c.ExpiresAt)
+	ds.GrueneAiAccess_ID(id).Lazy(&c.ID)
+	ds.GrueneAiAccess_LastUsedAt(id).Lazy(&c.LastUsedAt)
+	ds.GrueneAiAccess_Name(id).Lazy(&c.Name)
+	ds.GrueneAiAccess_OrganizationID(id).Lazy(&c.OrganizationID)
+	ds.GrueneAiAccess_ReadOnly(id).Lazy(&c.ReadOnly)
+	ds.GrueneAiAccess_TokenHash(id).Lazy(&c.TokenHash)
+	ds.GrueneAiAccess_TokenHint(id).Lazy(&c.TokenHint)
+	ds.GrueneAiAccess_UserID(id).Lazy(&c.UserID)
+	return &c
+}
+
+func (b *grueneAiAccessBuilder) Preload(rel builderWrapperI) *grueneAiAccessBuilder {
+	b.builder.Preload(rel)
+	return b
+}
+
+func (b *grueneAiAccessBuilder) Organization() *organizationBuilder {
+	return &organizationBuilder{
+		builder: builder[organizationBuilder, *organizationBuilder, Organization]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "OrganizationID",
+			relField: "Organization",
+		},
+	}
+}
+
+func (r *Fetch) GrueneAiAccess(ids ...int) *grueneAiAccessBuilder {
+	return &grueneAiAccessBuilder{
+		builder: builder[grueneAiAccessBuilder, *grueneAiAccessBuilder, GrueneAiAccess]{
+			ids:   ids,
+			fetch: r,
+		},
+	}
+}
+
 // GrueneCustomPage has all fields from gruene_custom_page.
 type GrueneCustomPage struct {
 	Content              json.RawMessage
@@ -5832,6 +5891,8 @@ type Organization struct {
 	EnableChat                              bool
 	EnableElectronicVoting                  bool
 	GenderIDs                               []int
+	GrueneAiAccessIDs                       []int
+	GrueneAiEnabled                         bool
 	ID                                      int
 	LegalNotice                             string
 	LimitOfMeetings                         int
@@ -5866,6 +5927,7 @@ type Organization struct {
 	ArchivedMeetingList                     []Meeting
 	CommitteeList                           []Committee
 	GenderList                              []Gender
+	GrueneAiAccessList                      []GrueneAiAccess
 	MediafileList                           []Mediafile
 	OrganizationTagList                     []OrganizationTag
 	PublishedMediafileList                  []Mediafile
@@ -5891,6 +5953,8 @@ func (b *organizationBuilder) lazy(ds *Fetch, id int) *Organization {
 	ds.Organization_EnableChat(id).Lazy(&c.EnableChat)
 	ds.Organization_EnableElectronicVoting(id).Lazy(&c.EnableElectronicVoting)
 	ds.Organization_GenderIDs(id).Lazy(&c.GenderIDs)
+	ds.Organization_GrueneAiAccessIDs(id).Lazy(&c.GrueneAiAccessIDs)
+	ds.Organization_GrueneAiEnabled(id).Lazy(&c.GrueneAiEnabled)
 	ds.Organization_ID(id).Lazy(&c.ID)
 	ds.Organization_LegalNotice(id).Lazy(&c.LegalNotice)
 	ds.Organization_LimitOfMeetings(id).Lazy(&c.LimitOfMeetings)
@@ -5972,6 +6036,18 @@ func (b *organizationBuilder) GenderList() *genderBuilder {
 			parent:   b,
 			idField:  "GenderIDs",
 			relField: "GenderList",
+			many:     true,
+		},
+	}
+}
+
+func (b *organizationBuilder) GrueneAiAccessList() *grueneAiAccessBuilder {
+	return &grueneAiAccessBuilder{
+		builder: builder[grueneAiAccessBuilder, *grueneAiAccessBuilder, GrueneAiAccess]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneAiAccessIDs",
+			relField: "GrueneAiAccessList",
 			many:     true,
 		},
 	}

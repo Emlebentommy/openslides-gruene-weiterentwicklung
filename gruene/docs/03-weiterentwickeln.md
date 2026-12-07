@@ -223,6 +223,11 @@ Ablauf:
    das Feld lädt, gehört es dort in `REQUESTABLE_FIELDS`. Neue Sammlungen
    brauchen außerdem Leserechte im Autoupdate-Dienst
    (`openslides-autoupdate-service/internal/restrict/collection/`).
+   Felder mit Standardwert gehören außerdem in die Startdaten
+   `openslides-backend/data/initial-data.json` (neue Instanzen) und
+   `data/example-data.json` (Entwicklungsmodus). Sonst bricht der erste Start
+   einer neuen Instanz in `organization.initial_import` ab. Zeitstempel
+   (`timestamp`) brauchen in Aktionen ein `datetime`, keine Zahl.
 7. Testen (siehe unten), dann `gruene/scripts/instanz.sh aktualisieren`. Das
    baut die geänderten Dienste und führt die neue Migration aus.
 

@@ -59,6 +59,14 @@ const routes: Routes = [
                 data: { omlPermissions: [OML.can_manage_organization] },
                 canLoad: [PermissionGuard]
             },
+            // GRUENE: KI-Schnittstelle (Wunsch 13)
+            {
+                path: `ai`,
+                loadChildren: () =>
+                    import(`./pages/gruene-ai/gruene-ai-routing.module`).then(m => m.GrueneAiRoutingModule),
+                data: { omlPermissions: [OML.superadmin] },
+                canLoad: [PermissionGuard]
+            },
             {
                 path: `info`,
                 loadChildren: () =>

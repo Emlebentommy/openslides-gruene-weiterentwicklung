@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>{{ (isNew ? 'New AI access' : 'Edit AI access') | translate }}</h2>
+<mat-dialog-content>
+    <form id="gruene-ai-access-form" [formGroup]="form" (ngSubmit)="save()">
+        <mat-form-field class="full-width">
+            <mat-label>{{ 'Name' | translate }}</mat-label>
+            <input cdkFocusInitial formControlName="name" matInput maxlength="256" required />
+            <mat-hint>{{ 'For example the AI program and the device.' | translate }}</mat-hint>
+            @if (form.controls.name.invalid) {
+                <mat-error>{{ 'Please enter a name.' | translate }}</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-checkbox class="read-only" formControlName="read_only">{{ 'Only read data' | translate }}</mat-checkbox>
+        <p class="explanation">
+            @if (form.controls.read_only.value) {
+                {{
+                    'The AI can read what you can read, except passwords and keys, but cannot change anything.'
+                        | translate
+                }}
+            } @else {
+                {{
+                    'The AI can do what you can do as superadmin, except for protected steps such as setting passwords or granting organization rights.'
+                        | translate
+                }}
+            }
+        </p>
+
+        <mat-form-field class="full-width">
+            <mat-label>{{ 'Valid until' | translate }}</mat-label>
+            <input formControlName="expires" matInput type="date" [min]="today" />
+            <mat-hint>{{ 'Empty means valid without time limit.' | translate }}</mat-hint>
+            @if (form.controls.expires.hasError('pastDate')) {
+                <mat-error>{{ 'The date must not be in the past.' | translate }}</mat-error>
+            }
+        </mat-form-field>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close type="button">{{ 'Cancel' | translate }}</button>
+    <button color="accent" form="gruene-ai-access-form" mat-flat-button type="submit" [disabled]="form.invalid">
+        {{ (isNew ? 'Create key' : 'Save') | translate }}
+    </button>
+</mat-dialog-actions>

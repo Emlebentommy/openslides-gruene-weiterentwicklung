@@ -59,6 +59,7 @@ class OrganizationUpdate(
         "saml_metadata_idp",
         "saml_metadata_sp",
         "saml_private_key",
+        "gruene_ai_enabled",  # GRUENE: KI-Schnittstelle (Wunsch 13)
     )
 
     model = Organization()
