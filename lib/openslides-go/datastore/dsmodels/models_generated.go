@@ -619,6 +619,9 @@ type Committee struct {
 	Description                         string
 	ExternalID                          string
 	ForwardToCommitteeIDs               []int
+	GrueneSherpaManagerIDs              []int
+	GrueneSherpaManagerRoles            []string
+	GrueneSherpaSyncedAt                int
 	ID                                  int
 	ManagerIDs                          []int
 	MeetingIDs                          []int
@@ -657,6 +660,9 @@ func (b *committeeBuilder) lazy(ds *Fetch, id int) *Committee {
 	ds.Committee_Description(id).Lazy(&c.Description)
 	ds.Committee_ExternalID(id).Lazy(&c.ExternalID)
 	ds.Committee_ForwardToCommitteeIDs(id).Lazy(&c.ForwardToCommitteeIDs)
+	ds.Committee_GrueneSherpaManagerIDs(id).Lazy(&c.GrueneSherpaManagerIDs)
+	ds.Committee_GrueneSherpaManagerRoles(id).Lazy(&c.GrueneSherpaManagerRoles)
+	ds.Committee_GrueneSherpaSyncedAt(id).Lazy(&c.GrueneSherpaSyncedAt)
 	ds.Committee_ID(id).Lazy(&c.ID)
 	ds.Committee_ManagerIDs(id).Lazy(&c.ManagerIDs)
 	ds.Committee_MeetingIDs(id).Lazy(&c.MeetingIDs)

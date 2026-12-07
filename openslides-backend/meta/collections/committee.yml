@@ -115,3 +115,16 @@ fields:
     restriction_mode: A
     constant: true
     default: 1
+  # GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6).
+  gruene_sherpa_manager_roles:
+    type: string[]
+    description: Keys of Sherpa roles. Members with one of these roles become committee admins with the next synchronization.
+    restriction_mode: B
+  gruene_sherpa_manager_ids:
+    type: number[]
+    description: Ids of the committee admins that the synchronization with Sherpa set. Admins set by hand are not listed.
+    restriction_mode: B
+  gruene_sherpa_synced_at:
+    type: timestamp
+    description: Time of the last synchronization of the committee admins with Sherpa.
+    restriction_mode: B

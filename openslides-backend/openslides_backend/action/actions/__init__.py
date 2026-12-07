@@ -56,6 +56,7 @@ def prepare_actions_map() -> None:
     )
     from . import gruene_custom_page  # noqa  # isort: skip  # GRUENE: Wunsch 5
     from . import gruene_sherpa_rule  # noqa  # isort: skip  # GRUENE: Wunsch 3
+    from . import gruene_sherpa_committee  # noqa  # isort: skip  # GRUENE: Wunsch 6
 
 
 prepare_actions_map()

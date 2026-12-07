@@ -16,6 +16,7 @@ import { ListModule } from '@app/ui/modules/list';
 
 import { IconContainerComponent } from '../../../../../../../../../ui/modules/icon-container/icon-container.component';
 import { CommitteeComponentsModule } from '../../../../modules/committee-components.module';
+import { GrueneSherpaCommitteeInfoComponent } from '../../../../modules/gruene-sherpa-committee/gruene-sherpa-committee-info/gruene-sherpa-committee-info.component'; // GRUENE
 import { CommitteeListServiceModule } from '../../../committee-list/services/committee-list-service.module';
 import { CommitteeDetailViewRoutingModule } from './committee-detail-view-routing.module';
 import { CommitteeDetailViewComponent } from './components/committee-detail-view/committee-detail-view.component';
@@ -40,7 +41,8 @@ import { CommitteeDetailViewComponent } from './components/committee-detail-view
         MatButtonModule,
         ListModule,
         MatTabsModule,
-        IconContainerComponent
+        IconContainerComponent,
+        GrueneSherpaCommitteeInfoComponent // GRUENE: Wunsch 6
     ]
 })
 export class CommitteeDetailViewModule {}

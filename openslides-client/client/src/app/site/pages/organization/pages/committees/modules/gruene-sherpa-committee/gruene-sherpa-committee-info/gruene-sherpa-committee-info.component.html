@@ -1,0 +1,45 @@
+<!-- GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6) -->
+@if (visible) {
+    <div class="gruene-sherpa-info" data-cy="grueneSherpaCommitteeInfo">
+        <div class="gruene-info-line">
+            <span class="gruene-info-label">{{ 'Sherpa roles' | translate }}:</span>
+            @if (roles.length) {
+                <span>{{ roleNames }}</span>
+            } @else {
+                <i>{{ 'no roles' | translate }}</i>
+            }
+        </div>
+        <div class="gruene-info-line">
+            <span class="gruene-info-label">{{ 'Set through Sherpa' | translate }}:</span>
+            @if (managedNames) {
+                <span>{{ managedNames }}</span>
+            } @else {
+                <i>{{ 'nobody' | translate }}</i>
+            }
+        </div>
+        @if (committee.gruene_sherpa_synced_at) {
+            <div class="gruene-info-line">
+                <span class="gruene-info-label">{{ 'Last synchronization' | translate }}:</span>
+                <span>{{ committee.gruene_sherpa_synced_at | localizedDate }}</span>
+            </div>
+        }
+        @if (available === false) {
+            <div class="gruene-info-line red-warning-text">
+                {{ 'Sherpa is not connected. The committee admins are not synchronized.' | translate }}
+            </div>
+        }
+        @if (canSync) {
+            <button
+                class="gruene-sync-button"
+                data-cy="grueneSherpaCommitteeSync"
+                mat-stroked-button
+                type="button"
+                [disabled]="busy"
+                (click)="syncNow()"
+            >
+                <mat-icon>sync</mat-icon>
+                {{ 'Synchronize now' | translate }}
+            </button>
+        }
+    </div>
+}

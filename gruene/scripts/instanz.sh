@@ -29,8 +29,10 @@ TESTPOSTFACH_PASSWORT="$INSTANZ_DIR/secrets/testpostfach"
 TESTPOSTFACH_HTPASSWD="$INSTANZ_DIR/secrets/testpostfach_htpasswd"
 TESTPOSTFACH_PORT=8025
 
-# Sherpa-Abgleich (Wunsch 3): Ein cron-Eintrag mit dieser Marke ruft alle 15
-# Minuten "sherpa-abgleich zeitplan" auf.
+# Sherpa-Abgleich (Wunsch 3 und 6): Ein cron-Eintrag mit dieser Marke ruft
+# alle 15 Minuten "sherpa-abgleich zeitplan" auf. Er gleicht die Teilnehmenden
+# der Veranstaltungen mit Sherpa-Regeln und die Admins der Gremien mit
+# Sherpa-Rollen ab.
 SHERPA_PROTOKOLL="$INSTANZ_DIR/sherpa-abgleich.log"
 SHERPA_SPERRE="$INSTANZ_DIR/.sherpa-abgleich.lock"
 SHERPA_CRON_MARKE="# gruene-sherpa-abgleich"
@@ -557,6 +559,16 @@ sherpa_veranstaltungen() {
       ORDER BY 1"
 }
 
+# Gremien mit Sherpa-Rollen oder mit Admins, die der Abgleich gesetzt hat
+# (Wunsch 6). Ohne Rollen nimmt der Abgleich diese Admins einmal weg.
+sherpa_gremien() {
+  dc exec -T --user postgres postgres psql -U openslides -d openslides -At -v ON_ERROR_STOP=1 -c \
+    "SELECT id FROM committee_t
+      WHERE cardinality(gruene_sherpa_manager_roles) > 0
+         OR cardinality(gruene_sherpa_manager_ids) > 0
+      ORDER BY 1"
+}
+
 sherpa_abgleich_jetzt() {
   pruefe_docker
   [[ -f "$COMPOSE_DATEI" ]] || fehler "Noch keine Instanz eingerichtet. Bitte zuerst: $0 start"
@@ -568,10 +580,7 @@ sherpa_abgleich_jetzt() {
   local ids id fehlgeschlagen=0
   ids="$(sherpa_veranstaltungen)" ||
     fehler "Die Veranstaltungen mit Sherpa-Regeln konnten nicht gelesen werden."
-  if [[ -z "$ids" ]]; then
-    info "Keine aktive Veranstaltung mit Sherpa-Regeln."
-    return 0
-  fi
+  [[ -n "$ids" ]] || info "Keine aktive Veranstaltung mit Sherpa-Regeln."
   for id in $ids; do
     [[ "$id" =~ ^[0-9]+$ ]] || continue
     info "Gleiche Veranstaltung $id mit Sherpa ab …"
@@ -580,6 +589,20 @@ sherpa_abgleich_jetzt() {
       fehlgeschlagen=$((fehlgeschlagen + 1))
     fi
   done
+  if ids="$(sherpa_gremien)"; then
+    [[ -n "$ids" ]] || info "Kein Gremium mit Sherpa-Rollen."
+    for id in $ids; do
+      [[ "$id" =~ ^[0-9]+$ ]] || continue
+      info "Gleiche die Admins von Gremium $id mit Sherpa ab …"
+      if ! ( cd "$INSTANZ_DIR" && "$OSMANAGE" action committee.gruene_sherpa_sync "[{\"id\": $id}]" ); then
+        warnung "Der Abgleich der Admins von Gremium $id ist fehlgeschlagen."
+        fehlgeschlagen=$((fehlgeschlagen + 1))
+      fi
+    done
+  else
+    warnung "Die Gremien mit Sherpa-Rollen konnten nicht gelesen werden."
+    fehlgeschlagen=$((fehlgeschlagen + 1))
+  fi
   (( fehlgeschlagen == 0 ))
 }
 
@@ -603,7 +626,7 @@ cmd_sherpa_abgleich() {
       command -v crontab >/dev/null || fehler "crontab fehlt (Paket cron)."
       [[ -f "$COMPOSE_DATEI" ]] || fehler "Noch keine Instanz eingerichtet. Bitte zuerst: $0 start"
       { sherpa_cron_rest; sherpa_cron_zeile; } | crontab -
-      info "Sherpa-Abgleich eingeschaltet: alle 15 Minuten für alle aktiven Veranstaltungen mit Regeln."
+      info "Sherpa-Abgleich eingeschaltet: alle 15 Minuten für alle aktiven Veranstaltungen mit Regeln und alle Gremien mit Sherpa-Rollen."
       echo "Protokoll: $SHERPA_PROTOKOLL"
       ;;
     aus)
@@ -658,8 +681,8 @@ ${FETT}Befehle:${NORMAL}
   zuruecksetzen            ALLE Daten löschen (fragt nach)
   testpostfach [an|aus]    Test-Postfach für E-Mails (Mailpit): ein-/ausschalten, Zugang anzeigen
   testpostfach passwort    Passwort der Weboberfläche des Test-Postfachs anzeigen
-  sherpa-abgleich [an|aus] Sherpa-Regeln alle 15 Minuten abgleichen (cron): ein-/ausschalten, Stand anzeigen
-  sherpa-abgleich jetzt    Alle aktiven Veranstaltungen mit Sherpa-Regeln sofort abgleichen
+  sherpa-abgleich [an|aus] Sherpa-Regeln und -Rollen alle 15 Minuten abgleichen (cron): ein-/ausschalten, Stand anzeigen
+  sherpa-abgleich jetzt    Veranstaltungen mit Sherpa-Regeln und Gremien mit Sherpa-Rollen sofort abgleichen
   osmanage <…>             OpenSlides-Verwaltungswerkzeug aufrufen, z. B.: osmanage --help
 
 ${FETT}Umgebungsvariablen:${NORMAL}

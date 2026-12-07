@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = 'dc8f8608b6a7cc631b42cfca7c50f8f4'
+-- MODELS_YML_CHECKSUM = '41f31ba99f98f326468e2d2e0e10be04'
 
 
 -- ENUM definitions
@@ -1050,10 +1050,17 @@ CREATE TABLE committee_t (
     parent_id integer,
     organization_id integer
         CONSTRAINT required_committee_organization_id NOT NULL
-        CONSTRAINT default_committee_organization_id DEFAULT 1
+        CONSTRAINT default_committee_organization_id DEFAULT 1,
+    gruene_sherpa_manager_roles varchar(256)[],
+    gruene_sherpa_manager_ids integer[],
+    gruene_sherpa_synced_at timestamptz
 );
 
 
+
+comment on column committee_t.gruene_sherpa_manager_roles is 'Keys of Sherpa roles. Members with one of these roles become committee admins with the next synchronization.';
+comment on column committee_t.gruene_sherpa_manager_ids is 'Ids of the committee admins that the synchronization with Sherpa set. Admins set by hand are not listed.';
+comment on column committee_t.gruene_sherpa_synced_at is 'Time of the last synchronization of the committee admins with Sherpa.';
 
 
 CREATE TABLE gender_t (

@@ -17,6 +17,7 @@ user/member_number = Mitgliedsnummer oder = SSO-ID. Ohne Konto legt der
 Abgleich eins an.
 """
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -160,22 +161,16 @@ def gruene_compute_sync_plan(
 
     # Accounts of these members.
     users = gruene_find_users(datastore, list(members.values()))
-    user_by_saml_id = {
-        u["saml_id"]: id_ for id_, u in users.items() if u.get("saml_id")
-    }
-    user_by_number = {
-        u["member_number"]: id_ for id_, u in users.items() if u.get("member_number")
+    user_id_by_member = gruene_match_users(users, members.values())
+    used_numbers = {
+        u["member_number"] for u in users.values() if u.get("member_number")
     }
     gender_ids = gruene_gender_ids(datastore)
 
     desired_by_user: dict[int, set[int]] = {}
     member_by_user: dict[int, SherpaMember] = {}
     for number, member in sorted(members.items()):
-        user_id = (
-            (member.sso_id and user_by_saml_id.get(member.sso_id))
-            or user_by_number.get(member.member_number)
-            or (member.sso_id and user_by_number.get(member.sso_id))
-        )
+        user_id = user_id_by_member.get(number)
         desired = desired_by_member[number]
         if user_id:
             desired_by_user.setdefault(user_id, set()).update(desired)
@@ -209,7 +204,6 @@ def gruene_compute_sync_plan(
                 lock_result=False,
             )
         )
-    used_numbers = set(user_by_number)
 
     for user_id in sorted(set(desired_by_user) | managed_user_ids):
         mu = meeting_user_by_user.get(user_id, {})
@@ -259,6 +253,31 @@ def gruene_find_users(
     return datastore.filter(
         "user", Or(filters), GRUENE_SHERPA_USER_FIELDS, lock_result=False
     )
+
+
+def gruene_match_users(
+    users: dict[int, dict[str, Any]], members: Iterable[SherpaMember]
+) -> dict[str, int]:
+    """
+    Assigns the accounts from gruene_find_users to the members: first
+    user/saml_id = SSO-ID, then user/member_number = member number, then
+    user/member_number = SSO-ID. Returns the user id per member number, only
+    for members with an account.
+    """
+    by_saml_id = {u["saml_id"]: id_ for id_, u in users.items() if u.get("saml_id")}
+    by_number = {
+        u["member_number"]: id_ for id_, u in users.items() if u.get("member_number")
+    }
+    user_ids: dict[str, int] = {}
+    for member in members:
+        user_id = (
+            (member.sso_id and by_saml_id.get(member.sso_id))
+            or by_number.get(member.member_number)
+            or (member.sso_id and by_number.get(member.sso_id))
+        )
+        if user_id:
+            user_ids[member.member_number] = user_id
+    return user_ids
 
 
 def gruene_gender_ids(datastore: Database) -> dict[str, int]:

@@ -63,7 +63,10 @@ export const getCommitteeDetailSubscriptionConfig: SubscriptionConfigGenerator =
             `manager_ids`,
             `native_user_ids`,
             `all_parent_ids`,
-            `all_child_ids`
+            `all_child_ids`,
+            `gruene_sherpa_manager_roles`, // GRUENE: Wunsch 6
+            `gruene_sherpa_manager_ids`, // GRUENE: Wunsch 6
+            `gruene_sherpa_synced_at` // GRUENE: Wunsch 6
         ],
         follow: [
             {

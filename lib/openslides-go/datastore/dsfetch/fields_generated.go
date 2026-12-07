@@ -1347,6 +1347,33 @@ func (r *Fetch) Committee_ForwardToCommitteeIDs(committeeID int) *ValueIntSlice 
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
+func (r *Fetch) Committee_GrueneSherpaManagerIDs(committeeID int) *ValueIntSlice {
+	key, err := dskey.FromParts("committee", committeeID, "gruene_sherpa_manager_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) Committee_GrueneSherpaManagerRoles(committeeID int) *ValueStringSlice {
+	key, err := dskey.FromParts("committee", committeeID, "gruene_sherpa_manager_roles")
+	if err != nil {
+		return &ValueStringSlice{err: err}
+	}
+
+	return &ValueStringSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) Committee_GrueneSherpaSyncedAt(committeeID int) *ValueInt {
+	key, err := dskey.FromParts("committee", committeeID, "gruene_sherpa_synced_at")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
 func (r *Fetch) Committee_ID(committeeID int) *ValueInt {
 	key, err := dskey.FromParts("committee", committeeID, "id")
 	if err != nil {

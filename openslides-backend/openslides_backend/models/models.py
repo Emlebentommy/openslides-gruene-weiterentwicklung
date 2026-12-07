@@ -347,6 +347,21 @@ class Committee(Model):
     organization_id = fields.OrganizationField(
         to={"organization": "committee_ids"}, required=True, constant=True, default=1
     )
+    gruene_sherpa_manager_roles = fields.CharArrayField(
+        constraints={
+            "description": "Keys of Sherpa roles. Members with one of these roles become committee admins with the next synchronization."
+        }
+    )
+    gruene_sherpa_manager_ids = fields.NumberArrayField(
+        constraints={
+            "description": "Ids of the committee admins that the synchronization with Sherpa set. Admins set by hand are not listed."
+        }
+    )
+    gruene_sherpa_synced_at = fields.TimestampField(
+        constraints={
+            "description": "Time of the last synchronization of the committee admins with Sherpa."
+        }
+    )
 
 
 class Gender(Model):
