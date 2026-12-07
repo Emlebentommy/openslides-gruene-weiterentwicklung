@@ -106,3 +106,236 @@ msgstr "Eigene Ansicht bei jeder neuen Projektion zurücksetzen"
 
 msgid "Compare side by side with"
 msgstr "Gegenüberstellen mit"
+
+# Wunsch 1: Bewerbungen
+
+msgid "Applications"
+msgstr "Bewerbungen"
+
+msgid "Application"
+msgstr "Bewerbung"
+
+msgid "Enable applications"
+msgstr "Bewerbungen einschalten"
+
+msgid "Instead of \"Add me\", participants who may nominate themselves apply with an application while the election is open. Election managers can edit the applications of all candidates until the election is finished."
+msgstr "Statt „Füge mich hinzu“ bewerben sich Teilnehmende, die sich selbst vorschlagen dürfen, mit einer Bewerbung, solange die Wahl offen ist. Wer Wahlen verwalten darf, kann die Bewerbungen aller Kandidat*innen bearbeiten, bis die Wahl abgeschlossen ist."
+
+msgid "Fields of an application"
+msgstr "Felder einer Bewerbung"
+
+msgid "Notify admins by email about new applications"
+msgstr "Admins per E-Mail über neue Bewerbungen benachrichtigen"
+
+msgid "All members of the admin group with a valid email address get an email for each new application, except the person who submitted it. Changes to an application do not send an email."
+msgstr "Alle Mitglieder der Admin-Gruppe mit gültiger E-Mail-Adresse bekommen bei jeder neuen Bewerbung eine E-Mail, außer der Person, die sie eingereicht hat. Änderungen an einer Bewerbung lösen keine E-Mail aus."
+
+msgid "Fields with \"Only election managers\" can only be seen by the election managers and the candidate. Pictures and PDF files are stored in the files of the meeting, in the folder \"Applications\"."
+msgstr "Felder mit „Nur Wahlleitung“ sehen nur Personen, die Wahlen verwalten dürfen, und die Person, die sich bewirbt. Bilder und PDF-Dateien liegen in den Dateien der Veranstaltung, im Ordner „Bewerbungen“."
+
+msgid "The default fields are used."
+msgstr "Es gelten die Standardfelder."
+
+msgid "Label"
+msgstr "Bezeichnung"
+
+msgid "Please enter a label."
+msgstr "Bitte geben Sie eine Bezeichnung ein."
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Only election managers"
+msgstr "Nur Wahlleitung"
+
+msgid "Move up"
+msgstr "Nach oben"
+
+msgid "Move down"
+msgstr "Nach unten"
+
+msgid "Add field"
+msgstr "Feld hinzufügen"
+
+msgid "Use default fields"
+msgstr "Standardfelder verwenden"
+
+msgid "Plain text"
+msgstr "Einfacher Text"
+
+msgid "Formatted text"
+msgstr "Formatierter Text"
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "PDF file"
+msgstr "PDF-Datei"
+
+msgid "Application text"
+msgstr "Bewerbungstext"
+
+msgid "Political CV"
+msgstr "Politische Vita"
+
+msgid "Endorsement"
+msgstr "Votum"
+
+msgid "Transparency declaration"
+msgstr "Transparenzerklärung"
+
+msgid "Application as PDF"
+msgstr "Bewerbung als PDF"
+
+msgid "Apply as candidate"
+msgstr "Bewerben"
+
+msgid "Show application"
+msgstr "Bewerbung ansehen"
+
+msgid "New application"
+msgstr "Neue Bewerbung"
+
+msgid "Edit application"
+msgstr "Bewerbung bearbeiten"
+
+msgid "Complete application"
+msgstr "Bewerbung vervollständigen"
+
+msgid "Create application"
+msgstr "Bewerbung erstellen"
+
+msgid "Submit application"
+msgstr "Bewerbung einreichen"
+
+msgid "Withdraw application"
+msgstr "Bewerbung zurückziehen"
+
+msgid "Your candidacy with all texts and files of your application will be deleted."
+msgstr "Ihre Kandidatur wird mit allen Texten und Dateien Ihrer Bewerbung gelöscht."
+
+msgid "Application of"
+msgstr "Bewerbung von"
+
+msgid "Everyone who can see the election can read the application. Fields with a lock are only visible to the election managers and the candidate."
+msgstr "Alle, die die Wahl sehen können, können die Bewerbung lesen. Felder mit Schloss sehen nur die Wahlleitung und die Person, die sich bewirbt."
+
+msgid "Only visible to the election managers and the candidate"
+msgstr "Nur für die Wahlleitung und die Person, die sich bewirbt, sichtbar"
+
+msgid "Choose file"
+msgstr "Datei auswählen"
+
+msgid "Replace file"
+msgstr "Datei ersetzen"
+
+msgid "Please fill in all required fields."
+msgstr "Bitte füllen Sie alle Pflichtfelder aus."
+
+msgid "JPG, PNG, GIF or WebP, at most {{size}} MB"
+msgstr "JPG, PNG, GIF oder WebP, höchstens {{size}} MB"
+
+msgid "PDF, at most {{size}} MB"
+msgstr "PDF, höchstens {{size}} MB"
+
+msgid "Please choose a JPG, PNG, GIF or WebP file."
+msgstr "Bitte wählen Sie eine JPG-, PNG-, GIF- oder WebP-Datei."
+
+msgid "Please choose a PDF file."
+msgstr "Bitte wählen Sie eine PDF-Datei."
+
+msgid "The file is empty."
+msgstr "Die Datei ist leer."
+
+msgid "The file is too large (at most {{size}} MB)."
+msgstr "Die Datei ist zu groß (höchstens {{size}} MB)."
+
+msgid "Submitted"
+msgstr "Eingereicht"
+
+msgid "Last changed"
+msgstr "Zuletzt geändert"
+
+msgid "The application contains nothing you can see."
+msgstr "Die Bewerbung enthält nichts, was Sie sehen können."
+
+msgid "No application submitted yet."
+msgstr "Noch keine Bewerbung eingereicht."
+
+msgid "Application saved"
+msgstr "Bewerbung gespeichert"
+
+msgid "Applications are not enabled in this meeting."
+msgstr "Bewerbungen sind in dieser Veranstaltung nicht eingeschaltet."
+
+msgid "You can only apply while the election is searching for candidates."
+msgstr "Bewerben ist nur möglich, solange die Wahl offen ist."
+
+msgid "The election is finished. Applications are not possible any more."
+msgstr "Die Wahl ist abgeschlossen. Bewerbungen sind nicht mehr möglich."
+
+msgid "You are not a participant of this meeting and cannot apply."
+msgstr "Sie nehmen nicht an dieser Veranstaltung teil und können sich nicht bewerben."
+
+msgid "The person is not a participant of the meeting of the election."
+msgstr "Die Person nimmt nicht an der Veranstaltung der Wahl teil."
+
+msgid "The field {{label}} is required."
+msgstr "Das Feld „{{label}}“ ist ein Pflichtfeld."
+
+msgid "Unknown application field: {{key}}"
+msgstr "Unbekanntes Feld der Bewerbung: {{key}}"
+
+msgid "The field {{label}} needs a file, not a text."
+msgstr "Das Feld „{{label}}“ braucht eine Datei, keinen Text."
+
+msgid "The field {{label}} needs a text, not a file."
+msgstr "Das Feld „{{label}}“ braucht einen Text, keine Datei."
+
+msgid "The field {{label}} is too long (at most {{max}} characters)."
+msgstr "Das Feld „{{label}}“ ist zu lang (höchstens {{max}} Zeichen)."
+
+msgid "Invalid file name for the field {{label}}."
+msgstr "Ungültiger Dateiname für das Feld „{{label}}“."
+
+msgid "The field {{label}} only accepts JPG, PNG, GIF or WebP files."
+msgstr "Das Feld „{{label}}“ nimmt nur JPG-, PNG-, GIF- oder WebP-Dateien an."
+
+msgid "The field {{label}} only accepts PDF files."
+msgstr "Das Feld „{{label}}“ nimmt nur PDF-Dateien an."
+
+msgid "The file for the field {{label}} is not valid base64."
+msgstr "Die Datei für das Feld „{{label}}“ ist kein gültiges Base64."
+
+msgid "The file for the field {{label}} is empty."
+msgstr "Die Datei für das Feld „{{label}}“ ist leer."
+
+msgid "The file for the field {{label}} is too large (at most {{size}} MB)."
+msgstr "Die Datei für das Feld „{{label}}“ ist zu groß (höchstens {{size}} MB)."
+
+msgid "An application needs at least one field."
+msgstr "Eine Bewerbung braucht mindestens ein Feld."
+
+msgid "An application can have at most {{max}} fields."
+msgstr "Eine Bewerbung kann höchstens {{max}} Felder haben."
+
+msgid "Each application field must be an object."
+msgstr "Jedes Feld einer Bewerbung muss ein Objekt sein."
+
+msgid "Unknown properties of an application field: {{properties}}"
+msgstr "Unbekannte Eigenschaften eines Felds der Bewerbung: {{properties}}"
+
+msgid "The key of an application field may only contain a-z, 0-9 and _ (at most 40 characters)."
+msgstr "Der Schlüssel eines Felds der Bewerbung darf nur a-z, 0-9 und _ enthalten (höchstens 40 Zeichen)."
+
+msgid "The key {{key}} of an application field is used twice."
+msgstr "Der Schlüssel {{key}} eines Felds der Bewerbung kommt doppelt vor."
+
+msgid "Each application field needs a label with at most {{max}} characters."
+msgstr "Jedes Feld einer Bewerbung braucht eine Bezeichnung mit höchstens {{max}} Zeichen."
+
+msgid "The type of an application field must be text, markup, image or pdf."
+msgstr "Der Typ eines Felds der Bewerbung muss text, markup, image oder pdf sein."
+
+msgid "{{flag}} of an application field must be true or false."
+msgstr "{{flag}} eines Felds der Bewerbung muss true oder false sein."

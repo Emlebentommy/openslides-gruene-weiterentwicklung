@@ -31,6 +31,10 @@ export type SettingsType =
     | `groups`
     | `daterange`;
 
+// GRUENE: Own settings types, kept apart so that upstream code over all
+// SettingsType values stays as it is (Wunsch 1: fields of an application).
+export type GrueneSettingsType = `gruene_application_fields`;
+
 export type ChoicesMap = Record<string, string | number>;
 
 /**
@@ -47,7 +51,7 @@ export interface ChoicesFunctionDefinition<V> {
 export interface SettingsInput<V = any> {
     key: keyof Settings | (keyof Settings)[]; // Can be used with multi value fields (like the type === 'daterange')
     label: string;
-    type?: SettingsType; // default: text
+    type?: SettingsType | GrueneSettingsType; // default: text  // GRUENE: | GrueneSettingsType
     // if true, the default value will not be translated
     // (only valid for type == string)
     dontTranslateDefault?: boolean;
@@ -1003,6 +1007,33 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                         label: _(`Custom number of ballot papers`),
                         type: `integer`,
                         validators: [Validators.min(1)]
+                    }
+                ]
+            },
+            // GRUENE: Bewerbungen direkt in OpenSlides (Wunsch 1)
+            {
+                label: _(`Applications`),
+                settings: [
+                    {
+                        key: `gruene_applications_enabled`,
+                        label: _(`Enable applications`),
+                        type: `boolean`,
+                        helpText: _(
+                            `Instead of "Add me", participants who may nominate themselves apply with an application while the election is open. Election managers can edit the applications of all candidates until the election is finished.`
+                        )
+                    },
+                    {
+                        key: `gruene_application_fields`,
+                        label: _(`Fields of an application`),
+                        type: `gruene_application_fields`
+                    },
+                    {
+                        key: `gruene_notify_admins_new_application`,
+                        label: _(`Notify admins by email about new applications`),
+                        type: `boolean`,
+                        helpText: _(
+                            `All members of the admin group with a valid email address get an email for each new application, except the person who submitted it. Changes to an application do not send an email.`
+                        )
                     }
                 ]
             }

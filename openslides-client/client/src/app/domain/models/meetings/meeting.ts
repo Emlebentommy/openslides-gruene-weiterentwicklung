@@ -2,6 +2,7 @@ import { Id, Ids } from '../../definitions/key-types';
 import { HasProjectionIds } from '../../interfaces/has-projectable-ids';
 import { HasProperties } from '../../interfaces/has-properties';
 import { AgendaItemCreation, AgendaItemType } from '../agenda/agenda-item';
+import { GrueneApplicationField } from '../assignments/gruene-application'; // GRUENE: Wunsch 1
 import { BaseModel } from '../base/base-model';
 import { ChangeRecoMode, LineNumberingMode } from '../motions/motions.constants';
 import { PollBackendDurationType, PollMethod, PollPercentBase, PollType } from '../poll/poll-constants';
@@ -190,6 +191,10 @@ export class Settings {
     public assignment_poll_default_onehundred_percent_base!: PollPercentBase;
     public assignment_poll_default_group_ids!: Id[]; // (group/used_as_assignment_poll_default_id)[];
     public assignment_poll_default_backend!: PollBackendDurationType;
+    // GRUENE: Bewerbungen (Wunsch 1)
+    public gruene_applications_enabled!: boolean;
+    public gruene_application_fields!: GrueneApplicationField[] | null;
+    public gruene_notify_admins_new_application!: boolean;
 
     // topic poll
     public topic_poll_default_group_ids: Id[]; // (group/used_as_poll_default_id)[];
@@ -456,6 +461,9 @@ export class Meeting extends BaseModel<Meeting> {
         `assignment_poll_default_onehundred_percent_base`,
         `assignment_poll_default_group_ids`,
         `assignment_poll_default_backend`,
+        `gruene_applications_enabled`, // GRUENE: Wunsch 1
+        `gruene_application_fields`, // GRUENE: Wunsch 1
+        `gruene_notify_admins_new_application`, // GRUENE: Wunsch 1
         `poll_ballot_paper_selection`,
         `poll_ballot_paper_number`,
         `poll_sort_poll_result_by_votes`,

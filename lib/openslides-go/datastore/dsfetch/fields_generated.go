@@ -933,6 +933,51 @@ func (r *Fetch) AssignmentCandidate_AssignmentID(assignmentCandidateID int) *Val
 	return &ValueInt{fetch: r, key: key, required: true}
 }
 
+func (r *Fetch) AssignmentCandidate_GrueneApplication(assignmentCandidateID int) *ValueJSON {
+	key, err := dskey.FromParts("assignment_candidate", assignmentCandidateID, "gruene_application")
+	if err != nil {
+		return &ValueJSON{err: err}
+	}
+
+	return &ValueJSON{fetch: r, key: key}
+}
+
+func (r *Fetch) AssignmentCandidate_GrueneApplicationMeetingMediafileIDs(assignmentCandidateID int) *ValueIntSlice {
+	key, err := dskey.FromParts("assignment_candidate", assignmentCandidateID, "gruene_application_meeting_mediafile_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) AssignmentCandidate_GrueneApplicationPrivate(assignmentCandidateID int) *ValueJSON {
+	key, err := dskey.FromParts("assignment_candidate", assignmentCandidateID, "gruene_application_private")
+	if err != nil {
+		return &ValueJSON{err: err}
+	}
+
+	return &ValueJSON{fetch: r, key: key}
+}
+
+func (r *Fetch) AssignmentCandidate_GrueneApplicationSubmittedAt(assignmentCandidateID int) *ValueInt {
+	key, err := dskey.FromParts("assignment_candidate", assignmentCandidateID, "gruene_application_submitted_at")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) AssignmentCandidate_GrueneApplicationUpdatedAt(assignmentCandidateID int) *ValueInt {
+	key, err := dskey.FromParts("assignment_candidate", assignmentCandidateID, "gruene_application_updated_at")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
 func (r *Fetch) AssignmentCandidate_ID(assignmentCandidateID int) *ValueInt {
 	key, err := dskey.FromParts("assignment_candidate", assignmentCandidateID, "id")
 	if err != nil {
@@ -1984,6 +2029,24 @@ func (r *Fetch) MeetingMediafile_AttachmentIDs(meetingMediafileID int) *ValueStr
 	}
 
 	return &ValueStringSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) MeetingMediafile_GrueneApplicationCandidateID(meetingMediafileID int) *ValueMaybeInt {
+	key, err := dskey.FromParts("meeting_mediafile", meetingMediafileID, "gruene_application_candidate_id")
+	if err != nil {
+		return &ValueMaybeInt{err: err}
+	}
+
+	return &ValueMaybeInt{fetch: r, key: key}
+}
+
+func (r *Fetch) MeetingMediafile_GrueneApplicationField(meetingMediafileID int) *ValueString {
+	key, err := dskey.FromParts("meeting_mediafile", meetingMediafileID, "gruene_application_field")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
 }
 
 func (r *Fetch) MeetingMediafile_ID(meetingMediafileID int) *ValueInt {
@@ -3145,6 +3208,33 @@ func (r *Fetch) Meeting_GroupIDs(meetingID int) *ValueIntSlice {
 	}
 
 	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneApplicationFields(meetingID int) *ValueJSON {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_application_fields")
+	if err != nil {
+		return &ValueJSON{err: err}
+	}
+
+	return &ValueJSON{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneApplicationsEnabled(meetingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_applications_enabled")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneNotifyAdminsNewApplication(meetingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_notify_admins_new_application")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
 }
 
 func (r *Fetch) Meeting_GrueneNotifyAdminsNewMotion(meetingID int) *ValueBool {

@@ -52,6 +52,18 @@ fields:
         - assignment
       field: attachment_meeting_mediafile_ids
     restriction_mode: A
+  # GRUENE: Datei einer Bewerbung (Wunsch 1). gruene_application_field ist der
+  # Schlüssel des Felds aus meeting/gruene_application_fields.
+  gruene_application_candidate_id:
+    type: relation
+    to: assignment_candidate/gruene_application_meeting_mediafile_ids
+    reference: assignment_candidate
+    equal_fields: meeting_id
+    restriction_mode: A
+  gruene_application_field:
+    type: string
+    maxLength: 40
+    restriction_mode: A
   # Reverse relations for meetings, if a mediafile is used as a special resource
   used_as_logo_projector_main_in_meeting_id:
     type: relation

@@ -26,6 +26,7 @@ import { AgendaItemControllerService } from '../../../../../agenda/services/agen
 import { AssignmentPhases } from '../../../../definitions';
 import { AssignmentPollService } from '../../../../modules/assignment-poll/services/assignment-poll.service';
 import { AssignmentPollDialogService } from '../../../../modules/assignment-poll/services/assignment-poll-dialog.service';
+import { GrueneApplicationService } from '../../../../modules/gruene-application/services/gruene-application.service'; // GRUENE
 import { AssignmentControllerService } from '../../../../services/assignment-controller.service';
 import { AssignmentExportService } from '../../../../services/assignment-export.service';
 import { AssignmentCandidateControllerService } from '../../services/assignment-candidate-controller.service';
@@ -165,6 +166,7 @@ export class AssignmentDetailComponent extends BaseMeetingComponent implements O
     private pollController = inject(PollControllerService);
     private userRepo = inject(UserControllerService);
     private snackBar = inject(MatSnackBar);
+    public grueneApplications = inject(GrueneApplicationService); // GRUENE: Bewerbungen (Wunsch 1)
 
     /**
      * Constructor. Build forms and subscribe to needed configs and updates
@@ -315,6 +317,16 @@ export class AssignmentDetailComponent extends BaseMeetingComponent implements O
         } else {
             await this.addCandidate({ userId: this.operator.operatorId! });
             this.checkSortOrder();
+        }
+    }
+
+    /**
+     * GRUENE: Withdraws the own application (Wunsch 1). Deleting the candidate
+     * deletes the application with its files.
+     */
+    public async grueneWithdraw(): Promise<void> {
+        if (await this.grueneApplications.confirmWithdraw()) {
+            await this.removeSelf();
         }
     }
 

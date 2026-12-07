@@ -108,6 +108,9 @@ class GrueneNotifyAdminsMixin(Action):
     Notifies the admins of the meeting about the motions created by this
     action. The ActionHandler collects the callbacks only for actions of the
     request, not for actions that another action executes.
+
+    Other actions override gruene_prepare_mails, e.g. the applications of
+    Wunsch 1 (assignment_candidate/gruene_application.py).
     """
 
     def get_on_success_transaction_based(
@@ -123,7 +126,7 @@ class GrueneNotifyAdminsMixin(Action):
                 self.gruene_mails = self.gruene_prepare_mails()
             except Exception as e:
                 self.logger.error(
-                    f"GRUENE: Notification about new motions not prepared: {e!r}"
+                    f"GRUENE: Notification of the admins not prepared: {e!r}"
                 )
 
         return collect
@@ -198,11 +201,8 @@ class GrueneNotifyAdminsMixin(Action):
         recipients = self.gruene_recipients(meeting.get("admin_group_id"))
         if not recipients:
             return []
-        if not EmailUtils.check_email(EmailSettings.default_from_email):
-            self.logger.error(
-                "GRUENE: Notification about new motions not sent, the sender "
-                f"address {EmailSettings.default_from_email} is not valid."
-            )
+        sender = self.gruene_sender(meeting)
+        if not sender:
             return []
 
         texts = TEXTS["de" if meeting.get("language") == "de" else "en"]
@@ -247,6 +247,22 @@ class GrueneNotifyAdminsMixin(Action):
         html += f'<p style="color: #666666">{escape(texts["footer"])}</p>'
         plain += f"\n-- \n{texts['footer']}\n"
 
+        from_, reply_to = sender
+        return [
+            GrueneMail(from_, to, reply_to, subject, html, plain) for to in recipients
+        ]
+
+    def gruene_sender(self, meeting: dict[str, Any]) -> tuple[str, str] | None:
+        """
+        Sender and reply address from the email settings of the meeting, or
+        None if the sender address of the instance is not valid.
+        """
+        if not EmailUtils.check_email(EmailSettings.default_from_email):
+            self.logger.error(
+                "GRUENE: Notification of the admins not sent, the sender "
+                f"address {EmailSettings.default_from_email} is not valid."
+            )
+            return None
         from_ = EmailSettings.default_from_email
         sender_name = (meeting.get("users_email_sender") or "").strip()
         if sender_name and not any(
@@ -256,9 +272,7 @@ class GrueneNotifyAdminsMixin(Action):
         reply_to = meeting.get("users_email_replyto") or ""
         if not EmailUtils.check_email(reply_to):
             reply_to = ""
-        return [
-            GrueneMail(from_, to, reply_to, subject, html, plain) for to in recipients
-        ]
+        return from_, reply_to
 
     def gruene_recipients(self, admin_group_id: int | None) -> list[str]:
         """The email addresses of the admins, without the request user."""
@@ -340,17 +354,17 @@ def gruene_send_mails(mails: list[GrueneMail], logger: Logger) -> None:
                     )
                 except Exception as e:
                     logger.error(
-                        f"GRUENE: Notification about a new motion to {mail.to} "
+                        f"GRUENE: Notification of the admins to {mail.to} "
                         f"not sent: {e!r}"
                     )
                     continue
                 if not ok or errors:
                     logger.error(
-                        f"GRUENE: Notification about a new motion to {mail.to} "
+                        f"GRUENE: Notification of the admins to {mail.to} "
                         f"not sent: {errors}"
                     )
     except Exception as e:
         logger.error(
-            "GRUENE: Notification about new motions not sent, mail server "
+            "GRUENE: Notification of the admins not sent, mail server "
             f"{EmailSettings.host}:{EmailSettings.port}: {e!r}"
         )

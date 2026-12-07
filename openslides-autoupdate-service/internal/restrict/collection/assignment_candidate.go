@@ -12,6 +12,9 @@ import (
 // The user can see an assignment candidate, if the user can see the linked assignment.
 //
 // Mode A: The user can see the assignment candidate.
+//
+// GRUENE: Mode B: The user can see the assignment candidate and has
+// assignment.can_manage or is the candidate (gruene_assignment_candidate.go).
 type AssignmentCandidate struct{}
 
 // Name returns the collection name.
@@ -34,6 +37,8 @@ func (a AssignmentCandidate) Modes(mode string) FieldRestricter {
 	switch mode {
 	case "A":
 		return a.see
+	case "B":
+		return a.grueneModeB // GRUENE: Bewerbungen (Wunsch 1)
 	}
 	return nil
 }

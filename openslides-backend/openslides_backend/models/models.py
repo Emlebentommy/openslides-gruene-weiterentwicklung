@@ -176,6 +176,25 @@ class AssignmentCandidate(Model):
     meeting_id = fields.RelationField(
         to={"meeting": "assignment_candidate_ids"}, required=True, constant=True
     )
+    gruene_application = fields.JSONField(
+        constraints={
+            "description": "Values of the public text fields of the application, by the field keys of meeting/gruene_application_fields."
+        }
+    )
+    gruene_application_private = fields.JSONField(
+        constraints={
+            "description": "Values of the private text fields of the application. Only election managers and the candidate can see them."
+        }
+    )
+    gruene_application_submitted_at = fields.TimestampField(
+        constraints={
+            "description": "Time of the first submission of the application. Empty if the candidate has no application."
+        }
+    )
+    gruene_application_updated_at = fields.TimestampField()
+    gruene_application_meeting_mediafile_ids = fields.RelationListField(
+        to={"meeting_mediafile": "gruene_application_candidate_id"}, is_view_field=True
+    )
 
 
 class ChatGroup(Model):
@@ -1386,6 +1405,13 @@ class Meeting(Model, MeetingModelMixin):
         to={"history_entry": "meeting_id"}, is_view_field=True
     )
     gruene_notify_admins_new_motion = fields.BooleanField(default=False)
+    gruene_applications_enabled = fields.BooleanField(default=False)
+    gruene_application_fields = fields.JSONField(
+        constraints={
+            "description": "List of the fields of an application: key, label, type (text, markup, image or pdf), required, private. Private fields can only be seen by election managers and the candidate."
+        }
+    )
+    gruene_notify_admins_new_application = fields.BooleanField(default=False)
 
 
 class MeetingMediafile(Model):
@@ -1458,6 +1484,10 @@ class MeetingMediafile(Model):
             ],
         ),
     )
+    gruene_application_candidate_id = fields.RelationField(
+        to={"assignment_candidate": "gruene_application_meeting_mediafile_ids"}
+    )
+    gruene_application_field = fields.CharField(constraints={"maxLength": 40})
     used_as_logo_projector_main_in_meeting_id = fields.RelationField(
         to={"meeting": "logo_projector_main_id"}, is_view_field=True
     )

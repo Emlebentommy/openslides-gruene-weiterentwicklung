@@ -6,6 +6,10 @@ import { ViewMeeting } from '@app/site/pages/meetings/view-models/view-meeting';
 
 import { listOfSpeakersSpeakerCountSubscription } from '../agenda/agenda.subscription';
 import { pollModelRequest } from '../polls/polls.subscription';
+import {
+    GRUENE_APPLICATION_CANDIDATE_FIELDS,
+    GRUENE_APPLICATION_FILES_FOLLOW
+} from './gruene-application.subscription'; // GRUENE: Wunsch 1
 import { ViewAssignment } from './view-models/view-assignment';
 
 export const ASSIGNMENT_LIST_SUBSCRIPTION = `assignment_list`;
@@ -47,8 +51,11 @@ export const getAssignmentDetailSubscriptionConfig: SubscriptionConfigGenerator 
             { idField: `list_of_speakers_id`, ...listOfSpeakersSpeakerCountSubscription },
             {
                 idField: `candidate_ids`,
-                fieldset: [`weight`],
-                follow: [{ idField: `meeting_user_id`, ...MeetingUserFieldsets.FullNameSubscription }]
+                fieldset: [`weight`, ...GRUENE_APPLICATION_CANDIDATE_FIELDS], // GRUENE: Wunsch 1
+                follow: [
+                    { idField: `meeting_user_id`, ...MeetingUserFieldsets.FullNameSubscription },
+                    GRUENE_APPLICATION_FILES_FOLLOW // GRUENE: Bewerbungen (Wunsch 1)
+                ]
             }
         ]
     },

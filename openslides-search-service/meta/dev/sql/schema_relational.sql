@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '1b1d608387d27c5fc95f74c0618e855f'
+-- MODELS_YML_CHECKSUM = '7f064e3085abac9bb35b742539759b8e'
 
 
 -- ENUM definitions
@@ -994,10 +994,18 @@ CREATE TABLE assignment_candidate_t (
         CONSTRAINT required_assignment_candidate_assignment_id NOT NULL,
     meeting_user_id integer,
     meeting_id integer
-        CONSTRAINT required_assignment_candidate_meeting_id NOT NULL
+        CONSTRAINT required_assignment_candidate_meeting_id NOT NULL,
+    gruene_application jsonb,
+    gruene_application_private jsonb,
+    gruene_application_submitted_at timestamptz,
+    gruene_application_updated_at timestamptz
 );
 
 
+
+comment on column assignment_candidate_t.gruene_application is 'Values of the public text fields of the application, by the field keys of meeting/gruene_application_fields.';
+comment on column assignment_candidate_t.gruene_application_private is 'Values of the private text fields of the application. Only election managers and the candidate can see them.';
+comment on column assignment_candidate_t.gruene_application_submitted_at is 'Time of the first submission of the application. Empty if the candidate has no application.';
 
 
 CREATE TABLE chat_group_t (
@@ -1552,7 +1560,12 @@ This email was generated automatically.',
     anonymous_group_id integer
         CONSTRAINT unique_meeting_anonymous_group_id UNIQUE DEFERRABLE,
     gruene_notify_admins_new_motion boolean
-        CONSTRAINT default_meeting_gruene_notify_admins_new_motion DEFAULT False
+        CONSTRAINT default_meeting_gruene_notify_admins_new_motion DEFAULT False,
+    gruene_applications_enabled boolean
+        CONSTRAINT default_meeting_gruene_applications_enabled DEFAULT False,
+    gruene_application_fields jsonb,
+    gruene_notify_admins_new_application boolean
+        CONSTRAINT default_meeting_gruene_notify_admins_new_application DEFAULT False
 );
 
 
@@ -1562,6 +1575,7 @@ comment on column meeting_t.is_archived_in_organization_id is 'Backrelation and 
 comment on column meeting_t.list_of_speakers_default_structure_level_time is '0 disables structure level countdowns.';
 comment on column meeting_t.list_of_speakers_intervention_time is '0 disables intervention speakers.';
 comment on column meeting_t.poll_default_live_voting_enabled is 'Defines default "poll.live_voting_enabled" option suggested to user. Is not used in the validations.';
+comment on column meeting_t.gruene_application_fields is 'List of the fields of an application: key, label, type (text, markup, image or pdf), required, private. Private fields can only be seen by election managers and the candidate.';
 
 
 CREATE TABLE meeting_mediafile_t (
@@ -1572,6 +1586,8 @@ CREATE TABLE meeting_mediafile_t (
         CONSTRAINT required_meeting_mediafile_meeting_id NOT NULL,
     is_public boolean
         CONSTRAINT required_meeting_mediafile_is_public NOT NULL,
+    gruene_application_candidate_id integer,
+    gruene_application_field varchar(40),
     CONSTRAINT unique_meeting_mediafile_mediafile_id_meeting_id UNIQUE (mediafile_id, meeting_id) DEFERRABLE
 );
 
@@ -2963,7 +2979,9 @@ CREATE VIEW "assignment" AS SELECT *,
 FROM assignment_t a;
 
 
-CREATE VIEW "assignment_candidate" AS SELECT * FROM assignment_candidate_t a;
+CREATE VIEW "assignment_candidate" AS SELECT *,
+(select array_agg(m.id ORDER BY m.id) from meeting_mediafile_t m where m.gruene_application_candidate_id = a.id) as gruene_application_meeting_mediafile_ids
+FROM assignment_candidate_t a;
 
 
 CREATE VIEW "chat_group" AS SELECT *,
@@ -3534,6 +3552,8 @@ ALTER TABLE meeting_mediafile_t ADD CONSTRAINT fk_meeting_mediafile_t_mediafile_
 CREATE INDEX idx_meeting_mediafile_t_mediafile_id ON meeting_mediafile_t (mediafile_id);
 ALTER TABLE meeting_mediafile_t ADD CONSTRAINT fk_meeting_mediafile_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_meeting_mediafile_t_meeting_id ON meeting_mediafile_t (meeting_id);
+ALTER TABLE meeting_mediafile_t ADD CONSTRAINT fk_meeting_mediafile_t_gruene_application_candidate_id_af39d786 FOREIGN KEY(gruene_application_candidate_id) REFERENCES assignment_candidate_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_meeting_mediafile_t_gruene_application_candidate_id ON meeting_mediafile_t (gruene_application_candidate_id);
 
 ALTER TABLE meeting_user_t ADD CONSTRAINT fk_meeting_user_t_user_id_user_t_id FOREIGN KEY(user_id) REFERENCES user_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_meeting_user_t_user_id ON meeting_user_t (user_id);
@@ -4839,6 +4859,9 @@ CREATE TRIGGER tr_log_attachment_id_assignment_id_gm_meeting_mediafile_1ce3a19 A
 FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting_mediafile','meeting_mediafile_id','attachment_ids','assignment','attachment_id_assignment_id','attachment_meeting_mediafile_ids');
 CREATE CONSTRAINT TRIGGER notify_transaction_end AFTER INSERT OR UPDATE OR DELETE ON gm_meeting_mediafile_attachment_ids_t
 DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_end();
+-- notify trigger for meeting_mediafile_t.gruene_application_candidate_id
+CREATE TRIGGER tr_log_meeting_mediafile_gruene_application_candidate_id AFTER INSERT OR UPDATE OF gruene_application_candidate_id OR DELETE ON meeting_mediafile_t
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('assignment_candidate', 'gruene_application_candidate_id', 'gruene_application_meeting_mediafile_ids');
 
 -- notify triggers for meeting_user_t fields
 CREATE TRIGGER tr_log_meeting_user AFTER INSERT OR UPDATE OR DELETE ON meeting_user_t
@@ -5687,6 +5710,12 @@ CREATE CONSTRAINT TRIGGER equal_meeting_id_on_meeting_mediafile_attachment_ids_a
 FOR EACH ROW EXECUTE FUNCTION check_equals_intermediate('meeting_mediafile_id', 'meeting_mediafile', 'attachment_id_assignment_id', 'assignment', 'meeting_id', 'attachment_ids');
 
 
+CREATE CONSTRAINT TRIGGER equal_meeting_id_on_meeting_mediafile_gruene_application3ea740e AFTER INSERT OR UPDATE OF gruene_application_candidate_id ON meeting_mediafile_t INITIALLY DEFERRED
+FOR EACH ROW EXECUTE FUNCTION check_equals('meeting_mediafile', 'assignment_candidate', 'gruene_application_candidate_id', 'meeting_id', FALSE);
+CREATE CONSTRAINT TRIGGER equal_meeting_id_on_assignment_candidate_gruene_applicatcce9aff AFTER INSERT ON assignment_candidate_t INITIALLY DEFERRED
+FOR EACH ROW EXECUTE FUNCTION check_equals('meeting_mediafile', 'assignment_candidate', 'gruene_application_candidate_id', 'meeting_id', TRUE);
+
+
 
 CREATE CONSTRAINT TRIGGER equal_meeting_id_on_meeting_user_vote_delegated_to_id AFTER INSERT OR UPDATE OF vote_delegated_to_id ON meeting_user_t INITIALLY DEFERRED
 FOR EACH ROW EXECUTE FUNCTION check_equals('meeting_user', 'meeting_user', 'vote_delegated_to_id', 'meeting_id', FALSE);
@@ -6133,6 +6162,7 @@ SQL nt:1Gr => assignment/history_entry_ids:-> history_entry/model_id
 FIELD 1rR:nt => assignment_candidate/assignment_id:-> assignment/candidate_ids
 FIELD 1r:nt => assignment_candidate/meeting_user_id:-> meeting_user/assignment_candidate_ids
 FIELD 1rR:nt => assignment_candidate/meeting_id:-> meeting/assignment_candidate_ids
+SQL nt:1r => assignment_candidate/gruene_application_meeting_mediafile_ids:-> meeting_mediafile/gruene_application_candidate_id
 
 SQL nt:1rR => chat_group/chat_message_ids:-> chat_message/chat_group_id
 SQL nt:nt => chat_group/read_group_ids:-> group/read_chat_group_ids
@@ -6295,6 +6325,7 @@ SQL nt:nt => meeting_mediafile/access_group_ids:-> group/meeting_mediafile_acces
 SQL 1t:1GrR => meeting_mediafile/list_of_speakers_id:-> list_of_speakers/content_object_id
 SQL nt:1GrR => meeting_mediafile/projection_ids:-> projection/content_object_id
 SQL nGt:nt,nt,nt => meeting_mediafile/attachment_ids:-> motion/attachment_meeting_mediafile_ids,topic/attachment_meeting_mediafile_ids,assignment/attachment_meeting_mediafile_ids
+FIELD 1r:nt => meeting_mediafile/gruene_application_candidate_id:-> assignment_candidate/gruene_application_meeting_mediafile_ids
 SQL 1t:1r => meeting_mediafile/used_as_logo_projector_main_in_meeting_id:-> meeting/logo_projector_main_id
 SQL 1t:1r => meeting_mediafile/used_as_logo_projector_header_in_meeting_id:-> meeting/logo_projector_header_id
 SQL 1t:1r => meeting_mediafile/used_as_logo_web_header_in_meeting_id:-> meeting/logo_web_header_id

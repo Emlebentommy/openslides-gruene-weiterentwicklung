@@ -25,6 +25,9 @@ export class MeetingMediafile extends BaseModel<MeetingMediafile> {
     public inherited_access_group_ids!: Id[]; // (group/meeting_mediafile_inherited_access_group_ids)[];  // calculated
     public access_group_ids!: Id[]; // (group/meeting_mediafile_access_group_ids)[];
     public attachment_ids!: Fqid[]; // (*/attachment_meeting_mediafile_ids)[];
+    // GRUENE: File of an application (Wunsch 1)
+    public gruene_application_candidate_id?: Id; // assignment_candidate/gruene_application_meeting_mediafile_ids;
+    public gruene_application_field?: string;
 
     public constructor(input?: any) {
         super(MeetingMediafile.COLLECTION, input);
@@ -113,7 +116,9 @@ export class MeetingMediafile extends BaseModel<MeetingMediafile> {
         `used_as_font_monospace_in_meeting_id`,
         `used_as_font_chyron_speaker_name_in_meeting_id`,
         `used_as_font_projector_h1_in_meeting_id`,
-        `used_as_font_projector_h2_in_meeting_id`
+        `used_as_font_projector_h2_in_meeting_id`,
+        `gruene_application_candidate_id`, // GRUENE: Wunsch 1
+        `gruene_application_field`
     ];
 }
 export interface MeetingMediafile

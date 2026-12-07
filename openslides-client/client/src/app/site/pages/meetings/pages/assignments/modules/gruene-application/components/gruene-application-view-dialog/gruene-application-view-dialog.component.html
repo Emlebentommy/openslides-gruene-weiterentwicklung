@@ -1,0 +1,68 @@
+<h1 mat-dialog-title>{{ 'Application' | translate }}: {{ data.candidate.getTitle() }}</h1>
+
+<mat-dialog-content class="gruene-application-view">
+    <p class="gruene-application-assignment">{{ data.assignment.getTitle() }}</p>
+    @if (hasApplication) {
+        <p class="gruene-application-dates">
+            <span>
+                {{ 'Submitted' | translate }}: {{ data.candidate.gruene_application_submitted_at | localizedDate }}
+            </span>
+            @if (wasChanged) {
+                <span>
+                    · {{ 'Last changed' | translate }}:
+                    {{ data.candidate.gruene_application_updated_at | localizedDate }}
+                </span>
+            }
+        </p>
+        @for (entry of entries; track entry.field.key) {
+            <section class="gruene-application-entry">
+                <h4>
+                    <span>{{ entry.field.label }}</span>
+                    @if (entry.field.private) {
+                        <mat-icon
+                            class="private-icon"
+                            inline
+                            [matTooltip]="'Only visible to the election managers and the candidate' | translate"
+                        >
+                            lock
+                        </mat-icon>
+                    }
+                </h4>
+                @switch (entry.field.type) {
+                    @case ('text') {
+                        <div class="plain-text">{{ entry.text }}</div>
+                    }
+                    @case ('markup') {
+                        <div class="markup-text" [innerHTML]="entry.text | trust: 'html'"></div>
+                    }
+                    @case ('image') {
+                        <a target="_blank" [href]="entry.file!.url">
+                            <img class="gruene-application-image" [alt]="entry.field.label" [src]="entry.file!.url" />
+                        </a>
+                    }
+                    @default {
+                        <a class="gruene-application-file" target="_blank" [href]="entry.file!.url">
+                            <mat-icon>picture_as_pdf</mat-icon>
+                            <span>{{ fileName(entry.file!) }}</span>
+                        </a>
+                    }
+                }
+            </section>
+        } @empty {
+            <p>{{ 'The application contains nothing you can see.' | translate }}</p>
+        }
+    } @else {
+        <p>{{ 'No application submitted yet.' | translate }}</p>
+    }
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    @if (data.edit) {
+        <button color="accent" mat-button type="button" (click)="edit()">
+            <span>{{ (hasApplication ? 'Edit application' : 'Create application') | translate }}</span>
+        </button>
+    }
+    <button mat-button type="button" [mat-dialog-close]="null">
+        <span>{{ 'Close' | translate }}</span>
+    </button>
+</mat-dialog-actions>

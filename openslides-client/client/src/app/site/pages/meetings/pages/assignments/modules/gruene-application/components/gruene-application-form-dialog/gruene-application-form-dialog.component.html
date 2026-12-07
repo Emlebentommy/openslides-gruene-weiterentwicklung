@@ -1,0 +1,109 @@
+<h1 mat-dialog-title>
+    {{ (isNew ? 'New application' : 'Edit application') | translate }}: {{ data.assignment.getTitle() }}
+</h1>
+
+<mat-dialog-content class="gruene-application-form">
+    @if (data.meetingUserId) {
+        <p class="gruene-application-person">{{ 'Application of' | translate }} {{ data.name }}</p>
+    }
+    <p class="gruene-application-hint">
+        {{
+            'Everyone who can see the election can read the application. Fields with a lock are only visible to the election managers and the candidate.'
+                | translate
+        }}
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+        @for (field of data.fields; track field.key) {
+            <section class="gruene-application-field" [class.missing]="submitted && isMissing(field)">
+                <h4>
+                    <span>{{ field.label }}</span>
+                    @if (field.required) {
+                        <span class="required-mark">*</span>
+                    }
+                    @if (field.private) {
+                        <mat-icon
+                            class="private-icon"
+                            inline
+                            [matTooltip]="'Only visible to the election managers and the candidate' | translate"
+                        >
+                            lock
+                        </mat-icon>
+                    }
+                </h4>
+
+                @switch (field.type) {
+                    @case ('text') {
+                        <mat-form-field class="full-width" subscriptSizing="dynamic">
+                            <textarea
+                                cdkAutosizeMinRows="3"
+                                cdkTextareaAutosize
+                                matInput
+                                [attr.aria-label]="field.label"
+                                [formControlName]="field.key"
+                            ></textarea>
+                        </mat-form-field>
+                    }
+                    @case ('markup') {
+                        <os-editor [formControlName]="field.key"></os-editor>
+                    }
+                    @default {
+                        <div class="gruene-application-file">
+                            @if (preview(field); as file) {
+                                @if (field.type === 'image') {
+                                    <img class="gruene-application-image" [alt]="field.label" [src]="file.src" />
+                                }
+                                <div class="file-line">
+                                    <mat-icon>{{ field.type === 'image' ? 'image' : 'picture_as_pdf' }}</mat-icon>
+                                    <span class="file-name">{{ file.name }}</span>
+                                    <button
+                                        mat-icon-button
+                                        type="button"
+                                        [attr.aria-label]="'Remove file' | translate"
+                                        [matTooltip]="'Remove file' | translate"
+                                        (click)="removeFile(field)"
+                                    >
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </div>
+                            }
+                            <div class="file-line">
+                                <input
+                                    #fileInput
+                                    class="hidden-file-input"
+                                    type="file"
+                                    [accept]="accept(field)"
+                                    (change)="onFileSelected(field, $event)"
+                                />
+                                <button mat-stroked-button type="button" (click)="fileInput.click()">
+                                    <mat-icon>upload</mat-icon>
+                                    <span>{{ (preview(field) ? 'Replace file' : 'Choose file') | translate }}</span>
+                                </button>
+                                <span class="file-hint">{{ fileHint(field) }}</span>
+                            </div>
+                            @if (fileErrors[field.key]) {
+                                <div class="gruene-application-error">{{ fileErrors[field.key] }}</div>
+                            }
+                        </div>
+                    }
+                }
+
+                @if (submitted && isMissing(field)) {
+                    <div class="gruene-application-error">{{ 'This field is required.' | translate }}</div>
+                }
+            </section>
+        }
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+    <button color="accent" mat-button type="button" [disabled]="saving" (click)="save()">
+        <span>{{ (isNew ? 'Submit application' : 'Save') | translate }}</span>
+    </button>
+    <button mat-button type="button" [disabled]="saving" [mat-dialog-close]="false">
+        <span>{{ 'Cancel' | translate }}</span>
+    </button>
+    @if (submitted && missingFields.length) {
+        <span class="gruene-application-error">{{ 'Please fill in all required fields.' | translate }}</span>
+    }
+</mat-dialog-actions>

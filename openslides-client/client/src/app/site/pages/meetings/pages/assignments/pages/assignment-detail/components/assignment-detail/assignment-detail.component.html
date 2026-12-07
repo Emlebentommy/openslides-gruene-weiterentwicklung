@@ -233,7 +233,33 @@
                                                 'deleted-candidate': !item.user
                                             }"
                                         >
-                                            <span>{{ item.getTitle() }}</span>
+                                            <span>
+                                                {{ item.getTitle() }}
+                                                <!-- GRUENE: Bewerbung ansehen (Wunsch 1) -->
+                                                @if (grueneApplications.enabled && grueneApplications.canShow(item)) {
+                                                    <button
+                                                        class="gruene-application-button"
+                                                        mat-icon-button
+                                                        [attr.aria-label]="'Show application' | translate"
+                                                        [matTooltip]="'Show application' | translate"
+                                                        (click)="
+                                                            grueneApplications.show(
+                                                                assignment,
+                                                                item,
+                                                                hasPerms('addSelf')
+                                                            )
+                                                        "
+                                                    >
+                                                        <mat-icon>
+                                                            {{
+                                                                grueneApplications.hasApplication(item)
+                                                                    ? 'description'
+                                                                    : 'note_add'
+                                                            }}
+                                                        </mat-icon>
+                                                    </button>
+                                                }
+                                            </span>
                                             @if (hasPerms('manage')) {
                                                 <span>
                                                     <button
@@ -262,8 +288,41 @@
                                     ></os-participant-search-selector>
                                 </div>
                             }
+                            <!-- GRUENE: Bewerben statt "Add me", wenn Bewerbungen eingeschaltet sind (Wunsch 1) -->
+                            @if (assignment && hasPerms('addSelf') && grueneApplications.enabled) {
+                                @if (!isSelfCandidate) {
+                                    <button
+                                        color="accent"
+                                        mat-button
+                                        [attr.aria-label]="'Apply as candidate' | translate"
+                                        (click)="grueneApplications.applyOwn(assignment)"
+                                    >
+                                        <mat-icon>edit_note</mat-icon>
+                                        <span>{{ 'Apply as candidate' | translate }}</span>
+                                    </button>
+                                } @else {
+                                    <button color="accent" mat-button (click)="grueneApplications.applyOwn(assignment)">
+                                        <mat-icon>edit_note</mat-icon>
+                                        <span>
+                                            {{
+                                                (grueneApplications.hasApplication(
+                                                    grueneApplications.ownCandidate(assignment)
+                                                )
+                                                    ? 'Edit application'
+                                                    : 'Complete application'
+                                                ) | translate
+                                            }}
+                                        </span>
+                                    </button>
+                                    <button color="accent" mat-button (click)="grueneWithdraw()">
+                                        <mat-icon>remove</mat-icon>
+                                        <span>{{ 'Withdraw application' | translate }}</span>
+                                    </button>
+                                }
+                            }
                             <!-- Add me and remove me if OP has correct permission -->
-                            @if (assignment && hasPerms('addSelf')) {
+                            <!-- GRUENE: nur ohne Bewerbungen (Wunsch 1) -->
+                            @if (assignment && hasPerms('addSelf') && !grueneApplications.enabled) {
                                 @if (!isSelfCandidate) {
                                     <button
                                         color="accent"

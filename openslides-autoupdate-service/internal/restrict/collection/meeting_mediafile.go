@@ -18,6 +18,8 @@ import (
 //	The user has mediafile.can_see and either:
 //	    meeting_mediafile/is_public is true, or
 //	    the user has groups in common with meeting_mediafile/inherited_access_group_ids.
+//	GRUENE: The meeting mediafile is a file of an application that the user can
+//	see (gruene_assignment_candidate.go).
 //
 // Mode A: The user can see the meeting mediafile.
 type MeetingMediafile struct{}
@@ -112,7 +114,13 @@ func (m MeetingMediafile) see(ctx context.Context, ds *dsfetch.Fetch, meetingMed
 				}
 			}
 
-			return false, nil
+			// GRUENE: Bewerbungen (Wunsch 1)
+			applicationFile, err := grueneCanSeeApplicationFile(ctx, ds, meetingID, meetingMediafileID)
+			if err != nil {
+				return false, fmt.Errorf("checking application file: %w", err)
+			}
+
+			return applicationFile, nil
 		})
 	})
 }

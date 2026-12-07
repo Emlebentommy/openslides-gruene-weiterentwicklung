@@ -3,6 +3,7 @@ import { ViewModelRelations } from '@app/site/base/base-view-model';
 import { AssignmentCandidate } from '../../../../../../domain/models/assignments/assignment-candidate';
 import { BaseHasMeetingUserViewModel } from '../../../base/base-has-meeting-user-view-model';
 import { HasMeeting } from '../../../view-models/has-meeting';
+import type { ViewMeetingMediafile } from '../../mediafiles/view-models/view-meeting-mediafile'; // GRUENE
 import { ViewAssignment } from './view-assignment';
 
 export class ViewAssignmentCandidate extends BaseHasMeetingUserViewModel<AssignmentCandidate> {
@@ -16,6 +17,7 @@ export class ViewAssignmentCandidate extends BaseHasMeetingUserViewModel<Assignm
 
 interface IAssignmentCandidateRelations {
     assignment: ViewAssignment;
+    gruene_application_meeting_mediafiles: ViewMeetingMediafile[]; // GRUENE: Bewerbungen (Wunsch 1)
 }
 export interface ViewAssignmentCandidate
     extends AssignmentCandidate, ViewModelRelations<IAssignmentCandidateRelations>, HasMeeting {}
