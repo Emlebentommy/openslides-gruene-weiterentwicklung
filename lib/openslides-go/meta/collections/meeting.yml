@@ -1177,3 +1177,9 @@ fields:
     type: relation-list
     to: history_entry/meeting_id
     restriction_mode: A
+  # GRUENE: E-Mail an die Admins der Veranstaltung bei jedem neuen Antrag oder
+  # Änderungsantrag (Wunsch 9).
+  gruene_notify_admins_new_motion:
+    type: boolean
+    default: false
+    restriction_mode: B

@@ -28,12 +28,14 @@ from ..agenda_item.agenda_creation import agenda_creation_properties
 from ..meeting_mediafile.attachment_mixin import AttachmentMixin
 from .create_base import MotionCreateBase
 from .gruene_body import GRUENE_BODY_FIELDS, gruene_check_body_fields  # GRUENE
+from .gruene_notify import GrueneNotifyAdminsMixin  # GRUENE
 from .mixins import AmendmentParagraphHelper, TextHashMixin
 from .payload_validation_mixin import MotionCreatePayloadValidationMixin
 
 
 @register_action("motion.create")
 class MotionCreate(
+    GrueneNotifyAdminsMixin,  # GRUENE: E-Mail an die Admins (Wunsch 9)
     AmendmentParagraphHelper,
     MotionCreatePayloadValidationMixin,
     DelegationBasedRestrictionMixin,

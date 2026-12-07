@@ -650,6 +650,7 @@ var RestrictionModes = map[string]string{
 	"meeting/font_projector_h2_id":                                  "B",
 	"meeting/font_regular_id":                                       "B",
 	"meeting/group_ids":                                             "B",
+	"meeting/gruene_notify_admins_new_motion":                       "B",
 	"meeting/imported_at":                                           "B",
 	"meeting/list_of_speakers_allow_multiple_speakers":              "B",
 	"meeting/list_of_speakers_amount_last_on_projector":             "B",

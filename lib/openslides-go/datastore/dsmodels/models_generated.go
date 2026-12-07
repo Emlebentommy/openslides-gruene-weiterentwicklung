@@ -1594,6 +1594,7 @@ type Meeting struct {
 	FontRegularID                                dsfetch.Maybe[int]
 	ForwardedMotionIDs                           []int
 	GroupIDs                                     []int
+	GrueneNotifyAdminsNewMotion                  bool
 	ID                                           int
 	ImportedAt                                   int
 	IsActiveInOrganizationID                     dsfetch.Maybe[int]
@@ -1939,6 +1940,7 @@ func (b *meetingBuilder) lazy(ds *Fetch, id int) *Meeting {
 	ds.Meeting_FontRegularID(id).Lazy(&c.FontRegularID)
 	ds.Meeting_ForwardedMotionIDs(id).Lazy(&c.ForwardedMotionIDs)
 	ds.Meeting_GroupIDs(id).Lazy(&c.GroupIDs)
+	ds.Meeting_GrueneNotifyAdminsNewMotion(id).Lazy(&c.GrueneNotifyAdminsNewMotion)
 	ds.Meeting_ID(id).Lazy(&c.ID)
 	ds.Meeting_ImportedAt(id).Lazy(&c.ImportedAt)
 	ds.Meeting_IsActiveInOrganizationID(id).Lazy(&c.IsActiveInOrganizationID)

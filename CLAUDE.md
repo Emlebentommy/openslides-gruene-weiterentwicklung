@@ -23,6 +23,9 @@ main repo has its submodules vendored in. User-facing docs are in German
     code). Run `vorbereiten` before editing the yml, `erzeugen` after.
   - `scripts/backend-tests.sh [pytest args]`: backend tests in their own
     compose project (`testumgebung/backend.yml`), no published ports.
+  - `instanz/testpostfach.yml`: Mailpit test mailbox for all emails of the
+    instance, switched on with `instanz.sh testpostfach an` (web UI on port
+    8025, password via `instanz.sh testpostfach passwort`).
   - `vm/`: VM bootstrap (`vm-bootstrap.sh`, Multipass `cloud-init.yaml`).
 
 ## Branch model
