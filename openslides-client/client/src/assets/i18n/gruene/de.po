@@ -787,3 +787,31 @@ msgstr "Die Gremienadmins wurden abgeglichen."
 
 msgid "The Sherpa role {{key}} does not exist."
 msgstr "Die Sherpa-Rolle {{key}} gibt es nicht."
+
+# Wunsch 4: Teilnehmende über den GrünesNetz-Namen hinzufügen
+msgid "GrünesNetz name"
+msgstr "GrünesNetz-Name"
+
+msgid "The data of the person comes from Sherpa. If a GrünesNetz name is entered, the fields above are not used."
+msgstr "Die Daten der Person kommen aus Sherpa. Ist ein GrünesNetz-Name eingetragen, zählen die Felder oben nicht."
+
+msgid "There is no member with this GrünesNetz name."
+msgstr "Es gibt kein Mitglied mit diesem GrünesNetz-Namen."
+
+msgid "There is no member with the GrünesNetz name {{name}}."
+msgstr "Es gibt kein Mitglied mit dem GrünesNetz-Namen {{name}}."
+
+msgid "The account could not be created."
+msgstr "Der Account konnte nicht angelegt werden."
+
+msgid "Member found in Sherpa"
+msgstr "Mitglied in Sherpa gefunden"
+
+msgid "Existing account"
+msgstr "Vorhandener Account"
+
+msgid "Already in this meeting"
+msgstr "Ist schon in dieser Veranstaltung"
+
+msgid "No account yet. OpenSlides creates it when you select the person."
+msgstr "Noch kein Account. OpenSlides legt ihn an, wenn Sie die Person auswählen."

@@ -18,6 +18,7 @@ sich hier ein.
 | Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
 | Teilnehmende | [Teilnehmende über Sherpa-Regeln](#teilnehmende-über-sherpa-regeln) | Wunsch 3 |
 | Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
+| Teilnehmende | [Teilnehmende über den GrünesNetz-Namen hinzufügen](#teilnehmende-über-den-grünesnetz-namen-hinzufügen) | Wunsch 4 |
 
 ## Individuelle Redezeit
 
@@ -876,3 +877,84 @@ Gremiums. Wer sie verliert, ist beim nächsten Abgleich kein Admin mehr.
 - Tests: `openslides-backend/tests/system/action/gruene_sherpa_committee/`,
   `tests/system/presenter/test_gruene_sherpa_committee.py` und
   `gruene-sherpa-committee-logic.spec.ts`.
+
+## Teilnehmende über den GrünesNetz-Namen hinzufügen
+
+Im Livesystem melden sich alle über das GrünesNetz an (SSO über Keycloak).
+Bisher trägt man beim Hinzufügen einer Person deren SSO-ID als
+Mitgliedsnummer ein, und OpenSlides holt sich die übrigen Daten. Jetzt reicht
+stattdessen der GrünesNetz-Name, den die Leute kennen. Name, E-Mail,
+Mitgliedsnummer und SSO-ID kommen aus der Mitgliederdatenbank Sherpa.
+
+- **Wo:** Teilnehmende → „Neue*r Teilnehmer*in“ (Plus-Symbol). Unter
+  „Persönliche Informationen“ folgen eine Trennlinie mit „ODER“ und die
+  Sektion „GrünesNetz“ mit dem Feld „GrünesNetz-Name“. Die Sektion erscheint
+  nur, wenn Sherpa angebunden ist und man „Darf Teilnehmende verwalten“ hat.
+  Ohne dieses Recht lässt sich ohnehin niemand in die Veranstaltung
+  aufnehmen.
+- **Ablauf:**
+  1. GrünesNetz-Namen eintragen und „Weiter“ klicken. Groß- und
+     Kleinschreibung sind egal. Ist ein GrünesNetz-Name eingetragen, zählen
+     die Felder unter „Persönliche Informationen“ nicht.
+  2. Der Schritt „Auswahl“ zeigt das Mitglied mit E-Mail, GrünesNetz-Name und
+     Mitgliedsnummer, dazu „Vorhandener Account: …“ (und gegebenenfalls „Ist
+     schon in dieser Veranstaltung“) oder „Noch kein Account“. Gibt es kein
+     Mitglied mit diesem Namen, bleibt der Assistent im ersten Schritt und
+     schreibt das unter das Feld.
+  3. „Auswählen“ übernimmt den Account des Mitglieds. Hat es noch keinen,
+     legt OpenSlides ihn jetzt an: mit SSO-ID, Name, E-Mail, Mitgliedsnummer
+     und Geschlecht aus Sherpa. Bei einem vorhandenen Account werden nur leere
+     Felder ergänzt.
+  4. Im Schritt „Erstellung“ wie gewohnt Gruppen, Gliederungsebene usw.
+     wählen und speichern. Erst dann ist die Person in der Veranstaltung. Die
+     persönlichen Daten kann dort nur ändern, wer den Account auch sonst
+     bearbeiten darf (z. B. die Verwaltung der Organisation).
+- **Account finden:** wie beim Sherpa-Abgleich über die SSO-ID, sonst über
+  die Mitgliedsnummer (auch wenn dort die SSO-ID steht). So entsteht kein
+  zweiter Account für dieselbe Person.
+- **Nur der ganze Name:** Gesucht wird nur mit dem vollständigen
+  GrünesNetz-Namen, nie mit einem Teil davon. So lässt sich Sherpa über das
+  Feld nicht durchsuchen.
+- **Abbrechen und Zurück:** Bricht man nach „Auswählen“ ab, bleibt ein neu
+  angelegter Account bestehen, aber ohne Veranstaltung. Geht man aus dem
+  letzten Schritt zurück, steht der Account unter „Passende Accounts
+  gefunden“, wie bei der Suche mit den persönlichen Daten.
+- **Ohne Sherpa:** Ist Sherpa nicht angebunden, fehlt die Sektion, und der
+  Assistent arbeitet wie bisher.
+- **Testdaten:** Die GrünesNetz-Namen haben die Form `vorname.nachname` in
+  Kleinbuchstaben, Umlaute umschrieben (z. B. `franziska.oeztuerk`). Wie bei
+  den Sherpa-Regeln können sich Accounts mit SSO-ID auf der Test-VM nicht
+  anmelden.
+- **Zum Ausprobieren auf der Test-VM:** Veranstaltung „Test Wunsch 4:
+  Mitgliederversammlung“ im Gremium „Test Wunsch 4: GrünesNetz-Name“. Dort
+  kamen im Test Sebastian Groß, Ida Hahn, Mehmet Schäfer und Svenja Jung über
+  den GrünesNetz-Namen dazu. Noch keinen Account haben zum Beispiel
+  `johanna.zimmermann`, `agnieszka.lang` und `lukas.kuhn`.
+
+**Technik** (für die Weiterentwicklung):
+
+- Kein neues Feld, keine Migration.
+- Backend: Presenter `gruene_sherpa_member` (sucht, ändert nichts) in
+  `presenter/gruene_sherpa_member.py` und Aktion `user.gruene_sherpa_account`
+  (gibt den Account zurück und legt ihn bei Bedarf an) in
+  `openslides-backend/openslides_backend/action/actions/gruene_sherpa_member/`.
+  Beide brauchen `user.can_manage` in der Veranstaltung. Die Aktion legt den
+  Account intern an, weil `user.create` die SSO-ID sonst nur mit dem
+  Organisationsrecht `can_manage_users` erlaubt. Die Suche steht in
+  `gruene_sherpa_member/lookup.py`; die Zuordnung von Mitglied und Account
+  teilt sie mit `gruene_sherpa_rule/plan.py`. Beschreibung in
+  `openslides-backend/docs/actions/user.gruene_sherpa_account.md` und
+  `docs/presenters/gruene_sherpa_member.md`.
+- Client: `openslides-client/client/src/app/site/pages/meetings/pages/participants/pages/participant-detail/pages/participant-detail-manage/components/gruene-netz-name/`
+  (Feld im ersten Schritt, Karte im Schritt „Auswahl“, Logik in
+  `gruene-netz-name-lookup.ts`), Aufrufe in
+  `gateways/presenter/gruene-sherpa-presenter.service.ts` und
+  `gateways/repositories/gruene-sherpa/gruene-sherpa-member.service.ts`.
+  Eingebunden mit `GRUENE:` im Assistenten `participant-create-wizard`
+  (Vorlage und `onChooseAccount`) und in `participant-detail-manage.module.ts`.
+- Livesystem: Der Sherpa-Adapter liefert zum GrünesNetz-Namen auch die
+  SSO-ID (`get_member_by_gruenes_netz_name`). Kommt die SSO-ID im Livesystem
+  aus Keycloak statt aus Sherpa, ist das die Stelle für die Anbindung.
+- Tests: `openslides-backend/tests/system/action/gruene_sherpa_member/`,
+  `tests/system/presenter/test_gruene_sherpa_member.py` und
+  `gruene-netz-name-lookup.spec.ts`.

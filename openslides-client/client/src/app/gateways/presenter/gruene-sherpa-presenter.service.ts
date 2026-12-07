@@ -10,6 +10,7 @@ import { PresenterService } from './presenter.service';
 const GRUENE_SHERPA_CATALOG = `gruene_sherpa_catalog` as unknown as Presenter;
 const GRUENE_SHERPA_PREVIEW = `gruene_sherpa_preview` as unknown as Presenter;
 const GRUENE_SHERPA_COMMITTEE = `gruene_sherpa_committee` as unknown as Presenter; // Wunsch 6
+const GRUENE_SHERPA_MEMBER = `gruene_sherpa_member` as unknown as Presenter; // Wunsch 4
 
 export interface GrueneSherpaCatalogEntry {
     key: string;
@@ -80,6 +81,36 @@ export interface GrueneSherpaCommitteePreview extends GrueneSherpaCommitteeSyncR
     roles?: GrueneSherpaCatalogEntry[];
 }
 
+/** Wunsch 4: a member of Sherpa, found by GrünesNetz name. */
+export interface GrueneSherpaMember {
+    gruenes_netz_name: string;
+    first_name: string;
+    last_name: string;
+    email: string | null;
+    member_number: string;
+}
+
+/** Wunsch 4: the account of a member, if it already exists. */
+export interface GrueneSherpaMemberAccount {
+    id: Id;
+    username: string;
+    first_name?: string;
+    last_name?: string;
+    email?: string;
+    member_number?: string;
+    /** The account belongs to a group of the meeting. */
+    in_meeting: boolean;
+}
+
+export interface GrueneSherpaMemberLookup {
+    /** False if Sherpa is not connected. */
+    available: boolean;
+    /** Only with a GrünesNetz name. */
+    found?: boolean;
+    member?: GrueneSherpaMember;
+    user?: GrueneSherpaMemberAccount;
+}
+
 @Service()
 export class GrueneSherpaPresenterService {
     private presenter = inject(PresenterService);
@@ -112,6 +143,17 @@ export class GrueneSherpaPresenterService {
             ...(committeeId ? { committee_id: committeeId } : {}),
             ...(roles ? { roles } : {}),
             ...(catalog ? { catalog } : {})
+        });
+    }
+
+    /**
+     * Wunsch 4: the member with this GrünesNetz name and its account. Only the
+     * full name matches. Without a name: only whether Sherpa is connected.
+     */
+    public async member(meetingId: Id, gruenesNetzName?: string): Promise<GrueneSherpaMemberLookup> {
+        return await this.presenter.call<GrueneSherpaMemberLookup>(GRUENE_SHERPA_MEMBER, {
+            meeting_id: meetingId,
+            ...(gruenesNetzName ? { gruenes_netz_name: gruenesNetzName } : {})
         });
     }
 }

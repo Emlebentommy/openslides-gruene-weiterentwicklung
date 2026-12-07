@@ -15,6 +15,8 @@ import { EditorModule } from '@app/ui/modules/editor';
 import { HeadBarModule } from '@app/ui/modules/head-bar';
 import { SearchSelectorModule } from '@app/ui/modules/search-selector';
 
+import { GrueneNetzNameFieldComponent } from './components/gruene-netz-name/gruene-netz-name-field/gruene-netz-name-field.component'; // GRUENE: Wunsch 4
+import { GrueneSherpaMemberCardComponent } from './components/gruene-netz-name/gruene-sherpa-member-card/gruene-sherpa-member-card.component'; // GRUENE: Wunsch 4
 import { ParticipantCreateWizardComponent } from './components/participant-create-wizard/participant-create-wizard.component';
 import { ParticipantDetailManageRoutingModule } from './participant-detail-manage-routing.module';
 
@@ -36,7 +38,10 @@ import { ParticipantDetailManageRoutingModule } from './participant-detail-manag
         MatDividerModule,
         MatListModule,
         MatIconModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        // GRUENE: Teilnehmende über den GrünesNetz-Namen hinzufügen (Wunsch 4)
+        GrueneNetzNameFieldComponent,
+        GrueneSherpaMemberCardComponent
     ]
 })
 export class ParticipantDetailManageModule {}

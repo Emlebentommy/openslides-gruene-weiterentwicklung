@@ -1,0 +1,23 @@
+<!-- GRUENE: Teilnehmende über den GrünesNetz-Namen hinzufügen (Wunsch 4) -->
+@if (available) {
+    <div class="gruene-or" data-cy="grueneNetzNameOr" role="separator">
+        <span>{{ 'OR' | translate }}</span>
+    </div>
+    <h2 class="gruene-title">GrünesNetz</h2>
+    <mat-form-field class="full-width" subscriptSizing="dynamic">
+        <mat-label>{{ 'GrünesNetz name' | translate }}</mat-label>
+        <input autocomplete="off" data-cy="grueneNetzName" matInput type="text" [formControl]="lookup.control" />
+        <mat-hint>
+            {{
+                'The data of the person comes from Sherpa. If a GrünesNetz name is entered, the fields above are not used.'
+                    | translate
+            }}
+        </mat-hint>
+        @if (lookup.control.hasError(notFound)) {
+            <mat-error>{{ 'There is no member with this GrünesNetz name.' | translate }}</mat-error>
+        }
+        @if (lookup.control.hasError(unavailable)) {
+            <mat-error>{{ 'Sherpa is not connected.' | translate }}</mat-error>
+        }
+    </mat-form-field>
+}
