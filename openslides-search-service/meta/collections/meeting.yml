@@ -1218,3 +1218,22 @@ fields:
     type: JSON
     description: "Numbers of the last synchronization with Sherpa: created, added, changed, removed, unchanged."
     restriction_mode: B
+  # GRUENE: Stimmkarte (Wunsch 8). Delegierte und Ersatzdelegierte sind die
+  # Mitglieder dieser Gruppen, ihre Gliederung ist die Gliederungsebene.
+  gruene_vote_card_enabled:
+    type: boolean
+    default: false
+    restriction_mode: B
+  gruene_vote_card_delegate_group_ids:
+    type: relation-list
+    to: group/gruene_vote_card_delegate_for_meeting_id
+    restriction_mode: B
+  gruene_vote_card_substitute_group_ids:
+    type: relation-list
+    to: group/gruene_vote_card_substitute_for_meeting_id
+    restriction_mode: B
+  gruene_vote_card_gender_quota:
+    type: boolean
+    default: false
+    description: At least half of the vote cards of a structure level must stay with women.
+    restriction_mode: B

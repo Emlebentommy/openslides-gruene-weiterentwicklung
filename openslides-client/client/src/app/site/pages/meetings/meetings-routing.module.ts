@@ -85,6 +85,13 @@ const routes: Routes = [
                     ),
                 canLoad: [PermissionGuard]
             },
+            // GRUENE: Stimmkarte (Wunsch 8). What someone sees, the presenter gruene_vote_card decides.
+            {
+                path: `vote-card`,
+                loadChildren: () =>
+                    import(`./pages/gruene-vote-card/gruene-vote-card.routes`).then(m => m.GRUENE_VOTE_CARD_ROUTES),
+                canLoad: [PermissionGuard]
+            },
             {
                 path: `history`,
                 loadChildren: () => import(`./pages/history/history.module`).then(m => m.HistoryModule),

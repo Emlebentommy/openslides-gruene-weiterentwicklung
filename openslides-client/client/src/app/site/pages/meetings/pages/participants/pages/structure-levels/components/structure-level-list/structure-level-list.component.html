@@ -94,6 +94,22 @@
                 <mat-label>{{ 'Color' | translate }}</mat-label>
                 <input formControlName="color" matInput type="color" />
             </mat-form-field>
+            <!-- GRUENE: Stimmkarte (Wunsch 8), Kontingent -->
+            @if (grueneVoteCardEnabled) {
+                <mat-form-field class="os-dialog-large">
+                    <mat-label>{{ 'Seats for delegates' | translate }}</mat-label>
+                    <input
+                        data-cy="grueneDelegateSeats"
+                        formControlName="gruene_delegate_seats"
+                        matInput
+                        min="0"
+                        type="number"
+                    />
+                    <mat-hint>
+                        {{ 'Number of delegates of this structure level, shown on the page Vote card.' | translate }}
+                    </mat-hint>
+                </mat-form-field>
+            }
         </form>
     </mat-dialog-content>
 

@@ -167,3 +167,15 @@ fields:
     to: meeting_user/gruene_sherpa_group_ids
     equal_fields: meeting_id
     restriction_mode: B
+  # GRUENE: Stimmkarte (Wunsch 8), Gruppe der Delegierten bzw. der
+  # Ersatzdelegierten.
+  gruene_vote_card_delegate_for_meeting_id:
+    type: relation
+    reference: meeting
+    to: meeting/gruene_vote_card_delegate_group_ids
+    restriction_mode: A
+  gruene_vote_card_substitute_for_meeting_id:
+    type: relation
+    reference: meeting
+    to: meeting/gruene_vote_card_substitute_group_ids
+    restriction_mode: A

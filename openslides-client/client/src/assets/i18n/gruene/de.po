@@ -815,3 +815,208 @@ msgstr "Ist schon in dieser Veranstaltung"
 
 msgid "No account yet. OpenSlides creates it when you select the person."
 msgstr "Noch kein Account. OpenSlides legt ihn an, wenn Sie die Person auswählen."
+
+# Wunsch 8: Stimmkarte
+msgid "Vote card"
+msgstr "Stimmkarte"
+
+msgid "Enable vote card"
+msgstr "Stimmkarte einschalten"
+
+msgid "Shows the page \"Vote card\" in the menu. Delegates transfer their vote card there to a substitute delegate of their structure level and take it back. Requires vote delegations; the substitute delegate votes for the delegate and must be present."
+msgstr "Zeigt die Seite „Stimmkarte“ im Menü. Delegierte übertragen dort ihre Stimmkarte an eine ersatzdelegierte Person ihrer Gliederungsebene und holen sie zurück. Setzt die Stimmrechtsübertragung voraus: Die ersatzdelegierte Person stimmt für die delegierte Person ab und muss dafür anwesend sein."
+
+msgid "Groups of the delegates"
+msgstr "Gruppen der Delegierten"
+
+msgid "Groups of the substitute delegates"
+msgstr "Gruppen der Ersatzdelegierten"
+
+msgid "Minimum gender quota"
+msgstr "Mindestquotierung"
+
+msgid "A transfer is only possible if afterwards at least half of the vote cards of the structure level are held by women, or if the number of women does not go down. Taking back is always possible, except during a vote."
+msgstr "Eine Übertragung ist nur möglich, wenn danach mindestens die Hälfte der Stimmkarten der Gliederungsebene bei Frauen liegt oder die Zahl der Frauen nicht sinkt. Zurückholen geht immer, außer während einer Abstimmung."
+
+msgid "Seats for delegates"
+msgstr "Plätze für Delegierte (Kontingent)"
+
+msgid "Number of delegates of this structure level, shown on the page Vote card."
+msgstr "Zahl der Delegierten dieser Gliederungsebene, angezeigt auf der Seite „Stimmkarte“."
+
+msgid "The vote card is not enabled in this meeting."
+msgstr "Die Stimmkarte ist in dieser Veranstaltung nicht eingeschaltet."
+
+msgid "Vote delegation is not enabled in this meeting."
+msgstr "Die Stimmrechtsübertragung ist in dieser Veranstaltung nicht eingeschaltet."
+
+msgid "While a vote is running, vote cards cannot be transferred or taken back."
+msgstr "Während einer Abstimmung können Stimmkarten nicht übertragen oder zurückgeholt werden."
+
+msgid "Only delegates have a vote card."
+msgstr "Nur Delegierte haben eine Stimmkarte."
+
+msgid "The vote card is already transferred. Take it back first."
+msgstr "Die Stimmkarte ist schon übertragen. Holen Sie sie zuerst zurück."
+
+msgid "The vote card is not transferred."
+msgstr "Die Stimmkarte ist nicht übertragen."
+
+msgid "Delegates who hold the vote card of another person cannot transfer their own."
+msgstr "Wer die Stimmkarte einer anderen Person hält, kann die eigene nicht übertragen."
+
+msgid "To transfer the vote card, the delegate needs exactly one structure level."
+msgstr "Um die Stimmkarte zu übertragen, braucht die delegierte Person genau eine Gliederungsebene."
+
+msgid "The vote card can only be transferred to a substitute delegate."
+msgstr "Die Stimmkarte kann nur an Ersatzdelegierte übertragen werden."
+
+msgid "The substitute delegate belongs to another structure level."
+msgstr "Die ersatzdelegierte Person gehört zu einer anderen Gliederungsebene."
+
+msgid "The substitute delegate already holds a vote card."
+msgstr "Die ersatzdelegierte Person hält schon eine Stimmkarte."
+
+msgid "The substitute delegate has transferred their own vote and cannot receive a vote card."
+msgstr "Die ersatzdelegierte Person hat ihre eigene Stimme übertragen und kann keine Stimmkarte bekommen."
+
+msgid "The minimum gender quota does not allow this transfer: at least half of the vote cards of the structure level must stay with women."
+msgstr "Die Mindestquotierung lässt diese Übertragung nicht zu: Mindestens die Hälfte der Stimmkarten der Gliederungsebene muss bei Frauen bleiben."
+
+msgid "A group cannot be the group of the delegates and of the substitute delegates at the same time."
+msgstr "Eine Gruppe kann nicht zugleich Gruppe der Delegierten und der Ersatzdelegierten sein."
+
+msgid "The groups of the vote card must belong to the meeting."
+msgstr "Die Gruppen der Stimmkarte müssen zur Veranstaltung gehören."
+
+msgid "Delegates and substitute delegates transfer vote cards on the page Vote card."
+msgstr "Delegierte und Ersatzdelegierte übertragen Stimmkarten auf der Seite „Stimmkarte“."
+
+msgid "Already holds a vote card"
+msgstr "Hält schon eine Stimmkarte"
+
+msgid "Has transferred their own vote"
+msgstr "Hat die eigene Stimme übertragen"
+
+msgid "Not possible because of the minimum gender quota"
+msgstr "Wegen der Mindestquotierung nicht möglich"
+
+msgid "Delegate"
+msgstr "Delegierte*r"
+
+msgid "Substitute delegate"
+msgstr "Ersatzdelegierte*r"
+
+msgid "Substitute delegates"
+msgstr "Ersatzdelegierte"
+
+msgid "Without role"
+msgstr "Ohne Rolle"
+
+msgid "Not stated"
+msgstr "keine Angabe"
+
+msgid "Transferred to {{name}}"
+msgstr "Übertragen an {{name}}"
+
+msgid "Holds the vote card of {{name}}"
+msgstr "Hält die Stimmkarte von {{name}}"
+
+msgid "Holds own vote card"
+msgstr "Hält die eigene Stimmkarte"
+
+msgid "No vote card"
+msgstr "Keine Stimmkarte"
+
+msgid "Delegates: {{count}}"
+msgstr "Delegierte: {{count}}"
+
+msgid "Delegates: {{count}} of {{seats}} seats"
+msgstr "Delegierte: {{count}} von {{seats}} Plätzen"
+
+msgid "Vote cards with women: {{women}} of {{total}}, at least {{required}}"
+msgstr "Stimmkarten bei Frauen: {{women}} von {{total}}, mindestens {{required}}"
+
+msgid "More delegates than seats."
+msgstr "Mehr Delegierte als Plätze."
+
+msgid "Fewer vote cards with women than the minimum gender quota requires."
+msgstr "Weniger Stimmkarten bei Frauen, als die Mindestquotierung verlangt."
+
+msgid "Reload"
+msgstr "Neu laden"
+
+msgid "The vote card could not be loaded."
+msgstr "Die Stimmkarte konnte nicht geladen werden."
+
+msgid "You can enable it in the settings under Participants > Vote card."
+msgstr "Sie können sie in den Einstellungen unter Teilnehmende > Stimmkarte einschalten."
+
+msgid "No group of delegates is set. Choose the groups in the settings under Participants > Vote card."
+msgstr "Es ist keine Gruppe der Delegierten festgelegt. Wählen Sie die Gruppen in den Einstellungen unter Teilnehmende > Stimmkarte."
+
+msgid "Vote delegation is switched off. Without it, vote cards cannot be transferred. Switch it on in the settings under Participants > Vote delegation."
+msgstr "Die Stimmrechtsübertragung ist ausgeschaltet. Ohne sie lassen sich Stimmkarten nicht übertragen. Schalten Sie sie in den Einstellungen unter Teilnehmende > Stimmrechtsübertragung ein."
+
+msgid "Delegates who transferred their vote card can still vote themselves. To prevent this, switch on \"Restrict delegation principals from voting\" under Participants > Vote delegation."
+msgstr "Delegierte, die ihre Stimmkarte übertragen haben, können noch selbst abstimmen. Um das zu verhindern, schalten Sie unter Teilnehmende > Stimmrechtsübertragung „Vollmachtgeber*innen dürfen nicht abstimmen“ ein."
+
+msgid "A vote is running. Until it ends, vote cards cannot be transferred or taken back."
+msgstr "Eine Abstimmung läuft. Bis sie endet, können Stimmkarten nicht übertragen oder zurückgeholt werden."
+
+msgid "My vote card"
+msgstr "Meine Stimmkarte"
+
+msgid "Take back vote card"
+msgstr "Stimmkarte zurückholen"
+
+msgid "Take back"
+msgstr "Zurückholen"
+
+msgid "Transfer"
+msgstr "Übertragen"
+
+msgid "You hold your vote card."
+msgstr "Sie halten Ihre Stimmkarte."
+
+msgid "You can transfer it to a substitute delegate of your structure level:"
+msgstr "Sie können sie an eine ersatzdelegierte Person Ihrer Gliederungsebene übertragen:"
+
+msgid "Your structure level has no substitute delegates."
+msgstr "Ihre Gliederungsebene hat keine Ersatzdelegierten."
+
+msgid "You are not present. To vote, you must be present."
+msgstr "Sie sind nicht anwesend. Zum Abstimmen müssen Sie anwesend sein."
+
+msgid "You hold no vote card at the moment."
+msgstr "Sie halten gerade keine Stimmkarte."
+
+msgid "Without structure level"
+msgstr "Ohne Gliederungsebene"
+
+msgid "Assign a structure level in the form of the participant. Without one, the vote card cannot be transferred."
+msgstr "Weisen Sie im Formular der Person eine Gliederungsebene zu. Ohne sie lässt sich die Stimmkarte nicht übertragen."
+
+msgid "There are no delegates or substitute delegates yet."
+msgstr "Es gibt noch keine Delegierten oder Ersatzdelegierten."
+
+msgid "You are neither a delegate nor a substitute delegate in this meeting."
+msgstr "Sie sind in dieser Veranstaltung weder delegiert noch ersatzdelegiert."
+
+msgid "Has several structure levels. The vote card needs exactly one."
+msgstr "Hat mehrere Gliederungsebenen. Die Stimmkarte braucht genau eine."
+
+msgid "Transfer your vote card to {{name}}?"
+msgstr "Ihre Stimmkarte an {{name}} übertragen?"
+
+msgid "Transfer the vote card of {{delegate}} to {{name}}?"
+msgstr "Die Stimmkarte von {{delegate}} an {{name}} übertragen?"
+
+msgid "{{name}} votes with the vote card until it is taken back. To vote, {{name}} must be present."
+msgstr "{{name}} stimmt mit der Stimmkarte ab, bis sie zurückgeholt wird. Zum Abstimmen muss {{name}} anwesend sein."
+
+msgid "Your vote card is with {{name}}. {{name}} votes for you."
+msgstr "Ihre Stimmkarte liegt bei {{name}}. {{name}} stimmt für Sie ab."
+
+msgid "You hold the vote card of {{name}} and vote for them."
+msgstr "Sie halten die Stimmkarte von {{name}} und stimmen an ihrer Stelle ab."

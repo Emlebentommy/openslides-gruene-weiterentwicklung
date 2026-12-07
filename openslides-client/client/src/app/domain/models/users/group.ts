@@ -27,6 +27,9 @@ export class Group extends BaseModel<Group> {
     public write_chat_group_ids!: Id[]; // (chat_group/write_group_ids)[];
     public gruene_custom_page_ids!: Id[]; // (gruene_custom_page/group_ids)[]; GRUENE: Eigene Seiten (Wunsch 5)
     public gruene_sherpa_rule_ids!: Id[]; // (gruene_sherpa_rule/group_ids)[]; GRUENE: Sherpa-Regeln (Wunsch 3)
+    // GRUENE: Stimmkarte (Wunsch 8)
+    public gruene_vote_card_delegate_for_meeting_id!: Id | null; // meeting/gruene_vote_card_delegate_group_ids;
+    public gruene_vote_card_substitute_for_meeting_id!: Id | null; // meeting/gruene_vote_card_substitute_group_ids;
     public motion_poll_ids!: Id[]; // (motion_poll/entitled_group_ids)[];
     public assignment_poll_ids!: Id[]; // (assignment_poll/entitled_group_ids)[];
     public used_as_motion_poll_default_id!: Id; // meeting/motion_poll_default_group_ids;
@@ -67,6 +70,8 @@ export class Group extends BaseModel<Group> {
         `write_chat_group_ids`,
         `gruene_custom_page_ids`, // GRUENE: Wunsch 5
         `gruene_sherpa_rule_ids`, // GRUENE: Wunsch 3
+        `gruene_vote_card_delegate_for_meeting_id`, // GRUENE: Wunsch 8
+        `gruene_vote_card_substitute_for_meeting_id`, // GRUENE: Wunsch 8
         `used_as_motion_poll_default_id`,
         `used_as_assignment_poll_default_id`,
         `used_as_topic_poll_default_id`,

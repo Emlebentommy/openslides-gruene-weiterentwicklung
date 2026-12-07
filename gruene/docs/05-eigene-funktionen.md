@@ -19,6 +19,7 @@ sich hier ein.
 | Teilnehmende | [Teilnehmende über Sherpa-Regeln](#teilnehmende-über-sherpa-regeln) | Wunsch 3 |
 | Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
 | Teilnehmende | [Teilnehmende über den GrünesNetz-Namen hinzufügen](#teilnehmende-über-den-grünesnetz-namen-hinzufügen) | Wunsch 4 |
+| Teilnehmende | [Stimmkarte](#stimmkarte) | Wunsch 8 |
 
 ## Individuelle Redezeit
 
@@ -958,3 +959,138 @@ Mitgliedsnummer und SSO-ID kommen aus der Mitgliederdatenbank Sherpa.
 - Tests: `openslides-backend/tests/system/action/gruene_sherpa_member/`,
   `tests/system/presenter/test_gruene_sherpa_member.py` und
   `gruene-netz-name-lookup.spec.ts`.
+
+## Stimmkarte
+
+Delegierte können ihre Stimmkarte an eine ersatzdelegierte Person ihrer
+Gliederungsebene übertragen und sie jederzeit zurückholen. Die Seite
+„Stimmkarte“ zeigt dazu die eigene Gliederungsebene: wer delegiert und wer
+ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
+
+- **Wo:** Menüpunkt „Stimmkarte“ in der Seitenleiste der Veranstaltung. Er
+  erscheint, wenn die Stimmkarte eingeschaltet ist und man delegiert oder
+  ersatzdelegiert ist oder „Darf Teilnehmende sehen“ hat.
+- **Einstellungen:** Einstellungen → Teilnehmende → Stimmkarte:
+  - „Stimmkarte einschalten“ blendet die Seite ein oder aus.
+  - „Gruppen der Delegierten“ und „Gruppen der Ersatzdelegierten“: Wer in
+    einer dieser Gruppen ist, ist delegiert bzw. ersatzdelegiert. Wer in
+    beiden ist, zählt als delegiert. Eine Gruppe kann nicht beides sein. So
+    funktionieren auch Import und Sherpa-Regeln, die Personen Gruppen
+    zuweisen.
+  - „Mindestquotierung“ (siehe unten).
+  - Unter „Stimmrechtsübertragung“ muss „Stimmrechtsübertragung aktivieren“
+    eingeschaltet sein, sonst lässt sich nichts übertragen. Empfohlen ist
+    außerdem „Vollmachtgeber*innen dürfen nicht abstimmen“: Sonst können
+    Delegierte nach dem Übertragen weiterhin selbst abstimmen. Fehlt eine der
+    beiden Einstellungen, weist die Seite die Teilnehmendenverwaltung darauf
+    hin.
+- **Gliederungsebene und Kontingent:** Die Gliederung einer Person ist ihre
+  Gliederungsebene im Formular der Person. Um die Stimmkarte zu übertragen,
+  braucht eine delegierte Person genau eine Gliederungsebene. Unter
+  Teilnehmende → Gliederungsebenen lässt sich je Gliederungsebene „Plätze für
+  Delegierte (Kontingent)“ eintragen. Die Seite zeigt dann zum Beispiel
+  „Delegierte: 4 von 4 Plätzen“ und warnt, wenn es mehr Delegierte als Plätze
+  gibt. Das Kontingent ist eine Anzeige und sperrt nichts.
+- **Übertragen:** Unter „Meine Stimmkarte“ stehen die Ersatzdelegierten der
+  eigenen Gliederungsebene mit Geschlecht und Anwesenheit. Nach „Übertragen“
+  und einer Rückfrage liegt die Stimmkarte bei der ersatzdelegierten Person.
+  Sie stimmt dann bei Abstimmungen für die delegierte Person ab und muss dafür
+  anwesend sein. Technisch ist das die Stimmrechtsübertragung von OpenSlides;
+  die Abstimmungen selbst laufen unverändert. Ist eine Übertragung nicht
+  möglich, steht der Grund neben dem Namen, zum Beispiel „Hält schon eine
+  Stimmkarte“ oder „Wegen der Mindestquotierung nicht möglich“.
+- **Wann nicht übertragen werden kann:** während einer Abstimmung; an
+  Ersatzdelegierte einer anderen Gliederungsebene; an Ersatzdelegierte, die
+  schon eine Stimmkarte halten oder ihre eigene Stimme übertragen haben; wenn
+  die eigene Stimmkarte schon übertragen ist oder man selbst die Stimmkarte
+  einer anderen Person hält; gegen die Mindestquotierung.
+- **Zurückholen:** „Stimmkarte zurückholen“ geht jederzeit und unabhängig von
+  der Quote, nur nicht während einer Abstimmung.
+- **Mindestquotierung:** Ist sie eingeschaltet, muss nach einer Übertragung
+  mindestens die Hälfte der Stimmkarten der Gliederungsebene bei Frauen
+  liegen, aufgerundet (bei 3 Stimmkarten also 2, bei 4 Stimmkarten 2).
+  Stimmkarten sind die Delegierten der Gliederungsebene; eine Stimmkarte zählt
+  für die Person, die sie gerade hält. Als Frau zählt das Geschlecht
+  „weiblich“. Eine Übertragung, durch die die Zahl der Frauen nicht sinkt, ist
+  immer erlaubt, zum Beispiel von einer Frau an eine Frau oder von einem Mann
+  an eine Person beliebigen Geschlechts. Die Seite zeigt den Stand, etwa
+  „Stimmkarten bei Frauen: 2 von 4, mindestens 2“, und warnt, wenn er schon
+  unter der Quote liegt.
+- **Während einer Abstimmung:** Solange eine Abstimmung der Veranstaltung
+  läuft, kann niemand übertragen oder zurückholen, auch die
+  Teilnehmendenverwaltung auf dieser Seite nicht. Die Seite zeigt dann einen
+  Hinweis. Sie aktualisiert sich von selbst, wenn eine Abstimmung beginnt
+  oder endet, nach jeder eigenen Änderung und alle 10 Sekunden, solange sie
+  im Browser sichtbar ist.
+- **Wer was sieht:**
+  - Delegierte und Ersatzdelegierte sehen ihre eigene Gliederungsebene, auch
+    wenn sie Teilnehmende sehen dürfen. Delegierte übertragen und holen nur
+    ihre eigene Stimmkarte zurück.
+  - Wer „Darf Teilnehmende verwalten“ hat, sieht alle Gliederungsebenen und
+    kann über „Übertragen“ (mit Auswahl der Person) und „Zurückholen“ für
+    alle Delegierten handeln, mit denselben Prüfungen wie die Delegierten
+    selbst. Gedacht zum Beispiel für Delegierte, die nicht da sind.
+  - Wer „Darf Teilnehmende sehen“ hat und selbst keine Rolle, sieht alle
+    Gliederungsebenen ohne Schaltflächen.
+- **Profil:** Ist die Stimmkarte eingeschaltet, können Delegierte und
+  Ersatzdelegierte ihre Stimmrechtsübertragung nicht mehr selbst im Profil
+  ändern, auch nicht mit „Darf eigene Stimmrechtsübertragung anpassen“. So
+  lässt sich die Quote nicht umgehen.
+- **Ausnahmen:** Im Formular einer Person („Stimmrecht übertragen an
+  (Vollmachtnehmer*in)“) kann die Teilnehmendenverwaltung weiterhin jede
+  Stimmrechtsübertragung eintragen. Dort gelten die Prüfungen der Stimmkarte
+  nicht. Die Seite „Stimmkarte“ zeigt auch solche Übertragungen richtig an.
+- **Zum Ausprobieren auf der Test-VM:** Veranstaltung „Test Wunsch 8:
+  Landesdelegiertenkonferenz“ im Gremium „Test Wunsch 8: Stimmkarte“.
+  - KV Erfurt (4 Plätze): Delegierte Anna Arnold (weiblich), Berta Brandt
+    (weiblich, abwesend), Carl Conrad (männlich) und Dirk Dietrich (keine
+    Angabe); Ersatzdelegierte Frida Fuchs (weiblich) und Max Maier (divers).
+  - KV Weimar (2 Plätze): Delegierte Emil Engel (männlich) und Hanna Hartmann
+    (weiblich, abwesend); Ersatzdelegierte Greta Graf (weiblich).
+  - Stand: Carls Stimmkarte liegt bei Max, Emils bei Greta. Anna kann ihre
+    Stimmkarte an Frida übertragen, an Max wegen der Mindestquotierung nicht.
+  - Die Konten heißen `test8.anna`, `test8.carl` usw. und haben
+    Zufallspasswörter. Zum Ausprobieren als Superadmin in der
+    Teilnehmendenliste bei einer Person ein Passwort setzen. `test8.verwaltung`
+    darf Teilnehmende verwalten, `test8.admin` ist Admin der Veranstaltung.
+
+**Technik** (für die Weiterentwicklung):
+
+- Neue Felder: `meeting/gruene_vote_card_enabled`,
+  `gruene_vote_card_delegate_group_ids`,
+  `gruene_vote_card_substitute_group_ids` und `gruene_vote_card_gender_quota`
+  (mit den Gegenstücken `group/gruene_vote_card_delegate_for_meeting_id` und
+  `group/gruene_vote_card_substitute_for_meeting_id`), dazu
+  `structure_level/gruene_delegate_seats`. Migration
+  `mig_0909_gruene_vote_card`.
+- Abweichung vom ursprünglichen Plan: Die Rollen kommen aus Gruppen statt aus
+  einem eigenen Feld an der Person. So lassen sie sich wie alle Gruppen über
+  den Import, die Sherpa-Regeln und die Teilnehmendenliste pflegen, und
+  Delegierte brauchen ohnehin eine Gruppe mit Stimmrecht.
+- Backend: Aktionen `meeting_user.gruene_vote_card_transfer` und
+  `meeting_user.gruene_vote_card_revoke` in
+  `openslides-backend/openslides_backend/action/actions/gruene_vote_card/`.
+  Die Regeln stehen in `logic.py`, die Übertragung selbst setzt
+  `meeting_user/vote_delegated_to_id` über `meeting_user.set_data`. Der
+  Presenter `gruene_vote_card` (`presenter/gruene_vote_card.py`) liefert die
+  Daten der Seite mit denselben Regeln, weil Delegierte ohne „Darf
+  Teilnehmende sehen“ die anderen Personen sonst nicht bekommen. Prüfungen
+  der Einstellungen und die Sperre im Profil in `settings.py`, eingebunden
+  mit `GRUENE:` in `meeting/update.py` und `user/update_self.py`.
+  Beschreibung in `openslides-backend/docs/actions/meeting_user.gruene_vote_card_transfer.md`,
+  `meeting_user.gruene_vote_card_revoke.md` und
+  `docs/presenters/gruene_vote_card.md`.
+- Abstimmungsdienst: unverändert.
+- Client: Seite unter
+  `openslides-client/client/src/app/site/pages/meetings/pages/gruene-vote-card/`
+  (Logik in `gruene-vote-card-logic.ts`, Menüeintrag über
+  `services/gruene-vote-card-menu.service.ts`), Aufrufe in
+  `gateways/presenter/gruene-vote-card-presenter.service.ts` und
+  `gateways/repositories/gruene-vote-card/gruene-vote-card-action.service.ts`.
+  Eingebunden mit `GRUENE:` in `meetings-routing.module.ts`, der Seitenleiste
+  (`meetings-navigation-wrapper`), den Einstellungen
+  (`meeting-settings-definitions.ts`) und dem Dialog der Gliederungsebenen
+  (`structure-level-list`, Abo in `participants.subscription.ts`).
+- Tests: `openslides-backend/tests/system/action/gruene_vote_card/`,
+  `tests/system/presenter/test_gruene_vote_card.py` und
+  `gruene-vote-card-logic.spec.ts`.

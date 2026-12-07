@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '41f31ba99f98f326468e2d2e0e10be04'
+-- MODELS_YML_CHECKSUM = 'd946c6368323da747fd1ea3d61d3fdbf'
 
 
 -- ENUM definitions
@@ -1089,6 +1089,8 @@ CREATE TABLE group_t (
     used_as_poll_default_id integer,
     meeting_id integer
         CONSTRAINT required_group_meeting_id NOT NULL,
+    gruene_vote_card_delegate_for_meeting_id integer,
+    gruene_vote_card_substitute_for_meeting_id integer,
     CONSTRAINT unique_group_meeting_id_external_id UNIQUE (meeting_id, external_id) DEFERRABLE
 );
 
@@ -1608,7 +1610,11 @@ This email was generated automatically.',
     gruene_notify_admins_new_application boolean
         CONSTRAINT default_meeting_gruene_notify_admins_new_application DEFAULT False,
     gruene_sherpa_synced_at timestamptz,
-    gruene_sherpa_sync_result jsonb
+    gruene_sherpa_sync_result jsonb,
+    gruene_vote_card_enabled boolean
+        CONSTRAINT default_meeting_gruene_vote_card_enabled DEFAULT False,
+    gruene_vote_card_gender_quota boolean
+        CONSTRAINT default_meeting_gruene_vote_card_gender_quota DEFAULT False
 );
 
 
@@ -1621,6 +1627,7 @@ comment on column meeting_t.poll_default_live_voting_enabled is 'Defines default
 comment on column meeting_t.gruene_application_fields is 'List of the fields of an application: key, label, type (text, markup, image or pdf), required, private. Private fields can only be seen by election managers and the candidate.';
 comment on column meeting_t.gruene_sherpa_synced_at is 'Time of the last synchronization with Sherpa.';
 comment on column meeting_t.gruene_sherpa_sync_result is 'Numbers of the last synchronization with Sherpa: created, added, changed, removed, unchanged.';
+comment on column meeting_t.gruene_vote_card_gender_quota is 'At least half of the vote cards of a structure level must stay with women.';
 
 
 CREATE TABLE meeting_mediafile_t (
@@ -2359,6 +2366,8 @@ CREATE TABLE structure_level_t (
         CONSTRAINT color_structure_level_color CHECK (color is null or color ~* '^#[a-f0-9]{6}$'),
     default_time integer
         CONSTRAINT minimum_structure_level_default_time CHECK (default_time >= 0),
+    gruene_delegate_seats integer
+        CONSTRAINT minimum_structure_level_gruene_delegate_seats CHECK (gruene_delegate_seats >= 0),
     meeting_id integer
         CONSTRAINT required_structure_level_meeting_id NOT NULL,
     CONSTRAINT unique_structure_level_meeting_id_name UNIQUE (meeting_id, name) DEFERRABLE
@@ -3274,7 +3283,9 @@ CREATE VIEW "meeting" AS SELECT *,
 (select array_agg(p.id ORDER BY p.id) from projector_t p where p.used_as_default_projector_for_poll_in_meeting_id = m.id) as default_projector_poll_ids,
 (select array_agg(h.id ORDER BY h.id) from history_entry_t h where h.meeting_id = m.id) as relevant_history_entry_ids,
 (select array_agg(g.id ORDER BY g.id) from gruene_custom_page_t g where g.meeting_id = m.id) as gruene_custom_page_ids,
-(select array_agg(g.id ORDER BY g.id) from gruene_sherpa_rule_t g where g.meeting_id = m.id) as gruene_sherpa_rule_ids
+(select array_agg(g.id ORDER BY g.id) from gruene_sherpa_rule_t g where g.meeting_id = m.id) as gruene_sherpa_rule_ids,
+(select array_agg(g.id ORDER BY g.id) from group_t g where g.gruene_vote_card_delegate_for_meeting_id = m.id) as gruene_vote_card_delegate_group_ids,
+(select array_agg(g.id ORDER BY g.id) from group_t g where g.gruene_vote_card_substitute_for_meeting_id = m.id) as gruene_vote_card_substitute_group_ids
 FROM meeting_t m;
 
 comment on column "meeting".user_ids is 'Calculated. All user ids from all users assigned to groups of this meeting.';
@@ -3613,6 +3624,10 @@ ALTER TABLE group_t ADD CONSTRAINT fk_group_t_used_as_poll_default_id_meeting_t_
 CREATE INDEX idx_group_t_used_as_poll_default_id ON group_t (used_as_poll_default_id);
 ALTER TABLE group_t ADD CONSTRAINT fk_group_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_group_t_meeting_id ON group_t (meeting_id);
+ALTER TABLE group_t ADD CONSTRAINT fk_group_t_gruene_vote_card_delegate_for_meeting_id_meet418c3ab FOREIGN KEY(gruene_vote_card_delegate_for_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_group_t_gruene_vote_card_delegate_for_meeting_id ON group_t (gruene_vote_card_delegate_for_meeting_id);
+ALTER TABLE group_t ADD CONSTRAINT fk_group_t_gruene_vote_card_substitute_for_meeting_id_med762e90 FOREIGN KEY(gruene_vote_card_substitute_for_meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
+CREATE INDEX idx_group_t_gruene_vote_card_substitute_for_meeting_id ON group_t (gruene_vote_card_substitute_for_meeting_id);
 
 ALTER TABLE gruene_custom_page_t ADD CONSTRAINT fk_gruene_custom_page_t_meeting_id_meeting_t_id FOREIGN KEY(meeting_id) REFERENCES meeting_t(id) INITIALLY DEFERRED;
 CREATE INDEX idx_gruene_custom_page_t_meeting_id ON gruene_custom_page_t (meeting_id);
@@ -4801,6 +4816,12 @@ CREATE TRIGGER tr_log_nm_group_gsmui_meeting_user AFTER INSERT OR UPDATE OR DELE
 FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('group','group_id','gruene_sherpa_meeting_user_ids','meeting_user','meeting_user_id','gruene_sherpa_group_ids');
 CREATE CONSTRAINT TRIGGER notify_transaction_end AFTER INSERT OR UPDATE OR DELETE ON nm_group_gsmui_meeting_user_t
 DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION notify_transaction_end();
+-- notify trigger for group_t.gruene_vote_card_delegate_for_meeting_id
+CREATE TRIGGER tr_log_group_gruene_vote_card_delegate_for_meeting_id AFTER INSERT OR UPDATE OF gruene_vote_card_delegate_for_meeting_id OR DELETE ON group_t
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting', 'gruene_vote_card_delegate_for_meeting_id', 'gruene_vote_card_delegate_group_ids');
+-- notify trigger for group_t.gruene_vote_card_substitute_for_meeting_id
+CREATE TRIGGER tr_log_group_gruene_vote_card_substitute_for_meeting_id AFTER INSERT OR UPDATE OF gruene_vote_card_substitute_for_meeting_id OR DELETE ON group_t
+FOR EACH ROW EXECUTE FUNCTION log_modified_related_models('meeting', 'gruene_vote_card_substitute_for_meeting_id', 'gruene_vote_card_substitute_group_ids');
 
 -- notify triggers for gruene_custom_page_t fields
 CREATE TRIGGER tr_log_gruene_custom_page AFTER INSERT OR UPDATE OR DELETE ON gruene_custom_page_t
@@ -6432,6 +6453,8 @@ FIELD 1rR:nt => group/meeting_id:-> meeting/group_ids
 SQL nt:nt => group/gruene_custom_page_ids:-> gruene_custom_page/group_ids
 SQL nt:nt => group/gruene_sherpa_rule_ids:-> gruene_sherpa_rule/group_ids
 SQL nt:nt => group/gruene_sherpa_meeting_user_ids:-> meeting_user/gruene_sherpa_group_ids
+FIELD 1r:nt => group/gruene_vote_card_delegate_for_meeting_id:-> meeting/gruene_vote_card_delegate_group_ids
+FIELD 1r:nt => group/gruene_vote_card_substitute_for_meeting_id:-> meeting/gruene_vote_card_substitute_group_ids
 
 SQL nt:nt => gruene_custom_page/group_ids:-> group/gruene_custom_page_ids
 SQL nt:nt => gruene_custom_page/meeting_mediafile_ids:-> meeting_mediafile/gruene_custom_page_ids
@@ -6552,6 +6575,8 @@ FIELD 1r:1t => meeting/anonymous_group_id:-> group/anonymous_group_for_meeting_i
 SQL nt:1r => meeting/relevant_history_entry_ids:-> history_entry/meeting_id
 SQL nt:1rR => meeting/gruene_custom_page_ids:-> gruene_custom_page/meeting_id
 SQL nt:1rR => meeting/gruene_sherpa_rule_ids:-> gruene_sherpa_rule/meeting_id
+SQL nt:1r => meeting/gruene_vote_card_delegate_group_ids:-> group/gruene_vote_card_delegate_for_meeting_id
+SQL nt:1r => meeting/gruene_vote_card_substitute_group_ids:-> group/gruene_vote_card_substitute_for_meeting_id
 
 FIELD 1rR:nt => meeting_mediafile/mediafile_id:-> mediafile/meeting_mediafile_ids
 FIELD 1rR:nt => meeting_mediafile/meeting_id:-> meeting/meeting_mediafile_ids

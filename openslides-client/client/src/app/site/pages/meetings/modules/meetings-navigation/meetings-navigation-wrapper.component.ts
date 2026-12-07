@@ -25,6 +25,8 @@ import { ChatNotificationService } from '../../pages/chat/services/chat-notifica
 import { grueneMenuIcon } from '../../pages/gruene-custom-pages/gruene-custom-page-logic';
 import { GrueneCustomPageMenuService } from '../../pages/gruene-custom-pages/services/gruene-custom-page-menu.service';
 import type { ViewGrueneCustomPage } from '../../pages/gruene-custom-pages/view-models/view-gruene-custom-page';
+// GRUENE: Stimmkarte (Wunsch 8)
+import { GrueneVoteCardMenuService } from '../../pages/gruene-vote-card/services/gruene-vote-card-menu.service';
 import { InteractionModule } from '../../pages/interaction/interaction.module';
 import { LoadFontService } from '../../services/load-font.service';
 
@@ -80,6 +82,11 @@ export class MeetingsNavigationWrapperComponent extends BaseMeetingComponent imp
         return this.grueneCustomPageMenu.pagesObservable;
     }
 
+    // GRUENE: Stimmkarte (Wunsch 8)
+    public get grueneVoteCardVisibleObservable(): Observable<boolean> {
+        return this.grueneVoteCardMenu.visibleObservable;
+    }
+
     private _loadFontService = inject(LoadFontService); // just to initialize this service
     private _notifyService = inject(NotifyService); // just to initialize this service
     private vp = inject(ViewPortService);
@@ -88,6 +95,7 @@ export class MeetingsNavigationWrapperComponent extends BaseMeetingComponent imp
     private chatService = inject(ChatService);
     private operator = inject(OperatorService);
     private grueneCustomPageMenu = inject(GrueneCustomPageMenuService); // GRUENE: Wunsch 5
+    private grueneVoteCardMenu = inject(GrueneVoteCardMenuService); // GRUENE: Wunsch 8
 
     public ngOnInit(): void {
         this.subscriptions.push(...this.getRouterSubscriptions());

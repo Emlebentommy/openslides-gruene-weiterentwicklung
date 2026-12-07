@@ -9,6 +9,7 @@
     // optional
     color: color;
     default_time: number;
+    gruene_delegate_seats: number | null;  // GRUENE (Wunsch 8): seats for delegates, at least 0
 }
 ```
 

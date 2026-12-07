@@ -1,0 +1,156 @@
+// GRUENE: Stimmkarte (Wunsch 8)
+.gruene-center {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+}
+
+.gruene-hint,
+.gruene-meta {
+    opacity: 0.8;
+}
+
+// As wide as the cards (.os-card).
+.gruene-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    box-sizing: border-box;
+    max-width: 770px;
+    margin: 16px auto 0;
+    padding: 12px 16px;
+    border-radius: 4px;
+    background: rgba(127, 127, 127, 0.12);
+
+    mat-icon {
+        flex: none;
+    }
+}
+
+.gruene-banner-warn {
+    background: rgba(255, 160, 0, 0.18);
+}
+
+.gruene-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.gruene-problem {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #c62828;
+
+    mat-icon {
+        flex: none;
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.gruene-targets,
+.gruene-members {
+    display: flex;
+    flex-direction: column;
+}
+
+.gruene-target,
+.gruene-member {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+
+    button {
+        flex: none;
+    }
+}
+
+.gruene-member-own {
+    background: rgba(127, 127, 127, 0.08);
+}
+
+.gruene-person {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 2px;
+}
+
+.gruene-name {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.gruene-warn-icon {
+    color: #e65100;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.gruene-role-delegate {
+    font-weight: 500;
+}
+
+.gruene-present {
+    color: #2e7d32;
+}
+
+.gruene-card-status {
+    font-size: 0.95em;
+}
+
+.gruene-level-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    h3 {
+        margin: 0;
+    }
+}
+
+.gruene-level-color {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.gruene-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.gruene-chip {
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: rgba(127, 127, 127, 0.15);
+}
+
+.gruene-chip-warn {
+    background: rgba(255, 160, 0, 0.3);
+}
+
+.gruene-menu-problem {
+    margin-left: 4px;
+    opacity: 0.8;
+}
+
+.gruene-own h3 {
+    margin-top: 0;
+}

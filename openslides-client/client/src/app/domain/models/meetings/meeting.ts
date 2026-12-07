@@ -177,6 +177,11 @@ export class Settings {
     public users_forbid_delegator_as_submitter!: boolean;
     public users_forbid_delegator_as_supporter!: boolean;
     public users_forbid_delegator_to_vote!: boolean;
+    // GRUENE: Stimmkarte (Wunsch 8)
+    public gruene_vote_card_enabled!: boolean;
+    public gruene_vote_card_delegate_group_ids!: Id[]; // (group/gruene_vote_card_delegate_for_meeting_id)[];
+    public gruene_vote_card_substitute_group_ids!: Id[]; // (group/gruene_vote_card_substitute_for_meeting_id)[];
+    public gruene_vote_card_gender_quota!: boolean;
 
     // Assignments
     public assignments_export_title!: string;
@@ -519,6 +524,10 @@ export class Meeting extends BaseModel<Meeting> {
         `gruene_sherpa_rule_ids`, // GRUENE: Wunsch 3
         `gruene_sherpa_synced_at`, // GRUENE: Wunsch 3
         `gruene_sherpa_sync_result`, // GRUENE: Wunsch 3
+        `gruene_vote_card_enabled`, // GRUENE: Wunsch 8
+        `gruene_vote_card_delegate_group_ids`, // GRUENE: Wunsch 8
+        `gruene_vote_card_substitute_group_ids`, // GRUENE: Wunsch 8
+        `gruene_vote_card_gender_quota`, // GRUENE: Wunsch 8
         `structure_level_ids`,
         `logo_projector_main_id`,
         `logo_projector_header_id`,

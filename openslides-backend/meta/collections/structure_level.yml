@@ -27,6 +27,12 @@ fields:
     equal_fields: meeting_id
     restriction_mode: A
     to: structure_level_list_of_speakers/structure_level_id
+  # GRUENE: Stimmkarte (Wunsch 8), Kontingent: Zahl der Plätze für
+  # Delegierte.
+  gruene_delegate_seats:
+    type: number
+    minimum: 0
+    restriction_mode: A
   meeting_id:
     type: relation
     required: true

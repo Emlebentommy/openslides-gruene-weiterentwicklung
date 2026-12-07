@@ -264,3 +264,18 @@ fields change, the saved texts of all applications of the meeting are moved
 between `assignment_candidate/gruene_application` and
 `assignment_candidate/gruene_application_private`. Texts of fields that do not
 exist any more count as private. See `assignment_candidate.gruene_save_application.md`.
+
+## GRUENE: Vote card (Wunsch 8)
+Fork of Bündnis 90/Die Grünen. Additional fields in group A:
+```js
+{
+    gruene_vote_card_enabled: boolean;
+    gruene_vote_card_delegate_group_ids: Id[];
+    gruene_vote_card_substitute_group_ids: Id[];
+    gruene_vote_card_gender_quota: boolean;
+}
+```
+
+The groups must belong to the meeting, and a group cannot be in both lists.
+The anonymous group is not allowed. See
+`meeting_user.gruene_vote_card_transfer.md`.

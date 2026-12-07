@@ -17,4 +17,5 @@ from . import (  # noqa
 from . import gruene_sherpa  # noqa  # isort: skip  # GRUENE: Wunsch 3
 from . import gruene_sherpa_committee  # noqa  # isort: skip  # GRUENE: Wunsch 6
 from . import gruene_sherpa_member  # noqa  # isort: skip  # GRUENE: Wunsch 4
+from . import gruene_vote_card  # noqa  # isort: skip  # GRUENE: Wunsch 8
 from .presenter_interface import *  # noqa

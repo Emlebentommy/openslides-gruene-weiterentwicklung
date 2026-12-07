@@ -1563,6 +1563,24 @@ func (r *Fetch) Group_GrueneSherpaRuleIDs(groupID int) *ValueIntSlice {
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
+func (r *Fetch) Group_GrueneVoteCardDelegateForMeetingID(groupID int) *ValueMaybeInt {
+	key, err := dskey.FromParts("group", groupID, "gruene_vote_card_delegate_for_meeting_id")
+	if err != nil {
+		return &ValueMaybeInt{err: err}
+	}
+
+	return &ValueMaybeInt{fetch: r, key: key}
+}
+
+func (r *Fetch) Group_GrueneVoteCardSubstituteForMeetingID(groupID int) *ValueMaybeInt {
+	key, err := dskey.FromParts("group", groupID, "gruene_vote_card_substitute_for_meeting_id")
+	if err != nil {
+		return &ValueMaybeInt{err: err}
+	}
+
+	return &ValueMaybeInt{fetch: r, key: key}
+}
+
 func (r *Fetch) Group_ID(groupID int) *ValueInt {
 	key, err := dskey.FromParts("group", groupID, "id")
 	if err != nil {
@@ -3478,6 +3496,42 @@ func (r *Fetch) Meeting_GrueneSherpaSyncedAt(meetingID int) *ValueInt {
 	}
 
 	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneVoteCardDelegateGroupIDs(meetingID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_vote_card_delegate_group_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneVoteCardEnabled(meetingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_vote_card_enabled")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneVoteCardGenderQuota(meetingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_vote_card_gender_quota")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneVoteCardSubstituteGroupIDs(meetingID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_vote_card_substitute_group_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
 }
 
 func (r *Fetch) Meeting_ID(meetingID int) *ValueInt {
@@ -8144,6 +8198,15 @@ func (r *Fetch) StructureLevel_Color(structureLevelID int) *ValueString {
 
 func (r *Fetch) StructureLevel_DefaultTime(structureLevelID int) *ValueInt {
 	key, err := dskey.FromParts("structure_level", structureLevelID, "default_time")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) StructureLevel_GrueneDelegateSeats(structureLevelID int) *ValueInt {
+	key, err := dskey.FromParts("structure_level", structureLevelID, "gruene_delegate_seats")
 	if err != nil {
 		return &ValueInt{err: err}
 	}

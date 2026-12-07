@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, TemplateRef, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, TemplateRef, ViewChild } from '@angular/core'; // GRUENE: inject (Wunsch 8)
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Permission } from '@app/domain/definitions/permission';
 import { infoDialogSettings } from '@app/infrastructure/utils/dialog-settings';
 import { BaseMeetingListViewComponent } from '@app/site/pages/meetings/base/base-meeting-list-view.component';
 import { ViewStructureLevel } from '@app/site/pages/meetings/pages/participants/pages/structure-levels/view-models';
+import { MeetingSettingsService } from '@app/site/pages/meetings/services/meeting-settings.service'; // GRUENE: Wunsch 8
 import { OperatorService } from '@app/site/services/operator.service';
 import { PromptService } from '@app/ui/modules/prompt-dialog';
 import { TranslateService } from '@ngx-translate/core';
@@ -59,8 +60,16 @@ export class StructureLevelListComponent extends BaseMeetingListViewComponent<Vi
         this.structureLevelForm = this.formBuilder.group({
             name: [``, Validators.required],
             color_check: false,
-            color: [``, Validators.pattern(/^#[0-9a-fA-F]{6}$/)]
+            color: [``, Validators.pattern(/^#[0-9a-fA-F]{6}$/)],
+            gruene_delegate_seats: [null, Validators.min(0)] // GRUENE: Wunsch 8
         });
+    }
+
+    // GRUENE: Stimmkarte (Wunsch 8), Kontingent nur, wenn die Stimmkarte an ist.
+    private meetingSettings = inject(MeetingSettingsService);
+
+    public get grueneVoteCardEnabled(): boolean {
+        return !!this.meetingSettings.instant(`gruene_vote_card_enabled`);
     }
 
     /**
@@ -70,6 +79,7 @@ export class StructureLevelListComponent extends BaseMeetingListViewComponent<Vi
         this.currentStructureLevel = structureLevel;
         this.reset();
         this.structureLevelForm.get(`name`)!.setValue(structureLevel ? structureLevel.name : ``);
+        this.structureLevelForm.get(`gruene_delegate_seats`)!.setValue(structureLevel?.gruene_delegate_seats ?? null); // GRUENE: Wunsch 8
         if (structureLevel && !!structureLevel.color) {
             this.structureLevelForm.get(`color_check`).setValue(true);
         } else {
