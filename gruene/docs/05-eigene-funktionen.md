@@ -17,6 +17,7 @@ sich hier ein.
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
 | Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
 | Teilnehmende | [Teilnehmende über Sherpa-Regeln](#teilnehmende-über-sherpa-regeln) | Wunsch 3 |
+| Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
 
 ## Individuelle Redezeit
 
@@ -730,13 +731,14 @@ hinzugefügt, wer eine Regel nicht mehr erfüllt, wird entfernt.
   ```bash
   gruene/scripts/instanz.sh sherpa-abgleich an      # alle 15 Minuten (cron)
   gruene/scripts/instanz.sh sherpa-abgleich         # Stand und Protokoll
-  gruene/scripts/instanz.sh sherpa-abgleich jetzt   # sofort, alle Veranstaltungen
+  gruene/scripts/instanz.sh sherpa-abgleich jetzt   # sofort, alle Veranstaltungen und Gremien
   gruene/scripts/instanz.sh sherpa-abgleich aus
   ```
 
   Abgeglichen werden alle aktiven (nicht archivierten) Veranstaltungen mit
-  mindestens einer Regel. Das Protokoll steht in
-  `~/openslides-instanz/sherpa-abgleich.log`.
+  mindestens einer Regel, außerdem die Admins aller Gremien mit Sherpa-Rollen
+  (siehe [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen)).
+  Das Protokoll steht in `~/openslides-instanz/sherpa-abgleich.log`.
 - **Testdaten:** Auf der Test-VM gibt es keine Verbindung zu Sherpa. Das
   Backend liest stattdessen 290 erfundene Mitglieder aus
   `openslides-backend/openslides_backend/services/sherpa/testdaten.json`:
@@ -792,3 +794,85 @@ hinzugefügt, wer eine Regel nicht mehr erfüllt, wird entfernt.
 - Tests: `openslides-backend/tests/system/action/gruene_sherpa_rule/`,
   `tests/system/presenter/test_gruene_sherpa.py`,
   `gruene_sherpa_rule_test.go` und `gruene-sherpa-logic.spec.ts`.
+
+## Gremienadmins aus Sherpa-Rollen
+
+Die Admins eines Gremiums lassen sich an Rollen aus der Mitgliederdatenbank
+Sherpa binden. Beispiel: Das Gremium „Bundesarbeitsgemeinschaft Europa“ (BAG
+Europa) soll von den Sprecher*innen der BAG Europa verwaltet werden. Dafür
+bekommt es die Rollen „Sprecher*innen BAG Europa“ und „stellv.
+Sprecher*innen BAG Europa“. Wer eine dieser Rollen hat, wird Admin des
+Gremiums. Wer sie verliert, ist beim nächsten Abgleich kein Admin mehr.
+
+- **Wo:** Gremium anlegen oder bearbeiten → Feld „Gremienadmins aus
+  Sherpa-Rollen“ direkt unter „Gremienadmin“. Das Feld darf ändern, wer auch
+  die Gremienadmins ändern darf: die Verwaltung der Organisation und die
+  Admins des Gremiums oder eines übergeordneten Gremiums. Ist in den
+  Einstellungen der Organisation festgelegt, dass Gremienadmins nur die
+  Admins ihrer Untergremien setzen dürfen, gilt das auch für die Rollen.
+- **Rollen wählen:** Die Suche im Feld findet Rollen, Funktionen und Mandate
+  aus Sherpa, auch ohne Umlaute. Mehrere Rollen bedeuten: mindestens eine
+  davon (oder).
+- **Vorschau:** Unter dem Feld steht, wer mit den gewählten Rollen Admin ist:
+  „ist schon Admin“, „wird Admin“ oder „neues Konto, wird Admin“. Darunter
+  steht, wer kein Admin mehr bleibt.
+- **Speichern:** Beim Speichern des Gremiums werden die Admins sofort
+  abgeglichen: beim Bearbeiten zusammen mit den anderen Änderungen am
+  Gremium, beim Anlegen direkt nach dem Anlegen.
+- **Abgleich:** läuft außerdem automatisch alle 15 Minuten (derselbe
+  Zeitplan wie bei den [Sherpa-Regeln](#teilnehmende-über-sherpa-regeln)) und
+  mit „Jetzt abgleichen“ in der Ansicht des Gremiums.
+  - Konten werden wie bei den Sherpa-Regeln über die SSO-ID oder die
+    Mitgliedsnummer gefunden. Fehlt ein Konto, legt der Abgleich es an (ohne
+    Veranstaltung). Bei bestehenden Konten füllt er nur leere Felder.
+  - Von Hand gesetzte Admins bleiben immer Admins. Wer schon Admin war, als
+    die Rollen dazukamen, bleibt ein von Hand gesetzter Admin, auch wenn die
+    Person eine der Rollen hat.
+  - Entfernt werden nur Admins, die der Abgleich gesetzt hat, sobald sie keine
+    der Rollen mehr haben. Konten werden nie gelöscht.
+  - Wer von Hand als Admin entfernt wird, aber eine der Rollen hat, wird
+    beim nächsten Abgleich wieder Admin. Wer jemanden dauerhaft ausschließen
+    will, ändert die Rollen.
+  - Alle Rollen entfernen und speichern nimmt allen über Sherpa gesetzten
+    Admins die Admin-Rechte. Das geht auch, wenn Sherpa nicht angebunden ist.
+- **Anzeige:** In der Ansicht des Gremiums stehen unter „Gremienadmin“ die
+  Sherpa-Rollen, die über Sherpa gesetzten Admins und die Zeit des letzten
+  Abgleichs.
+- **Testdaten:** In den Testdaten haben Svenja Jung und Ida Engel die Rolle
+  „Sprecher*innen BAG Europa“, Sarah Voigt und Sarah Beck „stellv.
+  Sprecher*innen BAG Europa“. Wie bei den Sherpa-Regeln können sich Konten
+  mit SSO-ID auf der Test-VM nicht anmelden.
+- **Zum Ausprobieren auf der Test-VM:** Das Gremium „Test Wunsch 6: BAG
+  Europa“ hat beide Sprecher*innen-Rollen, das übergeordnete Gremium „Test
+  Wunsch 6: Bundesverband“ die Rolle „Bundesvorstand“ (sechs Personen, drei
+  davon bekamen beim ersten Abgleich ein neues Konto).
+
+**Technik** (für die Weiterentwicklung):
+
+- Neue Felder `committee.gruene_sherpa_manager_roles` (Schlüssel der
+  Rollen), `committee.gruene_sherpa_manager_ids` (die Admins, die der
+  Abgleich gesetzt hat) und `committee.gruene_sherpa_synced_at`, sichtbar wie
+  die übrigen Admin-Daten (Modus B). Migration
+  `mig_0908_gruene_committee_sherpa_managers`.
+- Backend: Aktion `committee.gruene_sherpa_sync` (speichert die Rollen und
+  gleicht ab) in
+  `openslides-backend/openslides_backend/action/actions/gruene_sherpa_committee/`
+  (die Berechnung in `plan.py`; die Zuordnung von Mitglied und Konto teilt sie
+  mit `gruene_sherpa_rule/plan.py`), Presenter `gruene_sherpa_committee` in
+  `presenter/gruene_sherpa_committee.py`. Beschreibung in
+  `openslides-backend/docs/actions/` und `docs/presenters/`.
+- Client: `openslides-client/client/src/app/site/pages/organization/pages/committees/modules/gruene-sherpa-committee/`
+  (Feld im Formular, Block in der Ansicht; Logik in
+  `gruene-sherpa-committee-logic.ts`), Aufruf der Aktion in
+  `gateways/repositories/gruene-sherpa/gruene-sherpa-committee.service.ts`.
+  Eingebunden mit `GRUENE:` im Formular `committee-detail-edit` (die Aktion
+  geht im selben Request wie `committee.update`), in `committee-detail-view`,
+  im Modell `committee.ts` und in `committees.subscription.ts`. Das Formular
+  füllt sich nicht neu, wenn sich nur die Zeit des letzten Abgleichs ändert,
+  damit der Zeitplan keine Eingaben überschreibt.
+- Zeitplan: `instanz.sh sherpa-abgleich zeitplan` ruft zusätzlich je Gremium
+  mit Rollen oder über Sherpa gesetzten Admins
+  `osmanage action committee.gruene_sherpa_sync` auf.
+- Tests: `openslides-backend/tests/system/action/gruene_sherpa_committee/`,
+  `tests/system/presenter/test_gruene_sherpa_committee.py` und
+  `gruene-sherpa-committee-logic.spec.ts`.

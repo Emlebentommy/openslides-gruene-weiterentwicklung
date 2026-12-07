@@ -50,6 +50,12 @@
                         [committeeId]="committeeId"
                     ></os-account-search-selector>
                 </mat-form-field>
+                <!-- GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6) -->
+                <os-gruene-sherpa-committee-roles
+                    formControlName="gruene_sherpa_manager_roles"
+                    [committeeId]="committeeId"
+                    (availableChange)="grueneSherpaAvailable = $event"
+                ></os-gruene-sherpa-committee-roles>
                 @if (!restrictForwarding) {
                     <mat-form-field>
                         <mat-label>{{ 'Can forward motions to committee' | translate }}</mat-label>

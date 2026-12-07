@@ -50,6 +50,22 @@ def gruene_username_base(member: SherpaMember) -> str:
     )
 
 
+def gruene_account_payload(
+    member: SherpaMember, username: str, gender_ids: dict[str, int]
+) -> dict[str, Any]:
+    """Payload of user.create for a member without an account."""
+    data: dict[str, Any] = {
+        "username": username,
+        **gruene_member_fields(member, gender_ids),
+        "member_number": member.member_number,
+        "is_active": True,
+        "is_physical_person": True,
+    }
+    if member.sso_id:
+        data["saml_id"] = member.sso_id
+    return data
+
+
 @register_action("meeting.gruene_sherpa_sync")
 class MeetingGrueneSherpaSync(UsernameMixin, UpdateAction):
     """
@@ -95,21 +111,14 @@ class MeetingGrueneSherpaSync(UsernameMixin, UpdateAction):
             usernames = self.generate_usernames(
                 [gruene_username_base(account.member) for account in plan.new_accounts]
             )
-            payload = []
-            for account, username in zip(plan.new_accounts, usernames):
-                member = account.member
-                data: dict[str, Any] = {
-                    "username": username,
-                    **gruene_member_fields(member, gender_ids),
-                    "member_number": member.member_number,
-                    "is_active": True,
-                    "is_physical_person": True,
+            payload = [
+                {
+                    **gruene_account_payload(account.member, username, gender_ids),
                     "meeting_id": meeting_id,
                     "group_ids": account.group_ids,
                 }
-                if member.sso_id:
-                    data["saml_id"] = member.sso_id
-                payload.append(data)
+                for account, username in zip(plan.new_accounts, usernames)
+            ]
             results = self.execute_other_action(UserCreate, payload) or []
             for account, result in zip(plan.new_accounts, results):
                 if result and (meeting_user_id := result.get("meeting_user_id")):

@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { AbstractControl, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Id } from '@app/domain/definitions/key-types';
 import { CML } from '@app/domain/definitions/organization-permission';
 import { Identifiable } from '@app/domain/interfaces';
 import { Selectable } from '@app/domain/interfaces/selectable';
+import { GrueneSherpaCommitteeService } from '@app/gateways/repositories/gruene-sherpa/gruene-sherpa-committee.service'; // GRUENE
 import { BaseComponent } from '@app/site/base/base.component';
 import { ViewUser } from '@app/site/pages/meetings/view-models/view-user';
 import { OrganizationTagControllerService } from '@app/site/pages/organization/pages/organization-tags/services/organization-tag-controller.service';
@@ -15,6 +16,10 @@ import { _ } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
 import { map, OperatorFunction } from 'rxjs';
 
+import {
+    grueneCommitteeFormSignature,
+    grueneSyncRolesOnSave
+} from '../../../../../../modules/gruene-sherpa-committee/gruene-sherpa-committee-logic'; // GRUENE
 import { CommitteeControllerService } from '../../../../../../services/committee-controller.service';
 import { ViewCommittee } from '../../../../../../view-models/view-committee';
 import { NAVIGATION_FROM_LIST } from '../../../../../committee-list/components/committee-list/committee-list.component';
@@ -60,6 +65,11 @@ export class CommitteeDetailEditComponent extends BaseComponent implements OnIni
 
     private navigatedFrom: string | undefined;
 
+    // GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6)
+    public grueneSherpaAvailable = false;
+    private grueneSherpa = inject(GrueneSherpaCommitteeService);
+    private grueneFormSignature = ``;
+
     public constructor(
         protected override translate: TranslateService,
         private formBuilder: UntypedFormBuilder,
@@ -95,8 +105,10 @@ export class CommitteeDetailEditComponent extends BaseComponent implements OnIni
                 }
                 if (this.managersDisabled) {
                     this.managerIdCtrl.disable();
+                    this.committeeForm.get(`gruene_sherpa_manager_roles`).disable(); // GRUENE: Wunsch 6
                 } else {
                     this.managerIdCtrl.enable();
+                    this.committeeForm.get(`gruene_sherpa_manager_roles`).enable(); // GRUENE: Wunsch 6
                 }
             }),
             this.orgaSettings
@@ -168,12 +180,27 @@ export class CommitteeDetailEditComponent extends BaseComponent implements OnIni
             delete value[`receive_forwardings_from_committee_ids`];
         }
         let id: Id | null = null;
+        // GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6). Speichern gleicht
+        // die Admins ab, beim Bearbeiten im selben Request.
+        const grueneRoles = grueneSyncRolesOnSave({
+            available: this.grueneSherpaAvailable,
+            canEditManagers: !this.managersDisabled,
+            roles: this.committeeForm.get(`gruene_sherpa_manager_roles`).value,
+            storedRoles: this.isCreateView ? null : this.editCommittee?.gruene_sherpa_manager_roles,
+            storedManagedIds: this.isCreateView ? null : this.editCommittee?.gruene_sherpa_manager_ids
+        });
 
         if (this.isCreateView) {
             const identifiable = (await this.committeeRepo.create(value))[0];
             id = identifiable.id;
+            if (id && grueneRoles) {
+                await this.grueneSherpa.syncAction(id, grueneRoles).resolve(); // GRUENE: Wunsch 6
+            }
         } else {
-            await this.committeeRepo.update(value, this.editCommittee).resolve();
+            await this.committeeRepo
+                .update(value, this.editCommittee)
+                .concat(grueneRoles ? this.grueneSherpa.syncAction(this.committeeId!, grueneRoles) : null) // GRUENE
+                .resolve();
             id = this.committeeId;
         }
         this.navigateBack(id);
@@ -258,6 +285,16 @@ export class CommitteeDetailEditComponent extends BaseComponent implements OnIni
             this.committeeRepo.getViewModelObservable(id).subscribe(newCommittee => {
                 if (newCommittee) {
                     this.editCommittee = newCommittee;
+                    // GRUENE: Wunsch 6. Not again when only the time of the last
+                    // Sherpa synchronization changed, so that entries are kept.
+                    const grueneSignature = grueneCommitteeFormSignature(
+                        newCommittee.committee,
+                        newCommittee.users?.length ? newCommittee.getManagers().map(user => user?.id) : []
+                    );
+                    if (grueneSignature === this.grueneFormSignature) {
+                        return;
+                    }
+                    this.grueneFormSignature = grueneSignature;
                     this.updateForm(this.editCommittee);
                 }
             })
@@ -273,7 +310,8 @@ export class CommitteeDetailEditComponent extends BaseComponent implements OnIni
             forward_to_committee_ids: [[]],
             receive_forwardings_from_committee_ids: [[]],
             external_id: [``],
-            parent_id: [``]
+            parent_id: [``],
+            gruene_sherpa_manager_roles: [[]] // GRUENE: Wunsch 6
         };
         this.committeeForm = this.formBuilder.group(partialForm);
     }

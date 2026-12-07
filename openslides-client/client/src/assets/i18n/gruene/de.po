@@ -726,3 +726,64 @@ msgstr "Eine Veranstaltung kann höchstens {{max}} Sherpa-Regeln haben."
 
 msgid "Participants cannot be synchronized with Sherpa while a vote is running."
 msgstr "Während einer Abstimmung können die Teilnehmenden nicht mit Sherpa abgeglichen werden."
+
+# Wunsch 6: Gremienadmins aus Sherpa-Rollen
+msgid "Committee admins from Sherpa roles"
+msgstr "Gremienadmins aus Sherpa-Rollen"
+
+msgid "Search role, function or mandate"
+msgstr "Rolle, Funktion oder Mandat suchen"
+
+msgid "Members with one of these roles become committee admins automatically. Admins set by hand stay."
+msgstr "Mitglieder mit einer dieser Rollen werden automatisch Gremienadmins. Von Hand gesetzte Admins bleiben."
+
+msgid "Committee admins through these roles"
+msgstr "Gremienadmins über diese Rollen"
+
+msgid "already admin"
+msgstr "ist schon Admin"
+
+msgid "becomes admin"
+msgstr "wird Admin"
+
+msgid "new account, becomes admin"
+msgstr "neues Konto, wird Admin"
+
+msgid "further persons"
+msgstr "weitere Personen"
+
+msgid "Nobody has one of these roles at the moment."
+msgstr "Zurzeit hat niemand eine dieser Rollen."
+
+msgid "No longer committee admins"
+msgstr "Nicht mehr Gremienadmin"
+
+msgid "The admins change when the committee is saved."
+msgstr "Die Admins ändern sich beim Speichern des Gremiums."
+
+msgid "Loading data..."
+msgstr "Daten werden geladen …"
+
+msgid "New committee admins"
+msgstr "Neue Gremienadmins"
+
+msgid "Sherpa roles"
+msgstr "Sherpa-Rollen"
+
+msgid "no roles"
+msgstr "keine"
+
+msgid "Set through Sherpa"
+msgstr "Über Sherpa gesetzt"
+
+msgid "nobody"
+msgstr "niemand"
+
+msgid "Sherpa is not connected. The committee admins are not synchronized."
+msgstr "Sherpa ist nicht verbunden. Die Gremienadmins werden nicht abgeglichen."
+
+msgid "The committee admins have been synchronized."
+msgstr "Die Gremienadmins wurden abgeglichen."
+
+msgid "The Sherpa role {{key}} does not exist."
+msgstr "Die Sherpa-Rolle {{key}} gibt es nicht."

@@ -1,0 +1,83 @@
+<!-- GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6) -->
+@if (available) {
+    <div class="gruene-sherpa-roles">
+        <mat-form-field class="gruene-roles-field" subscriptSizing="dynamic">
+            <mat-label>{{ 'Committee admins from Sherpa roles' | translate }}</mat-label>
+            <mat-chip-grid #chipGrid [disabled]="disabled">
+                @for (role of roles; track role) {
+                    <mat-chip-row [class.gruene-unknown]="isUnknown(role)" (removed)="removeRole(role)">
+                        @if (isUnknown(role)) {
+                            <mat-icon matChipAvatar [matTooltip]="'This entry does not exist in Sherpa.' | translate">
+                                warning
+                            </mat-icon>
+                        }
+                        {{ roleName(role) }}
+                        <button matChipRemove type="button" [attr.aria-label]="'Remove' | translate">
+                            <mat-icon>cancel</mat-icon>
+                        </button>
+                    </mat-chip-row>
+                }
+                <input
+                    #searchInput
+                    data-cy="grueneSherpaRoleSearch"
+                    [disabled]="disabled || roles.length >= maxRoles"
+                    [matAutocomplete]="auto"
+                    [matChipInputFor]="chipGrid"
+                    [placeholder]="'Search role, function or mandate' | translate"
+                    (input)="setQuery(searchInput.value)"
+                />
+            </mat-chip-grid>
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="addRole($event); searchInput.value = ''">
+                @for (entry of searchResults(); track entry.key) {
+                    <mat-option [value]="entry.key">
+                        <span>{{ entry.name }}</span>
+                        @if (entry.category) {
+                            <span class="gruene-entry-meta">{{ entry.category }}</span>
+                        }
+                    </mat-option>
+                } @empty {
+                    <mat-option disabled>{{ 'No results found' | translate }}</mat-option>
+                }
+            </mat-autocomplete>
+            <mat-hint>
+                {{
+                    'Members with one of these roles become committee admins automatically. Admins set by hand stay.'
+                        | translate
+                }}
+            </mat-hint>
+        </mat-form-field>
+
+        @if (preview) {
+            <div class="gruene-sherpa-preview" data-cy="grueneSherpaCommitteePreview">
+                @if (roles.length) {
+                    <div class="gruene-preview-title">
+                        {{ 'Committee admins through these roles' | translate }}: {{ preview.members }}
+                    </div>
+                    @if (shownPersons.length) {
+                        <ul class="gruene-person-list">
+                            @for (person of shownPersons; track person.member_number) {
+                                <li>
+                                    {{ person.name }}
+                                    <span class="gruene-status" [class.gruene-status-new]="person.status !== 'admin'">
+                                        {{ statusLabel(person) | translate }}
+                                    </span>
+                                </li>
+                            }
+                        </ul>
+                        @if (hiddenPersons) {
+                            <div class="gruene-hint">+ {{ hiddenPersons }} {{ 'further persons' | translate }}</div>
+                        }
+                    } @else {
+                        <div class="gruene-hint">{{ 'Nobody has one of these roles at the moment.' | translate }}</div>
+                    }
+                }
+                @if (removedNames) {
+                    <div class="gruene-removed">{{ 'No longer committee admins' | translate }}: {{ removedNames }}</div>
+                }
+                <div class="gruene-hint">{{ 'The admins change when the committee is saved.' | translate }}</div>
+            </div>
+        } @else if (loading) {
+            <div class="gruene-hint">{{ 'Loading data...' | translate }}</div>
+        }
+    </div>
+}

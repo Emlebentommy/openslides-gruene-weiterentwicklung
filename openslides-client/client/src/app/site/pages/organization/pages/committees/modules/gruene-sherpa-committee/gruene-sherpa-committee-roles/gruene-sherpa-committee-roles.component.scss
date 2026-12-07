@@ -1,0 +1,58 @@
+// GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6)
+:host {
+    display: block;
+}
+
+.gruene-sherpa-roles {
+    margin-bottom: 16px;
+}
+
+.gruene-roles-field {
+    width: 100%;
+}
+
+.gruene-entry-meta {
+    margin-left: 8px;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.gruene-unknown {
+    font-style: italic;
+}
+
+.gruene-sherpa-preview {
+    margin: 8px 0 0;
+    padding: 8px 12px;
+    border-left: 3px solid var(--theme-primary-500, #46962b);
+}
+
+.gruene-preview-title {
+    font-weight: 500;
+}
+
+.gruene-person-list {
+    margin: 4px 0;
+    padding-left: 20px;
+}
+
+.gruene-status {
+    margin-left: 8px;
+    font-size: 0.85em;
+    opacity: 0.7;
+}
+
+.gruene-status-new {
+    font-weight: 500;
+    opacity: 1;
+}
+
+.gruene-removed {
+    margin-top: 4px;
+}
+
+.gruene-hint {
+    margin-top: 4px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}

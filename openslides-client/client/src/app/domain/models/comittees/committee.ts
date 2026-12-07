@@ -24,6 +24,11 @@ export class Committee extends BaseModel<Committee> {
     public all_parent_ids!: Id[]; // (committee_all_parent_ids)[];
     public all_child_ids!: Id[];
 
+    // GRUENE: Gremienadmins aus Sherpa-Rollen (Wunsch 6)
+    public gruene_sherpa_manager_roles!: string[] | null;
+    public gruene_sherpa_manager_ids!: Id[] | null;
+    public gruene_sherpa_synced_at!: number | null;
+
     public constructor(input?: any) {
         super(Committee.COLLECTION, input);
     }
@@ -45,6 +50,9 @@ export class Committee extends BaseModel<Committee> {
         `forward_to_committee_ids`,
         `receive_forwardings_from_committee_ids`,
         `organization_tag_ids`,
-        `organization_id`
+        `organization_id`,
+        `gruene_sherpa_manager_roles`, // GRUENE: Wunsch 6
+        `gruene_sherpa_manager_ids`, // GRUENE: Wunsch 6
+        `gruene_sherpa_synced_at` // GRUENE: Wunsch 6
     ];
 }

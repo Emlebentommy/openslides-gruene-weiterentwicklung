@@ -11,6 +11,7 @@ import { HeadBarModule } from '@app/ui/modules/head-bar';
 import { SearchSelectorModule } from '@app/ui/modules/search-selector';
 
 import { OrganizationTagCommonServiceModule } from '../../../../../organization-tags/services/organization-tag-common-service.module';
+import { GrueneSherpaCommitteeRolesComponent } from '../../../../modules/gruene-sherpa-committee/gruene-sherpa-committee-roles/gruene-sherpa-committee-roles.component'; // GRUENE
 import { CommitteeDetailEditRoutingModule } from './committee-detail-edit-routing.module';
 import { CommitteeDetailEditComponent } from './components/committee-detail-edit/committee-detail-edit.component';
 
@@ -28,7 +29,8 @@ import { CommitteeDetailEditComponent } from './components/committee-detail-edit
         MatInputModule,
         SearchSelectorModule,
         DirectivesModule,
-        OpenSlidesTranslationModule
+        OpenSlidesTranslationModule,
+        GrueneSherpaCommitteeRolesComponent // GRUENE: Wunsch 6
     ]
 })
 export class CommitteeDetailEditModule {}
