@@ -58,6 +58,15 @@
                 }
             </div>
         }
+        <!-- GRUENE: Projektor für Projektion optimieren (Wunsch 12) -->
+        @if (grueneFitAvailable) {
+            <mat-divider />
+            <div class="gruene-fit">
+                <mat-checkbox [checked]="grueneFit" (change)="grueneFit = $event.checked">
+                    {{ 'Optimize projector for projection' | translate }}
+                </mat-checkbox>
+            </div>
+        }
     </mat-dialog-content>
 }
 
