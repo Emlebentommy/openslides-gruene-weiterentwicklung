@@ -19,3 +19,12 @@ div.projectors {
 div.gruene-fit {
     padding: 10px 0;
 }
+
+// GRUENE: Antrag Gegenüberstellung (Wunsch 11)
+div.gruene-compare {
+    padding-top: 10px;
+
+    mat-form-field {
+        width: 100%;
+    }
+}

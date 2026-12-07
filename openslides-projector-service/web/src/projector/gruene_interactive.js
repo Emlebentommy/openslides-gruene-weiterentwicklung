@@ -1,4 +1,4 @@
-// GRUENE: Interaktiver Projektor (Wunsch 7).
+// GRUENE: Interaktiver Projektor (Wunsch 7), Antrag Gegenüberstellung (Wunsch 11).
 //
 // If the projector has the setting "gruene_interactive", the projector service
 // adds <template class="gruene-interactive"> to #projector-container, see
@@ -14,11 +14,19 @@
 //   of the projector. With the first scroll gesture every projected slide
 //   becomes a normal scroll container at the same position ("own scroll
 //   position"). It lasts until the next projection.
-// - "Back to the projected view" resets both.
+// - Comparison of two motions (Wunsch 11, slide gruene_motion_comparison): in
+//   the own scroll position each motion scrolls by itself. The viewer can show
+//   only one of them with the full width and switch between them ("view"). It
+//   lasts until the next projection.
+// - Marks: lines of motion texts can be marked, see gruene_marks.js.
+// - "Back to the projected view" resets zoom, scroll position and view, but
+//   not the marks.
 //
-// A new projection always ends the own scroll position. If the projector has
-// the setting "gruene_interactive_reset" (data-reset on the marker), it also
-// resets the zoom.
+// A new projection always ends the own scroll position and view. If the
+// projector has the setting "gruene_interactive_reset" (data-reset on the
+// marker), it also resets the zoom.
+
+import { createGrueneMarks } from './gruene_marks.js';
 
 // Limits of the own zoom in zoom steps of the projector: 50 % to 200 %.
 const MIN_ZOOM = -10;
@@ -38,10 +46,23 @@ const WHEEL_GESTURE_PAUSE = 300;
 // Size of the toolbar on the screen, in px, and its distance to the corner.
 const TOOLBAR_MAX_WIDTH = 0.9;
 const STORAGE_PREFIX = `gruene_projector_zoom_`;
+// Where to look for an element that keeps the content in place, as parts of
+// the visible height of a scroll container.
+const ANCHOR_POINTS = [0.5, 0.35, 0.65, 0.2, 0.8];
+// Px of the projector per step of the scroll position of the projector in
+// motion slides, as #text in projector_motion.css.
+const MOTION_SCROLL_STEP = 100;
 
-export function createGrueneInteractive(host, container, projectorId, lang, onZoomChange = () => {}) {
+export function createGrueneInteractive(host, container, projectorId, lang, onViewChange = () => {}) {
   let zoom = loadZoom();
   let ownScroll = false;
+  // Comparisons: `both` motions, or only the `left` or the `right` one.
+  let view = `both`;
+  // Own scroll positions (part of the height) of hidden columns of
+  // comparisons, by columnKey().
+  let columnTops = new Map();
+  let marking = false;
+  const marks = createGrueneMarks(container);
   // Comma separated ids of the projected slides at the last update.
   let slideIds = null;
   // Own scroll positions before the content is replaced.
@@ -50,8 +71,9 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
   let restoring = null;
   // Scroll positions of PDFs before the own scroll position, to restore them.
   let followPdfTops = new Map();
-  // Directions without anything to scroll until the content changes.
-  let cannotScroll = {};
+  // Scroll containers without anything to scroll in a direction, until the
+  // content or the view changes: element => { up, down }.
+  let cannotScroll = new WeakMap();
   let active = false;
   let hideTimer = null;
   let manualWheelUntil = 0;
@@ -112,6 +134,29 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     return slide.querySelector(`projector-pdf-viewer #pdf-container`);
   }
 
+  // The columns of a comparison of two motions in the slide.
+  function columnsOf(slide) {
+    return [...slide.querySelectorAll(`.gruene-comparison-column`)];
+  }
+
+  function columnKey(slide, column) {
+    return `${slide.dataset.id}/${column.dataset.side}`;
+  }
+
+  function isComparison(slide) {
+    return columnsOf(slide).length > 1;
+  }
+
+  function hasComparison() {
+    return projectedSlides().some(isComparison);
+  }
+
+  // The columns of the slide that the view shows.
+  function shownColumns(slide) {
+    const columns = columnsOf(slide);
+    return columns.length > 1 && view !== `both` ? columns.filter(column => column.dataset.side === view) : columns;
+  }
+
   // Scale from px of the projector to px of the screen.
   function screenScale() {
     const projector = container.querySelector(`#projector`);
@@ -122,31 +167,55 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     return projector.getBoundingClientRect().width / projector.offsetWidth || 1;
   }
 
-  function centralScale(element) {
-    const scale = parseFloat(getComputedStyle(element).getPropertyValue(`--projector-scale`));
-    return isFinite(scale) ? scale : 0;
+  function centralValue(element, name) {
+    const value = element ? parseFloat(getComputedStyle(element).getPropertyValue(name)) : NaN;
+    return isFinite(value) ? value : 0;
   }
 
-  // The element that scrolls in the own scroll position for the given target.
-  function scrollerOf(target) {
+  function centralScale(element) {
+    return centralValue(element, `--projector-scale`);
+  }
+
+  // The elements that scroll in the own scroll position of the slide: its PDF,
+  // the shown columns of a comparison or the slide itself.
+  function slideScrollers(slide) {
+    const pdf = pdfContainer(slide);
+    if (pdf) {
+      return [pdf];
+    }
+
+    const columns = shownColumns(slide);
+    return columns.length ? columns : [slide];
+  }
+
+  function allScrollers() {
+    return projectedSlides().flatMap(slideScrollers);
+  }
+
+  // The elements that scroll in the own scroll position for the given target.
+  function scrollersOf(target) {
     for (let el = target; el && el.id !== `slides`; el = el.parentElement) {
-      if (el.id === `pdf-container` || (el.classList?.contains(`slide`) && el.parentElement?.id === `slides`)) {
-        return el;
+      if (el.id === `pdf-container` || el.classList?.contains(`gruene-comparison-column`)) {
+        return [el];
+      }
+
+      if (el.classList?.contains(`slide`) && el.parentElement?.id === `slides`) {
+        return slideScrollers(el);
       }
     }
 
-    return null;
+    return [];
   }
 
-  // The scroll container with the most to scroll, for the scroll buttons.
-  function mainScroller() {
-    let best = null;
+  // The elements of the slide with the most to scroll, for the scroll buttons.
+  function mainScrollers() {
+    let best = [];
     let bestOverflow = -1;
     for (const slide of projectedSlides()) {
-      const scroller = pdfContainer(slide) || slide;
-      const overflow = scroller.scrollHeight - scroller.clientHeight;
+      const scrollers = slideScrollers(slide);
+      const overflow = Math.max(...scrollers.map(scroller => scroller.scrollHeight - scroller.clientHeight));
       if (overflow > bestOverflow) {
-        best = scroller;
+        best = scrollers;
         bestOverflow = overflow;
       }
     }
@@ -155,10 +224,6 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
   }
 
   function canScroll(scroller, delta) {
-    if (!scroller) {
-      return false;
-    }
-
     if (delta < 0) {
       return scroller.scrollTop > 0;
     }
@@ -166,33 +231,61 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     return scroller.scrollTop < scroller.scrollHeight - scroller.clientHeight - 1;
   }
 
-  // An element in the middle of the visible content and its position, to keep
-  // the content in place while the layout changes.
-  function anchor() {
-    const slides = slidesElement();
-    if (!slides) {
-      return null;
-    }
-
-    const rect = slides.getBoundingClientRect();
-    const root = typeof container.elementFromPoint === `function` ? container : document;
-    const el = root.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    if (!el || !slides.contains(el) || el.closest(`.gruene-toolbar`)) {
-      return null;
-    }
-
-    return { el, top: el.getBoundingClientRect().top };
+  function knownUnscrollable(scrollers, directions) {
+    return scrollers.every(scroller => directions.every(direction => cannotScroll.get(scroller)?.[direction]));
   }
 
-  function keepAnchor(position) {
-    if (!position || !position.el.isConnected) {
-      return;
+  function setUnscrollable(scrollers, directions) {
+    for (const scroller of scrollers) {
+      const known = cannotScroll.get(scroller) ?? {};
+      directions.forEach(direction => (known[direction] = true));
+      cannotScroll.set(scroller, known);
+    }
+  }
+
+  // Elements in the middle of the visible content of every scroll container
+  // and their positions, to keep the content in place while the layout
+  // changes.
+  function anchors() {
+    const slides = slidesElement();
+    if (!slides) {
+      return [];
     }
 
-    const scroller = scrollerOf(position.el);
-    const delta = (position.el.getBoundingClientRect().top - position.top) / screenScale();
-    if (scroller && Math.abs(delta) >= 1) {
-      scroller.scrollTop += delta;
+    const bounds = slides.getBoundingClientRect();
+    const root = typeof container.elementFromPoint === `function` ? container : document;
+    return allScrollers().flatMap(scroller => {
+      const rect = scroller.getBoundingClientRect();
+      const left = Math.max(rect.left, bounds.left);
+      const right = Math.min(rect.right, bounds.right);
+      const top = Math.max(rect.top, bounds.top);
+      const bottom = Math.min(rect.bottom, bounds.bottom);
+      if (right <= left || bottom <= top) {
+        return [];
+      }
+
+      for (const point of ANCHOR_POINTS) {
+        const el = root.elementFromPoint((left + right) / 2, top + point * (bottom - top));
+        if (el && el !== scroller && scroller.contains(el) && !el.closest(`.gruene-toolbar`)) {
+          return [{ scroller, el, top: el.getBoundingClientRect().top }];
+        }
+      }
+
+      return [];
+    });
+  }
+
+  function keepAnchors(positions) {
+    const scale = screenScale();
+    for (const { scroller, el, top } of positions) {
+      if (!el.isConnected || !scroller.getClientRects().length) {
+        continue;
+      }
+
+      const delta = (el.getBoundingClientRect().top - top) / scale;
+      if (Math.abs(delta) >= 1) {
+        scroller.scrollTop += delta;
+      }
     }
   }
 
@@ -203,15 +296,24 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       return;
     }
 
-    if (!ownScroll) {
-      for (const slide of projectedSlides()) {
+    for (const slide of projectedSlides()) {
+      const columns = columnsOf(slide);
+      const comparison = slide.querySelector(`.gruene-comparison`);
+      slide.classList.toggle(`gruene-has-columns`, !!comparison);
+      comparison?.classList.toggle(`gruene-only-left`, columns.length > 1 && view === `left`);
+      comparison?.classList.toggle(`gruene-only-right`, columns.length > 1 && view === `right`);
+      if (!ownScroll) {
         slide.scrollTop = 0;
+        columns.forEach(column => (column.scrollTop = 0));
       }
     }
 
     projector.classList.toggle(`gruene-own-scroll`, ownScroll);
-    projector.classList.toggle(`gruene-own-view`, ownScroll || zoom !== 0);
+    projector.classList.toggle(`gruene-own-view`, ownScroll || zoom !== 0 || view !== `both`);
     projector.classList.toggle(`gruene-active`, active);
+    projector.classList.toggle(`gruene-has-comparison`, hasComparison());
+    projector.classList.toggle(`gruene-can-mark`, marks.available());
+    projector.classList.toggle(`gruene-marking`, marking);
 
     if (zoom) {
       slides.style.setProperty(`--projector-scale`, `${centralScale(projector) + zoom}`);
@@ -237,7 +339,7 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       return;
     }
 
-    const position = anchor();
+    const positions = anchors();
     followPdfTops = new Map(
       projectedSlides().flatMap(slide => {
         const pdf = pdfContainer(slide);
@@ -245,8 +347,9 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       })
     );
     ownScroll = true;
+    columnTops = new Map();
     apply();
-    keepAnchor(position);
+    keepAnchors(positions);
   }
 
   function leaveOwnScroll() {
@@ -256,6 +359,7 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
 
     ownScroll = false;
     restoring = null;
+    columnTops = new Map();
     apply();
     for (const [pdf, top] of followPdfTops) {
       if (pdf.isConnected) {
@@ -274,10 +378,10 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
         return;
       }
 
-      for (const slide of projectedSlides()) {
-        const ratio = positions.slides.get(slide.dataset.id);
+      for (const [key, scroller] of keyedScrollers()) {
+        const ratio = positions.scrollers.get(key);
         if (ratio !== undefined) {
-          slide.scrollTop = ratio * slide.scrollHeight;
+          scroller.scrollTop = ratio * scroller.scrollHeight;
         }
       }
     };
@@ -311,29 +415,44 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     }
   }
 
+  // The scroll containers apart from PDFs, by keys that stay the same when the
+  // content is replaced.
+  function keyedScrollers() {
+    return projectedSlides().flatMap(slide => {
+      const columns = columnsOf(slide);
+      return columns.length ? columns.map(column => [columnKey(slide, column), column]) : [[slide.dataset.id, slide]];
+    });
+  }
+
   // Scrolls by delta px of the projector. Starts the own scroll position if
   // there is anything to scroll in this direction. Returns whether it scrolled.
   function scrollOwn(target, delta, smooth) {
     const direction = delta < 0 ? `up` : `down`;
-    if (!delta || (!ownScroll && cannotScroll[direction])) {
+    const targetScrollers = target ? scrollersOf(target) : [];
+    const candidates = targetScrollers.length ? targetScrollers : allScrollers();
+    if (!delta || !candidates.length || (!ownScroll && knownUnscrollable(candidates, [direction]))) {
       return false;
     }
 
     const wasOwn = ownScroll;
     enterOwnScroll();
-    const scroller = (target && scrollerOf(target)) || mainScroller();
-    if (!canScroll(scroller, delta)) {
+    const scrollers = (targetScrollers.length ? targetScrollers : mainScrollers()).filter(scroller =>
+      canScroll(scroller, delta)
+    );
+    if (!scrollers.length) {
       if (!wasOwn) {
         leaveOwnScroll();
-        cannotScroll[direction] = true;
+        setUnscrollable(candidates, [direction]);
       }
       return false;
     }
 
-    if (smooth) {
-      scroller.scrollBy({ top: delta, behavior: `smooth` });
-    } else {
-      scroller.scrollTop += delta;
+    for (const scroller of scrollers) {
+      if (smooth) {
+        scroller.scrollBy({ top: delta, behavior: `smooth` });
+      } else {
+        scroller.scrollTop += delta;
+      }
     }
 
     return true;
@@ -345,22 +464,68 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       return;
     }
 
-    const position = ownScroll ? anchor() : null;
+    const positions = ownScroll ? anchors() : [];
     zoom = value;
-    cannotScroll = {};
+    cannotScroll = new WeakMap();
     saveZoom();
     apply();
-    onZoomChange();
-    keepAnchor(position);
+    onViewChange();
+    keepAnchors(positions);
+  }
+
+  // Shows both motions of a comparison, or only the left or the right one.
+  function setView(value) {
+    if (value === view) {
+      return;
+    }
+
+    const positions = ownScroll ? anchors() : [];
+    const shownBefore = new Set();
+    for (const slide of projectedSlides()) {
+      for (const column of shownColumns(slide)) {
+        shownBefore.add(columnKey(slide, column));
+        if (ownScroll && column.scrollHeight) {
+          columnTops.set(columnKey(slide, column), column.scrollTop / column.scrollHeight);
+        }
+      }
+    }
+
+    view = value;
+    cannotScroll = new WeakMap();
+    apply();
+    onViewChange();
+    keepAnchors(positions);
+    if (!ownScroll) {
+      return;
+    }
+
+    // Columns shown again: back to their own scroll position, or to the
+    // scroll position of the projector if the viewer never scrolled them.
+    const followTop = centralValue(projectorContainer(), `--projector-scroll`) * MOTION_SCROLL_STEP;
+    for (const slide of projectedSlides()) {
+      for (const column of shownColumns(slide)) {
+        const key = columnKey(slide, column);
+        if (!shownBefore.has(key)) {
+          const ratio = columnTops.get(key);
+          column.scrollTop = ratio === undefined ? followTop : ratio * column.scrollHeight;
+        }
+      }
+    }
+  }
+
+  function setMarking(value) {
+    marking = value;
+    apply();
   }
 
   function resetView() {
     zoom = 0;
-    cannotScroll = {};
+    view = `both`;
+    cannotScroll = new WeakMap();
     saveZoom();
     leaveOwnScroll();
     apply();
-    onZoomChange();
+    onViewChange();
   }
 
   // Toolbar
@@ -372,10 +537,12 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     toolbar.setAttribute(`aria-label`, labels.labelToolbar || ``);
     toolbar.title = labels.labelToolbar || ``;
 
-    const button = (action, icon, label) => {
+    // Buttons and separators of a group are hidden together, e.g. `view`
+    // without a comparison.
+    const button = (action, icon, label, group = ``) => {
       const el = document.createElement(`button`);
       el.type = `button`;
-      el.className = `gruene-${action}`;
+      el.className = `gruene-${action}${group ? ` gruene-${group}` : ``}`;
       el.dataset.action = action;
       el.title = label || ``;
       el.setAttribute(`aria-label`, label || ``);
@@ -386,9 +553,9 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       el.appendChild(iconEl);
       return el;
     };
-    const separator = () => {
+    const separator = (group = ``) => {
       const el = document.createElement(`span`);
-      el.className = `gruene-separator`;
+      el.className = `gruene-separator${group ? ` gruene-${group}` : ``}`;
       return el;
     };
     const zoomLevel = document.createElement(`span`);
@@ -397,6 +564,13 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     toolbar.append(
       button(`scroll-up`, `keyboard_arrow_up`, labels.labelScrollUp),
       button(`scroll-down`, `keyboard_arrow_down`, labels.labelScrollDown),
+      separator(`view`),
+      button(`show-left`, `looks_one`, labels.labelShowLeft, `view`),
+      button(`show-both`, `vertical_split`, labels.labelShowBoth, `view`),
+      button(`show-right`, `looks_two`, labels.labelShowRight, `view`),
+      separator(`marks`),
+      button(`mark`, `border_color`, labels.labelMark, `marks`),
+      button(`clear-marks`, `format_clear`, labels.labelClearMarks, `marks`),
       separator(),
       button(`zoom-out`, `zoom_out`, labels.labelZoomOut),
       zoomLevel,
@@ -418,7 +592,12 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     toolbar.querySelector(`.gruene-zoom-level`).textContent = percent.format(1 + (zoom * ZOOM_STEP_PERCENT) / 100);
     toolbar.querySelector(`.gruene-zoom-out`).disabled = zoom <= MIN_ZOOM;
     toolbar.querySelector(`.gruene-zoom-in`).disabled = zoom >= MAX_ZOOM;
-    toolbar.querySelector(`.gruene-reset`).disabled = !ownScroll && !zoom;
+    toolbar.querySelector(`.gruene-reset`).disabled = !ownScroll && !zoom && view === `both`;
+    for (const side of [`left`, `both`, `right`]) {
+      toolbar.querySelector(`.gruene-show-${side}`).setAttribute(`aria-pressed`, `${view === side}`);
+    }
+    toolbar.querySelector(`.gruene-mark`).setAttribute(`aria-pressed`, `${marking}`);
+    toolbar.querySelector(`.gruene-clear-marks`).disabled = !marks.count();
     projector.classList.toggle(`gruene-cursor`, !host.closest?.(`a`));
     updateToolbarSize(projector, toolbar);
   }
@@ -490,6 +669,15 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
     const target = targetOf(event);
     const toolbar = target?.closest(`.gruene-toolbar`);
     if (!toolbar) {
+      if (marking && inProjector(event)) {
+        // While marking, a click only marks, also if the projector is inside
+        // a link, e.g. in the autopilot.
+        event.preventDefault();
+        event.stopPropagation();
+        if (marks.toggleAt(target, event.clientX, event.clientY)) {
+          updateToolbar();
+        }
+      }
       return;
     }
 
@@ -509,6 +697,22 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
         break;
       case `scroll-down`:
         scrollOwn(null, SCROLL_PAGE * height, true);
+        break;
+      case `show-left`:
+        setView(`left`);
+        break;
+      case `show-both`:
+        setView(`both`);
+        break;
+      case `show-right`:
+        setView(`right`);
+        break;
+      case `mark`:
+        setMarking(!marking);
+        break;
+      case `clear-marks`:
+        marks.clear();
+        updateToolbar();
         break;
       case `zoom-out`:
         setZoom(zoom - 1);
@@ -559,17 +763,18 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       return;
     }
 
-    if (cannotScroll.up && cannotScroll.down) {
+    const targetScrollers = scrollersOf(target);
+    const scrollers = targetScrollers.length ? targetScrollers : allScrollers();
+    if (!scrollers.length || knownUnscrollable(scrollers, [`up`, `down`])) {
       return;
     }
 
     // Start the own scroll position before the browser decides what the
     // gesture scrolls, but only if there is anything to scroll.
     enterOwnScroll();
-    const scroller = scrollerOf(target) || mainScroller();
-    if (!canScroll(scroller, -1) && !canScroll(scroller, 1)) {
+    if (!scrollers.some(scroller => canScroll(scroller, -1) || canScroll(scroller, 1))) {
       leaveOwnScroll();
-      cannotScroll = { up: true, down: true };
+      setUnscrollable(scrollers, [`up`, `down`]);
     }
   }
 
@@ -621,11 +826,13 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
         return;
       }
 
-      saved = { slides: new Map(), pdfs: new Map() };
-      for (const slide of projectedSlides()) {
-        if (slide.scrollHeight) {
-          saved.slides.set(slide.dataset.id, slide.scrollTop / slide.scrollHeight);
+      saved = { scrollers: new Map(), pdfs: new Map() };
+      for (const [key, scroller] of keyedScrollers()) {
+        if (scroller.scrollHeight) {
+          saved.scrollers.set(key, scroller.scrollTop / scroller.scrollHeight);
         }
+      }
+      for (const slide of projectedSlides()) {
         const pdf = pdfContainer(slide);
         if (pdf) {
           saved.pdfs.set(slide.dataset.id, pdf.scrollTop);
@@ -643,20 +850,26 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       const previousIds = slideIds === null ? null : slideIds.split(`,`);
       const isNewProjection = previousIds !== null && ids.split(`,`).some(id => id && !previousIds.includes(id));
       slideIds = ids;
-      cannotScroll = {};
+      cannotScroll = new WeakMap();
 
       listen(!!projector && !!labels);
       if (!projector || !labels) {
         // Not interactive (any more).
         ownScroll = false;
+        view = `both`;
+        columnTops = new Map();
+        marking = false;
         saved = null;
         restoring = null;
         followPdfTops = new Map();
+        marks.clear();
         return;
       }
 
       if (isNewProjection) {
         ownScroll = false;
+        view = `both`;
+        columnTops = new Map();
         saved = null;
         restoring = null;
         followPdfTops = new Map();
@@ -664,6 +877,14 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
           zoom = 0;
           saveZoom();
         }
+      }
+
+      marks.update(isNewProjection);
+      if (!hasComparison()) {
+        view = `both`;
+      }
+      if (!marks.available()) {
+        marking = false;
       }
 
       if (!projector.querySelector(`:scope > .gruene-toolbar`)) {
@@ -686,6 +907,7 @@ export function createGrueneInteractive(host, container, projectorId, lang, onZo
       host.removeEventListener(`pointerleave`, onPointerLeave);
       host.removeEventListener(`resize`, onResize);
       window.removeEventListener(`resize`, onResize);
+      marks.unregister();
     }
   };
 }

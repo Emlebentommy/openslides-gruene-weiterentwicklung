@@ -1,0 +1,34 @@
+/* GRUENE: Antrag Gegenüberstellung (Wunsch 11): two motions side by side,
+   see templates/slides/gruene_motion_comparison.html. The columns scroll and
+   show alone in the interactive projector, see
+   web/src/projector/gruene_interactive.css. */
+
+/* As #slides .slide > .content in projector.css. */
+.gruene-comparison {
+  display: flex;
+  align-items: flex-start;
+  width: calc(100% - 100px);
+}
+
+.gruene-comparison-column {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.gruene-comparison-column + .gruene-comparison-column {
+  margin-left: 20px;
+  padding-left: 20px;
+  border-left: 1px solid #ccc;
+}
+
+.gruene-comparison-column > .content {
+  line-height: 1.5;
+  padding-top: 20px;
+}
+
+.gruene-comparison-missing {
+  padding-top: 40px;
+  color: #666;
+  font-style: italic;
+}

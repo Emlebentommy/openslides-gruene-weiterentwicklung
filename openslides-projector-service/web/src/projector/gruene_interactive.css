@@ -1,4 +1,5 @@
-/* GRUENE: Interaktiver Projektor (Wunsch 7), see gruene_interactive.js. */
+/* GRUENE: Interaktiver Projektor (Wunsch 7) and Antrag Gegenüberstellung
+   (Wunsch 11), see gruene_interactive.js and gruene_marks.js. */
 
 /* Show the mouse pointer while the viewer uses the projector, also in the
    fullscreen projector of the client, which hides it. */
@@ -17,6 +18,45 @@
 #projector-container.gruene-own-scroll projector-pdf-viewer #pdf-container {
   overflow: auto;
   scrollbar-width: thin;
+}
+
+/* Comparison of two motions: in the own scroll position, each column scrolls
+   by itself. */
+#projector-container.gruene-own-scroll #slides > .slide.gruene-has-columns {
+  height: 100%;
+  overflow: hidden;
+}
+
+#projector-container.gruene-own-scroll .gruene-has-columns .gruene-comparison {
+  height: 100%;
+  align-items: stretch;
+}
+
+#projector-container.gruene-own-scroll .gruene-has-columns .gruene-comparison-column {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+/* Only one motion of a comparison, with the full width. */
+.gruene-comparison.gruene-only-left > .gruene-comparison-column[data-side='right'],
+.gruene-comparison.gruene-only-right > .gruene-comparison-column[data-side='left'] {
+  display: none;
+}
+
+.gruene-comparison.gruene-only-right > .gruene-comparison-column[data-side='right'] {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+/* Marked lines of motion texts. */
+::highlight(gruene-mark) {
+  background-color: rgb(255 235 59 / 70%);
+}
+
+#projector-container.gruene-marking .motion-text {
+  cursor: pointer;
+  user-select: none;
 }
 
 .gruene-toolbar {
@@ -50,13 +90,32 @@
   pointer-events: auto;
 }
 
-/* With an own view, the button back to the projected view stays visible. */
-#projector-container.gruene-own-view .gruene-toolbar {
+/* With an own view, the button back to the projected view stays visible.
+   While marking, the button to stop marking stays visible. */
+#projector-container.gruene-own-view .gruene-toolbar,
+#projector-container.gruene-marking .gruene-toolbar {
   opacity: 1;
   pointer-events: auto;
 }
 
-#projector-container.gruene-own-view:not(.gruene-active) .gruene-toolbar:not(:focus-within) > :not(.gruene-reset) {
+#projector-container.gruene-own-view:not(.gruene-active)
+  .gruene-toolbar:not(:focus-within)
+  > :not(.gruene-reset):not(.gruene-mark),
+#projector-container.gruene-marking:not(.gruene-active)
+  .gruene-toolbar:not(:focus-within)
+  > :not(.gruene-reset):not(.gruene-mark),
+#projector-container.gruene-own-view:not(.gruene-marking):not(.gruene-active)
+  .gruene-toolbar:not(:focus-within)
+  > .gruene-mark,
+#projector-container.gruene-marking:not(.gruene-own-view):not(.gruene-active)
+  .gruene-toolbar:not(:focus-within)
+  > .gruene-reset {
+  display: none;
+}
+
+/* Buttons for comparisons and marks only where they work. */
+#projector-container:not(.gruene-has-comparison) .gruene-toolbar .gruene-view,
+#projector-container:not(.gruene-can-mark) .gruene-toolbar .gruene-marks {
   display: none;
 }
 
@@ -86,6 +145,13 @@
 .gruene-toolbar button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+/* Switched on: the view shown, marking. */
+.gruene-toolbar button[aria-pressed='true'],
+.gruene-toolbar button[aria-pressed='true']:hover:not(:disabled) {
+  background-color: #fff;
+  color: #212121;
 }
 
 .gruene-toolbar .material-icons {

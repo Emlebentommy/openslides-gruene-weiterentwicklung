@@ -58,6 +58,21 @@
                 }
             </div>
         }
+        <!-- GRUENE: Antrag Gegenüberstellung (Wunsch 11) -->
+        @if (grueneCompareAvailable && grueneCompareMotions) {
+            <mat-divider />
+            <div class="gruene-compare">
+                <mat-form-field>
+                    <mat-label>{{ 'Compare side by side with' | translate }}</mat-label>
+                    <os-list-search-selector
+                        [includeNone]="true"
+                        [inputListValues]="grueneCompareMotions"
+                        [sortFn]="grueneCompareSort"
+                        [(ngModel)]="grueneCompareMotionId"
+                    />
+                </mat-form-field>
+            </div>
+        }
         <!-- GRUENE: Projektor für Projektion optimieren (Wunsch 12) -->
         @if (grueneFitAvailable) {
             <mat-divider />

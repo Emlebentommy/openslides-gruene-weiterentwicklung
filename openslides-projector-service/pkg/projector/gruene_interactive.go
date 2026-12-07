@@ -26,6 +26,12 @@ var grueneInteractiveLabels = []struct {
 	{"scroll-up", "Scroll up"},
 	{"scroll-down", "Scroll down"},
 	{"reset", "Back to the projected view"},
+	// Antrag Gegenüberstellung (Wunsch 11)
+	{"show-left", "Show only the left motion"},
+	{"show-both", "Show both motions side by side"},
+	{"show-right", "Show only the right motion"},
+	{"mark", "Mark lines"},
+	{"clear-marks", "Remove all marks"},
 }
 
 // grueneInteractiveMarker returns the marker if the projector is interactive.
