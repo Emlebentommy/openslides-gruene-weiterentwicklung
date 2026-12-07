@@ -7044,6 +7044,15 @@ func (r *Fetch) ProjectorCountdown_Description(projectorCountdownID int) *ValueS
 	return &ValueString{fetch: r, key: key}
 }
 
+func (r *Fetch) ProjectorCountdown_GrueneNormalDefaultTime(projectorCountdownID int) *ValueInt {
+	key, err := dskey.FromParts("projector_countdown", projectorCountdownID, "gruene_normal_default_time")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
 func (r *Fetch) ProjectorCountdown_ID(projectorCountdownID int) *ValueInt {
 	key, err := dskey.FromParts("projector_countdown", projectorCountdownID, "id")
 	if err != nil {

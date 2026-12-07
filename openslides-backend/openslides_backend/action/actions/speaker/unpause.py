@@ -14,7 +14,7 @@ from ...generics.update import UpdateAction
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
 from ..projector_countdown.mixins import CountdownCommand, CountdownControl
-from .gruene_speaking_time import gruene_continue_los_countdown  # GRUENE: Wunsch 10
+from .gruene_los_countdown import gruene_continue_los_countdown  # GRUENE
 
 
 @register_action("speaker.unpause")
@@ -73,14 +73,10 @@ class SpeakerUnpause(SingularActionMixin, CountdownControl, UpdateAction):
         instance["pause_time"] = None
 
         # update countdowns
-        # GRUENE: Mit individueller Redezeit (Wunsch 10) läuft deren Restzeit weiter.
-        if db_instance.get("gruene_speaking_time"):
-            gruene_continue_los_countdown(
-                self, db_instance, now, instance["total_pause"]
-            )
-        else:
-            self.control_los_countdown(
-                db_instance["meeting_id"], CountdownCommand.START
-            )
+        self.control_los_countdown(db_instance["meeting_id"], CountdownCommand.START)
+        # GRUENE: Nach einer Zwischenfrage läuft die eigene Restzeit weiter.
+        gruene_continue_los_countdown(
+            self, {**db_instance, **instance}, db_instance["pause_time"]
+        )
         self.start_structure_level_countdown(now, db_instance)
         return instance

@@ -7,6 +7,8 @@
 Deletes the given speaker.
 Resets the projector_countdown if he was speaking.
 
+GRUENE: Afterwards the countdown is corrected as in [speaker.end_speech](speaker.end_speech.md).
+
 ## Permissions
 If the `speaker/meeting_user_id` doesn't belong to the request user, he needs `list_of_speakers.can_manage`
 If the `speaker/meeting_user_id` belongs to the request user:

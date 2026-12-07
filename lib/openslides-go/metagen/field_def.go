@@ -1230,6 +1230,7 @@ var RestrictionModes = map[string]string{
 	"projector_countdown/countdown_time":                                "A",
 	"projector_countdown/default_time":                                  "A",
 	"projector_countdown/description":                                   "A",
+	"projector_countdown/gruene_normal_default_time":                    "A",
 	"projector_countdown/id":                                            "A",
 	"projector_countdown/meeting_id":                                    "A",
 	"projector_countdown/projection_ids":                                "A",

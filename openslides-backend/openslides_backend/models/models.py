@@ -2634,6 +2634,7 @@ class ProjectorCountdown(Model):
     meeting_id = fields.RelationField(
         to={"meeting": "projector_countdown_ids"}, required=True, constant=True
     )
+    gruene_normal_default_time = fields.IntegerField()
 
 
 class ProjectorMessage(Model):
