@@ -133,7 +133,7 @@ Kurznamen: `proxy client backend auth autoupdate icc media projector search vote
 | Ich möchte … | Ort |
 |---|---|
 | Texte, Masken, Abläufe in der Oberfläche ändern | `openslides-client/client/src/app/site/pages/…` (z. B. `meetings/pages/motions` für Anträge) |
-| Deutsche Übersetzungen anpassen | `openslides-client/client/src/assets/i18n/de.po` |
+| Deutsche Texte eigener Funktionen, Übersetzungen korrigieren | `openslides-client/client/src/assets/i18n/gruene/de.po`, siehe unten |
 | Wiederverwendbare Oberflächen-Bausteine | `openslides-client/client/src/app/ui/` |
 | Eine Aktion auf dem Server ändern (Prüfungen, Abläufe, Berechtigungen) | `openslides-backend/openslides_backend/action/actions/<sammlung>/` (z. B. `motion/`) |
 | Neue Felder oder Sammlungen im Datenmodell | `*/meta/collections/<sammlung>.yml`, siehe unten |
@@ -144,34 +144,77 @@ Die Dienste haben eigene Anleitungen, z. B.
 `openslides-client/DEVELOPMENT.md`, `openslides-backend/README.md` und
 `openslides-backend/docs/`.
 
+## Texte und Übersetzungen
+
+Im Code stehen Texte auf Englisch, z. B.
+`{{ 'Individual speaking time' | translate }}`. Die deutschen Fassungen
+eigener Texte stehen in
+**`openslides-client/client/src/assets/i18n/gruene/de.po`**:
+
+```po
+msgid "Individual speaking time"
+msgstr "Individuelle Redezeit"
+```
+
+Der Client lädt diese Datei zusätzlich zur offiziellen `de.po`. Bei gleichem
+englischem Text gilt unsere Fassung. So lassen sich auch Übersetzungen von
+OpenSlides korrigieren, ohne `de.po` zu ändern. Die offizielle `de.po` selbst
+bitte nicht bearbeiten: OpenSlides ändert sie bei fast jedem Update, eigene
+Änderungen darin führen zu Merge-Konflikten.
+
 ## Änderungen am Datenmodell
 
 Neue Felder sind die aufwendigste Art von Weiterentwicklung, weil fast alle
 Dienste das Datenmodell kennen. Wenn möglich zuerst ohne neue Felder
-auskommen. Falls doch nötig:
+auskommen. Falls doch nötig, gelten zwei Regeln:
 
-1. Das Modell in **`openslides-backend/meta/collections/<sammlung>.yml`**
-   ändern. Das Format beschreibt `openslides-backend/meta/README.md`.
-2. Die anderen Kopien angleichen:
+- **Eigene Felder und Sammlungen heißen `gruene_…`**, z. B.
+  `speaker.gruene_speaking_time`. So kollidieren sie nie mit Feldern, die
+  OpenSlides später selbst einführt.
+- **Eigene Migrationen haben die Nummern 0900 bis 0999**
+  (`mig_0900_gruene_…`, `mig_0901_gruene_…`). OpenSlides selbst ist bei etwa
+  0100. Die Datenbank vermerkt jede Migration einzeln. Eine spätere
+  OpenSlides-Migration 0104 läuft deshalb auch dann noch, wenn unsere 0900
+  schon gelaufen ist. Hätten wir selbst die 0104 belegt, hielte die Datenbank
+  die gleichnamige OpenSlides-Migration später für erledigt.
+
+Ablauf:
+
+1. Instanz sichern: `gruene/scripts/instanz.sh sicherung`
+2. **Bevor** du das Modell änderst, den bisherigen Stand als Vergleichsbasis
+   ablegen:
 
    ```bash
-   gruene/scripts/meta-abgleichen.sh
+   gruene/scripts/datenmodell.sh vorbereiten
    ```
 
-   (Kopien liegen in `openslides-client/meta`, `openslides-search-service/meta`
-   und `lib/openslides-go/meta`. `instanz.sh` warnt, wenn sie
-   auseinanderlaufen.)
-3. Den generierten Go-Code der gemeinsamen Bibliothek neu erzeugen:
+3. Das Modell in **`openslides-backend/meta/collections/<sammlung>.yml`**
+   ändern (Format: `openslides-backend/meta/README.md`) und mit
+   `# GRUENE: …` kommentieren. Nur diese Kopie ändern, die anderen gleicht
+   das Skript in Schritt 5 an.
+4. Den Migrationsordner mit der nächsten freien Nummer anlegen, z. B.
+   `openslides-backend/openslides_backend/migrations/migrations/mig_0901_gruene_<beschreibung>/`,
+   darin eine `migration.py`. Vorlage ist
+   `mig_0900_gruene_speaker_speaking_time/migration.py`. Für ein neues Feld
+   genügt es, die Beschreibung und `ORIGIN_COLLECTIONS` anzupassen.
+5. Alles Abgeleitete erzeugen:
 
    ```bash
-   docker run --rm -u "$(id -u):$(id -g)" -e GOCACHE=/tmp/go -e GOPATH=/tmp/go \
-     -v "$PWD/lib/openslides-go:/src" -w /src golang:1.26-alpine go generate ./...
+   gruene/scripts/datenmodell.sh erzeugen
    ```
 
-4. Im Backend die Datenbank-Migration ergänzen
-   (`openslides-backend/openslides_backend/migrations/`, Ablauf in
-   `openslides-backend/docs/migration_route.md`).
-5. Das Feld im Client und in den Aktionen des Backends verwenden.
+   Das Skript erzeugt das SQL der Migration (`schema_diff.sql`), das
+   Datenbankschema (`meta/dev/sql/schema_relational.sql`) und die
+   Python-Modelle des Backends. Es gleicht die meta-Kopien in Client, Suche
+   und Go-Bibliothek an und erzeugt den Go-Code in `lib/openslides-go`. Die
+   erzeugte `schema_diff.sql` danach kurz ansehen.
+6. Das Feld verwenden: in den Aktionen des Backends und im Client-Modell
+   (`openslides-client/client/src/app/domain/models/…`). Damit der Client
+   das Feld lädt, gehört es dort in `REQUESTABLE_FIELDS`. Neue Sammlungen
+   brauchen außerdem Leserechte im Autoupdate-Dienst
+   (`openslides-autoupdate-service/internal/restrict/collection/`).
+7. Testen (siehe unten), dann `gruene/scripts/instanz.sh aktualisieren`. Das
+   baut die geänderten Dienste und führt die neue Migration aus.
 
 Weil sich dabei `lib/openslides-go` ändert, baut `instanz.sh` automatisch
 **alle Go-Dienste** (autoupdate, icc, projector, search, vote) mit dieser
@@ -180,11 +223,24 @@ Der Entwicklungsmodus (`make dev`) nutzt die lokale Bibliothek ohnehin.
 
 ## Tests
 
-Die offiziellen Tests laufen pro Dienst im jeweiligen Verzeichnis, z. B.:
+Die Backend-Tests laufen mit:
 
 ```bash
-cd openslides-backend && make run-tests
-cd openslides-client  && make run-tests
+gruene/scripts/backend-tests.sh                                  # alle Tests (dauert lange)
+gruene/scripts/backend-tests.sh tests/system/action/speaker      # ein Verzeichnis
+gruene/scripts/backend-tests.sh -k speaking_time tests/system/action/speaker
+```
+
+Alle Angaben gehen an `pytest`. Das Skript baut Backend und Auth-Dienst aus
+diesem Repo in einer eigenen Testumgebung (`gruene/testumgebung/backend.yml`)
+und belegt keine Ports. Es läuft also auch, während die Instanz läuft. Das
+offizielle `make run-tests` in `openslides-backend` holt dagegen den
+Auth-Dienst von GitHub und belegt Ports, die die Instanz schon nutzt.
+
+Die Client-Tests laufen im Verzeichnis des Clients:
+
+```bash
+cd openslides-client && make run-tests
 ```
 
 Das zentrale `make run-tests` im Wurzelverzeichnis funktioniert hier nicht,

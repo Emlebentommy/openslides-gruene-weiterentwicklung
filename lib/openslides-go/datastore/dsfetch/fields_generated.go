@@ -7539,6 +7539,15 @@ func (r *Fetch) Speaker_EndTime(speakerID int) *ValueInt {
 	return &ValueInt{fetch: r, key: key}
 }
 
+func (r *Fetch) Speaker_GrueneSpeakingTime(speakerID int) *ValueInt {
+	key, err := dskey.FromParts("speaker", speakerID, "gruene_speaking_time")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
 func (r *Fetch) Speaker_ID(speakerID int) *ValueInt {
 	key, err := dskey.FromParts("speaker", speakerID, "id")
 	if err != nil {

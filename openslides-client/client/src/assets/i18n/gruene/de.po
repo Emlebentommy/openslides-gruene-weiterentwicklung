@@ -1,0 +1,32 @@
+# Deutsche Texte der Weiterentwicklungen von Bündnis 90/Die Grünen.
+#
+# Wird zusätzlich zu ../de.po geladen (translation-pruning-loader.ts) und
+# überschreibt bei gleicher msgid. Neue Texte bitte nach Wunsch gruppiert
+# ergänzen. msgid ist der englische Text im Code, msgstr die Übersetzung.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+# Wunsch 10: Individuelle Redezeit
+
+msgid "Individual speaking time"
+msgstr "Individuelle Redezeit"
+
+msgid "Individual speaking time ..."
+msgstr "Individuelle Redezeit …"
+
+msgid "Speaking time in minutes"
+msgstr "Redezeit in Minuten"
+
+msgid "Please enter a time between 0.1 and 600 minutes."
+msgstr "Bitte eine Zeit zwischen 0,1 und 600 Minuten eingeben."
+
+msgid "Default speaking time"
+msgstr "Standard-Redezeit"
+
+msgid "The running countdown is adjusted immediately."
+msgstr "Der laufende Countdown wird sofort angepasst."
+
+msgid "Use default speaking time"
+msgstr "Standard-Redezeit verwenden"

@@ -175,7 +175,7 @@ pruefe_meta_kopien() {
   # Das Datenmodell (meta) liegt in mehreren Diensten als eigene Kopie vor.
   local referenz="$REPO_ROOT/openslides-backend/meta" kopie
   for kopie in openslides-client/meta openslides-search-service/meta lib/openslides-go/meta; do
-    if ! diff -rq "$referenz" "$REPO_ROOT/$kopie" >/dev/null 2>&1; then
+    if ! diff -rq -x __pycache__ "$referenz" "$REPO_ROOT/$kopie" >/dev/null 2>&1; then
       warnung "$kopie unterscheidet sich von openslides-backend/meta. Änderungen am Datenmodell
   müssen in allen meta-Kopien gleich sein: gruene/scripts/meta-abgleichen.sh"
     fi

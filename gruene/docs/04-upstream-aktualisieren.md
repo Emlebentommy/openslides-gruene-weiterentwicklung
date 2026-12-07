@@ -81,6 +81,29 @@ git commit
 Hilfreich dabei: `git diff upstream~1 upstream -- <datei>` zeigt, was
 OpenSlides an der Datei geändert hat.
 
+#### Konflikte in Dateien des Datenmodells
+
+Einige Dateien werden aus dem Datenmodell erzeugt. Konflikte darin nicht von
+Hand lösen, sondern die Dateien neu erzeugen:
+
+1. Konflikte in `openslides-backend/meta/collections/*.yml` von Hand lösen.
+   Unsere Felder heißen `gruene_…` und sind mit `GRUENE:` kommentiert.
+2. Bei allen erzeugten Dateien die OpenSlides-Fassung nehmen
+   (`git checkout --theirs <datei>`). Das sind:
+   - `meta/dev/sql/schema_relational.sql` und die übrigen meta-Kopien in
+     `openslides-client/meta`, `openslides-search-service/meta` und
+     `lib/openslides-go/meta`,
+   - `openslides-backend/openslides_backend/models/models.py`,
+   - die erzeugten Go-Dateien in `lib/openslides-go` (`*_generated.go`,
+     `gen_*.go`, `field_def.go`, `pgtest/sql/schema_relational.sql`).
+3. Alles neu erzeugen, diesmal ohne neue Migration:
+
+   ```bash
+   gruene/scripts/datenmodell.sh erzeugen --ohne-migration
+   ```
+
+4. Die Dateien mit `git add` als gelöst markieren und den Merge abschließen.
+
 ### 5. Testen und übernehmen
 
 ```bash
@@ -88,7 +111,27 @@ gruene/scripts/instanz.sh aktualisieren
 ```
 
 Das baut geänderte Dienste neu, lädt die neuen offiziellen Images, startet
-alles und führt nötige Datenbank-Migrationen aus. Ausprobieren, dann:
+alles und führt nötige Datenbank-Migrationen aus.
+
+**Immer `aktualisieren` verwenden, nicht nur `start`.** Unsere eigenen
+Migrationen haben die Nummern ab 0900 (siehe [3.
+Weiterentwickeln](03-weiterentwickeln.md#änderungen-am-datenmodell)). Bringt
+OpenSlides eine neue Migration mit kleinerer Nummer mit (z. B. 0104), merkt
+das Backend nicht von selbst, dass sie fehlt: Es vergleicht nur die höchste
+Nummer. `aktualisieren` führt die fehlenden Migrationen aus. Die Ausgabe von
+`migrations stats` zeigt, welche nötig waren.
+
+Neue OpenSlides-Migrationen kurz ansehen:
+
+```bash
+git diff --stat upstream~1 upstream -- openslides-backend/openslides_backend/migrations/migrations
+```
+
+Legt eine davon eine Tabelle neu an, in der wir eigene `gruene_…`-Spalten
+haben, fehlen diese danach. Dann eine eigene Migration ergänzen, die die
+Spalten wieder anlegt.
+
+Ausprobieren, dann:
 
 ```bash
 git push -u origin update/4.3.10

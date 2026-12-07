@@ -6772,6 +6772,7 @@ type Speaker struct {
 	Answer                         bool
 	BeginTime                      int
 	EndTime                        int
+	GrueneSpeakingTime             int
 	ID                             int
 	ListOfSpeakersID               int
 	MeetingID                      int
@@ -6801,6 +6802,7 @@ func (b *speakerBuilder) lazy(ds *Fetch, id int) *Speaker {
 	ds.Speaker_Answer(id).Lazy(&c.Answer)
 	ds.Speaker_BeginTime(id).Lazy(&c.BeginTime)
 	ds.Speaker_EndTime(id).Lazy(&c.EndTime)
+	ds.Speaker_GrueneSpeakingTime(id).Lazy(&c.GrueneSpeakingTime)
 	ds.Speaker_ID(id).Lazy(&c.ID)
 	ds.Speaker_ListOfSpeakersID(id).Lazy(&c.ListOfSpeakersID)
 	ds.Speaker_MeetingID(id).Lazy(&c.MeetingID)

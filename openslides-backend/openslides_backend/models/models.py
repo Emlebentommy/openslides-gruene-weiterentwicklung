@@ -2690,6 +2690,7 @@ class Speaker(Model):
     meeting_id = fields.RelationField(
         to={"meeting": "speaker_ids"}, required=True, constant=True
     )
+    gruene_speaking_time = fields.IntegerField(constraints={"minimum": 1})
 
 
 class StructureLevel(Model):

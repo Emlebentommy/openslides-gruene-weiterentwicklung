@@ -101,6 +101,11 @@ export class SpeakerControllerService extends BaseMeetingControllerService<ViewS
         return this.repo.stopToSpeak(speaker);
     }
 
+    // GRUENE: Individuelle Redezeit (Wunsch 10)
+    public setSpeakingTime(speaker: ViewSpeaker, seconds: number | null): Promise<void> {
+        return this.repo.setSpeakingTime(speaker, seconds);
+    }
+
     public sortSpeakers(listOfSpeakers: ViewListOfSpeakers, speakerIds: Id[]): Promise<void> {
         return this.repo.sortSpeakers(listOfSpeakers, speakerIds);
     }

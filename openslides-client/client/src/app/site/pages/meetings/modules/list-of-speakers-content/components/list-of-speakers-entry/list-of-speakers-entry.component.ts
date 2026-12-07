@@ -2,6 +2,7 @@ import {
     ChangeDetectionStrategy,
     Component,
     EventEmitter,
+    inject,
     Input,
     OnDestroy,
     OnInit,
@@ -30,6 +31,7 @@ import {
     getLosFirstContributionSubscriptionConfig,
     LOS_FIRST_CONTRIBUTION_SUBSCRIPTION
 } from '../../list-of-speakers-content.subscription';
+import { GrueneSpeakingTimeDialogService } from '../../modules/gruene-speaking-time-dialog/services/gruene-speaking-time-dialog.service'; // GRUENE: Wunsch 10
 import { PointOfOrderDialogService } from '../../modules/point-of-order-dialog/services/point-of-order-dialog.service';
 import { SpeakerUserSelectDialogService } from '../../modules/speaker-user-select-dialog/services/speaker-user-select-dialog.service';
 
@@ -122,6 +124,9 @@ export class ListOfSpeakersEntryComponent extends BaseMeetingComponent implement
     private canMarkSelf = false;
 
     private _speaker: ViewSpeaker;
+
+    // GRUENE: Individuelle Redezeit (Wunsch 10)
+    private grueneSpeakingTimeDialog = inject(GrueneSpeakingTimeDialogService);
 
     public constructor(
         protected override translate: TranslateService,
@@ -361,6 +366,30 @@ export class ListOfSpeakersEntryComponent extends BaseMeetingComponent implement
         if (result) {
             await this.speakerRepo.setPointOfOrder(this.speaker, result);
         }
+    }
+
+    /**
+     * GRUENE (Wunsch 10): Opens the dialog for the individual speaking time of this speaker.
+     */
+    public async onSpeakingTimeButton(): Promise<void> {
+        const dialogRef = await this.grueneSpeakingTimeDialog.open({
+            speakerName: this.speaker.name,
+            seconds: this.speaker.gruene_speaking_time ?? null,
+            defaultSeconds: this.meetingSettingsService.instant(`projector_countdown_default_time`) ?? null,
+            isSpeaking: this.speaker.isSpeaking || (!!this.speaker.begin_time && !this.speaker.end_time)
+        });
+        const result = await firstValueFrom(dialogRef.afterClosed());
+        if (result) {
+            await this.speakerRepo.setSpeakingTime(this.speaker, result.seconds);
+        }
+    }
+
+    /**
+     * GRUENE (Wunsch 10): Individual speaking time as "m:ss", or an empty string if none is set.
+     */
+    public get grueneSpeakingTimeText(): string {
+        const seconds = this.speaker.gruene_speaking_time;
+        return seconds ? `${Math.floor(seconds / 60)}:${`0${seconds % 60}`.slice(-2)}` : ``;
     }
 
     public inviteToVoice(): void {

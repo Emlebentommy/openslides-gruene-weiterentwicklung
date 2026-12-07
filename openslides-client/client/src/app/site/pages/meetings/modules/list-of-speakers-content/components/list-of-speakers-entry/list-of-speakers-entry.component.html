@@ -90,6 +90,13 @@
             @if (canManage && speaker.gender) {
                 <span>{{ speaker.gender | translate }}</span>
             }
+            <!-- GRUENE: Individuelle Redezeit (Wunsch 10) -->
+            @if (grueneSpeakingTimeText) {
+                <span class="gruene-speaking-time" [matTooltip]="'Individual speaking time' | translate">
+                    <mat-icon class="inline-icon-text-align" inline>timer</mat-icon>
+                    {{ grueneSpeakingTimeText }} min
+                </span>
+            }
         </div>
 
         <div class="speech-type">
@@ -397,6 +404,12 @@
             ) {
                 <mat-divider />
             }
+            <!-- GRUENE: Individuelle Redezeit (Wunsch 10) -->
+            <button mat-menu-item (click)="onSpeakingTimeButton()">
+                <mat-icon>timer</mat-icon>
+                <span>{{ 'Individual speaking time ...' | translate }}</span>
+            </button>
+            <mat-divider />
             <!-- remove speaker from list -->
             <button mat-menu-item (click)="removeSpeaker()">
                 <mat-icon color="warn">delete</mat-icon>
