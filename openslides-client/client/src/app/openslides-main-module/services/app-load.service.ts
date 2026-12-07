@@ -15,6 +15,7 @@ import { MediafileAppConfig } from '@app/site/pages/meetings/pages/mediafiles/me
 import { MeetingMediafileAppConfig } from '@app/site/pages/meetings/pages/mediafiles/meeting-mediafiles.config';
 import { MeetingSettingsAppConfig } from '@app/site/pages/meetings/pages/meeting-settings/meeting-settings.config';
 import { MotionsAppConfig } from '@app/site/pages/meetings/pages/motions/motions.config';
+import { GrueneSherpaAppConfig } from '@app/site/pages/meetings/pages/participants/pages/gruene-sherpa/gruene-sherpa.config'; // GRUENE
 import { PollsAppConfig } from '@app/site/pages/meetings/pages/polls/polls.config';
 import { ProjectorAppConfig } from '@app/site/pages/meetings/pages/projectors/projector.config';
 import { MainMenuService } from '@app/site/pages/meetings/services/main-menu.service';
@@ -57,6 +58,7 @@ const appConfigs: AppConfig[] = [
     MeetingSettingsAppConfig,
     ChatAppConfig,
     GrueneCustomPagesAppConfig, // GRUENE: Eigene Seiten (Wunsch 5)
+    GrueneSherpaAppConfig, // GRUENE: Sherpa-Regeln (Wunsch 3)
     ActionWorkerAppConfig,
     MeetingUserAppConfig,
     GendersAppConfig

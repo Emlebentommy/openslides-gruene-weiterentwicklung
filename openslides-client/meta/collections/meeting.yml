@@ -1204,3 +1204,17 @@ fields:
     to: gruene_custom_page/meeting_id
     on_delete: CASCADE
     restriction_mode: B
+  # GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3).
+  gruene_sherpa_rule_ids:
+    type: relation-list
+    to: gruene_sherpa_rule/meeting_id
+    on_delete: CASCADE
+    restriction_mode: B
+  gruene_sherpa_synced_at:
+    type: timestamp
+    description: Time of the last synchronization with Sherpa.
+    restriction_mode: B
+  gruene_sherpa_sync_result:
+    type: JSON
+    description: "Numbers of the last synchronization with Sherpa: created, added, changed, removed, unchanged."
+    restriction_mode: B

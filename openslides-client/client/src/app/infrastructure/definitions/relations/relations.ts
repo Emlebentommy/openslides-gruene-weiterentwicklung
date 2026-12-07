@@ -57,6 +57,7 @@ import {
     ViewMotion
 } from '../../../site/pages/meetings/pages/motions/view-models/view-motion';
 import { ViewGroup } from '../../../site/pages/meetings/pages/participants/modules/groups/view-models/view-group';
+import { ViewGrueneSherpaRule } from '../../../site/pages/meetings/pages/participants/pages/gruene-sherpa/view-models/view-gruene-sherpa-rule'; // GRUENE
 import { ViewOption } from '../../../site/pages/meetings/pages/polls/view-models/view-option';
 import { ViewPoll } from '../../../site/pages/meetings/pages/polls/view-models/view-poll';
 import { ViewVote } from '../../../site/pages/meetings/pages/polls/view-models/view-vote';
@@ -1136,6 +1137,23 @@ export const RELATIONS: Relation[] = [
         BField: `gruene_custom_pages`,
         AIdField: `meeting_mediafile_ids`,
         BIdField: `gruene_custom_page_ids`
+    }),
+    // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+    ...makeM2O({
+        OViewModel: ViewMeeting,
+        MViewModel: ViewGrueneSherpaRule,
+        OField: `gruene_sherpa_rules`,
+        MField: `meeting`,
+        OIdField: `gruene_sherpa_rule_ids`,
+        isFullList: true
+    }),
+    ...makeM2M({
+        AViewModel: ViewGrueneSherpaRule,
+        BViewModel: ViewGroup,
+        AField: `groups`,
+        BField: `gruene_sherpa_rules`,
+        AIdField: `group_ids`,
+        BIdField: `gruene_sherpa_rule_ids`
     }),
     // ########## Projector
     ...makeM2O({

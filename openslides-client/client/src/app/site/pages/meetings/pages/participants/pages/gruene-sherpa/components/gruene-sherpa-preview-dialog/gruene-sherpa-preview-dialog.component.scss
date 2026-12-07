@@ -1,0 +1,64 @@
+// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+.gruene-warning {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 500;
+}
+
+.gruene-numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 0 0 16px;
+
+    .gruene-number {
+        padding: 8px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 4px;
+    }
+
+    .gruene-number-zero {
+        opacity: 0.6;
+    }
+
+    dt {
+        font-size: 0.85em;
+    }
+
+    dd {
+        margin: 0;
+        font-size: 1.4em;
+        font-weight: 500;
+    }
+}
+
+h3 {
+    margin: 16px 0 4px;
+}
+
+.gruene-persons {
+    margin: 0;
+    padding-left: 20px;
+
+    li {
+        margin: 2px 0;
+    }
+}
+
+.gruene-member-number {
+    margin-left: 6px;
+    opacity: 0.7;
+    font-size: 0.85em;
+}
+
+.gruene-group {
+    margin-left: 8px;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.gruene-more,
+.gruene-nothing {
+    font-style: italic;
+}

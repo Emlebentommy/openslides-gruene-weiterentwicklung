@@ -29,6 +29,12 @@ TESTPOSTFACH_PASSWORT="$INSTANZ_DIR/secrets/testpostfach"
 TESTPOSTFACH_HTPASSWD="$INSTANZ_DIR/secrets/testpostfach_htpasswd"
 TESTPOSTFACH_PORT=8025
 
+# Sherpa-Abgleich (Wunsch 3): Ein cron-Eintrag mit dieser Marke ruft alle 15
+# Minuten "sherpa-abgleich zeitplan" auf.
+SHERPA_PROTOKOLL="$INSTANZ_DIR/sherpa-abgleich.log"
+SHERPA_SPERRE="$INSTANZ_DIR/.sherpa-abgleich.lock"
+SHERPA_CRON_MARKE="# gruene-sherpa-abgleich"
+
 VERSION="$(tr -d '[:space:]' < "$REPO_ROOT/VERSION")"
 OFFIZIELLE_REGISTRY="ghcr.io/openslides/openslides"
 EIGENE_REGISTRY="gruene"
@@ -426,11 +432,19 @@ cmd_wiederherstellen() {
   tar -xzf "$datei" -C "$tmp" ./datenbank.sql ./info.txt 2>/dev/null ||
     tar -xzf "$datei" -C "$tmp" datenbank.sql info.txt
   cat "$tmp/info.txt" 2>/dev/null || true
+  grep -q -- '^-- PostgreSQL database dump complete' "$tmp/datenbank.sql" ||
+    fehler "Die Sicherung ist unvollständig (datenbank.sql bricht vor dem Ende ab). Die Datenbank bleibt unverändert."
   bestaetigen "Die aktuelle Datenbank wird durch diese Sicherung ERSETZT."
   info "Stoppe OpenSlides und spiele die Sicherung ein …"
   dc down
   dc up --detach postgres
   until dc exec -T --user postgres postgres pg_isready -U openslides >/dev/null 2>&1; do sleep 2; done
+  # Die Datenbank wird neu angelegt. Die Sicherung räumt beim Einspielen nur
+  # Objekte ab, die sie kennt. Tabellen einer neueren Migration (z. B. nach
+  # einem misslungenen Update) blieben sonst stehen und blockieren das
+  # Einspielen.
+  dc exec -T --user postgres postgres psql -q -v ON_ERROR_STOP=1 -U openslides -d postgres \
+    -c 'DROP DATABASE IF EXISTS openslides WITH (FORCE)' -c 'CREATE DATABASE openslides OWNER openslides'
   dc exec -T --user postgres postgres psql -q -v ON_ERROR_STOP=1 -U openslides openslides < "$tmp/datenbank.sql" >/dev/null
   info "Datenbank wiederhergestellt. Starte OpenSlides …"
   cmd_start
@@ -518,6 +532,109 @@ cmd_testpostfach() {
   esac
 }
 
+# ---------------------------------------------------- Sherpa-Abgleich --
+
+sherpa_cron_zeile() {
+  printf "*/15 * * * * OPENSLIDES_INSTANZ_DIR='%s' '%s' sherpa-abgleich zeitplan %s\n" \
+    "$INSTANZ_DIR" "$REPO_ROOT/gruene/scripts/instanz.sh" "$SHERPA_CRON_MARKE"
+}
+
+sherpa_cron_aktiv() {
+  crontab -l 2>/dev/null | grep -qF "$SHERPA_CRON_MARKE"
+}
+
+# Alle anderen Einträge der crontab, ohne den des Sherpa-Abgleichs
+sherpa_cron_rest() {
+  crontab -l 2>/dev/null | grep -vF "$SHERPA_CRON_MARKE" || true
+}
+
+# Aktive (nicht archivierte) Veranstaltungen mit mindestens einer Sherpa-Regel
+sherpa_veranstaltungen() {
+  dc exec -T --user postgres postgres psql -U openslides -d openslides -At -v ON_ERROR_STOP=1 -c \
+    "SELECT DISTINCT r.meeting_id FROM gruene_sherpa_rule_t r
+       JOIN meeting_t m ON m.id = r.meeting_id
+      WHERE m.is_active_in_organization_id IS NOT NULL
+      ORDER BY 1"
+}
+
+sherpa_abgleich_jetzt() {
+  pruefe_docker
+  [[ -f "$COMPOSE_DATEI" ]] || fehler "Noch keine Instanz eingerichtet. Bitte zuerst: $0 start"
+  if ! openslides_laeuft; then
+    warnung "OpenSlides läuft nicht. Kein Abgleich."
+    return 0
+  fi
+  [[ -x "$OSMANAGE" ]] || fehler "osmanage fehlt noch. Bitte zuerst: $0 start"
+  local ids id fehlgeschlagen=0
+  ids="$(sherpa_veranstaltungen)" ||
+    fehler "Die Veranstaltungen mit Sherpa-Regeln konnten nicht gelesen werden."
+  if [[ -z "$ids" ]]; then
+    info "Keine aktive Veranstaltung mit Sherpa-Regeln."
+    return 0
+  fi
+  for id in $ids; do
+    [[ "$id" =~ ^[0-9]+$ ]] || continue
+    info "Gleiche Veranstaltung $id mit Sherpa ab …"
+    if ! ( cd "$INSTANZ_DIR" && "$OSMANAGE" action meeting.gruene_sherpa_sync "[{\"id\": $id}]" ); then
+      warnung "Der Abgleich der Veranstaltung $id ist fehlgeschlagen."
+      fehlgeschlagen=$((fehlgeschlagen + 1))
+    fi
+  done
+  (( fehlgeschlagen == 0 ))
+}
+
+# Aufruf aus cron: schreibt ins Protokoll, läuft nie doppelt.
+sherpa_abgleich_zeitplan() {
+  [[ -d "$INSTANZ_DIR" ]] || exit 0
+  if [[ -f "$SHERPA_PROTOKOLL" ]] && (( $(wc -l < "$SHERPA_PROTOKOLL") > 5000 )); then
+    tail -n 2000 "$SHERPA_PROTOKOLL" > "$SHERPA_PROTOKOLL.neu" && mv "$SHERPA_PROTOKOLL.neu" "$SHERPA_PROTOKOLL"
+  fi
+  exec 9> "$SHERPA_SPERRE"
+  flock -n 9 || exit 0
+  {
+    echo "=== $(date -Iseconds) ==="
+    sherpa_abgleich_jetzt
+  } >> "$SHERPA_PROTOKOLL" 2>&1
+}
+
+cmd_sherpa_abgleich() {
+  case "${1:-}" in
+    an)
+      command -v crontab >/dev/null || fehler "crontab fehlt (Paket cron)."
+      [[ -f "$COMPOSE_DATEI" ]] || fehler "Noch keine Instanz eingerichtet. Bitte zuerst: $0 start"
+      { sherpa_cron_rest; sherpa_cron_zeile; } | crontab -
+      info "Sherpa-Abgleich eingeschaltet: alle 15 Minuten für alle aktiven Veranstaltungen mit Regeln."
+      echo "Protokoll: $SHERPA_PROTOKOLL"
+      ;;
+    aus)
+      command -v crontab >/dev/null || fehler "crontab fehlt (Paket cron)."
+      if sherpa_cron_aktiv; then
+        sherpa_cron_rest | crontab -
+      fi
+      info "Zeitgesteuerter Sherpa-Abgleich aus. Von Hand: $0 sherpa-abgleich jetzt"
+      ;;
+    jetzt)
+      sherpa_abgleich_jetzt
+      ;;
+    zeitplan)
+      sherpa_abgleich_zeitplan
+      ;;
+    "")
+      if sherpa_cron_aktiv; then
+        echo "Der Sherpa-Abgleich läuft alle 15 Minuten (ausschalten: $0 sherpa-abgleich aus)."
+      else
+        echo "Der zeitgesteuerte Sherpa-Abgleich ist aus (einschalten: $0 sherpa-abgleich an)."
+      fi
+      if [[ -f "$SHERPA_PROTOKOLL" ]]; then
+        echo
+        echo "Letzte Einträge aus $SHERPA_PROTOKOLL:"
+        tail -n 15 "$SHERPA_PROTOKOLL"
+      fi
+      ;;
+    *) fehler "Aufruf: $0 sherpa-abgleich [an|aus|jetzt]" ;;
+  esac
+}
+
 cmd_osmanage() {
   [[ -x "$OSMANAGE" ]] || fehler "osmanage fehlt noch. Bitte zuerst: $0 start"
   cd "$INSTANZ_DIR" && exec "$OSMANAGE" "$@"
@@ -541,6 +658,8 @@ ${FETT}Befehle:${NORMAL}
   zuruecksetzen            ALLE Daten löschen (fragt nach)
   testpostfach [an|aus]    Test-Postfach für E-Mails (Mailpit): ein-/ausschalten, Zugang anzeigen
   testpostfach passwort    Passwort der Weboberfläche des Test-Postfachs anzeigen
+  sherpa-abgleich [an|aus] Sherpa-Regeln alle 15 Minuten abgleichen (cron): ein-/ausschalten, Stand anzeigen
+  sherpa-abgleich jetzt    Alle aktiven Veranstaltungen mit Sherpa-Regeln sofort abgleichen
   osmanage <…>             OpenSlides-Verwaltungswerkzeug aufrufen, z. B.: osmanage --help
 
 ${FETT}Umgebungsvariablen:${NORMAL}
@@ -564,6 +683,7 @@ case "$befehl" in
   wiederherstellen|restore) cmd_wiederherstellen "$@" ;;
   zuruecksetzen)    cmd_zuruecksetzen ;;
   testpostfach)     cmd_testpostfach "$@" ;;
+  sherpa-abgleich)  cmd_sherpa_abgleich "$@" ;;
   osmanage)         cmd_osmanage "$@" ;;
   hilfe|help|-h|--help) hilfe ;;
   *) hilfe; exit 1 ;;

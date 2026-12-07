@@ -393,6 +393,11 @@
                 <mat-icon>cloud_upload</mat-icon>
                 <span>{{ 'Import' | translate }}</span>
             </button>
+            <!-- GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3) -->
+            <button *osPerms="permission.userCanManage" mat-menu-item routerLink="sherpa">
+                <mat-icon>rule</mat-icon>
+                <span>{{ 'Sherpa rules' | translate }}</span>
+            </button>
             <div *osPerms="permission.meetingCanManageSettings">
                 <mat-divider></mat-divider>
                 <!-- Settings -->

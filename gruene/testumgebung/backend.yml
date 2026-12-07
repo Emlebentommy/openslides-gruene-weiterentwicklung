@@ -29,6 +29,8 @@ services:
       - MESSAGE_BUS_HOST=redis
       - CACHE_HOST=redis
       - DATABASE_HOST=postgres
+      # Sherpa-Testdaten für die Tests von Wunsch 3.
+      - GRUENE_SHERPA=testdaten
     depends_on:
       - postgres
       - auth

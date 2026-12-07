@@ -1,0 +1,302 @@
+<os-head-bar [nav]="false">
+    <div class="title-slot">
+        <h1 class="mock-h2">{{ 'Sherpa rules' | translate }}</h1>
+    </div>
+</os-head-bar>
+
+<div class="spacer-bottom-60">
+    <mat-card class="os-card">
+        <mat-card-content>
+            <p>
+                {{
+                    'Members of the member database Sherpa who meet all conditions of a rule become participants of this meeting and get the groups of the rule. Several values of a condition mean: at least one of them. A member who meets several rules gets the groups of all of them.'
+                        | translate
+                }}
+            </p>
+            <p>
+                {{
+                    'The synchronization runs automatically every 15 minutes, never during a vote. It only removes participants who came through a rule and no longer meet any rule. Groups that were given by hand stay.'
+                        | translate
+                }}
+            </p>
+
+            @if (catalog && !available) {
+                <p class="gruene-warning">
+                    <mat-icon>warning</mat-icon>
+                    <span>
+                        @if (catalogFailed) {
+                            {{ 'The data of Sherpa could not be loaded.' | translate }}
+                        } @else {
+                            {{ 'Sherpa is not connected. The rules cannot be changed now.' | translate }}
+                        }
+                    </span>
+                </p>
+            }
+
+            <div class="gruene-sync-status">
+                <div class="gruene-sync-info">
+                    @if (meeting?.gruene_sherpa_synced_at) {
+                        <div>
+                            <strong>{{ 'Last synchronization' | translate }}:</strong>
+                            {{ meeting?.gruene_sherpa_synced_at | localizedDate }}
+                        </div>
+                        @if (meeting?.gruene_sherpa_sync_result; as result) {
+                            <div class="gruene-sync-numbers">
+                                @for (entry of resultLabels; track entry[0]) {
+                                    <span class="gruene-sync-number">
+                                        {{ entry[1] | translate }}: {{ resultValue(result, entry[0]) }}
+                                    </span>
+                                }
+                            </div>
+                        }
+                    } @else {
+                        <div>{{ 'Not synchronized yet.' | translate }}</div>
+                    }
+                </div>
+                <button mat-stroked-button type="button" [disabled]="!canSyncNow" (click)="syncNow()">
+                    <mat-icon>sync</mat-icon>
+                    <span>{{ 'Synchronize now' | translate }}</span>
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    @if (!rulesLoaded) {
+        <mat-card class="os-card">
+            <mat-card-content>{{ 'Loading data. Please wait ...' | translate }}</mat-card-content>
+        </mat-card>
+    } @else {
+        @for (draft of drafts; track draft.key; let ruleIndex = $index) {
+            <mat-card class="os-card gruene-rule">
+                <mat-card-content>
+                    <header class="gruene-rule-header">
+                        <mat-form-field class="gruene-rule-name" subscriptSizing="dynamic">
+                            <mat-label>{{ 'Name of the rule' | translate }}</mat-label>
+                            <input
+                                matInput
+                                maxlength="256"
+                                [disabled]="!editable"
+                                [ngModel]="draft.name"
+                                [placeholder]="placeholderName(ruleIndex)"
+                                (ngModelChange)="draft.name = $event; edited(false)"
+                            />
+                        </mat-form-field>
+                        <span class="gruene-spacer"></span>
+                        <button
+                            mat-icon-button
+                            type="button"
+                            [disabled]="!editable"
+                            [matTooltip]="'Delete rule' | translate"
+                            (click)="removeRule(draft)"
+                        >
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </header>
+
+                    <div class="gruene-conditions">
+                        @for (
+                            condition of draft.conditions;
+                            track condition;
+                            let conditionIndex = $index, first = $first
+                        ) {
+                            @if (!first) {
+                                <div class="gruene-and">{{ 'and' | translate }}</div>
+                            }
+                            <div class="gruene-condition">
+                                <mat-form-field class="gruene-type-field" subscriptSizing="dynamic">
+                                    <mat-label>{{ 'Property' | translate }}</mat-label>
+                                    <mat-select
+                                        [disabled]="!editable"
+                                        [ngModel]="condition.type"
+                                        (ngModelChange)="setType(condition, $event)"
+                                    >
+                                        @for (type of conditionTypes; track type) {
+                                            <mat-option [value]="type">
+                                                {{ conditionLabel(type) | translate }}
+                                            </mat-option>
+                                        }
+                                    </mat-select>
+                                </mat-form-field>
+
+                                @if (condition.type === 'gender') {
+                                    <mat-form-field class="gruene-values-field" subscriptSizing="dynamic">
+                                        <mat-label>{{ 'Gender' | translate }}</mat-label>
+                                        <mat-select
+                                            multiple
+                                            [disabled]="!editable"
+                                            [ngModel]="condition.values"
+                                            (ngModelChange)="setValues(condition, $event)"
+                                        >
+                                            @for (entry of entries('gender'); track entry.key) {
+                                                <mat-option [value]="entry.key">{{ entry.name }}</mat-option>
+                                            }
+                                            @for (value of condition.values; track value) {
+                                                @if (isUnknown(condition, value)) {
+                                                    <mat-option [value]="value">{{ value }}</mat-option>
+                                                }
+                                            }
+                                        </mat-select>
+                                    </mat-form-field>
+                                } @else {
+                                    <mat-form-field class="gruene-values-field" subscriptSizing="dynamic">
+                                        <mat-label>{{ conditionLabel(condition.type) | translate }}</mat-label>
+                                        <mat-chip-grid #chipGrid [disabled]="!editable">
+                                            @for (value of condition.values; track value) {
+                                                <mat-chip-row
+                                                    [class.gruene-unknown]="isUnknown(condition, value)"
+                                                    (removed)="removeValue(condition, value)"
+                                                >
+                                                    @if (isUnknown(condition, value)) {
+                                                        <mat-icon
+                                                            matChipAvatar
+                                                            [matTooltip]="
+                                                                'This entry does not exist in Sherpa.' | translate
+                                                            "
+                                                        >
+                                                            warning
+                                                        </mat-icon>
+                                                    }
+                                                    {{ entryName(condition, value) }}
+                                                    <button
+                                                        matChipRemove
+                                                        type="button"
+                                                        [attr.aria-label]="'Remove' | translate"
+                                                    >
+                                                        <mat-icon>cancel</mat-icon>
+                                                    </button>
+                                                </mat-chip-row>
+                                            }
+                                            <input
+                                                #searchInput
+                                                [matAutocomplete]="auto"
+                                                [matChipInputFor]="chipGrid"
+                                                [placeholder]="'Search' | translate"
+                                                (input)="setQuery(condition, searchInput.value)"
+                                            />
+                                        </mat-chip-grid>
+                                        <mat-autocomplete
+                                            #auto="matAutocomplete"
+                                            (optionSelected)="addValue(condition, $event); searchInput.value = ''"
+                                        >
+                                            @for (entry of searchResults(condition); track entry.key) {
+                                                <mat-option [value]="entry.key">
+                                                    <span class="gruene-entry-name">{{ entry.name }}</span>
+                                                    @if (entry.type || entry.category) {
+                                                        <span class="gruene-entry-meta">
+                                                            {{ entry.type || entry.category }}
+                                                        </span>
+                                                    }
+                                                </mat-option>
+                                            } @empty {
+                                                <mat-option disabled>{{ 'No results found' | translate }}</mat-option>
+                                            }
+                                        </mat-autocomplete>
+                                    </mat-form-field>
+                                }
+
+                                <button
+                                    mat-icon-button
+                                    type="button"
+                                    [disabled]="!editable || draft.conditions.length === 1"
+                                    [matTooltip]="'Remove condition' | translate"
+                                    (click)="removeCondition(draft, conditionIndex)"
+                                >
+                                    <mat-icon>remove_circle_outline</mat-icon>
+                                </button>
+                            </div>
+                        }
+                        <button
+                            mat-button
+                            type="button"
+                            [disabled]="!editable || draft.conditions.length >= maxConditions"
+                            (click)="addCondition(draft)"
+                        >
+                            <mat-icon>add</mat-icon>
+                            <span>{{ 'Add condition' | translate }}</span>
+                        </button>
+                    </div>
+
+                    <mat-form-field class="gruene-groups-field">
+                        <mat-label>{{ 'Groups' | translate }}</mat-label>
+                        <mat-select
+                            multiple
+                            [disabled]="!editable"
+                            [ngModel]="draft.group_ids"
+                            (ngModelChange)="setGroups(draft, $event)"
+                        >
+                            @for (group of groups; track group.id) {
+                                <mat-option [value]="group.id">{{ group.name | translate }}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-hint>
+                            {{ 'Members who meet the rule get these groups in the meeting.' | translate }}
+                        </mat-hint>
+                    </mat-form-field>
+
+                    <div class="gruene-rule-status">
+                        @if (missingValues(draft)) {
+                            <span class="gruene-hint">
+                                <mat-icon>info</mat-icon>
+                                {{ 'Choose at least one entry for each condition.' | translate }}
+                            </span>
+                        } @else {
+                            @let count = memberCount(draft);
+                            @if (count !== null) {
+                                <span class="gruene-count">
+                                    <mat-icon>group</mat-icon>
+                                    {{ memberText(count) }}
+                                </span>
+                            }
+                        }
+                        @if (!draft.group_ids.length) {
+                            <span class="gruene-hint">
+                                <mat-icon>info</mat-icon>
+                                {{ 'Choose at least one group.' | translate }}
+                            </span>
+                        }
+                    </div>
+                </mat-card-content>
+            </mat-card>
+        } @empty {
+            <mat-card class="os-card">
+                <mat-card-content>{{ 'There are no rules yet.' | translate }}</mat-card-content>
+            </mat-card>
+        }
+
+        <mat-card class="os-card">
+            <mat-card-content>
+                @if (hasChanges && allComplete && livePreview) {
+                    <p class="gruene-summary">
+                        <strong>{{ 'When saving' | translate }}:</strong>
+                        @for (entry of resultLabels; track entry[0]) {
+                            @if (entry[0] !== 'members' && entry[0] !== 'unchanged') {
+                                <span class="gruene-sync-number">
+                                    {{ entry[1] | translate }}: {{ resultValue(livePreview, entry[0]) }}
+                                </span>
+                            }
+                        }
+                    </p>
+                }
+                <div class="gruene-actions">
+                    <button
+                        mat-stroked-button
+                        type="button"
+                        [disabled]="!editable || drafts.length >= maxRules"
+                        (click)="addRule()"
+                    >
+                        <mat-icon>add</mat-icon>
+                        <span>{{ 'Add rule' | translate }}</span>
+                    </button>
+                    <span class="gruene-spacer"></span>
+                    <button mat-button type="button" [disabled]="!hasChanges || busy" (click)="discardChanges()">
+                        {{ 'Discard changes' | translate }}
+                    </button>
+                    <button color="accent" mat-flat-button type="button" [disabled]="!canSave" (click)="saveAndSync()">
+                        <mat-icon>save</mat-icon>
+                        <span>{{ 'Save and synchronize' | translate }}</span>
+                    </button>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    }
+</div>

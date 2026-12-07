@@ -11,6 +11,7 @@ import type { ViewGrueneCustomPage } from '../../../../gruene-custom-pages/view-
 import { ViewMediafile } from '../../../../mediafiles/view-models/view-mediafile';
 import { ViewMotionCommentSection } from '../../../../motions/modules/comments/view-models/view-motion-comment-section';
 import { ViewPoll } from '../../../../polls/view-models/view-poll';
+import type { ViewGrueneSherpaRule } from '../../../pages/gruene-sherpa/view-models/view-gruene-sherpa-rule'; // GRUENE
 
 export class ViewGroup extends BaseHasMeetingUsersViewModel<Group> {
     public static COLLECTION = Group.COLLECTION;
@@ -37,6 +38,7 @@ interface IGroupRelations {
     read_chat_groups: ViewChatGroup[];
     write_chat_groups: ViewChatGroup[];
     gruene_custom_pages: ViewGrueneCustomPage[]; // GRUENE: Eigene Seiten (Wunsch 5)
+    gruene_sherpa_rules: ViewGrueneSherpaRule[]; // GRUENE: Sherpa-Regeln (Wunsch 3)
     polls: ViewPoll[];
     used_as_motion_poll_default?: ViewMeeting;
     used_as_assignment_poll_default?: ViewMeeting;

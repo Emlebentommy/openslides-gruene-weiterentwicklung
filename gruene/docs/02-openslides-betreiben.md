@@ -147,7 +147,9 @@ Datei enthält:
 multipass transfer openslides:/home/ubuntu/openslides-instanz/sicherungen/openslides-2026-01-31_18-00-00.tar.gz .
 ```
 
-Zurückspielen (ersetzt die aktuelle Datenbank, fragt vorher nach):
+Zurückspielen (ersetzt die aktuelle Datenbank, fragt vorher nach). Die
+Datenbank wird dabei komplett neu angelegt, das klappt also auch nach einem
+misslungenen Update, dessen Migration schon neue Tabellen angelegt hat:
 
 ```bash
 gruene/scripts/instanz.sh wiederherstellen ~/openslides-instanz/sicherungen/openslides-2026-01-31_18-00-00.tar.gz

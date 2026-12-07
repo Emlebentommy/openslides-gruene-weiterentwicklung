@@ -21,6 +21,8 @@ main repo has its submodules vendored in. User-facing docs are in German
   - `scripts/datenmodell.sh`: regenerates everything derived from the data
     model (migration SQL, relational schema, `models.py`, meta copies, Go
     code). Run `vorbereiten` before editing the yml, `erzeugen` after.
+    `erzeugen` also runs `views-pruefen.py`, which adds database views that
+    the upstream generator forgot to the new `schema_diff.sql`.
   - `scripts/backend-tests.sh [pytest args]`: backend tests in their own
     compose project (`testumgebung/backend.yml`), no published ports.
   - `instanz/testpostfach.yml`: Mailpit test mailbox for all emails of the

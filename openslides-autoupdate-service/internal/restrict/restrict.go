@@ -479,6 +479,7 @@ var collectionOrder = map[string]int{
 	"meeting/E":                        8,
 	"point_of_order_category":          8,
 	"group":                            9,
+	"gruene_sherpa_rule":               9, // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
 	"projector":                        10,
 	"projection":                       11,
 	"projector_countdown":              12,

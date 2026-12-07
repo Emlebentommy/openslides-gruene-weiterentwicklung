@@ -30,6 +30,10 @@ services:
     environment:
       # Beim ersten Start Organisation und Benutzer "superadmin" anlegen.
       OPENSLIDES_BACKEND_CREATE_INITIAL_DATA: 1
+      # Sherpa-Anbindung (Wunsch 3): "testdaten" nutzt die erfundenen
+      # Testdaten aus openslides_backend/services/sherpa/testdaten.json.
+      # Leer lassen, um die Sherpa-Funktionen abzuschalten.
+      GRUENE_SHERPA: testdaten
     additionalContent:
       restart: unless-stopped
   proxy:
@@ -39,9 +43,13 @@ services:
     additionalContent:
       restart: unless-stopped
   backendAction:
+    environment:
+      GRUENE_SHERPA: testdaten
     additionalContent:
       restart: unless-stopped
   backendPresenter:
+    environment:
+      GRUENE_SHERPA: testdaten
     additionalContent:
       restart: unless-stopped
   postgres:

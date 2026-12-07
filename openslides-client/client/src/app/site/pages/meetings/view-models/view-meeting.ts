@@ -42,6 +42,7 @@ import { ViewMotionWorkflow } from '../pages/motions/modules/workflows/view-mode
 import { ViewMotionWorkingGroupSpeaker } from '../pages/motions/modules/working-group-speakers/view-models/view-motion-working-group-speaker';
 import { ViewMotion } from '../pages/motions/view-models/view-motion';
 import { ViewGroup } from '../pages/participants/modules/groups/view-models/view-group';
+import type { ViewGrueneSherpaRule } from '../pages/participants/pages/gruene-sherpa/view-models/view-gruene-sherpa-rule'; // GRUENE
 import { ViewStructureLevel } from '../pages/participants/pages/structure-levels/view-models/view-structure-level';
 import { ViewOption } from '../pages/polls/view-models/view-option';
 import { ViewPoll } from '../pages/polls/view-models/view-poll';
@@ -211,6 +212,7 @@ interface IMeetingRelations {
     chat_groups: ViewChatGroup[];
     chat_messages: ViewChatMessage[];
     gruene_custom_pages: ViewGrueneCustomPage[]; // GRUENE: Eigene Seiten (Wunsch 5)
+    gruene_sherpa_rules: ViewGrueneSherpaRule[]; // GRUENE: Sherpa-Regeln (Wunsch 3)
     committee: ViewCommittee;
     template_meeting_for_committee?: ViewCommittee;
     default_meeting_for_committee?: ViewCommittee;

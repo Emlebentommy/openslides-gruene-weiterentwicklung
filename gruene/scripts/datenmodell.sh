@@ -62,6 +62,7 @@ cmd_vorbereiten() {
   mkdir -p "$VERGLEICHSBASIS"
   mv "$tmp/openslides-backend/meta/collections" "$VERGLEICHSBASIS/collections"
   mv "$tmp/openslides-backend/meta/collection-meta.yml" "$VERGLEICHSBASIS/collection-meta.yml"
+  git -C "$REPO_ROOT" rev-parse "$stand^{commit}" > "$VERGLEICHSBASIS/stand"
   rm -rf "$tmp"
   info "Vergleichsbasis angelegt: Datenmodell aus $stand ($(git -C "$REPO_ROOT" rev-parse --short "$stand"))."
   if ! git -C "$REPO_ROOT" diff --quiet "$stand" -- openslides-backend/meta/collections; then
@@ -104,6 +105,25 @@ sql_der_migration_erzeugen() {
   echo "    Bitte prüfen: ${MIGRATIONEN#"$REPO_ROOT"/}/$ordner/schema_diff.sql"
 }
 
+# Schritt 2b: Der Generator vergisst bei neuen n:m-Beziehungen manchmal die
+# View einer Seite. views-pruefen.py vergleicht das Schema vor und nach der
+# Änderung und ergänzt fehlende Views in schema_diff.sql.
+views_der_migration_pruefen() {
+  local ordner stand alt rc=0
+  command -v python3 >/dev/null || fehler "python3 fehlt (Paket python3)."
+  ordner="$(letzte_migration)"
+  stand="$(cat "$VERGLEICHSBASIS/stand" 2>/dev/null || echo HEAD)"
+  alt="$(mktemp)"
+  if ! git -C "$REPO_ROOT" show "$stand:openslides-backend/meta/dev/sql/schema_relational.sql" > "$alt"; then
+    rm -f "$alt"
+    fehler "Das Datenbankschema aus $stand ist nicht lesbar."
+  fi
+  python3 "$REPO_ROOT/gruene/scripts/views-pruefen.py" "$alt" "$BACKEND/meta/dev/sql/schema_relational.sql" \
+    "$MIGRATIONEN/$ordner/schema_diff.sql" --ergaenzen || rc=$?
+  rm -f "$alt"
+  [[ $rc -eq 0 ]] || fehler "Die Prüfung der Views ist fehlgeschlagen."
+}
+
 cmd_erzeugen() {
   local mit_migration=1 go_version
   case "${1:-}" in
@@ -123,6 +143,9 @@ cmd_erzeugen() {
 
   info "2/5 Datenbankschema (meta/dev/sql/schema_relational.sql) …"
   im_backend 'make --no-print-directory -C meta/dev generate-relational-schema >/dev/null'
+  if [[ -n "$mit_migration" ]]; then
+    views_der_migration_pruefen
+  fi
 
   info "3/5 Python-Modelle (openslides_backend/models/models.py) …"
   im_backend 'python cli/generate_models.py >/dev/null && black -q openslides_backend/models/models.py'
