@@ -27,6 +27,7 @@ from ...util.typing import ActionData
 from ..agenda_item.agenda_creation import agenda_creation_properties
 from ..meeting_mediafile.attachment_mixin import AttachmentMixin
 from .create_base import MotionCreateBase
+from .gruene_body import GRUENE_BODY_FIELDS, gruene_check_body_fields  # GRUENE
 from .mixins import AmendmentParagraphHelper, TextHashMixin
 from .payload_validation_mixin import MotionCreatePayloadValidationMixin
 
@@ -57,6 +58,7 @@ class MotionCreate(
             "lead_motion_id",
             "reason",
             "amendment_paragraphs",
+            *GRUENE_BODY_FIELDS,  # GRUENE: Antrag eines Gremiums (Wunsch 2)
         ],
         required_properties=["meeting_id", "title"],
         additional_optional_fields={
@@ -108,6 +110,7 @@ class MotionCreate(
         )
         if len(error_messages):
             raise ActionException(error_messages[0]["message"])
+        gruene_check_body_fields(self, instance)  # GRUENE: Wunsch 2
         if instance.get("lead_motion_id"):
             if instance.get("text") and "amendment_paragraphs" in instance:
                 del instance["amendment_paragraphs"]
@@ -237,6 +240,8 @@ class MotionCreate(
                     "diff_version",
                 ]
             )
+            # GRUENE: Einreichen für ein Gremium darf jede*r (Wunsch 2).
+            can_manage_whitelist.update(GRUENE_BODY_FIELDS)
             if instance.get("lead_motion_id"):
                 can_manage_whitelist.discard("category_id")
             for field in instance:

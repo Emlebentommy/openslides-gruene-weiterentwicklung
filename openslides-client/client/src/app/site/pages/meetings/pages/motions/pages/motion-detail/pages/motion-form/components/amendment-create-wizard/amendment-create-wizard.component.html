@@ -2,7 +2,7 @@
     <os-head-bar
         saveText="Create"
         [editMode]="true"
-        [isSaveButtonEnabled]="matStepper.selectedIndex === 1 && canSave"
+        [isSaveButtonEnabled]="matStepper.selectedIndex === 1 && canSave && grueneBodyValid"
         [nav]="false"
         [saveAction]="getSaveAction()"
         (cancelEditEvent)="cancelCreation()"
@@ -93,6 +93,9 @@
             </mat-step>
             <mat-step>
                 <ng-template matStepLabel>{{ 'Change paragraph' | translate }}</ng-template>
+
+                <!-- GRUENE: Einreichen als natürliche Person oder Gremium (Wunsch 2) -->
+                <os-gruene-motion-body-form [form]="contentForm"></os-gruene-motion-body-form>
 
                 <h3>
                     <span>{{ 'Amendment text' | translate }}</span>

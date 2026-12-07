@@ -8,6 +8,7 @@ sich hier ein.
 |---|---|---|
 | Redeliste | [Individuelle Redezeit](#individuelle-redezeit) | Wunsch 10 |
 | Redeliste | [Countdown nach Kurzinterventionen und Zwischenfragen](#countdown-nach-kurzinterventionen-und-zwischenfragen) | Korrektur |
+| Anträge | [Anträge von Gremien](#anträge-von-gremien) | Wunsch 2 |
 
 ## Individuelle Redezeit
 
@@ -72,3 +73,60 @@ Rede.
 - Behebt OpenSlides den Fehler in einer neuen Version selbst, können diese
   Stellen beim Übernehmen des Updates entfallen
   ([Neue OpenSlides-Version übernehmen](04-upstream-aktualisieren.md)).
+
+## Anträge von Gremien
+
+Ein Antrag kann von einer natürlichen Person kommen oder von einem Gremium,
+z. B. einem Kreisvorstand oder einer LAG.
+
+- **Einreichen:** Anträge → „+“. Ganz oben im Formular steht „Einreichen
+  als“ mit „natürliche Person“ und „Gremium“. Bei „Gremium“ sind drei Angaben
+  Pflicht:
+  - Name des Gremiums (bis 256 Zeichen)
+  - Beschlossen am (Datum des Beschlusses, nicht in der Zukunft)
+  - Kontaktdaten für Rückfragen
+
+  Das geht auch bei Änderungsanträgen. Einreichen für ein Gremium darf jede
+  Person, die Anträge stellen darf.
+- **Anzeige:** Das Gremium steht überall dort, wo sonst die
+  Antragsteller*innen stehen: Antragsliste, Antrag, Projektor, PDF, Export,
+  Suche und Tagesordnung. Im Antrag stehen bei den Angaben zum Antrag (dort,
+  wo auch Status und Sachgebiet stehen) unter „Gremium“ der Name und das
+  Datum des Beschlusses. Darunter steht unter „Eingereicht von“ die Person,
+  die den Antrag eingereicht hat. Das PDF enthält zusätzlich die Zeile
+  „Beschlossen am“.
+- **Kontaktdaten:** Sehen nur die Antragsverwaltung und die Einreichenden.
+  Antragsverwaltung heißt: Admins und Gruppen mit dem Recht „Darf Anträge
+  verwalten“. Das Recht „Darf Antragsmetadaten verwalten“ reicht nicht. Die
+  Kontaktdaten stehen nie im PDF.
+- **Ändern:** Die Antragsverwaltung kann die Angaben jederzeit ändern. Die
+  Einreichenden können sie ändern, solange der Status „Antragsteller*in darf
+  bearbeiten“ erlaubt. Wer auf „natürliche Person“ umstellt, löscht Datum und
+  Kontaktdaten.
+- **Weiterleiten:** Mit der Option „Originalantragsteller*in“ bleibt das
+  Gremium auch im weitergeleiteten Antrag Antragsteller*in, samt Datum und
+  Kontaktdaten. Ohne die Option steht dort wie bisher das OpenSlides-Gremium,
+  aus dem der Antrag kommt.
+
+Die einreichende Person bleibt intern Antragsteller*in. Dadurch behält sie
+ihre Rechte am Antrag, z. B. ihn zu bearbeiten, solange der Status es
+erlaubt.
+
+**Technik** (für die Weiterentwicklung):
+
+- Felder `motion.gruene_body_name`, `motion.gruene_body_resolution_date` und
+  `motion.gruene_body_contact` (Migration `mig_0902_gruene_motion_body`).
+- `gruene_body_contact` hat den neuen Leserechte-Modus F:
+  `openslides-autoupdate-service/internal/restrict/collection/gruene_motion.go`.
+- Backend: `openslides-backend/openslides_backend/action/actions/motion/gruene_body.py`,
+  aufgerufen von `create.py`, `update.py` und `base_create_forwarded.py`
+  (Stellen mit `GRUENE:`). Beschreibung der Aktionen in
+  `openslides-backend/docs/actions/motion.create.md`, `motion.update.md` und
+  `motion.create_forwarded.md`.
+- Client: Formular `gruene-motion-body-form`, Anzeige
+  `gruene-motion-body-info`; Antragsteller*innen-Anzeige in `view-motion.ts`
+  (`mapSubmittersWithAdditional`).
+- Projektor: `openslides-projector-service/pkg/projector/slide/gruene_motion.go`.
+- Tests: `openslides-backend/tests/system/action/motion/test_gruene_body.py`,
+  `gruene_motion_test.go` im Autoupdate- und im Projektor-Dienst und die
+  Client-Tests `gruene-*.spec.ts`.

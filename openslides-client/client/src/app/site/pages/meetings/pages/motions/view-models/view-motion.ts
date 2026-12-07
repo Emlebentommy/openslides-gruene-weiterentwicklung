@@ -298,7 +298,9 @@ export class ViewMotion extends BaseProjectableViewModel<Motion> {
     }
 
     public mapSubmittersWithAdditional(mapFn: (submitter: ViewUser) => string): string[] {
-        const submitters = this.submittersAsUsers.map(mapFn);
+        // GRUENE: Bei einem Antrag eines Gremiums (Wunsch 2) ist das Gremium
+        // Antragsteller*in, nicht die einreichende Person.
+        const submitters = this.gruene_body_name ? [this.gruene_body_name] : this.submittersAsUsers.map(mapFn);
         if (this.additional_submitter) {
             submitters.push(this.additional_submitter);
         }

@@ -158,10 +158,16 @@ export class GlobalSearchComponent implements OnDestroy {
     }
 
     public hasSubmitters(entry: GlobalSearchEntry): boolean {
-        return entry.obj?.submitter_ids?.length || entry.obj?.additional_submitter;
+        return (
+            entry.obj?.submitter_ids?.length || entry.obj?.additional_submitter || entry.obj?.gruene_body_name // GRUENE
+        );
     }
 
     public getSubmitterNames(entry: GlobalSearchEntry): string[] {
+        // GRUENE: Bei einem Antrag eines Gremiums (Wunsch 2) steht das Gremium statt der Person.
+        if (entry.obj?.gruene_body_name) {
+            return [entry.obj.gruene_body_name, entry.obj.additional_submitter].filter(name => !!name);
+        }
         const submitterNames: string[] = [];
         for (const submitterId of entry.obj?.submitter_ids || []) {
             const motionSubmitter = this.getModel(`motion_submitter`, submitterId)?.content;

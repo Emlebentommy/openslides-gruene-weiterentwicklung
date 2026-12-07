@@ -3788,6 +3788,9 @@ type Motion struct {
 	DiffVersion                                   string
 	EditorIDs                                     []int
 	Forwarded                                     int
+	GrueneBodyContact                             string
+	GrueneBodyName                                string
+	GrueneBodyResolutionDate                      int
 	HistoryEntryIDs                               []int
 	ID                                            int
 	IDenticalMotionIDs                            []int
@@ -3884,6 +3887,9 @@ func (b *motionBuilder) lazy(ds *Fetch, id int) *Motion {
 	ds.Motion_DiffVersion(id).Lazy(&c.DiffVersion)
 	ds.Motion_EditorIDs(id).Lazy(&c.EditorIDs)
 	ds.Motion_Forwarded(id).Lazy(&c.Forwarded)
+	ds.Motion_GrueneBodyContact(id).Lazy(&c.GrueneBodyContact)
+	ds.Motion_GrueneBodyName(id).Lazy(&c.GrueneBodyName)
+	ds.Motion_GrueneBodyResolutionDate(id).Lazy(&c.GrueneBodyResolutionDate)
 	ds.Motion_HistoryEntryIDs(id).Lazy(&c.HistoryEntryIDs)
 	ds.Motion_ID(id).Lazy(&c.ID)
 	ds.Motion_IDenticalMotionIDs(id).Lazy(&c.IDenticalMotionIDs)

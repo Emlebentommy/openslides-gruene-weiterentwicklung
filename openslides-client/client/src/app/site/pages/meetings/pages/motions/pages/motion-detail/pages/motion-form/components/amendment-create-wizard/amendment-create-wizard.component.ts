@@ -18,6 +18,10 @@ import {
     MotionLineNumberingService,
     ParagraphToChoose
 } from '../../../../../../services/common/motion-line-numbering.service/motion-line-numbering.service';
+import {
+    grueneBodyControlsValid,
+    grueneBodyFormControls
+} from '../gruene-motion-body-form/gruene-motion-body-form.component'; // GRUENE
 
 @Component({
     selector: `os-amendment-create-wizard`,
@@ -144,6 +148,11 @@ export class AmendmentCreateWizardComponent extends BaseMeetingComponent impleme
         }
     }
 
+    /** GRUENE (Wunsch 2): A body needs all its details before saving. */
+    public get grueneBodyValid(): boolean {
+        return grueneBodyControlsValid(this.contentForm);
+    }
+
     public getSaveAction(): () => Promise<void> {
         return () => this.saveAmendment();
     }
@@ -238,7 +247,8 @@ export class AmendmentCreateWizardComponent extends BaseMeetingComponent impleme
     private createForm(): void {
         this.contentForm = this.formBuilder.group({
             selectedParagraphs: [[], Validators.required],
-            reason: [``, this.reasonRequired ? Validators.required : []]
+            reason: [``, this.reasonRequired ? Validators.required : []],
+            ...grueneBodyFormControls() // GRUENE: Antrag eines Gremiums (Wunsch 2)
         });
     }
 

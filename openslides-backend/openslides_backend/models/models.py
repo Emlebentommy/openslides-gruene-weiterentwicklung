@@ -1803,6 +1803,9 @@ class Motion(Model):
     history_entry_ids = fields.RelationListField(
         to={"history_entry": "model_id"}, is_view_field=True
     )
+    gruene_body_name = fields.CharField()
+    gruene_body_resolution_date = fields.TimestampField()
+    gruene_body_contact = fields.TextField()
 
 
 class MotionBlock(Model):

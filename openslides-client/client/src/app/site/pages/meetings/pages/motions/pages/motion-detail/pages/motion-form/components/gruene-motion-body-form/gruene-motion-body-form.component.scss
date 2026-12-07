@@ -1,0 +1,26 @@
+// GRUENE (Wunsch 2): Einreichen als natürliche Person oder Gremium
+.gruene-motion-body-form {
+    margin-bottom: 16px;
+
+    .gruene-submit-as {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        margin-bottom: 8px;
+    }
+
+    .gruene-submit-as-label {
+        font-weight: 500;
+    }
+
+    mat-radio-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 16px;
+    }
+
+    .gruene-body-fields mat-form-field {
+        width: 100%;
+    }
+}

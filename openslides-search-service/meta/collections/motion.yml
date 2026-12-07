@@ -280,3 +280,16 @@ fields:
     type: relation-list
     to: history_entry/model_id
     restriction_mode: A
+  # GRUENE: Antrag eines Gremiums (Wunsch 2). Ist gruene_body_name gesetzt, gilt
+  # das Gremium als Antragsteller*in. Die einreichende Person bleibt in
+  # submitter_ids und behält damit ihre Rechte am Antrag. Die Kontaktdaten sehen
+  # nur Personen mit motion.can_manage und die Einreichenden (Modus F).
+  gruene_body_name:
+    type: string
+    restriction_mode: C
+  gruene_body_resolution_date:
+    type: timestamp
+    restriction_mode: C
+  gruene_body_contact:
+    type: text
+    restriction_mode: F

@@ -30,3 +30,44 @@ msgstr "Der laufende Countdown wird sofort angepasst."
 
 msgid "Use default speaking time"
 msgstr "Standard-Redezeit verwenden"
+
+# Wunsch 2: Anträge durch Gremien
+
+msgid "Submit as"
+msgstr "Einreichen als"
+
+msgid "Party body"
+msgstr "Gremium"
+
+msgid "Name of the party body"
+msgstr "Name des Gremiums"
+
+msgid "Please enter the name of the party body."
+msgstr "Bitte den Namen des Gremiums eingeben."
+
+msgid "Resolved on"
+msgstr "Beschlossen am"
+
+msgid "Please enter the date of the resolution."
+msgstr "Bitte das Datum des Beschlusses eingeben."
+
+msgid "Contact details for questions"
+msgstr "Kontaktdaten für Rückfragen"
+
+msgid "Please enter contact details for questions."
+msgstr "Bitte Kontaktdaten für Rückfragen eingeben."
+
+msgid "Only visible to motion managers and the submitters."
+msgstr "Nur sichtbar für die Antragsverwaltung und die Einreichenden."
+
+msgid "Submitted by"
+msgstr "Eingereicht von"
+
+msgid "A motion by a body needs the date of the resolution."
+msgstr "Ein Antrag eines Gremiums braucht das Datum des Beschlusses."
+
+msgid "A motion by a body needs contact details for questions."
+msgstr "Ein Antrag eines Gremiums braucht Kontaktdaten für Rückfragen."
+
+msgid "A motion by a body needs the date of the resolution and contact details for questions."
+msgstr "Ein Antrag eines Gremiums braucht das Datum des Beschlusses und Kontaktdaten für Rückfragen."

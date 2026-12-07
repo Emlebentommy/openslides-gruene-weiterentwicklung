@@ -139,3 +139,24 @@ If the request user does not have `motion.can_manage`, the fields in the payload
 - `workflow_id`
 
 If `lead_motion_id` is given and `category_id` is empty, the value of `category_id` is set to the value of the lead motion.
+## GRUENE: Motion by a party body (Wunsch 2)
+Fork of Bündnis 90/Die Grünen. Optional payload fields:
+```js
+{
+    gruene_body_name: string; // max. 256 characters
+    gruene_body_resolution_date: timestamp;
+    gruene_body_contact: text;
+}
+```
+
+If `gruene_body_name` is not blank, the party body is the submitter of the
+motion. Then `gruene_body_resolution_date` and `gruene_body_contact` are
+required, otherwise an error is raised. Without a body name, the other two
+fields are dropped. Leading and trailing blanks of name and contact are
+removed. The submitting person is still added through
+`submitter_meeting_user_ids` and keeps the rights of a submitter.
+
+The three fields are added to the whitelist above, so everyone who may create
+the motion may submit it for a party body. `gruene_body_contact` has the
+restriction mode F: only users with `motion.can_manage` and the submitters of
+the motion can see it.

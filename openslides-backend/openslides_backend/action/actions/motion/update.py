@@ -27,6 +27,7 @@ from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
 from ...util.typing import ActionData
 from ..meeting_mediafile.attachment_mixin import AttachmentMixin
+from .gruene_body import GRUENE_BODY_FIELDS, gruene_check_body_fields  # GRUENE
 from .mixins import (
     AmendmentParagraphHelper,
     PermissionHelperMixin,
@@ -67,6 +68,7 @@ class MotionUpdate(
             "tag_ids",
             "created",
             "workflow_timestamp",
+            *GRUENE_BODY_FIELDS,  # GRUENE: Antrag eines Gremiums (Wunsch 2)
         ],
         additional_optional_fields={
             "workflow_id": optional_id_schema,
@@ -107,6 +109,7 @@ class MotionUpdate(
         )
 
     def update_instance(self, instance: dict[str, Any]) -> dict[str, Any]:
+        gruene_check_body_fields(self, instance, instance["id"])  # GRUENE: Wunsch 2
         instance = super().update_instance(instance)
         timestamp = datetime.now(tz=timezone.utc)
         instance["last_modified"] = timestamp
@@ -215,6 +218,7 @@ class MotionUpdate(
                 "reason",
                 "amendment_paragraphs",
             ]
+            allowed_fields += GRUENE_BODY_FIELDS  # GRUENE: Wunsch 2
 
         forbidden_fields = [field for field in instance if field not in allowed_fields]
         if forbidden_fields:
@@ -261,6 +265,7 @@ class MotionUpdate(
                 "start_line_number",
                 "state_extension",
             ]
+            generic_update_fields += GRUENE_BODY_FIELDS  # GRUENE: Wunsch 2
             if any(field in instance for field in generic_update_fields):
                 # still other fields given, so we also add the generic "updated" message
                 instance_information.append("Motion updated")

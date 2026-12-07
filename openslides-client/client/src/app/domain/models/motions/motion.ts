@@ -45,6 +45,11 @@ export class Motion extends BaseModel<Motion> implements MotionFormattingReprese
     public recommendation_extension!: string;
     public sort_weight!: number;
     public additional_submitter!: string;
+    // GRUENE: Antrag eines Gremiums (Wunsch 2). gruene_body_contact sehen nur
+    // die Antragsverwaltung und die Einreichenden.
+    public gruene_body_name!: string;
+    public gruene_body_resolution_date!: number; // It's a timestamp
+    public gruene_body_contact!: string;
     /**
      * Client-calculated field: The tree_weight indicates the position of a motion in a list of
      * motions in regard to the call list.
@@ -123,6 +128,9 @@ export class Motion extends BaseModel<Motion> implements MotionFormattingReprese
         `start_line_number`,
         `forwarded`,
         `additional_submitter`,
+        `gruene_body_name`, // GRUENE: Wunsch 2
+        `gruene_body_resolution_date`, // GRUENE: Wunsch 2
+        `gruene_body_contact`, // GRUENE: Wunsch 2
         `lead_motion_id`,
         `amendment_ids`,
         `sort_parent_id`,

@@ -45,6 +45,7 @@ import { MOTION_DETAIL_SUBSCRIPTION } from '../../../../../../motions.subscripti
 import { AmendmentControllerService } from '../../../../../../services/common/amendment-controller.service/amendment-controller.service';
 import { MotionControllerService } from '../../../../../../services/common/motion-controller.service/motion-controller.service';
 import { MotionPermissionService } from '../../../../../../services/common/motion-permission.service/motion-permission.service';
+import { grueneBodyFormControls } from '../gruene-motion-body-form/gruene-motion-body-form.component'; // GRUENE
 
 /**
  * fields that are required for the motion form but are not part of any motion payload
@@ -684,7 +685,8 @@ export class MotionFormComponent extends BaseMeetingComponent implements OnInit 
                 ]
             }),
             agenda_create: [``],
-            agenda_type: [``]
+            agenda_type: [``],
+            ...grueneBodyFormControls() // GRUENE: Antrag eines Gremiums (Wunsch 2)
         };
 
         return [this.fb.group(motionFormControls), this.fb.control(``)];

@@ -27,6 +27,7 @@ import { MotionLineNumberingService } from '../../common/motion-line-numbering.s
 import { InfoToExport } from '../definitions';
 import { MotionExportInfo } from '../motion-export.service/motion-export.service';
 import { MotionHtmlToPdfService } from '../motion-html-to-pdf.service/motion-html-to-pdf.service';
+import { grueneBodyPdfRows } from './gruene-body-pdf'; // GRUENE
 
 interface CreateTextData {
     motion: ViewMotion;
@@ -265,6 +266,7 @@ export class MotionPdfService {
                     text: submitters
                 }
             ]);
+            metaTableBody.push(...grueneBodyPdfRows(motion, this.translate)); // GRUENE: Wunsch 2
         }
 
         // supporters
