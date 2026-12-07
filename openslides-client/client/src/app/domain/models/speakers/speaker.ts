@@ -35,6 +35,9 @@ export class Speaker extends BaseModel<Speaker> {
 
     public structure_level_list_of_speakers_id: Id; // structure_level_list_of_speakers/speaker_ids
 
+    // GRUENE: Individuelle Redezeit in Sekunden (Wunsch 10). Leer = Standardzeit.
+    public gruene_speaking_time?: number;
+
     public get speakingTime(): number {
         return this.end_time - this.begin_time - (this.total_pause || 0) || 0;
     }
@@ -58,7 +61,8 @@ export class Speaker extends BaseModel<Speaker> {
         `structure_level_list_of_speakers_id`,
         `meeting_user_id`,
         `point_of_order_category_id`,
-        `meeting_id`
+        `meeting_id`,
+        `gruene_speaking_time` // GRUENE: Wunsch 10
     ];
 }
 export interface Speaker extends HasMeetingId {}

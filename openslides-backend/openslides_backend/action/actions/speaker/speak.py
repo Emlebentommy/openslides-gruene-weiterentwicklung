@@ -16,6 +16,7 @@ from ...generics.update import UpdateAction
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
 from ..projector_countdown.mixins import CountdownCommand, CountdownControl
+from .gruene_speaking_time import gruene_start_los_countdown  # GRUENE: Wunsch 10
 from .speech_state import SpeechState
 
 
@@ -45,6 +46,7 @@ class SpeakerSpeak(SingularActionMixin, CountdownControl, UpdateAction):
                 "speech_state",
                 "structure_level_list_of_speakers_id",
                 "point_of_order",
+                "gruene_speaking_time",  # GRUENE: Wunsch 10
             ],
         )
         # find current speaker(s), if they exists, and end their speech
@@ -92,8 +94,14 @@ class SpeakerSpeak(SingularActionMixin, CountdownControl, UpdateAction):
             countdown_time = meeting["list_of_speakers_intervention_time"]
         elif db_instance.get("speech_state") == SpeechState.INTERPOSED_QUESTION:
             countdown_time = 0
-        self.control_los_countdown(
-            db_instance["meeting_id"], CountdownCommand.RESTART, countdown_time
-        )
+        # GRUENE: Eine individuelle Redezeit (Wunsch 10) geht der Standardzeit vor.
+        if db_instance.get("gruene_speaking_time"):
+            gruene_start_los_countdown(
+                self, db_instance["meeting_id"], db_instance["gruene_speaking_time"]
+            )
+        else:
+            self.control_los_countdown(
+                db_instance["meeting_id"], CountdownCommand.RESTART, countdown_time
+            )
         self.start_structure_level_countdown(now, db_instance)
         return instance

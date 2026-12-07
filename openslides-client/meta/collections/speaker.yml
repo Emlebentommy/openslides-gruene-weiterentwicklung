@@ -77,3 +77,8 @@ fields:
     required: true
     restriction_mode: A
     constant: true
+  # GRUENE: Individuelle Redezeit in Sekunden (Wunsch 10). Leer = Standardzeit.
+  gruene_speaking_time:
+    type: number
+    minimum: 1
+    restriction_mode: A

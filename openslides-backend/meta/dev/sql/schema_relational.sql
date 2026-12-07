@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '6d57fc1334aa53d0f1ff08b541766955'
+-- MODELS_YML_CHECKSUM = '7ae6afab5662956d1db4ff1f33b1de51'
 
 
 -- ENUM definitions
@@ -2270,7 +2270,9 @@ CREATE TABLE speaker_t (
     meeting_user_id integer,
     point_of_order_category_id integer,
     meeting_id integer
-        CONSTRAINT required_speaker_meeting_id NOT NULL
+        CONSTRAINT required_speaker_meeting_id NOT NULL,
+    gruene_speaking_time integer
+        CONSTRAINT minimum_speaker_gruene_speaking_time CHECK (gruene_speaking_time >= 1)
 );
 
 

@@ -121,6 +121,14 @@ export class SpeakerRepositoryService extends BaseMeetingRelatedRepository<ViewS
         return this.sendActionToBackend(SpeakerAction.END_SPEAK, payload);
     }
 
+    /**
+     * GRUENE (Wunsch 10): Sets the individual speaking time in seconds, `null` restores the default time.
+     */
+    public setSpeakingTime(speaker: ViewSpeaker, seconds: number | null): Promise<void> {
+        const payload = { id: speaker.id, gruene_speaking_time: seconds };
+        return this.sendActionToBackend(SpeakerAction.GRUENE_SET_SPEAKING_TIME, payload);
+    }
+
     public setContribution(speaker: ViewSpeaker): Promise<void> {
         const speechState = speaker.speech_state === SpeechState.CONTRIBUTION ? null : SpeechState.CONTRIBUTION;
         return this.updateSpeechState(speechState, speaker);
