@@ -32,7 +32,12 @@ func TestGrueneInteractiveMarker(t *testing.T) {
 				` data-label-zoom-in="Zoom in"`,
 				` data-label-scroll-up="Scroll up"`,
 				` data-label-scroll-down="Scroll down"`,
-				` data-label-reset="Back to the projected view"></template>`,
+				` data-label-reset="Back to the projected view"`,
+				` data-label-show-left="Show only the left motion"`,
+				` data-label-show-both="Show both motions side by side"`,
+				` data-label-show-right="Show only the right motion"`,
+				` data-label-mark="Mark lines"`,
+				` data-label-clear-marks="Remove all marks"></template>`,
 			},
 			forbid: []string{`data-reset`},
 		},
@@ -68,5 +73,17 @@ func TestGrueneInteractiveMarkerEscapesLabels(t *testing.T) {
 	marker := string(grueneInteractiveMarker(&ProjectorSettings{GrueneInteractive: true}, locale))
 	if !strings.Contains(marker, ` data-label-zoom-in="Größer &#34;&lt;b&gt;&#34;"`) {
 		t.Fatalf("label not escaped: %q", marker)
+	}
+}
+
+func TestGrueneInteractiveLabelsTranslated(t *testing.T) {
+	// The translations are loaded relative to the root of the service.
+	t.Chdir("../..")
+	locale := i18n.NewLocale(language.German)
+
+	for _, label := range grueneInteractiveLabels {
+		if got := locale.GrueneGet(label.text); got == label.text || got == "" {
+			t.Errorf("no German translation of %q in locale/de/gruene.po", label.text)
+		}
 	}
 }

@@ -13,6 +13,7 @@ sich hier ein.
 | E-Mail | [Umlaute im Betreff von E-Mails](#umlaute-im-betreff-von-e-mails) | Korrektur |
 | Projektor | [Projektor für Projektion optimieren](#projektor-für-projektion-optimieren) | Wunsch 12 |
 | Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
+| Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 
 ## Individuelle Redezeit
 
@@ -224,7 +225,10 @@ Projektion selbst.
 - **Was passiert:** Der Projektor nimmt den größten Zoom, bei dem der ganze
   Inhalt ohne Scrollen auf den Projektor passt. Es ändert sich nur der Zoom,
   nie das Seitenverhältnis. Stehen die Zeilennummern neben dem Text, bleibt
-  jede Zeile eine Zeile; dann begrenzt auch die Breite den Zoom.
+  jede Zeile eine Zeile; dann begrenzt auch die Breite den Zoom. Brechen
+  Zeilen auch bei 70 % um, z. B. bei zwei
+  [gegenübergestellten Anträgen](#anträge-gegenüberstellen), zählt nur die
+  Höhe.
 - **Grenzen:** 70 % bis 200 % der normalen Schriftgröße. Passt ein sehr langer
   Antrag auch mit 70 % nicht, steht er mit 70 % da und lässt sich wie gewohnt
   scrollen.
@@ -280,11 +284,15 @@ anderen ändert sich nichts.
   - Lupen: verkleinern und vergrößern in Schritten von 5 %, von 50 % bis
     200 %. Dazwischen steht der eigene Zoom.
   - Kreispfeil: „Zurück zur projizierten Ansicht“.
+  - Bei Anträgen außerdem der Stift zum Markieren von Zeilen, bei zwei
+    gegenübergestellten Anträgen „1“, „beide“ und „2“, siehe
+    [Anträge gegenüberstellen](#anträge-gegenüberstellen).
 
   Scrollen geht auch mit Mausrad, Touchpad oder Wischen, auch in PDF-Dateien.
   Vergrößerte PDF-Dateien lassen sich zusätzlich seitlich verschieben. Ohne
   Mausbewegung verschwindet die Leiste nach drei Sekunden. Weicht die eigene
-  Ansicht von der projizierten ab, bleibt der Kreispfeil sichtbar.
+  Ansicht von der projizierten ab, bleibt der Kreispfeil sichtbar. Ist
+  Markieren eingeschaltet, bleibt der Stift sichtbar.
 - **Eigene Scrollposition:** Bis man selbst scrollt, folgt die Ansicht dem
   Projektor, auch wenn die Versammlungsleitung dort scrollt. Ab dem ersten
   eigenen Scrollen bleibt die eigene Position. Das gilt, bis man „Zurück zur
@@ -299,7 +307,8 @@ anderen ändert sich nichts.
   dann bei allen zuerst so, wie sie projiziert werden.
 - **Countdowns und Mitteilungen** bleiben beim eigenen Scrollen an ihrem Platz.
 - **Autopilot:** Ein Klick auf den Projektor öffnet wie bisher das projizierte
-  Element, ein Klick auf die Leiste nicht.
+  Element, ein Klick auf die Leiste nicht. Ist Markieren eingeschaltet,
+  markiert ein Klick nur.
 - **Saal-Projektor:** Am Rechner für den Saal-Projektor bewegt meist niemand
   die Maus. Dann bleibt die Leiste unsichtbar, und die Ansicht folgt dem
   Projektor wie bisher.
@@ -342,3 +351,84 @@ anderen ändert sich nichts.
   (`projector-edit-dialog.component.*`), Felder in `projector.ts` und
   `projector-repository.service.ts`.
 - Tests: `gruene_interactive_test.go`, `pkg/i18n/gruene_test.go`.
+
+## Anträge gegenüberstellen
+
+Bisher ließ sich immer nur ein Antrag auf einmal projizieren. Jetzt zeigt der
+Projektor auf Wunsch zwei Anträge nebeneinander, z. B. einen Antrag und einen
+Änderungsantrag dazu oder zwei konkurrierende Anträge.
+
+- **Projizieren:** Beim ersten Antrag „Projizieren“ wählen, z. B. über das
+  Projektor-Symbol in der Antragsansicht. Im Dialog „Projektorauswahl“ unter
+  „Gegenüberstellen mit“ den zweiten Antrag suchen und auswählen, dann
+  „Projizieren“ oder „Zur Warteschlange hinzufügen“. Links steht der erste
+  Antrag, rechts der zweite. Ohne Auswahl („–“) bleibt alles wie bisher.
+- **Darstellung:** Jeder Antrag erscheint mit Nummer, Titel,
+  Antragsteller*innen, Text und Begründung, aber ohne den Kasten am rechten
+  Rand. Die gewählte Fassung (z. B. Originalfassung oder Änderungsdarstellung)
+  gilt für beide. Scrollt die Versammlungsleitung den Projektor, scrollen
+  beide Anträge gleich weit.
+- **Zeilen:** In der halben Breite brechen lange Zeilen um. Die Zeilennummer
+  steht weiter am Anfang jeder Zeile. Mit
+  [„Projektor für Projektion optimieren“](#projektor-für-projektion-optimieren)
+  wählt der Projektor den Zoom so, dass beide Anträge in die Höhe passen.
+- **Nur Anträge derselben Veranstaltung.** Wird der zweite Antrag gelöscht,
+  steht rechts „Der zweite Antrag der Gegenüberstellung existiert nicht.“
+- **Beenden:** den ersten Antrag noch einmal projizieren und bei
+  „Gegenüberstellen mit“ „–“ wählen.
+
+**Im [interaktiven Projektor](#interaktiver-projektor)** stellt jede Person
+die Gegenüberstellung für sich ein. Die Leiste unten rechts bekommt dafür
+weitere Schaltflächen:
+
+- **„1“, „beide“, „2“:** „1“ zeigt nur den linken Antrag in voller Breite,
+  „2“ nur den rechten, das geteilte Rechteck wieder beide. So springt man
+  zwischen den beiden Anträgen. Das gilt bis zur nächsten Projektion oder bis
+  „Zurück zur projizierten Ansicht“.
+- **Getrennt scrollen:** Beim eigenen Scrollen scrollt jeder Antrag für sich,
+  mit Mausrad oder Wischen über dem Antrag. Die Pfeile der Leiste scrollen
+  beide. Wer zwischen „1“ und „2“ wechselt, findet jeden Antrag an seiner
+  eigenen Stelle wieder.
+- **Zeilen markieren (Stift):** Ist der Stift eingeschaltet, markiert ein
+  Klick oder Tippen auf eine Zeile eines Antragstexts die ganze Zeile gelb.
+  Ein zweiter Klick nimmt die Markierung wieder weg. Ein weiterer Klick auf den
+  Stift schaltet das Markieren aus. „Alle Markierungen entfernen“
+  (durchgestrichenes T) löscht alle Markierungen.
+  - Die Markierungen sieht nur man selbst, in diesem Browser-Tab. Sie bleiben
+    bis zur nächsten Projektion; „Zurück zur projizierten Ansicht“ lässt sie
+    stehen.
+  - Markieren geht bei jedem projizierten Antragstext, auch ohne
+    Gegenüberstellung und auch bei ausgeblendeten Zeilennummern.
+  - Es braucht einen aktuellen Browser (Chrome und Edge ab Version 105,
+    Safari ab 17.2, Firefox ab 140). In älteren Browsern fehlt der Stift.
+
+**Technik** (für die Weiterentwicklung):
+
+- Kein neues Feld im Datenmodell. Der Client legt den zweiten Antrag in den
+  Optionen der Projektion ab (`projection.options.gruene_compare_motion_id`).
+  Logik in
+  `openslides-client/client/src/app/site/pages/meetings/modules/meetings-component-collector/projection-dialog/gruene-compare-options.ts`,
+  eingebunden in `projection-dialog.component.*` und
+  `projection-dialog.module.ts` (Stellen mit `GRUENE:`). Die Auswahl lädt die
+  Anträge der Veranstaltung über ein eigenes Abo
+  (`getMotionListMinimalSubscriptionConfig`).
+- Projektor-Dienst: `pkg/projector/slide/gruene_motion_comparison.go`. Hat die
+  Projektion die Option, gibt `MotionSlideHandler` in `motion.go` an ihn ab
+  (Stelle mit `GRUENE:`). Er erzeugt beide Anträge mit dem normalen
+  Antrags-Template `motion.html` ohne Seitenkasten und setzt sie in
+  `templates/slides/gruene_motion_comparison.html` nebeneinander (Stylesheet
+  `web/src/slide/gruene_motion_comparison.css`). Gehört der zweite Antrag zu
+  einer anderen Veranstaltung oder fehlt er, erscheint nur der Hinweis.
+  `grueneRenderSlideTemplate` braucht dieselben Template-Funktionen wie der
+  Router in `slide.go`; beide gleich halten.
+- Im Browser: `web/src/projector/gruene_interactive.js` schaltet die Ansicht
+  um (Klassen `gruene-only-left` und `gruene-only-right`). Beim eigenen
+  Scrollen wird jede Spalte (`.gruene-comparison-column`) ein Scrollbereich.
+  `web/src/projector/gruene_marks.js` markiert Zeilen mit der CSS Custom
+  Highlight API, ohne den Text zu ändern. Eine Zeile ist der Text zwischen
+  zwei Zeilennummern (`.os-line-number`); die gibt es auch, wenn sie
+  ausgeblendet sind. `gruene_fit.js` misst die Höhe beider Spalten.
+- Beschriftungen der neuen Schaltflächen: `pkg/projector/gruene_interactive.go`,
+  Übersetzungen in `locale/de/gruene.po`.
+- Tests: `gruene_motion_comparison_test.go`, `gruene_interactive_test.go`,
+  `gruene-compare-options.spec.ts`.

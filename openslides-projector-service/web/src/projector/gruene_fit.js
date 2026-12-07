@@ -45,10 +45,21 @@ export function createGrueneFit(host, container, localZoom = () => 0) {
     return heights.some((height, i) => height !== unwrapped[i]);
   }
 
+  // The height of the content of the slide. The columns of a comparison of two
+  // motions (Wunsch 11) scroll by themselves in the own scroll position of an
+  // interactive projector (Wunsch 7).
+  function contentHeight(slide) {
+    let height = Math.max(slide.offsetHeight, slide.scrollHeight);
+    for (const column of slide.querySelectorAll(`.gruene-comparison-column`)) {
+      height = Math.max(height, column.offsetTop - slide.offsetTop + column.scrollHeight);
+    }
+
+    return height;
+  }
+
   // Whether the content of the slide fits into #slides at the current zoom.
   function fits(slides, slide, numberedTexts, whiteSpace) {
-    const height = Math.max(slide.offsetHeight, slide.scrollHeight);
-    if (slide.offsetTop + height > slides.clientHeight - BOTTOM_SPACE) {
+    if (slide.offsetTop + contentHeight(slide) > slides.clientHeight - BOTTOM_SPACE) {
       return false;
     }
 
@@ -62,22 +73,36 @@ export function createGrueneFit(host, container, localZoom = () => 0) {
     return !wraps(numberedTexts, whiteSpace);
   }
 
+  // Binary search for the largest step that fits, 0 (MIN_SCALE) if none fits.
+  function largestFit(slides, slide, numberedTexts, whiteSpace) {
+    let low = 0;
+    let high = Math.round((MAX_SCALE - MIN_SCALE) / STEP);
+    while (low < high) {
+      const mid = Math.ceil((low + high) / 2);
+      slide.style.setProperty(`--projector-scale`, `${MIN_SCALE + mid * STEP}`);
+      if (fits(slides, slide, numberedTexts, whiteSpace)) {
+        low = mid;
+      } else {
+        high = mid - 1;
+      }
+    }
+
+    return low;
+  }
+
   function fitSlide(slides, slide, marker) {
     const style = slide.style;
     const numberedTexts = [...slide.querySelectorAll(`.motion-text.line-numbers-outside`)];
     const whiteSpace = numberedTexts.map(el => el.style.whiteSpace);
     style.setProperty(`--projector-scroll`, `0`);
 
-    // Binary search for the largest step that fits, MIN_SCALE if none fits.
-    let low = 0;
-    let high = Math.round((MAX_SCALE - MIN_SCALE) / STEP);
-    while (low < high) {
-      const mid = Math.ceil((low + high) / 2);
-      style.setProperty(`--projector-scale`, `${MIN_SCALE + mid * STEP}`);
-      if (fits(slides, slide, numberedTexts, whiteSpace)) {
-        low = mid;
-      } else {
-        high = mid - 1;
+    let low = largestFit(slides, slide, numberedTexts, whiteSpace);
+    if (!low && numberedTexts.length) {
+      // Lines that wrap even at MIN_SCALE, e.g. in the narrow columns of a
+      // comparison of two motions (Wunsch 11): then only the height counts.
+      style.setProperty(`--projector-scale`, `${MIN_SCALE}`);
+      if (wraps(numberedTexts, whiteSpace)) {
+        low = largestFit(slides, slide, [], []);
       }
     }
 

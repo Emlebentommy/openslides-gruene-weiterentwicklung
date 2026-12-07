@@ -101,3 +101,8 @@ msgstr "Das ändert nur die Ansicht im Browser der zuschauenden Person. Was proj
 
 msgid "Reset the own view on every new projection"
 msgstr "Eigene Ansicht bei jeder neuen Projektion zurücksetzen"
+
+# Wunsch 11: Antrag Gegenüberstellung
+
+msgid "Compare side by side with"
+msgstr "Gegenüberstellen mit"

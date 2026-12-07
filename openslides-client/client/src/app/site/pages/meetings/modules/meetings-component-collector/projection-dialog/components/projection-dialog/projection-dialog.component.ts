@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, inject, OnDestroy, OnInit } from '@angular/core'; // GRUENE: inject für Wunsch 11
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Id } from '@app/domain/definitions/key-types';
 import { ViewProjector } from '@app/site/pages/meetings/pages/projectors';
@@ -9,6 +9,7 @@ import {
 import { ProjectorControllerService } from '@app/site/pages/meetings/pages/projectors/services/projector-controller.service';
 import { ActiveMeetingService } from '@app/site/pages/meetings/services/active-meeting.service';
 import {
+    isMultiProjectionBuildDescriptor, // GRUENE: Wunsch 11
     isProjectionBuildDescriptor,
     MultiProjectionBuildDescriptor,
     ProjectionBuildDescriptor
@@ -21,10 +22,23 @@ import {
     SlideOption,
     SlideOptions
 } from '@app/site/pages/meetings/view-models/slide-options';
+import { ViewMeeting } from '@app/site/pages/meetings/view-models/view-meeting'; // GRUENE: Wunsch 11
+import { CollectionMapperService } from '@app/site/services/collection-mapper.service'; // GRUENE: Wunsch 11
 import { ModelRequestService } from '@app/site/services/model-request.service';
-import { Subscription } from 'rxjs';
+import { map, Observable, Subscription } from 'rxjs'; // GRUENE: map, Observable für Wunsch 11
 
 import { ProjectionDialogReturnType } from '../../definitions';
+// GRUENE: Antrag Gegenüberstellung (Wunsch 11)
+import {
+    GRUENE_COMPARE_MOTION_FIELDS,
+    grueneCanCompare,
+    GrueneComparableMotion,
+    grueneCompareCandidates,
+    grueneCompareMotionId,
+    grueneCompareOptions,
+    grueneCompareSort,
+    grueneMotionId
+} from '../../gruene-compare-options';
 // GRUENE: Projektor für Projektion optimieren (Wunsch 12)
 import {
     GRUENE_FIT_OPTION,
@@ -84,6 +98,17 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
         return grueneCanFit(this.descriptor);
     }
 
+    // GRUENE: Antrag Gegenüberstellung (Wunsch 11)
+    public grueneCompareMotionId: Id | null = null;
+    public grueneCompareMotions: Observable<GrueneComparableMotion[]> | null = null;
+    public readonly grueneCompareSort = grueneCompareSort;
+    public get grueneCompareAvailable(): boolean {
+        return grueneCanCompare(this.descriptor);
+    }
+
+    private grueneCollectionMapper = inject(CollectionMapperService);
+    private grueneMotionSubscription: string | null = null;
+
     public constructor(
         public dialogRef: MatDialogRef<ProjectionDialogComponent, ProjectionDialogReturnType>,
         @Inject(MAT_DIALOG_DATA) public data: ProjectionDialogConfig | ProjectionBuildDescriptor,
@@ -105,6 +130,7 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
             if (projections.length === 1) {
                 this.currentProjectionOptions = projections[0].options || {};
                 this.grueneFit = !!this.currentProjectionOptions[GRUENE_FIT_OPTION]; // GRUENE: Wunsch 12
+                this.grueneCompareMotionId = grueneCompareMotionId(this.currentProjectionOptions); // GRUENE: Wunsch 11
             }
         }
         if (data && !isProjectionBuildDescriptor(data)) {
@@ -114,6 +140,9 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
 
     public ngOnDestroy(): void {
         this.modelRequestService.closeSubscription(this._projectorSubscription);
+        if (this.grueneMotionSubscription) {
+            this.modelRequestService.closeSubscription(this.grueneMotionSubscription); // GRUENE: Wunsch 11
+        }
         this._subscriptions.forEach(s => s.unsubscribe());
     }
 
@@ -123,6 +152,7 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
             ...getProjectorListMinimalSubscriptionConfig(this.activeMeetingService.meetingId),
             subscriptionName: this._projectorSubscription
         });
+        this.grueneLoadCompareMotions(); // GRUENE: Wunsch 11
         this.modelRequestService.waitSubscriptionReady(this._projectorSubscription).then(() => {
             const projectors = this.projectorService.getViewModelList();
             this.projectors = projectors.filter(p => this.allowReferenceProjector || !p.isReferenceProjector);
@@ -227,15 +257,47 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
     }
 
     /**
-     * GRUENE: Projektor für Projektion optimieren (Wunsch 12)
-     * The options of the projection with the choice of the checkbox.
+     * GRUENE: Projektor für Projektion optimieren (Wunsch 12), Antrag Gegenüberstellung (Wunsch 11)
+     * The options of the projection with the choice of the checkbox and the compared motion.
      */
     private grueneOptions(): any {
+        const options = this.grueneCompareAvailable
+            ? grueneCompareOptions(this.optionValues, this.grueneCompareMotionId)
+            : this.optionValues;
         if (!this.grueneFitAvailable) {
-            return this.optionValues;
+            return options;
         }
         grueneSaveFitChoice(this.grueneFit);
         const projectors = this.selectedProjectors.map(id => this.projectors.find(p => p.id === id)).filter(p => p);
-        return grueneFitOptions(this.optionValues, this.grueneFit, projectors);
+        return grueneFitOptions(options, this.grueneFit, projectors);
+    }
+
+    /**
+     * GRUENE: Antrag Gegenüberstellung (Wunsch 11)
+     * The other motions of the meeting, to compare the projected motion with one of them.
+     */
+    private grueneLoadCompareMotions(): void {
+        const repository = this.grueneCollectionMapper.getRepository(`motion`);
+        if (!repository || !this.grueneCompareAvailable || isMultiProjectionBuildDescriptor(this.descriptor)) {
+            return;
+        }
+        const meetingId = this.activeMeetingService.meetingId;
+        const motionId = grueneMotionId(this.descriptor.content_object_id);
+        this.grueneMotionSubscription = `gruene_compare_motions_${Date.now()}`;
+        this.modelRequestService.subscribeTo({
+            modelRequest: {
+                viewModelCtor: ViewMeeting,
+                ids: [meetingId],
+                follow: [{ idField: `motion_ids`, fieldset: GRUENE_COMPARE_MOTION_FIELDS }]
+            },
+            subscriptionName: this.grueneMotionSubscription
+        });
+        this.grueneCompareMotions = repository
+            .getViewModelListObservable()
+            .pipe(
+                map(motions =>
+                    grueneCompareCandidates(motions as unknown as GrueneComparableMotion[], meetingId, motionId)
+                )
+            );
     }
 }

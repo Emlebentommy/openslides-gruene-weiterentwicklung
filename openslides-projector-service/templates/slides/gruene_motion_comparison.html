@@ -1,0 +1,19 @@
+<!-- GRUENE: Antrag Gegenüberstellung (Wunsch 11), see pkg/projector/slide/gruene_motion_comparison.go -->
+<link rel="stylesheet" type="text/css" href="/system/projector/static/slide/gruene_motion_comparison.css" />
+
+<div class="gruene-comparison">
+  <div class="gruene-comparison-column" data-side="left" data-motion-id="{{ .LeftMotionID }}">
+    {{ .Left }}
+  </div>
+  {{ if or .Right .RightMissing }}
+    <div class="gruene-comparison-column" data-side="right" data-motion-id="{{ .RightMotionID }}">
+      {{ if .RightMissing }}
+        <div class="content font-scale gruene-comparison-missing">
+          {{ Loc.GrueneGet "The second motion of the comparison does not exist." }}
+        </div>
+      {{ else }}
+        {{ .Right }}
+      {{ end }}
+    </div>
+  {{ end }}
+</div>

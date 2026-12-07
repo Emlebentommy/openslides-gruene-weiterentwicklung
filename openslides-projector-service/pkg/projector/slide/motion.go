@@ -95,6 +95,10 @@ func (m *motionSlideCommonData) templateData(additional map[string]any) map[stri
 }
 
 func MotionSlideHandler(ctx context.Context, req *projectionRequest) (map[string]any, error) {
+	if compareID := grueneCompareMotionID(req.Projection); compareID != 0 { // GRUENE: Antrag Gegenüberstellung (Wunsch 11)
+		return grueneMotionComparisonSlide(ctx, req, compareID)
+	}
+
 	if req.ContentObjectID == nil {
 		return nil, fmt.Errorf("no motion id provided for slide")
 	}

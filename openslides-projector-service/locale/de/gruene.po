@@ -23,3 +23,22 @@ msgstr "Nach unten scrollen"
 
 msgid "Back to the projected view"
 msgstr "Zurück zur projizierten Ansicht"
+
+# Wunsch 11: Antrag Gegenüberstellung
+msgid "Show only the left motion"
+msgstr "Nur den linken Antrag zeigen"
+
+msgid "Show both motions side by side"
+msgstr "Beide Anträge nebeneinander zeigen"
+
+msgid "Show only the right motion"
+msgstr "Nur den rechten Antrag zeigen"
+
+msgid "Mark lines"
+msgstr "Zeilen markieren"
+
+msgid "Remove all marks"
+msgstr "Alle Markierungen entfernen"
+
+msgid "The second motion of the comparison does not exist."
+msgstr "Der zweite Antrag der Gegenüberstellung existiert nicht."
