@@ -197,7 +197,7 @@ func (r *SlideRouter) subscribeProjection(ctx context.Context, id int, updateCha
 
 			updateChannel <- &projectionUpdate{
 				ID:      id,
-				Content: content.String(),
+				Content: content.String() + grueneFitMarker(projectionType, &projection), // GRUENE: Wunsch 12
 			}
 		} else {
 			log.Warn().Msgf("unknown projection type %s", projectionType)

@@ -2,6 +2,7 @@ import { EventSource } from 'eventsource';
 import { setPageWidthVar } from './projector/scale.js';
 import { createProjectorClock } from './projector/clock.js';
 import { createOverlayOrganizer } from './projector/overlay.js';
+import { createGrueneFit } from './projector/gruene_fit.js'; // GRUENE: Wunsch 12
 import { OsIconContainer } from './components/icon-container.js';
 import { ProjectorCountdown } from './slide/projector_countdown.js';
 import { PdfViewer } from './components/pdf-viewer.js';
@@ -39,6 +40,7 @@ export function Projector(host, id, auth = () => ``, config = {}) {
   const sizeListener = setPageWidthVar(host, container);
   const clock = createProjectorClock(container);
   const overlayOrganizer = createOverlayOrganizer(container);
+  const grueneFit = createGrueneFit(host, container); // GRUENE: Projektor für Projektion optimieren (Wunsch 12)
   let needsInit = !initContent;
   if (!needsInit) {
     container.innerHTML = initContent;
@@ -46,12 +48,14 @@ export function Projector(host, id, auth = () => ``, config = {}) {
     sizeListener.update();
     clock.update();
     overlayOrganizer.update();
+    grueneFit.update(); // GRUENE: Wunsch 12
   }
 
   if (!id) {
     return () => {
       sizeListener.unregister();
       clock.unregister();
+      grueneFit.unregister(); // GRUENE: Wunsch 12
     };
   }
 
@@ -117,6 +121,7 @@ export function Projector(host, id, auth = () => ``, config = {}) {
         }
       }
 
+      grueneFit.update(); // GRUENE: Wunsch 12
       console.debug(`[projector]`, `settings updated`, [e.data]);
     });
 
@@ -132,6 +137,7 @@ export function Projector(host, id, auth = () => ``, config = {}) {
       clock.update();
 
       sizeListener.update();
+      grueneFit.update(); // GRUENE: Wunsch 12
 
       console.debug(`[projector]`, `connected ${id}`);
     });
@@ -145,6 +151,7 @@ export function Projector(host, id, auth = () => ``, config = {}) {
       sizeListener.update();
       clock.update();
       overlayOrganizer.update();
+      grueneFit.update(); // GRUENE: Wunsch 12
     });
 
     es.addEventListener(`projection-updated`, e => {
@@ -167,6 +174,7 @@ export function Projector(host, id, auth = () => ``, config = {}) {
       }
 
       overlayOrganizer.update();
+      grueneFit.update(); // GRUENE: Wunsch 12
     });
 
     es.addEventListener(`projection-deleted`, e => {
@@ -238,6 +246,7 @@ export function Projector(host, id, auth = () => ``, config = {}) {
   return () => {
     sizeListener.unregister();
     clock.unregister();
+    grueneFit.unregister(); // GRUENE: Wunsch 12
     closedExplicitly = true;
     if (reconnectTimer) {
       clearTimeout(reconnectTimer);

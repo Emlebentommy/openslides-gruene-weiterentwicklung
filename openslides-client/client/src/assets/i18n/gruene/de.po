@@ -82,3 +82,8 @@ msgstr "Admins per E-Mail über neue Anträge benachrichtigen"
 
 msgid "All members of the admin group with a valid email address get an email for each new motion and amendment, except the person who submitted it. Sender name and reply address are taken from the email settings of the participants."
 msgstr "Alle Mitglieder der Admin-Gruppe mit gültiger E-Mail-Adresse bekommen bei jedem neuen Antrag und Änderungsantrag eine E-Mail, außer der Person, die ihn eingereicht hat. Absendername und Antwortadresse kommen aus den E-Mail-Einstellungen der Teilnehmenden."
+
+# Wunsch 12: Projektor für Projektion optimieren
+
+msgid "Optimize projector for projection"
+msgstr "Projektor für Projektion optimieren"

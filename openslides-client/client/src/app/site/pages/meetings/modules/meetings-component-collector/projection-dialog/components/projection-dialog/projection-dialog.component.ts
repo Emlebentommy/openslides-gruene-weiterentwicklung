@@ -25,6 +25,14 @@ import { ModelRequestService } from '@app/site/services/model-request.service';
 import { Subscription } from 'rxjs';
 
 import { ProjectionDialogReturnType } from '../../definitions';
+// GRUENE: Projektor für Projektion optimieren (Wunsch 12)
+import {
+    GRUENE_FIT_OPTION,
+    grueneCanFit,
+    grueneFitOptions,
+    grueneLoadFitChoice,
+    grueneSaveFitChoice
+} from '../../gruene-fit-options';
 
 export interface ProjectionDialogConfig {
     descriptor: ProjectionBuildDescriptor;
@@ -70,6 +78,12 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
 
     public hideMainButton = false;
 
+    // GRUENE: Projektor für Projektion optimieren (Wunsch 12)
+    public grueneFit = grueneLoadFitChoice();
+    public get grueneFitAvailable(): boolean {
+        return grueneCanFit(this.descriptor);
+    }
+
     public constructor(
         public dialogRef: MatDialogRef<ProjectionDialogComponent, ProjectionDialogReturnType>,
         @Inject(MAT_DIALOG_DATA) public data: ProjectionDialogConfig | ProjectionBuildDescriptor,
@@ -90,6 +104,7 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
 
             if (projections.length === 1) {
                 this.currentProjectionOptions = projections[0].options || {};
+                this.grueneFit = !!this.currentProjectionOptions[GRUENE_FIT_OPTION]; // GRUENE: Wunsch 12
             }
         }
         if (data && !isProjectionBuildDescriptor(data)) {
@@ -184,7 +199,7 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
             action: `project`,
             resultDescriptor: this.descriptor,
             projectors: this.selectedProjectors.map(id => this.projectors.find(p => p.id === id)).filter(p => p),
-            options: this.optionValues,
+            options: this.grueneOptions(), // GRUENE: Wunsch 12
             keepActiveProjections: !this.projectorSelectable
         });
     }
@@ -194,7 +209,7 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
             action: isProjectionBuildDescriptor(this.descriptor) ? `addToPreview` : `bulkAddToPreview`,
             resultDescriptor: this.descriptor,
             projectors: this.selectedProjectors.map(id => this.projectors.find(p => p.id === id)).filter(p => p),
-            options: this.optionValues
+            options: this.grueneOptions() // GRUENE: Wunsch 12
         });
     }
 
@@ -209,5 +224,18 @@ export class ProjectionDialogComponent implements OnInit, OnDestroy {
 
     public onCancel(): void {
         this.dialogRef.close();
+    }
+
+    /**
+     * GRUENE: Projektor für Projektion optimieren (Wunsch 12)
+     * The options of the projection with the choice of the checkbox.
+     */
+    private grueneOptions(): any {
+        if (!this.grueneFitAvailable) {
+            return this.optionValues;
+        }
+        grueneSaveFitChoice(this.grueneFit);
+        const projectors = this.selectedProjectors.map(id => this.projectors.find(p => p.id === id)).filter(p => p);
+        return grueneFitOptions(this.optionValues, this.grueneFit, projectors);
     }
 }

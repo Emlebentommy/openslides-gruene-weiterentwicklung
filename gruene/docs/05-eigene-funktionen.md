@@ -11,6 +11,7 @@ sich hier ein.
 | Anträge | [Anträge von Gremien](#anträge-von-gremien) | Wunsch 2 |
 | Anträge | [E-Mail an die Admins bei neuen Anträgen](#e-mail-an-die-admins-bei-neuen-anträgen) | Wunsch 9 |
 | E-Mail | [Umlaute im Betreff von E-Mails](#umlaute-im-betreff-von-e-mails) | Korrektur |
+| Projektor | [Projektor für Projektion optimieren](#projektor-für-projektion-optimieren) | Wunsch 12 |
 
 ## Individuelle Redezeit
 
@@ -206,3 +207,53 @@ E-Mails ändert sich nichts.
 (`openslides-backend/openslides_backend/action/mixins/send_email_mixin.py`,
 Stelle mit `GRUENE:`). Tests:
 `openslides-backend/tests/system/action/test_gruene_send_email.py`.
+
+## Projektor für Projektion optimieren
+
+Anträge sind unterschiedlich lang. Mit einem festen Zoom bleibt bei kurzen
+Anträgen viel Fläche frei, bei langen wird Text abgeschnitten. Mit
+„Projektor für Projektion optimieren“ wählt der Projektor den Zoom für jede
+Projektion selbst.
+
+- **Einschalten:** Im Dialog „Projektorauswahl“ (öffnet sich über
+  „Projizieren“, z. B. im Menü ⋮ eines Antrags) „Projektor für Projektion
+  optimieren“ ankreuzen, dann „Projizieren“ oder „Zur Warteschlange
+  hinzufügen“. Der Dialog merkt sich die Auswahl in diesem Browser für das
+  nächste Mal.
+- **Was passiert:** Der Projektor nimmt den größten Zoom, bei dem der ganze
+  Inhalt ohne Scrollen auf den Projektor passt. Es ändert sich nur der Zoom,
+  nie das Seitenverhältnis. Stehen die Zeilennummern neben dem Text, bleibt
+  jede Zeile eine Zeile; dann begrenzt auch die Breite den Zoom.
+- **Grenzen:** 70 % bis 200 % der normalen Schriftgröße. Passt ein sehr langer
+  Antrag auch mit 70 % nicht, steht er mit 70 % da und lässt sich wie gewohnt
+  scrollen.
+- **Zoom-Schaltflächen:** Vergrößern und Verkleinern am Projektor wirken
+  weiter, ausgehend vom optimierten Zoom. Der Zoom, der am Projektor
+  eingestellt ist, bleibt für alle anderen Projektionen erhalten. Maßstab ist
+  der Zoom beim Projizieren bzw. beim Hinzufügen zur Warteschlange.
+- **Ändert sich der Inhalt**, z. B. durch eine weitere Person auf der
+  Redeliste, passt der Projektor den Zoom sofort an.
+- **Wofür:** Anträge und Änderungsanträge, Themen, Wahlen, Tagesordnung und
+  Redelisten. Bei allen anderen Folien fehlt die Checkbox, z. B. bei
+  PDF-Dateien, Bildern, Abstimmungsergebnissen, Antragsblöcken, Countdowns,
+  Mitteilungen und Einblendungen. Dort bleibt alles wie bisher.
+- **Ausschalten:** noch einmal projizieren, ohne Haken.
+
+**Technik** (für die Weiterentwicklung):
+
+- Kein neues Feld im Datenmodell. Der Client legt die Wahl in den Optionen
+  der Projektion ab (`projection.options`): `gruene_fit` und
+  `gruene_fit_base`, der Zoom jedes Projektors beim Projizieren. Logik in
+  `openslides-client/client/src/app/site/pages/meetings/modules/meetings-component-collector/projection-dialog/gruene-fit-options.ts`,
+  eingebunden in `projection-dialog.component.*` (Stellen mit `GRUENE:`).
+- Projektor-Dienst: `openslides-projector-service/pkg/projector/slide/gruene_fit.go`
+  hängt an den Inhalt der Folie eine leere Markierung
+  `<template class="gruene-fit" data-base="…">` (Stelle mit `GRUENE:` in
+  `slide.go`). Im Browser sucht `web/src/projector/gruene_fit.js` per
+  Intervallhalbierung den größten Zoom in Schritten von 0,25 und setzt ihn als
+  `--projector-scale` an der Folie. Es rechnet nach jeder Änderung neu: neuer
+  Inhalt, neue Einstellungen des Projektors, geladene Bilder, Stylesheets und
+  Schriften. Eingebunden in `web/src/projector.js` (Stellen mit `GRUENE:`).
+- Für welche Folien es gilt, steht zweimal: `grueneFitSlideTypes` in
+  `gruene_fit.go` und `GRUENE_FIT_SLIDE_TYPES` im Client. Beide gleich halten.
+- Tests: `gruene_fit_test.go`, `gruene-fit-options.spec.ts`.
