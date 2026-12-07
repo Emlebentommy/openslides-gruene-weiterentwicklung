@@ -1,0 +1,16 @@
+<!-- GRUENE (Wunsch 2): Antrag eines Gremiums -->
+@if (motion?.gruene_body_name) {
+    <div class="gruene-motion-body-info">
+        <h4>{{ 'Party body' | translate }}</h4>
+        <div class="gruene-body-name">{{ motion.gruene_body_name }}</div>
+        @if (motion.gruene_body_resolution_date) {
+            <div class="gruene-body-resolution">
+                {{ 'Resolved on' | translate }} {{ motion.gruene_body_resolution_date | localizedDate: 'P' }}
+            </div>
+        }
+        @if (motion.gruene_body_contact) {
+            <h4>{{ 'Contact details for questions' | translate }}</h4>
+            <div class="gruene-body-contact">{{ motion.gruene_body_contact }}</div>
+        }
+    </div>
+}

@@ -1,0 +1,49 @@
+<!-- GRUENE (Wunsch 2): Einreichen als natürliche Person oder Gremium -->
+<div class="gruene-motion-body-form">
+    <div class="gruene-submit-as">
+        <span class="gruene-submit-as-label" id="gruene-submit-as-label">{{ 'Submit as' | translate }}</span>
+        <mat-radio-group aria-labelledby="gruene-submit-as-label" [formControl]="submitAs">
+            <mat-radio-button value="person">{{ 'Natural person' | translate }}</mat-radio-button>
+            <mat-radio-button value="body">{{ 'Party body' | translate }}</mat-radio-button>
+        </mat-radio-group>
+    </div>
+
+    @if (isBody) {
+        <div class="gruene-body-fields">
+            <mat-form-field>
+                <mat-label>{{ 'Name of the party body' | translate }}</mat-label>
+                <input matInput required [formControl]="nameControl" [maxlength]="NAME_MAX_LENGTH" />
+                <mat-error>{{ 'Please enter the name of the party body.' | translate }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>{{ 'Resolved on' | translate }}</mat-label>
+                <input
+                    matInput
+                    readonly
+                    required
+                    [formControl]="dateControl"
+                    [matDatepicker]="picker"
+                    [max]="maxDate"
+                    (click)="picker.open()"
+                />
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error>{{ 'Please enter the date of the resolution.' | translate }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>{{ 'Contact details for questions' | translate }}</mat-label>
+                <textarea
+                    cdkAutosizeMinRows="2"
+                    cdkTextareaAutosize
+                    matInput
+                    required
+                    [formControl]="contactControl"
+                ></textarea>
+                <mat-hint>{{ 'Only visible to motion managers and the submitters.' | translate }}</mat-hint>
+                <mat-error>{{ 'Please enter contact details for questions.' | translate }}</mat-error>
+            </mat-form-field>
+        </div>
+    }
+</div>

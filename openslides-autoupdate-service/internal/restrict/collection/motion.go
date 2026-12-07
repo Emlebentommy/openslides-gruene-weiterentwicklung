@@ -37,6 +37,9 @@ import (
 //
 // Mode E: If the motion states is_internal is true the user needs the
 // permission motion.can_manage_metadata otherwise same as Mode C
+//
+// GRUENE: Mode F: The user can see the motion and has motion.can_manage or is a
+// submitter of the motion. See gruene_motion.go.
 type Motion struct{}
 
 // Name returns the collection name.
@@ -67,6 +70,8 @@ func (m Motion) Modes(mode string) FieldRestricter {
 		return never
 	case "E":
 		return m.modeE
+	case "F":
+		return m.grueneModeF // GRUENE: Anträge durch Gremien (Wunsch 2)
 	}
 	return nil
 }

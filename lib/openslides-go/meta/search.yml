@@ -87,6 +87,7 @@ motion:
     - meeting_id
     - amendment_paragraphs
     - additional_submitter
+    - gruene_body_name # GRUENE: Antrag eines Gremiums (Wunsch 2)
   searchable_config:
     amendment_paragraphs:
       type: json-int-string-map

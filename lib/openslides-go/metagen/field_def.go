@@ -896,6 +896,8 @@ var RestrictionModes = map[string]string{
 	"motion/comment_ids":                                       "C",
 	"motion/created":                                           "C",
 	"motion/diff_version":                                      "C",
+	"motion/gruene_body_name":                                  "C",
+	"motion/gruene_body_resolution_date":                       "C",
 	"motion/identical_motion_ids":                              "C",
 	"motion/last_modified":                                     "C",
 	"motion/lead_motion_id":                                    "C",
@@ -928,6 +930,7 @@ var RestrictionModes = map[string]string{
 	"motion/number_value":                                      "D",
 	"motion/text_hash":                                         "D",
 	"motion/recommendation_id":                                 "E",
+	"motion/gruene_body_contact":                               "F",
 
 	// motion_block
 	"motion_block/agenda_item_id":      "A",

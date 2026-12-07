@@ -5622,6 +5622,33 @@ func (r *Fetch) Motion_Forwarded(motionID int) *ValueInt {
 	return &ValueInt{fetch: r, key: key}
 }
 
+func (r *Fetch) Motion_GrueneBodyContact(motionID int) *ValueString {
+	key, err := dskey.FromParts("motion", motionID, "gruene_body_contact")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
+}
+
+func (r *Fetch) Motion_GrueneBodyName(motionID int) *ValueString {
+	key, err := dskey.FromParts("motion", motionID, "gruene_body_name")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
+}
+
+func (r *Fetch) Motion_GrueneBodyResolutionDate(motionID int) *ValueInt {
+	key, err := dskey.FromParts("motion", motionID, "gruene_body_resolution_date")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
 func (r *Fetch) Motion_HistoryEntryIDs(motionID int) *ValueIntSlice {
 	key, err := dskey.FromParts("motion", motionID, "history_entry_ids")
 	if err != nil {

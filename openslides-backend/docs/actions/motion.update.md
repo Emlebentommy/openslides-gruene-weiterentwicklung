@@ -49,3 +49,16 @@ If the request user does not have `motion.can_manage`, the fields in the payload
     * `start_line_number`
     * `workflow_timestamp`
     * `created`
+
+## GRUENE: Motion by a party body (Wunsch 2)
+Fork of Bündnis 90/Die Grünen. The payload may also contain
+`gruene_body_name`, `gruene_body_resolution_date` and `gruene_body_contact`,
+see [motion.create](motion.create.md). The rules are checked against the
+merged values of the motion and the payload: A motion by a body always needs
+a resolution date and contact details. Setting the body name to `null` or a
+blank string makes it a motion of a natural person and removes the other two
+fields.
+
+Submitters may change the fields if the state has `allow_submitter_edit` set
+to true (whitelist above). `motion.can_manage_metadata` alone is not enough.
+A change adds the history entry "Motion updated".

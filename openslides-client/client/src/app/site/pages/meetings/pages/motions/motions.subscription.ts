@@ -63,6 +63,7 @@ export const getMotionListSubscriptionConfig: SubscriptionConfigGenerator = (id:
                     `state_id`,
                     `submitter_ids`,
                     `additional_submitter`,
+                    `gruene_body_name`, // GRUENE: Wunsch 2
                     `tag_ids`,
                     `title`,
                     `diff_version`,
@@ -269,6 +270,9 @@ export const getMotionDetailSubscriptionConfig: SubscriptionConfigGenerator = (.
         fieldset: [
             `diff_version`,
             `workflow_timestamp`,
+            `gruene_body_name`, // GRUENE: Wunsch 2
+            `gruene_body_resolution_date`, // GRUENE: Wunsch 2
+            `gruene_body_contact`, // GRUENE: Wunsch 2
             `reason`,
             `text`,
             `modified_final_version`,
@@ -361,6 +365,7 @@ export const getMotionOriginDetailSubscriptionConfig: SubscriptionConfigGenerato
             `state_extension`,
             `recommendation_extension`,
             `additional_submitter`,
+            `gruene_body_name`, // GRUENE: Wunsch 2
             `workflow_timestamp`,
             `reason`,
             `number`,

@@ -1,7 +1,11 @@
+<!-- GRUENE: Antrag eines Gremiums (Wunsch 2) -->
+<os-gruene-motion-body-info [motion]="motion"></os-gruene-motion-body-info>
+
 <!-- Submitters -->
 @if (motion?.submitters) {
     <div>
         <div class="remove-top-margin">
+            <!-- GRUENE: Bei einem Gremium heißen die Personen "Eingereicht von" (Wunsch 2) -->
             <os-motion-manage-motion-meeting-users
                 additionalInputField="additional_submitter"
                 field="submitters"
@@ -11,7 +15,7 @@
                 [motion]="motion"
                 [repo]="motionSubmitterRepo"
                 [secondSelectorLabel]="'Committees' | translate"
-                [title]="'Submitters' | translate"
+                [title]="(motion?.gruene_body_name ? 'Submitted by' : 'Submitters') | translate"
                 [useAdditionalInput]="true"
             ></os-motion-manage-motion-meeting-users>
         </div>

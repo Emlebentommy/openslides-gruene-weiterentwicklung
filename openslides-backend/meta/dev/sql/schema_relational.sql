@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = 'dce1e140924503c3904cf71184550fcb'
+-- MODELS_YML_CHECKSUM = '9d44543752305354c62c30182afb482c'
 
 
 -- ENUM definitions
@@ -1638,6 +1638,9 @@ CREATE TABLE motion_t (
     block_id integer,
     meeting_id integer
         CONSTRAINT required_motion_meeting_id NOT NULL,
+    gruene_body_name varchar(256),
+    gruene_body_resolution_date timestamptz,
+    gruene_body_contact text,
     CONSTRAINT unique_motion_meeting_id_number UNIQUE (meeting_id, number) DEFERRABLE
 );
 

@@ -1,0 +1,19 @@
+// GRUENE (Wunsch 2): Antrag eines Gremiums
+:host {
+    display: block;
+}
+
+.gruene-motion-body-info {
+    // The submitters block below pulls itself up by the top margin of its
+    // heading (remove-top-margin). Padding keeps the usual space anyway.
+    padding-bottom: 1.33em;
+
+    .gruene-body-name {
+        font-weight: 500;
+    }
+
+    .gruene-body-contact {
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+}

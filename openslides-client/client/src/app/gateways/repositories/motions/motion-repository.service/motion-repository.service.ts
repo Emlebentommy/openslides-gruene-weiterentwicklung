@@ -17,6 +17,7 @@ import { createAgendaItem } from '../../agenda/functions';
 import { BaseAgendaItemAndListOfSpeakersContentObjectRepository } from '../../base-agenda-item-and-list-of-speakers-content-object-repository';
 import { CreateResponse } from '../../base-repository';
 import { AmendmentAction } from './amendment.action';
+import { grueneBodyPayload } from './gruene-body-payload'; // GRUENE: Wunsch 2
 import { MotionAction } from './motion.action';
 
 type SortProperty = `sort_weight` | `number`;
@@ -221,6 +222,7 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
             state_extension: partialMotion.state_extension,
             sort_parent_id: partialMotion.sort_parent_id,
             supporter_meeting_user_ids: partialMotion.supporter_meeting_user_ids,
+            ...grueneBodyPayload(partialMotion), // GRUENE: Wunsch 2
             ...createAgendaItem(partialMotion, false)
         };
         return this.createAction(AmendmentAction.CREATE_TEXTBASED_AMENDMENT, payload);
@@ -253,6 +255,7 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
             sort_parent_id: partialMotion.sort_parent_id,
             supporter_meeting_user_ids:
                 partialMotion.supporter_meeting_user_ids === null ? [] : partialMotion.supporter_meeting_user_ids,
+            ...grueneBodyPayload(partialMotion), // GRUENE: Wunsch 2
             ...createAgendaItem(partialMotion, false)
         };
         if (payload.number === ``) {
@@ -359,6 +362,7 @@ export class MotionRepositoryService extends BaseAgendaItemAndListOfSpeakersCont
             diff_version: CURRENT_DIFF_VERSION,
             supporter_meeting_user_ids:
                 partialMotion.supporter_meeting_user_ids === null ? [] : partialMotion.supporter_meeting_user_ids,
+            ...grueneBodyPayload(partialMotion), // GRUENE: Wunsch 2
             ...createAgendaItem(partialMotion, false)
         };
         if (payload['number'] === ``) {

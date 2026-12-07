@@ -22,6 +22,7 @@ from ...mixins.forward_mediafiles_mixin import ForwardMediafilesMixin
 from ...util.typing import ActionData, ActionResultElement, ActionResults
 from ..motion_change_recommendation.create import MotionChangeRecommendationCreateAction
 from .create_base import MotionCreateBase
+from .gruene_body import gruene_copy_body_to_forwarded  # GRUENE
 
 
 class BaseMotionCreateForwarded(
@@ -210,7 +211,11 @@ class BaseMotionCreateForwarded(
             meeting_user_ids = [
                 submitter.get("meeting_user_id") for submitter in submitters
             ]
-            if len(meeting_user_ids):
+            # GRUENE: Bei Anträgen eines Gremiums (Wunsch 2) bleibt das Gremium
+            # Antragsteller*in, die einreichende Person kommt nicht dazu.
+            if not gruene_copy_body_to_forwarded(self, instance) and len(
+                meeting_user_ids
+            ):
                 instance["additional_submitter"] = self.get_user_verbose_names(
                     meeting_user_ids, meeting.get("language")
                 )

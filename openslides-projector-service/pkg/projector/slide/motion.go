@@ -243,6 +243,9 @@ func (m *motionSlideCommonData) motionTextModifiedFinalSlide(ctx context.Context
 }
 
 func motionSubmitterList(locale *i18n.ProjectorLocale, motion *dsmodels.Motion) []string {
+	if submitters, ok := grueneBodySubmitters(motion); ok { // GRUENE: Anträge durch Gremien (Wunsch 2)
+		return submitters
+	}
 	submitters := []string{}
 	slices.SortFunc(motion.SubmitterList, func(a dsmodels.MotionSubmitter, b dsmodels.MotionSubmitter) int {
 		return a.Weight - b.Weight

@@ -21,6 +21,7 @@ import { PipesModule } from '@app/ui/pipes';
 
 import { MotionDetailDirectivesModule } from '../../modules/directives/motion-detail-directives.module';
 import { AmendmentCreateWizardComponent } from './components/amendment-create-wizard/amendment-create-wizard.component';
+import { GrueneMotionBodyFormComponent } from './components/gruene-motion-body-form/gruene-motion-body-form.component'; // GRUENE
 import { MotionFormComponent } from './components/motion-form/motion-form.component';
 import { ParagraphBasedAmendmentEditorComponent } from './components/paragraph-based-amendment-editor/paragraph-based-amendment-editor.component';
 import { MotionFormRoutingModule } from './motion-form-routing.module';
@@ -51,7 +52,9 @@ import { MotionFormRoutingModule } from './motion-form-routing.module';
         ScrollingModule,
         MatStepperModule,
         MatRadioModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+
+        GrueneMotionBodyFormComponent // GRUENE: Antrag eines Gremiums (Wunsch 2)
     ]
 })
 export class MotionFormModule {}

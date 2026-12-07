@@ -68,3 +68,12 @@ The request user needs `motion.can_forward` in the source meeting. `motion.can_m
 
 Although they would have meaningful title, text and reason, amendment motions (motions with a field `lead_motion_id`), should not be forwarded directly. The backend should throw an error if an amendment was requested to be forwarded.
 The client does not offer to forward an amendment.
+
+## GRUENE: Motion by a party body (Wunsch 2)
+Fork of Bündnis 90/Die Grünen. If `use_original_submitter` is true and the
+_origin motion_ has a `gruene_body_name`, the fields `gruene_body_name`,
+`gruene_body_resolution_date` and `gruene_body_contact` are copied to the new
+motion. The party body stays the submitter, so the names of the submitting
+persons are not added to `additional_submitter`. The `additional_submitter` of
+the origin motion is still copied. Without `use_original_submitter`, nothing
+of the body is copied.

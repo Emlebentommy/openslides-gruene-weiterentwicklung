@@ -49,6 +49,7 @@ import { MotionDetailComponent } from './components/motion-detail/motion-detail.
 import { MotionDetailDirectivesModule } from './modules/directives/motion-detail-directives.module';
 import { MotionChangeRecommendationDialogModule } from './modules/motion-change-recommendation-dialog/motion-change-recommendation-dialog.module';
 import { MotionDetailRoutingModule } from './motion-detail-routing.module';
+import { GrueneMotionBodyInfoComponent } from './pages/motion-view/components/gruene-motion-body-info/gruene-motion-body-info.component'; // GRUENE
 import { MotionAddPollButtonComponent } from './pages/motion-view/components/motion-add-poll-button/motion-add-poll-button.component';
 import { MotionCommentComponent } from './pages/motion-view/components/motion-comment/motion-comment.component';
 import { MotionCommentsComponent } from './pages/motion-view/components/motion-comments/motion-comments.component';
@@ -147,7 +148,8 @@ import { CustomPaginatorIntl } from './services/paginator-intl/paginato-intl.ser
         ChipSelectModule,
         MatBadgeModule,
         MatProgressSpinnerModule,
-        MotionManageSupportersComponent
+        MotionManageSupportersComponent,
+        GrueneMotionBodyInfoComponent // GRUENE: Antrag eines Gremiums (Wunsch 2)
     ],
     providers: [{ provide: MatPaginatorIntl, useClass: CustomPaginatorIntl }]
 })
