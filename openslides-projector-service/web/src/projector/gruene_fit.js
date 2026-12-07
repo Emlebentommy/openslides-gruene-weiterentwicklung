@@ -8,7 +8,8 @@
 //
 // data-base on the marker is the zoom of the projector at the time of
 // projecting. The zoom buttons of the projector change the fitted zoom by the
-// difference to it.
+// difference to it. The own zoom of an interactive projector (Wunsch 7,
+// localZoom) is added as well.
 
 // Limits of the fitted zoom in zoom steps of the projector (5 % font size per
 // step): 70 % to 200 %. Content that does not fit at 70 % can still be scrolled.
@@ -21,7 +22,7 @@ const BOTTOM_SPACE = 20;
 // Second pass after each change, e.g. for stylesheets and fonts loaded later.
 const SECOND_PASS_DELAY = 500;
 
-export function createGrueneFit(host, container) {
+export function createGrueneFit(host, container, localZoom = () => 0) {
   let timer = null;
 
   function projectorScale() {
@@ -84,7 +85,7 @@ export function createGrueneFit(host, container) {
 
     const base = parseFloat(marker.dataset.base);
     const offset = isFinite(base) ? projectorScale() - base : 0;
-    style.setProperty(`--projector-scale`, `${MIN_SCALE + low * STEP + offset}`);
+    style.setProperty(`--projector-scale`, `${MIN_SCALE + low * STEP + offset + localZoom()}`);
   }
 
   function fitAll() {

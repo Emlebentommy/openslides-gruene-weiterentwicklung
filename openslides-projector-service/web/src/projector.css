@@ -1,6 +1,7 @@
 @import 'fonts.css';
 @import 'colors.css';
 @import 'material-icons/iconfont/material-icons.css';
+@import 'projector/gruene_interactive.css'; /* GRUENE: Interaktiver Projektor (Wunsch 7) */
 
 :root {
   --projector-color: #000000;

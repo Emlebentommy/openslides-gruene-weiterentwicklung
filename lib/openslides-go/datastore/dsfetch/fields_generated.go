@@ -7269,6 +7269,24 @@ func (r *Fetch) Projector_CurrentProjectionIDs(projectorID int) *ValueIntSlice {
 	return &ValueIntSlice{fetch: r, key: key}
 }
 
+func (r *Fetch) Projector_GrueneInteractive(projectorID int) *ValueBool {
+	key, err := dskey.FromParts("projector", projectorID, "gruene_interactive")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) Projector_GrueneInteractiveReset(projectorID int) *ValueBool {
+	key, err := dskey.FromParts("projector", projectorID, "gruene_interactive_reset")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
 func (r *Fetch) Projector_HeaderBackgroundColor(projectorID int) *ValueString {
 	key, err := dskey.FromParts("projector", projectorID, "header_background_color")
 	if err != nil {

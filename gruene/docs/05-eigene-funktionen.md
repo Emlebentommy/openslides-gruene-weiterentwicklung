@@ -12,6 +12,7 @@ sich hier ein.
 | Anträge | [E-Mail an die Admins bei neuen Anträgen](#e-mail-an-die-admins-bei-neuen-anträgen) | Wunsch 9 |
 | E-Mail | [Umlaute im Betreff von E-Mails](#umlaute-im-betreff-von-e-mails) | Korrektur |
 | Projektor | [Projektor für Projektion optimieren](#projektor-für-projektion-optimieren) | Wunsch 12 |
+| Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
 
 ## Individuelle Redezeit
 
@@ -253,7 +254,91 @@ Projektion selbst.
   Intervallhalbierung den größten Zoom in Schritten von 0,25 und setzt ihn als
   `--projector-scale` an der Folie. Es rechnet nach jeder Änderung neu: neuer
   Inhalt, neue Einstellungen des Projektors, geladene Bilder, Stylesheets und
-  Schriften. Eingebunden in `web/src/projector.js` (Stellen mit `GRUENE:`).
+  Schriften. Eingebunden über `web/src/projector/gruene.js` in
+  `web/src/projector.js` (Stellen mit `GRUENE:`).
 - Für welche Folien es gilt, steht zweimal: `grueneFitSlideTypes` in
   `gruene_fit.go` und `GRUENE_FIT_SLIDE_TYPES` im Client. Beide gleich halten.
 - Tests: `gruene_fit_test.go`, `gruene-fit-options.spec.ts`.
+
+## Interaktiver Projektor
+
+Lange Anträge und PDF-Dateien passen oft nicht ganz auf den Projektor. Wer den
+Projektor im eigenen Browser verfolgt, z. B. im Autopiloten, konnte bisher
+weder scrollen noch die Schrift vergrößern. Bei einem interaktiven Projektor
+stellt jede Person ihre eigene Ansicht ein. Was projiziert wird, bestimmt
+weiterhin die Versammlungsleitung. Auf dem Saal-Projektor und bei allen
+anderen ändert sich nichts.
+
+- **Einschalten:** Unter „Projektor“ beim gewünschten Projektor auf den Stift
+  „Projektor bearbeiten“ klicken. Im Abschnitt „Interaktiver Projektor“
+  „Zuschauende können in ihrer eigenen Ansicht zoomen und scrollen“ ankreuzen
+  und speichern. Das geht bei jedem Projektor, auch beim Standardprojektor,
+  den der Autopilot zeigt.
+- **Bedienen:** Wer die Maus über den Projektor bewegt oder auf ihn tippt,
+  sieht unten rechts eine Leiste:
+  - Pfeile nach oben und unten: eine Bildschirmseite scrollen.
+  - Lupen: verkleinern und vergrößern in Schritten von 5 %, von 50 % bis
+    200 %. Dazwischen steht der eigene Zoom.
+  - Kreispfeil: „Zurück zur projizierten Ansicht“.
+
+  Scrollen geht auch mit Mausrad, Touchpad oder Wischen, auch in PDF-Dateien.
+  Vergrößerte PDF-Dateien lassen sich zusätzlich seitlich verschieben. Ohne
+  Mausbewegung verschwindet die Leiste nach drei Sekunden. Weicht die eigene
+  Ansicht von der projizierten ab, bleibt der Kreispfeil sichtbar.
+- **Eigene Scrollposition:** Bis man selbst scrollt, folgt die Ansicht dem
+  Projektor, auch wenn die Versammlungsleitung dort scrollt. Ab dem ersten
+  eigenen Scrollen bleibt die eigene Position. Das gilt, bis man „Zurück zur
+  projizierten Ansicht“ wählt oder etwas Neues projiziert wird.
+- **Eigener Zoom:** Er kommt zum Zoom des Projektors hinzu. Er bleibt in diesem
+  Browser-Tab auch für die nächsten Projektionen und nach dem Neuladen der
+  Seite erhalten. Mit „Projektor für Projektion optimieren“ (Wunsch 12) kommt
+  er zum optimierten Zoom hinzu.
+- **Bei jeder neuen Projektion zurücksetzen:** Ist im Dialog zusätzlich
+  „Eigene Ansicht bei jeder neuen Projektion zurücksetzen“ angekreuzt, setzt
+  jede neue Projektion auch den eigenen Zoom zurück. Neue Inhalte erscheinen
+  dann bei allen zuerst so, wie sie projiziert werden.
+- **Countdowns und Mitteilungen** bleiben beim eigenen Scrollen an ihrem Platz.
+- **Autopilot:** Ein Klick auf den Projektor öffnet wie bisher das projizierte
+  Element, ein Klick auf die Leiste nicht.
+- **Saal-Projektor:** Am Rechner für den Saal-Projektor bewegt meist niemand
+  die Maus. Dann bleibt die Leiste unsichtbar, und die Ansicht folgt dem
+  Projektor wie bisher.
+- **Ausschalten:** den Haken im Dialog „Projektor bearbeiten“ entfernen. Dann
+  zeigen alle Browser wieder die projizierte Ansicht.
+
+**Technik** (für die Weiterentwicklung):
+
+- Datenmodell: `projector.gruene_interactive` und
+  `projector.gruene_interactive_reset` (Ja/Nein, Standard: Nein), Migration
+  `mig_0904_gruene_projector_interactive`. `projector.create` und
+  `projector.update` nehmen beide an (Stellen mit `GRUENE:`). Tests:
+  `openslides-backend/tests/system/action/projector/test_gruene_interactive.py`.
+- Projektor-Dienst: Bei interaktiven Projektoren erzeugt
+  `pkg/projector/gruene_interactive.go` eine leere Markierung
+  `<template class="gruene-interactive" data-reset data-label-…>` am Anfang
+  von `#projector-container`. Sie enthält die übersetzten Beschriftungen der
+  Leiste (`templates/projector-content.html` und `projector.go`, Stellen mit
+  `GRUENE:`). Eigene Übersetzungen des Projektor-Dienstes stehen in
+  `locale/de/gruene.po`, nicht in `default.po`, und werden von
+  `pkg/i18n/gruene.go` geladen.
+- Im Browser: `web/src/projector/gruene_interactive.js` und
+  `gruene_interactive.css`, zusammen mit Wunsch 12 über
+  `web/src/projector/gruene.js` in `projector.js` eingebunden.
+  - Eigener Zoom: `--projector-scale` an `#slides`, gespeichert im
+    `sessionStorage` (`gruene_projector_zoom_<id>`).
+  - Eigene Scrollposition: Jede Folie und jeder PDF-Container wird ein
+    Scrollbereich, `--projector-scroll` an `#slides` ist 0.
+  - Mausrad und Wischen: Die Listener hängen nur bei interaktiven Projektoren
+    am Host-Element des Projektors, nicht am Shadow Root. Hängt ein
+    blockierender Mausrad-Listener nur am Shadow Root, verwirft Chrome die
+    Mausrad-Ereignisse, ohne sie an die Seite zu geben.
+  - Vor dem Ersetzen des Inhalts merkt sich das Skript die Scrollposition und
+    stellt sie danach wieder her, z. B. wenn die Versammlungsleitung scrollt.
+    Ersetzter Inhalt bringt ein eigenes Stylesheet mit. Erst wenn es geladen
+    ist, lassen sich die Folien scrollen; deshalb wartet das Skript darauf.
+  - Die PDF-Anzeige (`components/pdf-viewer.js`) hat dafür `grueneSetZoom`
+    und `grueneSetScrollTop`.
+- Client: Häkchen im Dialog „Projektor bearbeiten“
+  (`projector-edit-dialog.component.*`), Felder in `projector.ts` und
+  `projector-repository.service.ts`.
+- Tests: `gruene_interactive_test.go`, `pkg/i18n/gruene_test.go`.

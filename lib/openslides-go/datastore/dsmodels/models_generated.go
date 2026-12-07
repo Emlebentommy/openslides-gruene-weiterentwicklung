@@ -6290,6 +6290,8 @@ type Projector struct {
 	ChyronFontColor2                                   string
 	Color                                              string
 	CurrentProjectionIDs                               []int
+	GrueneInteractive                                  bool
+	GrueneInteractiveReset                             bool
 	HeaderBackgroundColor                              string
 	HeaderFontColor                                    string
 	HeaderH1Color                                      string
@@ -6358,6 +6360,8 @@ func (b *projectorBuilder) lazy(ds *Fetch, id int) *Projector {
 	ds.Projector_ChyronFontColor2(id).Lazy(&c.ChyronFontColor2)
 	ds.Projector_Color(id).Lazy(&c.Color)
 	ds.Projector_CurrentProjectionIDs(id).Lazy(&c.CurrentProjectionIDs)
+	ds.Projector_GrueneInteractive(id).Lazy(&c.GrueneInteractive)
+	ds.Projector_GrueneInteractiveReset(id).Lazy(&c.GrueneInteractiveReset)
 	ds.Projector_HeaderBackgroundColor(id).Lazy(&c.HeaderBackgroundColor)
 	ds.Projector_HeaderFontColor(id).Lazy(&c.HeaderFontColor)
 	ds.Projector_HeaderH1Color(id).Lazy(&c.HeaderH1Color)

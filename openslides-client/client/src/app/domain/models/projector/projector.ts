@@ -32,6 +32,9 @@ export class Projector extends BaseModel<Projector> {
     public show_logo!: boolean;
     public show_clock!: boolean;
     public is_internal!: boolean;
+    // GRUENE: Interaktiver Projektor (Wunsch 7)
+    public gruene_interactive!: boolean;
+    public gruene_interactive_reset!: boolean;
 
     public current_projection_ids!: Id[]; // (projection/current_projector_id)[];
     public preview_projection_ids!: Id[]; // (projection/preview_projector_id)[];
@@ -96,6 +99,8 @@ export class Projector extends BaseModel<Projector> {
         `show_title`,
         `show_logo`,
         `show_clock`,
+        `gruene_interactive`, // GRUENE: Interaktiver Projektor (Wunsch 7)
+        `gruene_interactive_reset`, // GRUENE: Wunsch 7
         `sequential_number`,
         `current_projection_ids`,
         `preview_projection_ids`,

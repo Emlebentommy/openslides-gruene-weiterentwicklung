@@ -71,6 +71,11 @@ type ProjectorSettings struct {
 	ShowLogo               bool
 	ShowClock              bool
 	Theme                  dsmodels.Theme
+
+	// GRUENE: Interaktiver Projektor (Wunsch 7)
+	GrueneInteractive       bool
+	GrueneInteractiveReset  bool
+	GrueneInteractiveMarker template.HTML `json:"-"`
 }
 
 type projector struct {
@@ -264,6 +269,9 @@ func (p *projector) subscribeSettings(ctx context.Context) {
 			f.Projector_ShowTitle(p.projector.ID).Lazy(&p.pSettings.ShowTitle)
 			f.Projector_ShowLogo(p.projector.ID).Lazy(&p.pSettings.ShowLogo)
 			f.Projector_ShowClock(p.projector.ID).Lazy(&p.pSettings.ShowClock)
+			// GRUENE: Interaktiver Projektor (Wunsch 7)
+			f.Projector_GrueneInteractive(p.projector.ID).Lazy(&p.pSettings.GrueneInteractive)
+			f.Projector_GrueneInteractiveReset(p.projector.ID).Lazy(&p.pSettings.GrueneInteractiveReset)
 		} else {
 			p.pSettings.Scale = p.pSettingsOverwrite.Scale
 			p.pSettings.Scroll = p.pSettingsOverwrite.Scroll
@@ -335,6 +343,8 @@ func (p *projector) subscribeSettings(ctx context.Context) {
 			p.log(zerolog.ErrorLevel).Err(err).Msg("failed to load theme")
 			return
 		}
+
+		p.pSettings.GrueneInteractiveMarker = grueneInteractiveMarker(p.pSettings, p.locale) // GRUENE: Wunsch 7
 
 		encodedData, err := json.Marshal(p.pSettings)
 		if err != nil {

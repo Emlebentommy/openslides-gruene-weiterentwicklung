@@ -88,6 +88,16 @@ fields:
     type: boolean
     default: true
     restriction_mode: A
+  gruene_interactive:
+    type: boolean
+    default: false
+    description: Viewers can zoom and scroll the content in their own view of this projector.
+    restriction_mode: A
+  gruene_interactive_reset:
+    type: boolean
+    default: false
+    description: Resets the own view of the viewers (zoom and scroll) on every new projection.
+    restriction_mode: A
   sequential_number:
     type: number
     sequence_scope: meeting_id

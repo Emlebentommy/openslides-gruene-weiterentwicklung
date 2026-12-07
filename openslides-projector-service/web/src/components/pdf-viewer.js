@@ -73,7 +73,8 @@ export class PdfViewer extends HTMLElement {
     const viewPort = page.getViewport({ scale: 1 });
     const scale = this.getScale(viewPort.width);
 
-    this.pdfViewer.currentScale = scale;
+    this.pdfViewer.currentScale = scale * (this.grueneZoom || 1); // GRUENE: Wunsch 7
+    this.grueneApplyScrollTop(); // GRUENE: Wunsch 7
   }
 
   getScale(viewportWidth) {
@@ -84,5 +85,35 @@ export class PdfViewer extends HTMLElement {
     }
 
     return pdfContainerWidth / viewportWidth / CSS_UNITS;
+  }
+
+  // GRUENE: Interaktiver Projektor (Wunsch 7): own zoom factor and scroll
+  // position of the viewer, see projector/gruene_interactive.js.
+  grueneSetZoom(factor) {
+    if ((this.grueneZoom || 1) === factor) {
+      return;
+    }
+
+    this.grueneZoom = factor;
+    // Before the first page is shown, updateSize() applies the zoom anyway.
+    if (this.grueneReady) {
+      this.updateSize();
+    }
+  }
+
+  grueneSetScrollTop(top) {
+    this.grueneScrollTop = top;
+    if (this.grueneReady) {
+      this.grueneApplyScrollTop();
+    }
+  }
+
+  // Called by updateSize() after the size of the pages is set.
+  grueneApplyScrollTop() {
+    this.grueneReady = true;
+    if (this.grueneScrollTop !== undefined) {
+      this.pdfContainer.scrollTop = this.grueneScrollTop;
+      this.grueneScrollTop = undefined;
+    }
   }
 }
