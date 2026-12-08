@@ -1905,15 +1905,6 @@ func (r *Fetch) GrueneCustomPage_Weight(grueneCustomPageID int) *ValueInt {
 	return &ValueInt{fetch: r, key: key}
 }
 
-func (r *Fetch) GrueneSherpaRule_Conditions(grueneSherpaRuleID int) *ValueJSON {
-	key, err := dskey.FromParts("gruene_sherpa_rule", grueneSherpaRuleID, "conditions")
-	if err != nil {
-		return &ValueJSON{err: err}
-	}
-
-	return &ValueJSON{fetch: r, key: key}
-}
-
 func (r *Fetch) GrueneSherpaRule_GroupIDs(grueneSherpaRuleID int) *ValueIntSlice {
 	key, err := dskey.FromParts("gruene_sherpa_rule", grueneSherpaRuleID, "group_ids")
 	if err != nil {
@@ -1941,8 +1932,17 @@ func (r *Fetch) GrueneSherpaRule_MeetingID(grueneSherpaRuleID int) *ValueInt {
 	return &ValueInt{fetch: r, key: key, required: true}
 }
 
-func (r *Fetch) GrueneSherpaRule_Name(grueneSherpaRuleID int) *ValueString {
-	key, err := dskey.FromParts("gruene_sherpa_rule", grueneSherpaRuleID, "name")
+func (r *Fetch) GrueneSherpaRule_SherpaGroup(grueneSherpaRuleID int) *ValueString {
+	key, err := dskey.FromParts("gruene_sherpa_rule", grueneSherpaRuleID, "sherpa_group")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneSherpaRule_Unit(grueneSherpaRuleID int) *ValueString {
+	key, err := dskey.FromParts("gruene_sherpa_rule", grueneSherpaRuleID, "unit")
 	if err != nil {
 		return &ValueString{err: err}
 	}

@@ -1,18 +1,23 @@
 """
-GRUENE (Wunsch 3): Interface to the member database Sherpa.
+GRUENE (Wunsch 3, Änderungswunsch Ä7): Interface to the member database Sherpa.
 
-An adapter answers three questions: which genders, units and roles exist (the
-catalog), which members meet a list of conditions and which member has a
-given GrünesNetz name. The adapter for the real Sherpa has to implement the
-same interface; the rest of OpenSlides only uses this module.
+An adapter answers four questions: which genders, units, roles and groups
+exist (the catalog), which members belong to a group of a unit, which members
+meet a list of conditions and which member has a given GrünesNetz name. The
+adapter for the real Sherpa has to implement the same interface; the rest of
+OpenSlides only uses this module.
 """
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Any, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 # Types of a condition and the member attribute they check.
 CONDITION_TYPES = ("gender", "unit", "role")
+
+# Key of the group that every unit has: all members of the unit, including
+# the members of the units below it.
+SHERPA_ALL_MEMBERS = "mitglieder"
 
 
 class SherpaCondition(TypedDict):
@@ -35,10 +40,26 @@ class SherpaCatalogEntry(TypedDict, total=False):
     category: str
 
 
+class SherpaGroup(TypedDict):
+    """
+    A group of members of a unit, e.g. the Kreisvorstand of a Kreisverband
+    or the members of a BAG. The key is unique within the unit.
+    """
+
+    unit: str
+    key: str
+    name: str
+    # For grouping in the client (e.g. "Bundesarbeitsgemeinschaften").
+    category: NotRequired[str]
+
+
 class SherpaCatalog(TypedDict):
     genders: list[SherpaCatalogEntry]
     units: list[SherpaCatalogEntry]
     roles: list[SherpaCatalogEntry]
+    # The groups that the Sherpa import offers. Only units with groups can be
+    # chosen there.
+    groups: list[SherpaGroup]
 
 
 @dataclass(frozen=True)
@@ -91,7 +112,18 @@ class SherpaMember:
 class SherpaAdapter(ABC):
     @abstractmethod
     def get_catalog(self) -> SherpaCatalog:
-        """Returns all genders, units and roles that conditions may use."""
+        """
+        Returns all genders, units and roles that conditions may use and the
+        groups of the units.
+        """
+
+    @abstractmethod
+    def find_group_members(self, unit: str, group: str) -> list[SherpaMember]:
+        """
+        Returns all members of a group of a unit (keys from the catalog). The
+        group SHERPA_ALL_MEMBERS contains all members of the unit. An unknown
+        unit or group has no members.
+        """
 
     @abstractmethod
     def find_members(self, conditions: list[SherpaCondition]) -> list[SherpaMember]:

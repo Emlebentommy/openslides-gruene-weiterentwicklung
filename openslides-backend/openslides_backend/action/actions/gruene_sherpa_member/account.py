@@ -28,7 +28,7 @@ from ...action import Action
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
 from ...util.typing import ActionData, ActionResultElement
-from ..gruene_sherpa_rule.conditions import gruene_require_sherpa
+from ..gruene_sherpa_rule.checks import gruene_require_sherpa
 from ..gruene_sherpa_rule.plan import gruene_fill_fields, gruene_gender_ids
 from ..gruene_sherpa_rule.sync import gruene_account_payload, gruene_username_base
 from ..user.create import UserCreate

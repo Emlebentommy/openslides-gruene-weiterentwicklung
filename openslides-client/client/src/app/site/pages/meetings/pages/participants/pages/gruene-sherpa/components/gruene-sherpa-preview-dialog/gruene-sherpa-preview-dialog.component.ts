@@ -1,4 +1,4 @@
-// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+// GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
@@ -17,7 +17,7 @@ import { GRUENE_SHERPA_RESULT_LABELS } from '../../gruene-sherpa-logic';
 export interface GrueneSherpaPreviewDialogData {
     title: string;
     confirmLabel: string;
-    /** If set, the dialog also offers to only save the rules, without synchronizing. */
+    /** If set, the dialog also offers to only save the permission groups, without synchronizing. */
     saveOnlyLabel?: string;
     preview: GrueneSherpaPreview;
     /** Translated names of the groups of the meeting. */

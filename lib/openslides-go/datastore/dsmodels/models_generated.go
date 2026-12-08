@@ -1389,13 +1389,13 @@ func (r *Fetch) GrueneCustomPage(ids ...int) *grueneCustomPageBuilder {
 
 // GrueneSherpaRule has all fields from gruene_sherpa_rule.
 type GrueneSherpaRule struct {
-	Conditions json.RawMessage
-	GroupIDs   []int
-	ID         int
-	MeetingID  int
-	Name       string
-	GroupList  []Group
-	Meeting    *Meeting
+	GroupIDs    []int
+	ID          int
+	MeetingID   int
+	SherpaGroup string
+	Unit        string
+	GroupList   []Group
+	Meeting     *Meeting
 }
 
 type grueneSherpaRuleBuilder struct {
@@ -1404,11 +1404,11 @@ type grueneSherpaRuleBuilder struct {
 
 func (b *grueneSherpaRuleBuilder) lazy(ds *Fetch, id int) *GrueneSherpaRule {
 	c := GrueneSherpaRule{}
-	ds.GrueneSherpaRule_Conditions(id).Lazy(&c.Conditions)
 	ds.GrueneSherpaRule_GroupIDs(id).Lazy(&c.GroupIDs)
 	ds.GrueneSherpaRule_ID(id).Lazy(&c.ID)
 	ds.GrueneSherpaRule_MeetingID(id).Lazy(&c.MeetingID)
-	ds.GrueneSherpaRule_Name(id).Lazy(&c.Name)
+	ds.GrueneSherpaRule_SherpaGroup(id).Lazy(&c.SherpaGroup)
+	ds.GrueneSherpaRule_Unit(id).Lazy(&c.Unit)
 	return &c
 }
 

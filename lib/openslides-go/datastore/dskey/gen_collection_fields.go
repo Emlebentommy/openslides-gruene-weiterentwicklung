@@ -153,11 +153,11 @@ var collectionFields = [...]collectionField{
 	{"gruene_custom_page", "title"},
 	{"gruene_custom_page", "weight"},
 	{"gruene_sherpa_rule", "A"},
-	{"gruene_sherpa_rule", "conditions"},
 	{"gruene_sherpa_rule", "group_ids"},
 	{"gruene_sherpa_rule", "id"},
 	{"gruene_sherpa_rule", "meeting_id"},
-	{"gruene_sherpa_rule", "name"},
+	{"gruene_sherpa_rule", "sherpa_group"},
+	{"gruene_sherpa_rule", "unit"},
 	{"history_entry", "A"},
 	{"history_entry", "entries"},
 	{"history_entry", "id"},
@@ -1353,15 +1353,15 @@ func collectionFieldToID(cf string) int {
 		return 149
 	case "gruene_sherpa_rule/A":
 		return 150
-	case "gruene_sherpa_rule/conditions":
-		return 151
 	case "gruene_sherpa_rule/group_ids":
-		return 152
+		return 151
 	case "gruene_sherpa_rule/id":
-		return 153
+		return 152
 	case "gruene_sherpa_rule/meeting_id":
+		return 153
+	case "gruene_sherpa_rule/sherpa_group":
 		return 154
-	case "gruene_sherpa_rule/name":
+	case "gruene_sherpa_rule/unit":
 		return 155
 	case "history_entry/A":
 		return 156

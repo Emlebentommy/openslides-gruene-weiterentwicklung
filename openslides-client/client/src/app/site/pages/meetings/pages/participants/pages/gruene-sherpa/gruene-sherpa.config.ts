@@ -1,4 +1,4 @@
-// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+// GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 import { GrueneSherpaRule } from '@app/domain/models/gruene-sherpa/gruene-sherpa-rule';
 import { GrueneSherpaRuleRepositoryService } from '@app/gateways/repositories/gruene-sherpa/gruene-sherpa-rule-repository.service';
 import { AppConfig } from '@app/infrastructure/definitions/app-config';

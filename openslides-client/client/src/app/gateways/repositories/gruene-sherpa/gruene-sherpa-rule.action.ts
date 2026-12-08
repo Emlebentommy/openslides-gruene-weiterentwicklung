@@ -1,4 +1,4 @@
-// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+// GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 export class GrueneSherpaRuleAction {
     public static readonly CREATE = `gruene_sherpa_rule.create`;
     public static readonly UPDATE = `gruene_sherpa_rule.update`;

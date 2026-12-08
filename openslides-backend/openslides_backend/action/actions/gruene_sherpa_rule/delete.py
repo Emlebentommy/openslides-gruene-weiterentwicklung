@@ -1,4 +1,5 @@
-"""GRUENE (Wunsch 3): Teilnehmende über Sherpa-Regeln, Regel löschen."""
+"""GRUENE (Wunsch 3, Änderungswunsch Ä7): Sherpa-Import, Berechtigungsgruppe
+löschen."""
 
 from ....models.models import GrueneSherpaRule
 from ....permissions.permissions import Permissions
@@ -10,8 +11,9 @@ from ...util.register import register_action
 @register_action("gruene_sherpa_rule.delete")
 class GrueneSherpaRuleDelete(DeleteAction):
     """
-    Action to delete a Sherpa rule. The next synchronization removes the
-    participants that only this rule brought into its groups.
+    Action to delete a permission group of the Sherpa import. The next
+    synchronization removes the participants that only this permission group
+    brought into its groups.
     """
 
     model = GrueneSherpaRule()

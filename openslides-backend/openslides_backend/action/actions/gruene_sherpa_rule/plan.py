@@ -1,10 +1,11 @@
-"""GRUENE (Wunsch 3): Teilnehmende über Sherpa-Regeln, Plan eines Abgleichs.
+"""GRUENE (Wunsch 3, Änderungswunsch Ä7): Sherpa-Import, Plan eines Abgleichs.
 
 Die Aktion meeting.gruene_sherpa_sync führt den Plan aus, der Presenter
 gruene_sherpa_preview zeigt ihn vorher an. Beide nutzen diese Berechnung.
 
 Für jede Person gilt:
-- gewünscht: alle Gruppen der Regeln, die das Mitglied erfüllt.
+- gewünscht: alle Gruppen der Berechtigungsgruppen, zu deren Gruppe in
+  Sherpa das Mitglied gehört.
 - verwaltet (meeting_user/gruene_sherpa_group_ids): die Gruppen, in die der
   Abgleich die Person gebracht hat.
 - Neue Gruppen = (jetzige ohne verwaltete, die nicht mehr gewünscht sind)
@@ -26,7 +27,7 @@ from ....services.sherpa import SherpaAdapter, SherpaMember
 from ....shared.filters import And, FilterOperator, Or
 from ....shared.patterns import fqid_from_collection_and_id
 from ...mixins.send_email_mixin import EmailUtils
-from .conditions import gruene_rule_payload
+from .checks import gruene_rule_payload
 
 # Sherpa gender key -> name of the gender in OpenSlides. "none" has no gender.
 GRUENE_SHERPA_GENDER_NAMES = {
@@ -83,7 +84,8 @@ class GrueneSherpaPlan:
     # groups or account fields change.
     updated_silently: list[GrueneSherpaChange] = field(default_factory=list)
     unchanged: int = 0
-    # Number of members per rule, in the order of the rules.
+    # Number of members per permission group, in the order of the permission
+    # groups.
     rule_members: list[int] = field(default_factory=list)
 
     def counts(self) -> dict[str, int]:
@@ -116,7 +118,7 @@ def gruene_meeting_rules(datastore: Database, meeting_id: int) -> list[dict[str,
     rules = datastore.filter(
         "gruene_sherpa_rule",
         FilterOperator("meeting_id", "=", meeting_id),
-        ["conditions", "group_ids"],
+        ["unit", "sherpa_group", "group_ids"],
         lock_result=False,
     )
     return [gruene_rule_payload(rules[rule_id]) for rule_id in sorted(rules)]
@@ -149,8 +151,12 @@ def gruene_compute_sync_plan(
     desired_by_member: dict[str, set[int]] = {}
     for rule in rules:
         group_ids = set(rule.get("group_ids") or []) & allowed_group_ids
-        conditions = rule.get("conditions") or []
-        found = adapter.find_members(conditions) if conditions else []
+        unit, sherpa_group = rule.get("unit"), rule.get("sherpa_group")
+        found = (
+            adapter.find_group_members(unit, sherpa_group)
+            if unit and sherpa_group
+            else []
+        )
         plan.rule_members.append(len(found))
         if not group_ids:
             continue
@@ -193,7 +199,7 @@ def gruene_compute_sync_plan(
         for user_id, mu in meeting_user_by_user.items()
         if mu.get("gruene_sherpa_group_ids")
     }
-    # Names of participants that no rule matches any more.
+    # Names of participants that no permission group matches any more.
     missing_user_ids = list(managed_user_ids - set(users))
     if missing_user_ids:
         users.update(

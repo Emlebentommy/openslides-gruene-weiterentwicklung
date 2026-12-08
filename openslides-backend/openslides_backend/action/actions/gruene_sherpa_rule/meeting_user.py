@@ -1,4 +1,4 @@
-"""GRUENE (Wunsch 3): Teilnehmende über Sherpa-Regeln, Kennzeichen der
+"""GRUENE (Wunsch 3): Sherpa-Import, Kennzeichen der
 Gruppen, in die der Abgleich eine Person gebracht hat."""
 
 from ....models.models import MeetingUser

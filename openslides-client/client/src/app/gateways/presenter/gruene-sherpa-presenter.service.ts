@@ -1,7 +1,7 @@
-// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+// GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 import { inject, Service } from '@angular/core';
 import { Id } from '@app/domain/definitions/key-types';
-import { GrueneSherpaCondition, GrueneSherpaSyncResult } from '@app/domain/models/gruene-sherpa/gruene-sherpa-rule';
+import { GrueneSherpaSyncResult } from '@app/domain/models/gruene-sherpa/gruene-sherpa-rule';
 
 import { Presenter } from './presenter';
 import { PresenterService } from './presenter.service';
@@ -23,11 +23,25 @@ export interface GrueneSherpaCatalogEntry {
     category?: string;
 }
 
+/**
+ * Änderungswunsch Ä7: a group of members of a unit, e.g. the Kreisvorstand of
+ * a Kreisverband. The key is unique within the unit.
+ */
+export interface GrueneSherpaGroup {
+    unit: string;
+    key: string;
+    name: string;
+    /** For grouping, e.g. "Bundesarbeitsgemeinschaften". */
+    category?: string;
+}
+
 export interface GrueneSherpaCatalog {
     available: boolean;
     genders?: GrueneSherpaCatalogEntry[];
     units?: GrueneSherpaCatalogEntry[];
     roles?: GrueneSherpaCatalogEntry[];
+    /** The groups of the Sherpa import. Only units with groups can be chosen. */
+    groups?: GrueneSherpaGroup[];
 }
 
 export interface GrueneSherpaPreviewPerson {
@@ -40,7 +54,7 @@ export interface GrueneSherpaPreviewPerson {
 
 export interface GrueneSherpaPreview extends GrueneSherpaSyncResult {
     vote_running: boolean;
-    /** Number of members per rule, in the order of the rules. */
+    /** Number of members per permission group, in the order of the permission groups. */
     rule_members: number[];
     created_persons: GrueneSherpaPreviewPerson[];
     added_persons: GrueneSherpaPreviewPerson[];
@@ -49,7 +63,8 @@ export interface GrueneSherpaPreview extends GrueneSherpaSyncResult {
 }
 
 export interface GrueneSherpaPreviewRule {
-    conditions: GrueneSherpaCondition[];
+    unit: string;
+    sherpa_group: string;
     group_ids: Id[];
 }
 

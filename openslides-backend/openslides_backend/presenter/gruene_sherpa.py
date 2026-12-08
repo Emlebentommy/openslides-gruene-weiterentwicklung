@@ -1,10 +1,10 @@
-"""GRUENE (Wunsch 3): Teilnehmende über Sherpa-Regeln, Katalog und Vorschau.
+"""GRUENE (Wunsch 3, Änderungswunsch Ä7): Sherpa-Import, Katalog und Vorschau.
 
-- gruene_sherpa_catalog: Geschlechter, Gliederungen und Rollen der Sherpa für
-  den Regel-Editor im Client.
+- gruene_sherpa_catalog: Geschlechter, Gliederungen, Rollen und Gruppen der
+  Sherpa für die Seite „Sherpa-Import“ im Client.
 - gruene_sherpa_preview: zeigt, was ein Abgleich ändern würde, ohne etwas zu
-  ändern. Mit "rules" gilt der ungespeicherte Stand des Editors, sonst die
-  gespeicherten Regeln.
+  ändern. Mit "rules" gilt der ungespeicherte Stand der Seite, sonst die
+  gespeicherten Berechtigungsgruppen.
 
 Beide brauchen das Recht user.can_manage in der Veranstaltung.
 """
@@ -13,9 +13,9 @@ from typing import Any
 
 import fastjsonschema
 
-from ..action.actions.gruene_sherpa_rule.conditions import (
+from ..action.actions.gruene_sherpa_rule.checks import (
     GRUENE_SHERPA_MAX_RULES,
-    gruene_sherpa_conditions_schema,
+    gruene_sherpa_key_schema,
 )
 from ..action.actions.gruene_sherpa_rule.plan import (
     GrueneSherpaChange,
@@ -37,7 +37,7 @@ gruene_sherpa_catalog_schema = fastjsonschema.compile(
         "$schema": schema_version,
         "type": "object",
         "title": "gruene_sherpa_catalog",
-        "description": "Genders, units and roles of the member database Sherpa.",
+        "description": "Genders, units, roles and groups of the member database Sherpa.",
         "properties": {"meeting_id": required_id_schema},
         "required": ["meeting_id"],
         "additionalProperties": False,
@@ -58,15 +58,17 @@ gruene_sherpa_preview_schema = fastjsonschema.compile(
                 "items": {
                     "type": "object",
                     "properties": {
-                        "conditions": gruene_sherpa_conditions_schema,
-                        # Rules without groups only count their members.
+                        "unit": gruene_sherpa_key_schema,
+                        "sherpa_group": gruene_sherpa_key_schema,
+                        # Permission groups without groups of the meeting only
+                        # count their members.
                         "group_ids": {
                             "type": "array",
                             "items": {"type": "integer", "minimum": 1},
                             "uniqueItems": True,
                         },
                     },
-                    "required": ["conditions", "group_ids"],
+                    "required": ["unit", "sherpa_group", "group_ids"],
                     "additionalProperties": False,
                 },
             },
@@ -115,7 +117,7 @@ class GrueneSherpaPreview(GrueneSherpaPresenterMixin):
     """
     Returns the numbers of a synchronization and the persons behind them:
     created (new accounts), added, changed, removed, unchanged. rule_members
-    is the number of members per rule.
+    is the number of members per permission group.
     """
 
     schema = gruene_sherpa_preview_schema

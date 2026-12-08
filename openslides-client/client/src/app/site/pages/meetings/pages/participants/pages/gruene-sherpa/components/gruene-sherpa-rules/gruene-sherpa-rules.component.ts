@@ -1,10 +1,9 @@
-// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+// GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatAutocompleteModule, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,14 +11,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Id } from '@app/domain/definitions/key-types';
-import {
-    GrueneSherpaCondition,
-    GrueneSherpaConditionType,
-    GrueneSherpaSyncResult
-} from '@app/domain/models/gruene-sherpa/gruene-sherpa-rule';
+import { GrueneSherpaSyncResult } from '@app/domain/models/gruene-sherpa/gruene-sherpa-rule';
 import {
     GrueneSherpaCatalog,
-    GrueneSherpaCatalogEntry,
     GrueneSherpaPresenterService,
     GrueneSherpaPreview
 } from '@app/gateways/presenter/gruene-sherpa-presenter.service';
@@ -48,23 +42,26 @@ import {
 import { ViewGroup } from '../../../../modules/groups/view-models/view-group';
 import { GRUENE_SHERPA_SUBSCRIPTION } from '../../gruene-sherpa.subscription';
 import {
-    GRUENE_SHERPA_CONDITION_LABELS,
-    GRUENE_SHERPA_CONDITION_TYPES,
-    GRUENE_SHERPA_MAX_CONDITIONS,
     GRUENE_SHERPA_MAX_RULES,
     GRUENE_SHERPA_RESULT_LABELS,
-    grueneCatalogEntries,
     grueneDraftFromRule,
     grueneEmptyDraft,
-    grueneEntryName,
+    grueneGroupForUnit,
+    grueneGroupName,
+    grueneGroupSections,
     grueneHasRuleChanges,
+    grueneHasSherpaGroup,
     grueneIsDraftComplete,
-    grueneIsUnknownKey,
+    grueneIsUnknownGroup,
+    grueneIsUnknownUnit,
     gruenePreviewRules,
     grueneRuleChanges,
     grueneSameRuleContents,
-    grueneSearchEntries,
-    GrueneSherpaRuleDraft
+    GrueneSherpaGroupSection,
+    GrueneSherpaRuleDraft,
+    GrueneSherpaUnitSection,
+    grueneUnitName,
+    grueneUnitSections
 } from '../../gruene-sherpa-logic';
 import { ViewGrueneSherpaRule } from '../../view-models/view-gruene-sherpa-rule';
 import {
@@ -73,10 +70,11 @@ import {
     GrueneSherpaPreviewDialogData
 } from '../gruene-sherpa-preview-dialog/gruene-sherpa-preview-dialog.component';
 
-interface SearchState {
-    query: string;
+interface UnitSearch {
+    /** The text in the field while searching, null while not searching. */
+    query: string | null;
     signature: string;
-    results: GrueneSherpaCatalogEntry[];
+    sections: GrueneSherpaUnitSection[];
 }
 
 interface LivePreview {
@@ -85,11 +83,12 @@ interface LivePreview {
 }
 
 /**
- * Edits the Sherpa rules of a meeting and synchronizes the participants.
+ * The Sherpa import of a meeting: edits its permission groups
+ * ("Berechtigungsgruppen") and synchronizes the participants.
  *
- * The rules are edited as drafts. Saving sends all changes of the rules and
+ * The permission groups are edited as drafts. Saving sends all changes and
  * the synchronization in one request, after a preview of the changes. While
- * nothing is edited, the drafts follow the stored rules.
+ * nothing is edited, the drafts follow the stored permission groups.
  */
 @Component({
     selector: `os-gruene-sherpa-rules`,
@@ -102,7 +101,6 @@ interface LivePreview {
         MatAutocompleteModule,
         MatButtonModule,
         MatCardModule,
-        MatChipsModule,
         MatFormFieldModule,
         MatIconModule,
         MatInputModule,
@@ -113,23 +111,21 @@ interface LivePreview {
     ]
 })
 export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements OnInit {
-    public readonly conditionTypes = GRUENE_SHERPA_CONDITION_TYPES;
     public readonly maxRules = GRUENE_SHERPA_MAX_RULES;
-    public readonly maxConditions = GRUENE_SHERPA_MAX_CONDITIONS;
     public readonly resultLabels: [keyof GrueneSherpaSyncResult, string][] = GRUENE_SHERPA_RESULT_LABELS;
 
     /** null while loading. */
     public catalog: GrueneSherpaCatalog | null = null;
     public catalogFailed = false;
 
-    /** True as soon as the stored rules are there. Before, nothing can be edited. */
+    /** True as soon as the stored permission groups are there. Before, nothing can be edited. */
     public rulesLoaded = false;
 
     public drafts: GrueneSherpaRuleDraft[] = [];
     public rules: ViewGrueneSherpaRule[] = [];
     public meeting: ViewMeeting | null = null;
 
-    /** The groups that rules can give: all groups without admins and anonymous. */
+    /** The groups that permission groups can give: all groups without admins and anonymous. */
     public groups: ViewGroup[] = [];
 
     /** The numbers if the drafts were saved now. */
@@ -171,11 +167,12 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
     private ruleMembers = new Map<number, number>();
     private nextKey = 1;
     private followStored = true;
-    private searchStates = new WeakMap<GrueneSherpaCondition, SearchState>();
+    private unitSearches = new Map<number, UnitSearch>();
+    private groupSectionsCache = new Map<string, GrueneSherpaGroupSection[]>();
     private previewTrigger = new Subject<void>();
 
     public ngOnInit(): void {
-        super.setTitle(`Sherpa rules`);
+        super.setTitle(`Sherpa import`);
         this.loadCatalog();
 
         this.subscriptions.push(
@@ -214,84 +211,88 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
             .catch(() => null);
     }
 
-    // Conditions
+    // Unit
 
-    public conditionLabel(type: GrueneSherpaConditionType): string {
-        return GRUENE_SHERPA_CONDITION_LABELS[type];
-    }
+    /** Shows the name of the chosen unit in the field instead of its key. */
+    public readonly unitDisplay = (key: string): string => grueneUnitName(this.catalog, key);
 
-    public entries(type: GrueneSherpaConditionType): GrueneSherpaCatalogEntry[] {
-        return grueneCatalogEntries(this.catalog, type);
-    }
-
-    public entryName(condition: GrueneSherpaCondition, key: string): string {
-        return grueneEntryName(this.entries(condition.type), key);
-    }
-
-    public isUnknown(condition: GrueneSherpaCondition, key: string): boolean {
-        return this.available && grueneIsUnknownKey(this.entries(condition.type), key);
+    public unitName(draft: GrueneSherpaRuleDraft): string {
+        return grueneUnitName(this.catalog, draft.unit);
     }
 
     /**
-     * The search results of a condition. The same list comes back as long as
+     * The units for the search of a draft. The same list comes back as long as
      * nothing changed, so that the autocomplete keeps its options.
      */
-    public searchResults(condition: GrueneSherpaCondition): GrueneSherpaCatalogEntry[] {
-        const state = this.searchState(condition);
-        const signature = [this.available, condition.type, state.query, ...condition.values].join(`\u0000`);
-        if (state.signature !== signature) {
-            state.signature = signature;
-            state.results = grueneSearchEntries(this.entries(condition.type), state.query, condition.values);
+    public unitSections(draft: GrueneSherpaRuleDraft): GrueneSherpaUnitSection[] {
+        const search = this.unitSearch(draft);
+        const signature = [this.available, search.query ?? ``].join(`\u0000`);
+        if (search.signature !== signature) {
+            search.signature = signature;
+            search.sections = grueneUnitSections(this.catalog, search.query ?? ``);
         }
-        return state.results;
+        return search.sections;
     }
 
-    public setQuery(condition: GrueneSherpaCondition, query: string): void {
-        this.searchState(condition).query = query ?? ``;
+    public setUnitQuery(draft: GrueneSherpaRuleDraft, query: string): void {
+        this.unitSearch(draft).query = query ?? ``;
     }
 
-    public addValue(condition: GrueneSherpaCondition, event: MatAutocompleteSelectedEvent): void {
-        const key = event.option.value as string;
+    /** Entering the field shows all units, not only those matching the current name. */
+    public startUnitSearch(draft: GrueneSherpaRuleDraft): void {
+        const search = this.unitSearch(draft);
+        if (search.query === null) {
+            search.query = ``;
+        }
+    }
+
+    public endUnitSearch(draft: GrueneSherpaRuleDraft, input: HTMLInputElement): void {
+        this.unitSearch(draft).query = null;
+        input.value = grueneUnitName(this.catalog, draft.unit);
+    }
+
+    public setUnit(draft: GrueneSherpaRuleDraft, event: MatAutocompleteSelectedEvent, input: HTMLInputElement): void {
+        const unit = event.option.value as string;
         event.option.deselect();
-        this.setQuery(condition, ``);
-        if (key && !condition.values.includes(key)) {
-            condition.values = [...condition.values, key];
+        if (unit && unit !== draft.unit) {
+            draft.sherpa_group = grueneGroupForUnit(this.catalog, unit, draft.sherpa_group);
+            draft.unit = unit;
+            this.edited();
+        }
+        this.endUnitSearch(draft, input);
+        input.blur();
+    }
+
+    public isUnknownUnit(draft: GrueneSherpaRuleDraft): boolean {
+        return grueneIsUnknownUnit(this.catalog, draft.unit);
+    }
+
+    // Group in Sherpa
+
+    public groupSections(draft: GrueneSherpaRuleDraft): GrueneSherpaGroupSection[] {
+        const cacheKey = `${this.available}\u0000${draft.unit}`;
+        if (!this.groupSectionsCache.has(cacheKey)) {
+            this.groupSectionsCache.set(cacheKey, grueneGroupSections(this.catalog, draft.unit));
+        }
+        return this.groupSectionsCache.get(cacheKey)!;
+    }
+
+    public groupName(draft: GrueneSherpaRuleDraft): string {
+        return grueneGroupName(this.catalog, draft.unit, draft.sherpa_group);
+    }
+
+    public isUnknownGroup(draft: GrueneSherpaRuleDraft): boolean {
+        return grueneIsUnknownGroup(this.catalog, draft.unit, draft.sherpa_group);
+    }
+
+    public setSherpaGroup(draft: GrueneSherpaRuleDraft, group: string): void {
+        if (draft.sherpa_group !== group) {
+            draft.sherpa_group = group ?? ``;
             this.edited();
         }
     }
 
-    public removeValue(condition: GrueneSherpaCondition, key: string): void {
-        condition.values = condition.values.filter(value => value !== key);
-        this.edited();
-    }
-
-    public setValues(condition: GrueneSherpaCondition, values: string[]): void {
-        condition.values = [...(values ?? [])];
-        this.edited();
-    }
-
-    public setType(condition: GrueneSherpaCondition, type: GrueneSherpaConditionType): void {
-        if (condition.type !== type) {
-            condition.type = type;
-            condition.values = [];
-            this.setQuery(condition, ``);
-            this.edited();
-        }
-    }
-
-    public addCondition(draft: GrueneSherpaRuleDraft): void {
-        const used = new Set(draft.conditions.map(condition => condition.type));
-        const type = this.conditionTypes.find(candidate => !used.has(candidate)) ?? `role`;
-        draft.conditions = [...draft.conditions, { type, values: [] }];
-        this.edited();
-    }
-
-    public removeCondition(draft: GrueneSherpaRuleDraft, index: number): void {
-        draft.conditions = draft.conditions.filter((_, conditionIndex) => conditionIndex !== index);
-        this.edited();
-    }
-
-    // Rules
+    // Permission groups
 
     public addRule(): void {
         const defaultGroupId = this.meeting?.default_group_id;
@@ -302,6 +303,7 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
 
     public removeRule(draft: GrueneSherpaRuleDraft): void {
         this.drafts = this.drafts.filter(candidate => candidate !== draft);
+        this.unitSearches.delete(draft.key);
         this.edited();
     }
 
@@ -310,16 +312,14 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
         this.edited();
     }
 
-    /** Call after every change of a draft. Names do not change the preview. */
-    public edited(preview = true): void {
+    /** Call after every change of a draft. */
+    public edited(): void {
         this.followStored = false;
-        if (preview) {
-            this.previewTrigger.next();
-        }
+        this.previewTrigger.next();
     }
 
-    public placeholderName(index: number): string {
-        return `${this.translate.instant(`Rule`)} ${index + 1}`;
+    public hasSherpaGroup(draft: GrueneSherpaRuleDraft): boolean {
+        return grueneHasSherpaGroup(draft);
     }
 
     /** The number of members of a draft, or null if unknown. */
@@ -329,12 +329,8 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
 
     public memberText(count: number): string {
         return count === 1
-            ? this.translate.instant(`1 member of Sherpa meets all conditions.`)
-            : this.translate.instant(`{{count}} members of Sherpa meet all conditions.`, { count });
-    }
-
-    public missingValues(draft: GrueneSherpaRuleDraft): boolean {
-        return !draft.conditions.length || draft.conditions.some(condition => !condition.values.length);
+            ? this.translate.instant(`1 member of Sherpa belongs to this group.`)
+            : this.translate.instant(`{{count}} members of Sherpa belong to this group.`, { count });
     }
 
     public resultValue(result: GrueneSherpaSyncResult | null | undefined, key: keyof GrueneSherpaSyncResult): number {
@@ -344,7 +340,7 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
     // Saving and synchronizing
 
     public async discardChanges(): Promise<void> {
-        const title = this.translate.instant(`Discard all unsaved changes of the rules?`);
+        const title = this.translate.instant(`Discard all unsaved changes of the permission groups?`);
         if (await this.prompt.open(title)) {
             this.followStored = true;
             this.rebuildDrafts();
@@ -361,7 +357,7 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
             const preview = await this.presenter.preview(meetingId, gruenePreviewRules(this.drafts).rules);
             const choice = await this.confirm(
                 preview,
-                `Save rules and synchronize`,
+                `Save permission groups and synchronize`,
                 `Save and synchronize`,
                 `Only save`
             );
@@ -370,8 +366,8 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
             }
             const sync = choice === `sync`;
             await this.ruleRepo.saveRules(grueneRuleChanges(this.drafts, this.rules), sync, meetingId);
-            // The drafts take over the stored rules (with their ids) as soon as
-            // they are there; they may already have arrived.
+            // The drafts take over the stored permission groups (with their ids)
+            // as soon as they are there; they may already have arrived.
             this.followStored = true;
             if (grueneSameRuleContents(this.drafts, this.rules)) {
                 this.rebuildDrafts();
@@ -379,8 +375,8 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
             this.matSnackBar.open(
                 this.translate.instant(
                     sync
-                        ? `The rules have been saved and the participants synchronized.`
-                        : `The rules have been saved. The participants change with the next synchronization.`
+                        ? `The permission groups have been saved and the participants synchronized.`
+                        : `The permission groups have been saved. The participants change with the next synchronization.`
                 ),
                 `Ok`,
                 {
@@ -448,6 +444,7 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
             .catalog(meetingId)
             .then(catalog => {
                 this.catalog = catalog;
+                this.groupSectionsCache.clear();
                 this.previewTrigger.next();
             })
             .catch(e => {
@@ -463,20 +460,20 @@ export class GrueneSherpaRulesComponent extends BaseMeetingComponent implements 
         }
     }
 
-    /** Takes over the stored rules; drafts of the same rule keep their key. */
+    /** Takes over the stored permission groups; drafts of the same one keep their key. */
     private rebuildDrafts(): void {
         const keys = new Map(this.drafts.filter(draft => draft.id).map(draft => [draft.id, draft.key]));
         this.drafts = this.rules.map(rule => grueneDraftFromRule(rule, keys.get(rule.id) ?? this.nextKey++));
         this.previewTrigger.next();
     }
 
-    private searchState(condition: GrueneSherpaCondition): SearchState {
-        let state = this.searchStates.get(condition);
-        if (!state) {
-            state = { query: ``, signature: ``, results: [] };
-            this.searchStates.set(condition, state);
+    private unitSearch(draft: GrueneSherpaRuleDraft): UnitSearch {
+        let search = this.unitSearches.get(draft.key);
+        if (!search) {
+            search = { query: null, signature: `-`, sections: [] };
+            this.unitSearches.set(draft.key, search);
         }
-        return state;
+        return search;
     }
 
     private loadLivePreview(): Observable<LivePreview> {

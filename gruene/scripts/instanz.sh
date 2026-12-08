@@ -31,8 +31,8 @@ TESTPOSTFACH_PORT=8025
 
 # Sherpa-Abgleich (Wunsch 3 und 6): Ein cron-Eintrag mit dieser Marke ruft
 # alle 15 Minuten "sherpa-abgleich zeitplan" auf. Er gleicht die Teilnehmenden
-# der Veranstaltungen mit Sherpa-Regeln und die Admins der Gremien mit
-# Sherpa-Rollen ab.
+# der Veranstaltungen mit Sherpa-Import (Berechtigungsgruppen) und die Admins
+# der Gremien mit Sherpa-Rollen ab.
 SHERPA_PROTOKOLL="$INSTANZ_DIR/sherpa-abgleich.log"
 SHERPA_SPERRE="$INSTANZ_DIR/.sherpa-abgleich.lock"
 SHERPA_CRON_MARKE="# gruene-sherpa-abgleich"
@@ -550,12 +550,19 @@ sherpa_cron_rest() {
   crontab -l 2>/dev/null | grep -vF "$SHERPA_CRON_MARKE" || true
 }
 
-# Aktive (nicht archivierte) Veranstaltungen mit mindestens einer Sherpa-Regel
+# Aktive (nicht archivierte) Veranstaltungen mit mindestens einer
+# Berechtigungsgruppe des Sherpa-Imports oder mit Teilnehmenden, die der
+# Abgleich gebracht hat (Ä7). Ohne Berechtigungsgruppe nimmt der Abgleich
+# diese Teilnehmenden einmal heraus, z. B. nachdem die Migration 0913 Regeln
+# mit Geschlecht gelöscht hat.
 sherpa_veranstaltungen() {
   dc exec -T --user postgres postgres psql -U openslides -d openslides -At -v ON_ERROR_STOP=1 -c \
-    "SELECT DISTINCT r.meeting_id FROM gruene_sherpa_rule_t r
-       JOIN meeting_t m ON m.id = r.meeting_id
+    "SELECT m.id FROM meeting_t m
       WHERE m.is_active_in_organization_id IS NOT NULL
+        AND (EXISTS (SELECT 1 FROM gruene_sherpa_rule_t r WHERE r.meeting_id = m.id)
+             OR EXISTS (SELECT 1 FROM nm_group_gsmui_meeting_user_t n
+                          JOIN meeting_user_t mu ON mu.id = n.meeting_user_id
+                         WHERE mu.meeting_id = m.id))
       ORDER BY 1"
 }
 
@@ -579,8 +586,8 @@ sherpa_abgleich_jetzt() {
   [[ -x "$OSMANAGE" ]] || fehler "osmanage fehlt noch. Bitte zuerst: $0 start"
   local ids id fehlgeschlagen=0
   ids="$(sherpa_veranstaltungen)" ||
-    fehler "Die Veranstaltungen mit Sherpa-Regeln konnten nicht gelesen werden."
-  [[ -n "$ids" ]] || info "Keine aktive Veranstaltung mit Sherpa-Regeln."
+    fehler "Die Veranstaltungen mit Sherpa-Import konnten nicht gelesen werden."
+  [[ -n "$ids" ]] || info "Keine aktive Veranstaltung mit Sherpa-Import."
   for id in $ids; do
     [[ "$id" =~ ^[0-9]+$ ]] || continue
     info "Gleiche Veranstaltung $id mit Sherpa ab …"
@@ -681,8 +688,8 @@ ${FETT}Befehle:${NORMAL}
   zuruecksetzen            ALLE Daten löschen (fragt nach)
   testpostfach [an|aus]    Test-Postfach für E-Mails (Mailpit): ein-/ausschalten, Zugang anzeigen
   testpostfach passwort    Passwort der Weboberfläche des Test-Postfachs anzeigen
-  sherpa-abgleich [an|aus] Sherpa-Regeln und -Rollen alle 15 Minuten abgleichen (cron): ein-/ausschalten, Stand anzeigen
-  sherpa-abgleich jetzt    Veranstaltungen mit Sherpa-Regeln und Gremien mit Sherpa-Rollen sofort abgleichen
+  sherpa-abgleich [an|aus] Sherpa-Import und -Rollen alle 15 Minuten abgleichen (cron): ein-/ausschalten, Stand anzeigen
+  sherpa-abgleich jetzt    Veranstaltungen mit Sherpa-Import und Gremien mit Sherpa-Rollen sofort abgleichen
   osmanage <…>             OpenSlides-Verwaltungswerkzeug aufrufen, z. B.: osmanage --help
 
 ${FETT}Umgebungsvariablen:${NORMAL}
