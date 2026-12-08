@@ -36,6 +36,8 @@
             <os-detail-view-navigator [model]="poll"></os-detail-view-navigator>
         }
         <span>{{ poll.stateVerbose | translate }}</span>
+        <!-- GRUENE: Frauenvotum -->
+        <os-gruene-women-vote-label [poll]="poll" [separator]="true" />
     </div>
 
     <!-- Voted Indicator -->

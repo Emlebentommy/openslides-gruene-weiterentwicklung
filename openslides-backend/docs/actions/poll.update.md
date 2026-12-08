@@ -31,6 +31,9 @@
 // Optional, type==named
     live_voting_enabled: boolean
 
+// Optional, GRUENE: women's vote (Frauenvotum); electronic polls only in state created, analog polls in every state
+    gruene_women_vote: boolean
+
 // action called internally
     entitled_users_at_stop: json
 }
@@ -49,6 +52,8 @@ The `live_voting_enabled` could be set for named motion and following named assi
 - polls with pollmethod `Y` and not `global_yes` and `max_votes_amount` of 1
 - polls with pollmethod `YNA` or `YN` and only one option
 - list polls
+
+GRUENE: `gruene_women_vote` (women's vote, only women vote) can change for electronic polls only in state *created*. For analog polls it is only a label and can change in every state.
 
 ## Permissions
 The request user needs:

@@ -8,6 +8,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { RouterModule } from '@angular/router';
 import { OpenSlidesTranslationModule } from '@app/site/modules/translations';
 import { MeetingsComponentCollectorModule } from '@app/site/pages/meetings/modules/meetings-component-collector';
+import { GrueneWomenVoteLabelComponent } from '@app/site/pages/meetings/modules/poll/gruene-women-vote/gruene-women-vote-label/gruene-women-vote-label.component'; // GRUENE: Frauenvotum
 import { DirectivesModule } from '@app/ui/directives';
 import { HeadBarModule } from '@app/ui/modules/head-bar';
 import { ListModule } from '@app/ui/modules/list';
@@ -22,6 +23,7 @@ import { AssignmentPollMainComponent } from './components/assignment-poll-main/a
     declarations: [AssignmentPollDetailComponent, AssignmentPollMainComponent],
     imports: [
         CommonModule,
+        GrueneWomenVoteLabelComponent, // GRUENE: Frauenvotum
         AssignmentPollsRoutingModule,
         AssignmentPollModule,
         AssignmentPollServiceModule,

@@ -2734,6 +2734,12 @@ class Poll(Model, PollModelMixin):
             "description": "If true, the vote service sends the votes of the users to the autoupdate service."
         },
     )
+    gruene_women_vote = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "If true, only women vote, the vote service rejects the votes of everybody else. What counts is the person who votes, with a delegated vote the person who holds it."
+        },
+    )
     sequential_number = fields.IntegerField(
         required=True,
         read_only=True,

@@ -9,6 +9,7 @@
     <h1>
       {{ .Title }}
     </h1>
+    {{/* GRUENE: Frauenvotum */}}{{ if .GrueneWomenVote }}<div class="gruene-women-vote"><i>{{ Loc.GrueneGet "Women's vote" }}</i></div>{{ end }}
   </div>
 
   {{ if .State }}

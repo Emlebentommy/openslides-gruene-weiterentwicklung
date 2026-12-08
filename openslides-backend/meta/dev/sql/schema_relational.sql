@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '6c4a849ddb2c17b7e52ae40d64ca6101'
+-- MODELS_YML_CHECKSUM = '6692bd8b447f51ade4147f4a4add4c8e'
 
 
 -- ENUM definitions
@@ -2174,6 +2174,8 @@ CREATE TABLE poll_t (
     entitled_users_at_stop jsonb,
     live_voting_enabled boolean
         CONSTRAINT default_poll_live_voting_enabled DEFAULT False,
+    gruene_women_vote boolean
+        CONSTRAINT default_poll_gruene_women_vote DEFAULT False,
     sequential_number integer
         CONSTRAINT required_poll_sequential_number NOT NULL,
     CONSTRAINT unique_poll_sequential_number_meeting_id UNIQUE (sequential_number, meeting_id) DEFERRABLE,
@@ -2195,6 +2197,7 @@ CREATE TABLE poll_t (
 
 
 comment on column poll_t.live_voting_enabled is 'If true, the vote service sends the votes of the users to the autoupdate service.';
+comment on column poll_t.gruene_women_vote is 'If true, only women vote, the vote service rejects the votes of everybody else. What counts is the person who votes, with a delegated vote the person who holds it.';
 comment on column poll_t.sequential_number is 'The (positive) serial number of this model in its meeting. This number is auto-generated and read-only.';
 
 /*

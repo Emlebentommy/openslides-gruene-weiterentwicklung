@@ -67,6 +67,7 @@ class PollCreateAction(
             "entitled_group_ids",
             "backend",
             "live_voting_enabled",
+            "gruene_women_vote",  # GRUENE: Frauenvotum
         ],
         additional_optional_fields={
             "publish_immediately": {"type": "boolean"},

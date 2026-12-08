@@ -1300,3 +1300,16 @@ msgstr "Die Redebox ist leer."
 
 msgid "Nobody in the speech box can be put on the list of speakers now."
 msgstr "Niemand in der Redebox kann gerade auf die Redeliste gesetzt werden."
+
+# Weiterentwicklungen II: Frauenvotum
+msgid "Women's vote"
+msgstr "Frauenvotum"
+
+msgid "Only women of the entitled groups count: only those with the gender \"female\" may vote."
+msgstr "Es zählen nur Frauen der stimmberechtigten Gruppen: Abstimmen darf nur, wer das Geschlecht „weiblich“ hat."
+
+msgid "Only a label: count the votes of women only."
+msgstr "Nur eine Kennzeichnung: Zählen Sie nur die Stimmen der Frauen."
+
+msgid "In a women's vote, only women vote."
+msgstr "Bei einem Frauenvotum stimmen nur Frauen ab."

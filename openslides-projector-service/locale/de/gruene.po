@@ -42,3 +42,7 @@ msgstr "Alle Markierungen entfernen"
 
 msgid "The second motion of the comparison does not exist."
 msgstr "Der zweite Antrag der Gegenüberstellung existiert nicht."
+
+# Weiterentwicklungen II: Frauenvotum
+msgid "Women's vote"
+msgstr "Frauenvotum"

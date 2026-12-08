@@ -5,6 +5,7 @@
   {{ if .State }}
     <div class="single-votes-slidetitle">
       <h1>{{ .Title }}</h1>
+      {{/* GRUENE: Frauenvotum */}}{{ if .GrueneWomenVote }}<div class="gruene-women-vote"><i>{{ Loc.GrueneGet "Women's vote" }}</i></div>{{ end }}
     </div>
     <div class="state-message"><i>{{ .State }}</i></div>
   {{ else }}
@@ -14,6 +15,7 @@
         {{ if .Subtitle }}
           <h2 class="poll-title">{{ .Subtitle }}</h2>
         {{ end }}
+        {{/* GRUENE: Frauenvotum */}}{{ if .GrueneWomenVote }}<div class="gruene-women-vote"><i>{{ Loc.GrueneGet "Women's vote" }}</i></div>{{ end }}
       </div>
 
       <div class="poll-bar-wrapper">

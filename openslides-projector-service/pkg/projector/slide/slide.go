@@ -52,7 +52,7 @@ func New(ctx context.Context, db *database.Datastore, locale *i18n.ProjectorLoca
 	routes["meeting_mediafile"] = MeetingMediafileSlideHandler
 	routes["motion"] = MotionSlideHandler
 	routes["motion_block"] = MotionBlockSlideHandler
-	routes["poll"] = PollSlideHandler
+	routes["poll"] = GruenePollSlideHandler // GRUENE: Frauenvotum
 	routes["projector_countdown"] = ProjectorCountdownSlideHandler
 	routes["projector_message"] = ProjectorMessageSlideHandler
 	routes["topic"] = TopicSlideHandler

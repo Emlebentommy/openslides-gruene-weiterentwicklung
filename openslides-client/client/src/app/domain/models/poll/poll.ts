@@ -28,6 +28,8 @@ export class Poll extends BaseDecimalModel<Poll> {
     public votescast!: number;
     public live_votes: Record<number, any>;
     public live_voting_enabled: number[];
+    /** GRUENE: Frauenvotum (Weiterentwicklungen II). Only women vote. */
+    public gruene_women_vote: boolean;
     public onehundred_percent_base!: PollPercentBase;
 
     /**
@@ -171,6 +173,7 @@ export class Poll extends BaseDecimalModel<Poll> {
         `votescast`,
         `entitled_users_at_stop`,
         `live_voting_enabled`,
+        `gruene_women_vote`, // GRUENE: Frauenvotum
         `live_votes`,
         `sequential_number`,
         `content_object_id`,

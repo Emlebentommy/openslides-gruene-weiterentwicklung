@@ -150,6 +150,16 @@
             }
         }
 
+        <!-- GRUENE: Frauenvotum (Weiterentwicklungen II) -->
+        @if (grueneShowWomenVote) {
+            <div class="margin-bottom-15">
+                <mat-checkbox formControlName="gruene_women_vote">
+                    {{ grueneWomenVoteLabel | translate }}
+                </mat-checkbox>
+                <mat-hint>{{ grueneWomenVoteHint | translate }}</mat-hint>
+            </div>
+        }
+
         <div class="info-grid">
             <!-- 100 Percent Base -->
             <div>

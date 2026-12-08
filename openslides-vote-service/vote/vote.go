@@ -367,6 +367,11 @@ func ensureVoteUser(ctx context.Context, ds *dsfetch.Fetch, poll dsmodels.Poll, 
 		return MessageErrorf(ErrNotAllowed, "User %d is not allowed to vote. He is not in an entitled group", voteUser)
 	}
 
+	// GRUENE: Frauenvotum. Die Person, die abstimmt, muss eine Frau sein.
+	if err := grueneEnsureWomenVote(ctx, ds, poll, requestUser); err != nil {
+		return err
+	}
+
 	delegationActivated, err := ds.Meeting_UsersEnableVoteDelegations(poll.MeetingID).Value(ctx)
 	if err != nil {
 		return fmt.Errorf("fetching user enable vote delegation: %w", err)
@@ -662,6 +667,11 @@ func preload(ctx context.Context, ds *dsfetch.Fetch, poll dsmodels.Poll) error {
 	// Thrid or forth database request to get is present_in_meeting for all users and delegates.
 	if err := ds.Execute(ctx); err != nil {
 		return fmt.Errorf("preloading user data: %w", err)
+	}
+
+	// GRUENE: Frauenvotum. Das Geschlecht aller, die abstimmen können.
+	if err := gruenePreloadWomenVote(ctx, ds, poll, userIDs, delegatedUserIDs); err != nil {
+		return err
 	}
 
 	return nil

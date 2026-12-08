@@ -97,6 +97,7 @@ export class PollRepositoryService extends BaseMeetingRelatedRepository<ViewPoll
             description: poll.description,
             options: this.getAnalogOptions(poll.options),
             content_object_id: poll.content_object_id,
+            gruene_women_vote: poll.gruene_women_vote, // GRUENE: Frauenvotum
             ...this.getAnalogPollVotesValues(poll),
             ...this.getAnalogPollGlobalValues(poll)
         };
@@ -121,7 +122,8 @@ export class PollRepositoryService extends BaseMeetingRelatedRepository<ViewPoll
             content_object_id: poll.content_object_id,
             entitled_group_ids: poll.entitled_group_ids,
             backend: poll.backend,
-            live_voting_enabled: poll.live_voting_enabled
+            live_voting_enabled: poll.live_voting_enabled,
+            gruene_women_vote: poll.gruene_women_vote // GRUENE: Frauenvotum
         };
 
         if (poll.type !== PollType.Named) {
@@ -184,6 +186,7 @@ export class PollRepositoryService extends BaseMeetingRelatedRepository<ViewPoll
             onehundred_percent_base: update.onehundred_percent_base,
             pollmethod: update.pollmethod,
             title: update.title,
+            gruene_women_vote: update.gruene_women_vote, // GRUENE: Frauenvotum
             ...this.getAnalogPollVotesValues(update)
         };
         return payload;
@@ -196,6 +199,9 @@ export class PollRepositoryService extends BaseMeetingRelatedRepository<ViewPoll
             description: update.description,
             onehundred_percent_base: update.onehundred_percent_base,
             title: update.title,
+            // GRUENE: Frauenvotum. Bei analogen Abstimmungen nur eine Kennzeichnung,
+            // daher auch nach dem Eintragen der Ergebnisse änderbar.
+            gruene_women_vote: update.gruene_women_vote,
             ...this.getAnalogPollVotesValues(update)
         };
         return payload;
@@ -217,7 +223,10 @@ export class PollRepositoryService extends BaseMeetingRelatedRepository<ViewPoll
             global_abstain: update.global_abstain,
             global_no: update.global_no,
             global_yes: update.global_yes,
-            live_voting_enabled: update.live_voting_enabled
+            live_voting_enabled: update.live_voting_enabled,
+            // GRUENE: Frauenvotum. Fehlt bei begonnenen Abstimmungen (siehe
+            // updateElectronicPoll), dann bleibt es, wie es ist.
+            gruene_women_vote: update.gruene_women_vote
         };
         return this.sendActionToBackend(PollAction.UPDATE, payload);
     }
