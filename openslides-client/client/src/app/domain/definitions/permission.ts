@@ -19,6 +19,8 @@ export enum Permission {
     listOfSpeakersCanManageModeratorNotes = `list_of_speakers.can_manage_moderator_notes`,
     listOfSpeakersCanSee = `list_of_speakers.can_see`,
     listOfSpeakersCanSeeModeratorNotes = `list_of_speakers.can_see_moderator_notes`,
+    listOfSpeakersGrueneCanManageSpeakingTime = `list_of_speakers.gruene_can_manage_speaking_time`,
+    listOfSpeakersGrueneCanSeeSpeakingTime = `list_of_speakers.gruene_can_see_speaking_time`,
     mediafileCanManage = `mediafile.can_manage`,
     mediafileCanSee = `mediafile.can_see`,
     meetingCanManageLogosAndFonts = `meeting.can_manage_logos_and_fonts`,

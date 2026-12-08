@@ -221,7 +221,8 @@
                     <os-countdown-time [countdown]="getSpeakerCountdown()" [unstyled]="true"></os-countdown-time>
                 </span>
             }
-            @if (canManage) {
+            <!-- GRUENE (Ä4): also for "Can manage individual speaking times" -->
+            @if (canManage || grueneCanManageSpeakingTime) {
                 <!-- more menu button -->
                 <button
                     mat-icon-button
@@ -404,11 +405,15 @@
             ) {
                 <mat-divider />
             }
-            <!-- GRUENE: Individuelle Redezeit (Wunsch 10) -->
+        }
+        <!-- GRUENE: Individuelle Redezeit (Wunsch 10), eigenes Recht (Ä4) -->
+        @if (grueneCanManageSpeakingTime) {
             <button mat-menu-item (click)="onSpeakingTimeButton()">
                 <mat-icon>timer</mat-icon>
                 <span>{{ 'Individual speaking time ...' | translate }}</span>
             </button>
+        }
+        @if (canManage) {
             <mat-divider />
             <!-- remove speaker from list -->
             <button mat-menu-item (click)="removeSpeaker()">

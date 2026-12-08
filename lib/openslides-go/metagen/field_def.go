@@ -1335,7 +1335,6 @@ var RestrictionModes = map[string]string{
 	"speaker/answer":                              "A",
 	"speaker/begin_time":                          "A",
 	"speaker/end_time":                            "A",
-	"speaker/gruene_speaking_time":                "A",
 	"speaker/id":                                  "A",
 	"speaker/list_of_speakers_id":                 "A",
 	"speaker/meeting_id":                          "A",
@@ -1349,6 +1348,7 @@ var RestrictionModes = map[string]string{
 	"speaker/total_pause":                         "A",
 	"speaker/unpause_time":                        "A",
 	"speaker/weight":                              "A",
+	"speaker/gruene_speaking_time":                "B",
 
 	// structure_level
 	"structure_level/color":                                "A",

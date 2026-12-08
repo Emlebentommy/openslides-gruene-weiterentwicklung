@@ -893,6 +893,7 @@ var collectionFields = [...]collectionField{
 	{"projector_message", "message"},
 	{"projector_message", "projection_ids"},
 	{"speaker", "A"},
+	{"speaker", "B"},
 	{"speaker", "answer"},
 	{"speaker", "begin_time"},
 	{"speaker", "end_time"},
@@ -2832,316 +2833,318 @@ func collectionFieldToID(cf string) int {
 		return 889
 	case "speaker/A":
 		return 890
-	case "speaker/answer":
+	case "speaker/B":
 		return 891
-	case "speaker/begin_time":
+	case "speaker/answer":
 		return 892
-	case "speaker/end_time":
+	case "speaker/begin_time":
 		return 893
-	case "speaker/gruene_speaking_time":
+	case "speaker/end_time":
 		return 894
-	case "speaker/id":
+	case "speaker/gruene_speaking_time":
 		return 895
-	case "speaker/list_of_speakers_id":
+	case "speaker/id":
 		return 896
-	case "speaker/meeting_id":
+	case "speaker/list_of_speakers_id":
 		return 897
-	case "speaker/meeting_user_id":
+	case "speaker/meeting_id":
 		return 898
-	case "speaker/note":
+	case "speaker/meeting_user_id":
 		return 899
-	case "speaker/pause_time":
+	case "speaker/note":
 		return 900
-	case "speaker/point_of_order":
+	case "speaker/pause_time":
 		return 901
-	case "speaker/point_of_order_category_id":
+	case "speaker/point_of_order":
 		return 902
-	case "speaker/speech_state":
+	case "speaker/point_of_order_category_id":
 		return 903
-	case "speaker/structure_level_list_of_speakers_id":
+	case "speaker/speech_state":
 		return 904
-	case "speaker/total_pause":
+	case "speaker/structure_level_list_of_speakers_id":
 		return 905
-	case "speaker/unpause_time":
+	case "speaker/total_pause":
 		return 906
-	case "speaker/weight":
+	case "speaker/unpause_time":
 		return 907
-	case "structure_level/A":
+	case "speaker/weight":
 		return 908
-	case "structure_level/color":
+	case "structure_level/A":
 		return 909
-	case "structure_level/default_time":
+	case "structure_level/color":
 		return 910
-	case "structure_level/gruene_delegate_seats":
+	case "structure_level/default_time":
 		return 911
-	case "structure_level/id":
+	case "structure_level/gruene_delegate_seats":
 		return 912
-	case "structure_level/meeting_id":
+	case "structure_level/id":
 		return 913
-	case "structure_level/meeting_user_ids":
+	case "structure_level/meeting_id":
 		return 914
-	case "structure_level/name":
+	case "structure_level/meeting_user_ids":
 		return 915
-	case "structure_level/structure_level_list_of_speakers_ids":
+	case "structure_level/name":
 		return 916
-	case "structure_level_list_of_speakers/A":
+	case "structure_level/structure_level_list_of_speakers_ids":
 		return 917
-	case "structure_level_list_of_speakers/additional_time":
+	case "structure_level_list_of_speakers/A":
 		return 918
-	case "structure_level_list_of_speakers/current_start_time":
+	case "structure_level_list_of_speakers/additional_time":
 		return 919
-	case "structure_level_list_of_speakers/id":
+	case "structure_level_list_of_speakers/current_start_time":
 		return 920
-	case "structure_level_list_of_speakers/initial_time":
+	case "structure_level_list_of_speakers/id":
 		return 921
-	case "structure_level_list_of_speakers/list_of_speakers_id":
+	case "structure_level_list_of_speakers/initial_time":
 		return 922
-	case "structure_level_list_of_speakers/meeting_id":
+	case "structure_level_list_of_speakers/list_of_speakers_id":
 		return 923
-	case "structure_level_list_of_speakers/remaining_time":
+	case "structure_level_list_of_speakers/meeting_id":
 		return 924
-	case "structure_level_list_of_speakers/speaker_ids":
+	case "structure_level_list_of_speakers/remaining_time":
 		return 925
-	case "structure_level_list_of_speakers/structure_level_id":
+	case "structure_level_list_of_speakers/speaker_ids":
 		return 926
-	case "tag/A":
+	case "structure_level_list_of_speakers/structure_level_id":
 		return 927
-	case "tag/id":
+	case "tag/A":
 		return 928
-	case "tag/meeting_id":
+	case "tag/id":
 		return 929
-	case "tag/name":
+	case "tag/meeting_id":
 		return 930
-	case "tag/tagged_ids":
+	case "tag/name":
 		return 931
-	case "theme/A":
+	case "tag/tagged_ids":
 		return 932
-	case "theme/abstain":
+	case "theme/A":
 		return 933
-	case "theme/accent_100":
+	case "theme/abstain":
 		return 934
-	case "theme/accent_200":
+	case "theme/accent_100":
 		return 935
-	case "theme/accent_300":
+	case "theme/accent_200":
 		return 936
-	case "theme/accent_400":
+	case "theme/accent_300":
 		return 937
-	case "theme/accent_50":
+	case "theme/accent_400":
 		return 938
-	case "theme/accent_500":
+	case "theme/accent_50":
 		return 939
-	case "theme/accent_600":
+	case "theme/accent_500":
 		return 940
-	case "theme/accent_700":
+	case "theme/accent_600":
 		return 941
-	case "theme/accent_800":
+	case "theme/accent_700":
 		return 942
-	case "theme/accent_900":
+	case "theme/accent_800":
 		return 943
-	case "theme/accent_a100":
+	case "theme/accent_900":
 		return 944
-	case "theme/accent_a200":
+	case "theme/accent_a100":
 		return 945
-	case "theme/accent_a400":
+	case "theme/accent_a200":
 		return 946
-	case "theme/accent_a700":
+	case "theme/accent_a400":
 		return 947
-	case "theme/headbar":
+	case "theme/accent_a700":
 		return 948
-	case "theme/id":
+	case "theme/headbar":
 		return 949
-	case "theme/name":
+	case "theme/id":
 		return 950
-	case "theme/no":
+	case "theme/name":
 		return 951
-	case "theme/organization_id":
+	case "theme/no":
 		return 952
-	case "theme/primary_100":
+	case "theme/organization_id":
 		return 953
-	case "theme/primary_200":
+	case "theme/primary_100":
 		return 954
-	case "theme/primary_300":
+	case "theme/primary_200":
 		return 955
-	case "theme/primary_400":
+	case "theme/primary_300":
 		return 956
-	case "theme/primary_50":
+	case "theme/primary_400":
 		return 957
-	case "theme/primary_500":
+	case "theme/primary_50":
 		return 958
-	case "theme/primary_600":
+	case "theme/primary_500":
 		return 959
-	case "theme/primary_700":
+	case "theme/primary_600":
 		return 960
-	case "theme/primary_800":
+	case "theme/primary_700":
 		return 961
-	case "theme/primary_900":
+	case "theme/primary_800":
 		return 962
-	case "theme/primary_a100":
+	case "theme/primary_900":
 		return 963
-	case "theme/primary_a200":
+	case "theme/primary_a100":
 		return 964
-	case "theme/primary_a400":
+	case "theme/primary_a200":
 		return 965
-	case "theme/primary_a700":
+	case "theme/primary_a400":
 		return 966
-	case "theme/theme_for_organization_id":
+	case "theme/primary_a700":
 		return 967
-	case "theme/warn_100":
+	case "theme/theme_for_organization_id":
 		return 968
-	case "theme/warn_200":
+	case "theme/warn_100":
 		return 969
-	case "theme/warn_300":
+	case "theme/warn_200":
 		return 970
-	case "theme/warn_400":
+	case "theme/warn_300":
 		return 971
-	case "theme/warn_50":
+	case "theme/warn_400":
 		return 972
-	case "theme/warn_500":
+	case "theme/warn_50":
 		return 973
-	case "theme/warn_600":
+	case "theme/warn_500":
 		return 974
-	case "theme/warn_700":
+	case "theme/warn_600":
 		return 975
-	case "theme/warn_800":
+	case "theme/warn_700":
 		return 976
-	case "theme/warn_900":
+	case "theme/warn_800":
 		return 977
-	case "theme/warn_a100":
+	case "theme/warn_900":
 		return 978
-	case "theme/warn_a200":
+	case "theme/warn_a100":
 		return 979
-	case "theme/warn_a400":
+	case "theme/warn_a200":
 		return 980
-	case "theme/warn_a700":
+	case "theme/warn_a400":
 		return 981
-	case "theme/yes":
+	case "theme/warn_a700":
 		return 982
-	case "topic/A":
+	case "theme/yes":
 		return 983
-	case "topic/agenda_item_id":
+	case "topic/A":
 		return 984
-	case "topic/attachment_meeting_mediafile_ids":
+	case "topic/agenda_item_id":
 		return 985
-	case "topic/id":
+	case "topic/attachment_meeting_mediafile_ids":
 		return 986
-	case "topic/list_of_speakers_id":
+	case "topic/id":
 		return 987
-	case "topic/meeting_id":
+	case "topic/list_of_speakers_id":
 		return 988
-	case "topic/poll_ids":
+	case "topic/meeting_id":
 		return 989
-	case "topic/projection_ids":
+	case "topic/poll_ids":
 		return 990
-	case "topic/sequential_number":
+	case "topic/projection_ids":
 		return 991
-	case "topic/text":
+	case "topic/sequential_number":
 		return 992
-	case "topic/title":
+	case "topic/text":
 		return 993
-	case "user/A":
+	case "topic/title":
 		return 994
-	case "user/B":
+	case "user/A":
 		return 995
-	case "user/D":
+	case "user/B":
 		return 996
-	case "user/E":
+	case "user/D":
 		return 997
-	case "user/F":
+	case "user/E":
 		return 998
-	case "user/G":
+	case "user/F":
 		return 999
-	case "user/H":
+	case "user/G":
 		return 1000
-	case "user/can_change_own_password":
+	case "user/H":
 		return 1001
-	case "user/committee_ids":
+	case "user/can_change_own_password":
 		return 1002
-	case "user/committee_management_ids":
+	case "user/committee_ids":
 		return 1003
-	case "user/default_password":
+	case "user/committee_management_ids":
 		return 1004
-	case "user/default_vote_weight":
+	case "user/default_password":
 		return 1005
-	case "user/delegated_vote_ids":
+	case "user/default_vote_weight":
 		return 1006
-	case "user/email":
+	case "user/delegated_vote_ids":
 		return 1007
-	case "user/external":
+	case "user/email":
 		return 1008
-	case "user/first_name":
+	case "user/external":
 		return 1009
-	case "user/gender_id":
+	case "user/first_name":
 		return 1010
-	case "user/history_entry_ids":
+	case "user/gender_id":
 		return 1011
-	case "user/history_position_ids":
+	case "user/history_entry_ids":
 		return 1012
-	case "user/home_committee_id":
+	case "user/history_position_ids":
 		return 1013
-	case "user/id":
+	case "user/home_committee_id":
 		return 1014
-	case "user/is_active":
+	case "user/id":
 		return 1015
-	case "user/is_demo_user":
+	case "user/is_active":
 		return 1016
-	case "user/is_physical_person":
+	case "user/is_demo_user":
 		return 1017
-	case "user/is_present_in_meeting_ids":
+	case "user/is_physical_person":
 		return 1018
-	case "user/last_email_sent":
+	case "user/is_present_in_meeting_ids":
 		return 1019
-	case "user/last_login":
+	case "user/last_email_sent":
 		return 1020
-	case "user/last_name":
+	case "user/last_login":
 		return 1021
-	case "user/meeting_ids":
+	case "user/last_name":
 		return 1022
-	case "user/meeting_user_ids":
+	case "user/meeting_ids":
 		return 1023
-	case "user/member_number":
+	case "user/meeting_user_ids":
 		return 1024
-	case "user/option_ids":
+	case "user/member_number":
 		return 1025
-	case "user/organization_id":
+	case "user/option_ids":
 		return 1026
-	case "user/organization_management_level":
+	case "user/organization_id":
 		return 1027
-	case "user/password":
+	case "user/organization_management_level":
 		return 1028
-	case "user/poll_candidate_ids":
+	case "user/password":
 		return 1029
-	case "user/poll_voted_ids":
+	case "user/poll_candidate_ids":
 		return 1030
-	case "user/pronoun":
+	case "user/poll_voted_ids":
 		return 1031
-	case "user/saml_id":
+	case "user/pronoun":
 		return 1032
-	case "user/title":
+	case "user/saml_id":
 		return 1033
-	case "user/username":
+	case "user/title":
 		return 1034
-	case "user/vote_ids":
+	case "user/username":
 		return 1035
-	case "vote/A":
+	case "user/vote_ids":
 		return 1036
-	case "vote/B":
+	case "vote/A":
 		return 1037
-	case "vote/delegated_user_id":
+	case "vote/B":
 		return 1038
-	case "vote/id":
+	case "vote/delegated_user_id":
 		return 1039
-	case "vote/meeting_id":
+	case "vote/id":
 		return 1040
-	case "vote/option_id":
+	case "vote/meeting_id":
 		return 1041
-	case "vote/user_id":
+	case "vote/option_id":
 		return 1042
-	case "vote/user_token":
+	case "vote/user_id":
 		return 1043
-	case "vote/value":
+	case "vote/user_token":
 		return 1044
-	case "vote/weight":
+	case "vote/value":
 		return 1045
+	case "vote/weight":
+		return 1046
 	default:
 		return -1
 	}

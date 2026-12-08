@@ -104,6 +104,13 @@ export class ListOfSpeakersEntryComponent extends BaseMeetingComponent implement
         return this.operator.hasPerms(this.permission.listOfSpeakersCanSee);
     }
 
+    /**
+     * GRUENE (Ä4): May set individual speaking times. "Can manage list of speakers" includes it.
+     */
+    public get grueneCanManageSpeakingTime(): boolean {
+        return this.operator.hasPerms(this.permission.listOfSpeakersGrueneCanManageSpeakingTime);
+    }
+
     public get enableCallControls(): boolean {
         return this.canManage && this.isCallEnabled;
     }

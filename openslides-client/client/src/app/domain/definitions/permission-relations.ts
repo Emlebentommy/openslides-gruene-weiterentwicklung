@@ -14,10 +14,16 @@ export const permissionChildren: PermissionsMap = {
     'chat.can_manage': [],
     'gruene_custom_page.can_manage': [],
     'list_of_speakers.can_be_speaker': [],
-    'list_of_speakers.can_manage': [Permission.listOfSpeakersCanSee],
+    'list_of_speakers.can_manage': [
+        Permission.listOfSpeakersCanSee,
+        Permission.listOfSpeakersGrueneCanManageSpeakingTime,
+        Permission.listOfSpeakersGrueneCanSeeSpeakingTime
+    ],
     'list_of_speakers.can_manage_moderator_notes': [Permission.listOfSpeakersCanSeeModeratorNotes],
     'list_of_speakers.can_see': [],
     'list_of_speakers.can_see_moderator_notes': [],
+    'list_of_speakers.gruene_can_manage_speaking_time': [Permission.listOfSpeakersGrueneCanSeeSpeakingTime],
+    'list_of_speakers.gruene_can_see_speaking_time': [],
     'mediafile.can_manage': [Permission.mediafileCanSee],
     'mediafile.can_see': [],
     'meeting.can_manage_logos_and_fonts': [],
@@ -82,6 +88,11 @@ export const permissionParents: PermissionsMap = {
     'list_of_speakers.can_manage_moderator_notes': [],
     'list_of_speakers.can_see': [Permission.listOfSpeakersCanManage],
     'list_of_speakers.can_see_moderator_notes': [Permission.listOfSpeakersCanManageModeratorNotes],
+    'list_of_speakers.gruene_can_manage_speaking_time': [Permission.listOfSpeakersCanManage],
+    'list_of_speakers.gruene_can_see_speaking_time': [
+        Permission.listOfSpeakersGrueneCanManageSpeakingTime,
+        Permission.listOfSpeakersCanManage
+    ],
     'mediafile.can_manage': [],
     'mediafile.can_see': [Permission.mediafileCanManage],
     'meeting.can_manage_logos_and_fonts': [],

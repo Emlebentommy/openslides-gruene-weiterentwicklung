@@ -231,7 +231,26 @@ class SpeakerGrueneSpeakingTimeTester(BaseActionTestCase):
             self.models,
             "speaker.gruene_set_speaking_time",
             {"id": 890, "gruene_speaking_time": 600},
+            Permissions.ListOfSpeakers.GRUENE_CAN_MANAGE_SPEAKING_TIME,
+        )
+
+    def test_set_speaking_time_permissions_can_manage(self) -> None:
+        """Ä4: "Can manage list of speakers" includes the new permission."""
+        self.base_permission_test(
+            self.models,
+            "speaker.gruene_set_speaking_time",
+            {"id": 890, "gruene_speaking_time": 600},
             Permissions.ListOfSpeakers.CAN_MANAGE,
+        )
+
+    def test_set_speaking_time_permissions_can_see_not_enough(self) -> None:
+        """Ä4: Seeing individual speaking times does not allow setting them."""
+        self.base_permission_test(
+            self.models,
+            "speaker.gruene_set_speaking_time",
+            {"id": 890, "gruene_speaking_time": 600},
+            Permissions.ListOfSpeakers.GRUENE_CAN_SEE_SPEAKING_TIME,
+            fail=True,
         )
 
     def test_set_own_speaking_time_not_allowed(self) -> None:

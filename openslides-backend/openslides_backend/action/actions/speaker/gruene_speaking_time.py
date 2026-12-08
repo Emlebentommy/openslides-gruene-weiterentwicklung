@@ -1,8 +1,10 @@
 """
 GRUENE (Wunsch 10): Individuelle Redezeit pro Redner*in.
 
-Admins legen in der Redeliste für einzelne Personen eine eigene Redezeit fest
-(Feld speaker/gruene_speaking_time, in Sekunden). Wird die Person aufgerufen
+Wer das Recht list_of_speakers.gruene_can_manage_speaking_time hat (Ä4, in
+list_of_speakers.can_manage enthalten), legt in der Redeliste für einzelne
+Personen eine eigene Redezeit fest (Feld speaker/gruene_speaking_time, in
+Sekunden). Wird die Person aufgerufen
 (speaker.speak), startet der mit der Redeliste gekoppelte Countdown mit dieser
 Zeit statt mit der Standardzeit.
 
@@ -42,7 +44,7 @@ class SpeakerGrueneSetSpeakingTime(SingularActionMixin, UpdateAction):
     schema = DefaultSchema(Speaker()).get_update_schema(
         required_properties=["gruene_speaking_time"],
     )
-    permission = Permissions.ListOfSpeakers.CAN_MANAGE
+    permission = Permissions.ListOfSpeakers.GRUENE_CAN_MANAGE_SPEAKING_TIME  # Ä4
 
     def update_instance(self, instance: dict[str, Any]) -> dict[str, Any]:
         instance = super().update_instance(instance)

@@ -31,6 +31,20 @@ msgstr "Der laufende Countdown wird sofort angepasst."
 msgid "Use default speaking time"
 msgstr "Standard-Redezeit verwenden"
 
+# Änderungswunsch Ä4: Rechte für individuelle Redezeiten
+
+msgid "Can see individual speaking times"
+msgstr "Darf individuelle Redezeit sehen"
+
+msgid "Can see the individual speaking times of all speakers. Without this permission, participants only see their own individual speaking time."
+msgstr "Sieht die individuellen Redezeiten aller Personen auf den Redelisten. Ohne dieses Recht sieht man nur die eigene individuelle Redezeit."
+
+msgid "Can manage individual speaking times"
+msgstr "Darf individuelle Redezeiten verwalten"
+
+msgid "Can set and remove individual speaking times in the lists of speakers. Includes the permission to see them. Everybody who can manage lists of speakers has this permission anyway."
+msgstr "Darf in den Redelisten individuelle Redezeiten festlegen und entfernen. Schließt „Darf individuelle Redezeit sehen“ ein. Wer „Darf Redelisten verwalten“ hat, hat dieses Recht immer."
+
 # Wunsch 2: Anträge durch Gremien
 
 msgid "Submit as"

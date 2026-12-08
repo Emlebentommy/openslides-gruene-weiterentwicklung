@@ -30,9 +30,8 @@ Einzelne Personen auf der Redeliste können eine eigene Redezeit bekommen,
 z. B. 10 Minuten für einen Bericht.
 
 - **Festlegen:** In der Redeliste beim Namen das Menü öffnen →
-  „Individuelle Redezeit …“ → Zeit in Minuten eingeben (0,1 bis 600). Das
-  dürfen alle, die die Redeliste verwalten. Die Zeit steht danach neben dem
-  Namen.
+  „Individuelle Redezeit …“ → Zeit in Minuten eingeben (0,1 bis 600). Die
+  Zeit steht danach neben dem Namen.
 - **Aufrufen:** Der Redezeit-Countdown startet mit dieser Zeit. Danach
   bekommen alle anderen wieder die normale Redezeit.
 - **Ändern während der Rede:** Der Countdown passt sich sofort an. Die schon
@@ -41,6 +40,40 @@ z. B. 10 Minuten für einen Bericht.
 
 Voraussetzung ist, dass der Countdown mit der Redeliste verkoppelt ist
 (Einstellungen → Redeliste → „Countdown mit der Redeliste verkoppeln“).
+
+**Rechte** (Teilnehmende → Gruppen):
+
+- **„Darf individuelle Redezeiten verwalten“:** Redezeiten festlegen und
+  entfernen. Wer nur dieses Recht hat, sieht im Menü beim Namen nur
+  „Individuelle Redezeit …“. „Darf Redelisten verwalten“ schließt das Recht
+  ein. Wer Redelisten verwaltet, kann also immer auch Redezeiten festlegen.
+- **„Darf individuelle Redezeit sehen“:** Die individuellen Redezeiten aller
+  Personen sehen. Ohne das Recht sieht jede Person nur ihre eigene.
+  „Darf individuelle Redezeiten verwalten“ schließt das Recht ein.
+- Beide Rechte wirken nur zusammen mit „Darf Redelisten sehen“.
+
+Bis zu dieser Änderung sahen alle, die eine Redeliste sehen, alle
+individuellen Redezeiten darin. Jetzt sehen sie nur noch die Admins und die
+Gruppen mit einem der beiden Rechte. Für Gruppen mit „Darf Redelisten
+verwalten“ ändert sich nichts.
+
+**Technik** (für die Weiterentwicklung):
+
+- Rechte `list_of_speakers.gruene_can_manage_speaking_time` und
+  `list_of_speakers.gruene_can_see_speaking_time` in
+  `openslides-backend/meta/permission.yml`, unter `list_of_speakers.can_manage`
+  eingehängt. Migration `mig_0911_gruene_speaking_time_permissions` ergänzt
+  nur die Liste der Rechte. Eine Datenmigration, die das neue Recht an
+  Gruppen vergibt, ginge nicht: Alle offenen Migrationen laufen in einer
+  Transaktion, und PostgreSQL lässt einen neuen Wert einer Aufzählung erst
+  nach dem Ende der Transaktion zu, die ihn angelegt hat.
+- Leserechte: Modus B für `speaker/gruene_speaking_time`
+  (`openslides-autoupdate-service/internal/restrict/collection/gruene_speaker.go`,
+  Test `gruene_speaker_test.go`).
+- Backend: Die Aktion `speaker.gruene_set_speaking_time` verlangt das neue
+  Recht (Test `tests/system/action/speaker/test_gruene_speaking_time.py`).
+- Client: Menü in `list-of-speakers-entry.component.*` (Stellen mit
+  `GRUENE`), Texte der Rechte in `permission.config.ts`.
 
 ## Countdown nach Kurzinterventionen und Zwischenfragen
 
