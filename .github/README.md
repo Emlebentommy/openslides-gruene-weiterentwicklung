@@ -44,6 +44,7 @@ Ausführlich, auch für VirtualBox/Hyper-V ohne Multipass:
 | [3. Weiterentwickeln](../gruene/docs/03-weiterentwickeln.md) | Arbeitsablauf, Entwicklungsmodus, eigene Version bauen und testen |
 | [4. Neue OpenSlides-Version übernehmen](../gruene/docs/04-upstream-aktualisieren.md) | Offizielle Updates einspielen, ohne eigene Änderungen zu verlieren |
 | [5. Eigene Funktionen und Korrekturen](../gruene/docs/05-eigene-funktionen.md) | Was diese Version zusätzlich kann und welche OpenSlides-Fehler behoben sind |
+| [6. Testinstanz auf Dokploy](../gruene/docs/06-dokploy.md) | OpenSlides auf einem Server mit Dokploy betreiben, Images bauen und einspielen |
 
 ## Aufbau des Repos
 
