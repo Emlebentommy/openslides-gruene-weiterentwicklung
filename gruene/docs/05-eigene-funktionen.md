@@ -421,6 +421,17 @@ Projektor auf Wunsch zwei Anträge nebeneinander, z. B. einen Antrag und einen
   steht rechts „Der zweite Antrag der Gegenüberstellung existiert nicht.“
 - **Beenden:** den ersten Antrag noch einmal projizieren und bei
   „Gegenüberstellen mit“ „–“ wählen.
+- **Im Autopilot:** Ein Klick auf den rechten Antrag im Projektor öffnet den
+  zweiten Antrag. Ein Klick auf den linken Antrag oder daneben öffnet wie
+  bisher den ersten. Die Titelkarte oben zeigt beide Anträge, jeden mit
+  eigenem Link. So erreicht man beide auch mit der Tastatur.
+- **„Wird projiziert“:** Auch der zweite Antrag zeigt, dass er projiziert
+  wird, in einer zweiten Darstellung:
+  - In der Antragsliste und in der Tagesordnung ist sein Projektor-Knopf grün
+    umrandet. Beim ersten Antrag ist er wie gewohnt grün gefüllt.
+  - Im Antrag steht neben dem Titel ein hellgrünes Kamera-Symbol.
+  - Der Tooltip sagt „Wird als zweiter Antrag einer Gegenüberstellung
+    projiziert“.
 
 **Im [interaktiven Projektor](#interaktiver-projektor)** stellt jede Person
 die Gegenüberstellung für sich ein. Die Leiste unten rechts bekommt dafür
@@ -475,8 +486,22 @@ weitere Schaltflächen:
   ausgeblendet sind. `gruene_fit.js` misst die Höhe beider Spalten.
 - Beschriftungen der neuen Schaltflächen: `pkg/projector/gruene_interactive.go`,
   Übersetzungen in `locale/de/gruene.po`.
+- Autopilot (`pages/autopilot/components/autopilot/`):
+  - `autopilot.component.*` (Stellen mit `GRUENE:`) folgt dem zweiten Antrag
+    mit einem eigenen Abo und zeigt beide Titel.
+  - Ein Klick-Listener am Element um den Projektor fragt
+    `grueneComparisonSideOf` (`gruene-autopilot-compare.ts`), welche Spalte
+    getroffen wurde. Dafür nutzt er `data-side` der Spalten. Er läuft nach
+    den Listenern des interaktiven Projektors im Shadow Root, Markieren und
+    Leiste bleiben also unberührt.
+- „Wird projiziert“:
+  - `ProjectorControllerService.grueneIsCompared` prüft, ob eine aktuelle
+    Projektion den Antrag in `gruene_compare_motion_id` hat.
+  - Darauf greifen zu: `projector-button.component.*` (Klasse
+    `gruene-compared`) und `projectable-title.component.*` (Klasse
+    `gruene-compared-icon`).
 - Tests: `gruene_motion_comparison_test.go`, `gruene_interactive_test.go`,
-  `gruene-compare-options.spec.ts`.
+  `gruene-compare-options.spec.ts`, `gruene-autopilot-compare.spec.ts`.
 
 ## Bewerbungen
 

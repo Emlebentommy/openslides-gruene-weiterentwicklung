@@ -46,15 +46,30 @@
             @if (!!title && disabledContentElements['title'] !== true) {
                 <mat-card class="os-card">
                     <mat-card-content>
-                        <a
-                            [routerLink]="viewModelUrl || null"
-                            [state]="{ back: 'true' }"
-                            [target]="lowerProjectionTarget"
-                        >
-                            <h1>
-                                {{ title }}
+                        <!-- GRUENE (Ä1): both motions of a comparison, each with its own link -->
+                        @if (grueneCompareMotion) {
+                            <h1 class="gruene-compare-title">
+                                <a [routerLink]="viewModelUrl || null" [state]="{ back: 'true' }">
+                                    {{ projectedViewModel?.getTitle() || title }}
+                                </a>
+                                <span class="gruene-compare-separator" [matTooltip]="'compared with' | translate">
+                                    ↔
+                                </span>
+                                <a [routerLink]="grueneCompareMotion.getDetailStateUrl()" [state]="{ back: 'true' }">
+                                    {{ grueneCompareMotion.getTitle() }}
+                                </a>
                             </h1>
-                        </a>
+                        } @else {
+                            <a
+                                [routerLink]="viewModelUrl || null"
+                                [state]="{ back: 'true' }"
+                                [target]="lowerProjectionTarget"
+                            >
+                                <h1>
+                                    {{ title }}
+                                </h1>
+                            </a>
+                        }
                     </mat-card-content>
                 </mat-card>
             }
@@ -179,7 +194,8 @@
                             [state]="{ back: 'true' }"
                             [target]="lowerProjectionTarget"
                         >
-                            <div class="projector">
+                            <!-- GRUENE (Ä1): a click on the right motion of a comparison opens that motion -->
+                            <div #grueneProjector class="projector">
                                 @if (projector) {
                                     <os-projector [projector]="projector"></os-projector>
                                 }

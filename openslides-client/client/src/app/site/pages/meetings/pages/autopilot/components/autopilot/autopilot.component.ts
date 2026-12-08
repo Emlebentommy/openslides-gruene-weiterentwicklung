@@ -1,26 +1,45 @@
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    ElementRef, // GRUENE: Änderungswunsch Ä1
+    inject, // GRUENE: Änderungswunsch Ä1
+    OnInit,
+    Renderer2, // GRUENE: Änderungswunsch Ä1
+    ViewChild // GRUENE: Änderungswunsch Ä1
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router'; // GRUENE: Änderungswunsch Ä1
+import { Id } from '@app/domain/definitions/key-types'; // GRUENE: Änderungswunsch Ä1
 import { HasProjectorTitle } from '@app/domain/interfaces';
 import { DetailNavigable, isDetailNavigable } from '@app/domain/interfaces/detail-navigable';
 import { Mediafile } from '@app/domain/models/mediafiles/mediafile';
 import { MeetingMediafile } from '@app/domain/models/meeting-mediafile/meeting-mediafile';
 import { BaseViewModel } from '@app/site/base/base-view-model';
+import { ModelRequestService } from '@app/site/services/model-request.service'; // GRUENE: Änderungswunsch Ä1
 import { OperatorService } from '@app/site/services/operator.service';
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, distinctUntilChanged } from 'rxjs';
 
 import { BaseMeetingComponent } from '../../../../base/base-meeting.component';
+// GRUENE: Gegenüberstellung (Änderungswunsch Ä1)
+import {
+    GRUENE_COMPARE_MOTION_FIELDS,
+    grueneCompareMotionId
+} from '../../../../modules/meetings-component-collector/projection-dialog/gruene-compare-options';
 import { CurrentListOfSpeakersService } from '../../../agenda/modules/list-of-speakers/services/current-list-of-speakers.service';
 import { ListOfSpeakersControllerService } from '../../../agenda/modules/list-of-speakers/services/list-of-speakers-controller.service';
 import { ViewListOfSpeakers } from '../../../agenda/modules/list-of-speakers/view-models/view-list-of-speakers';
+import { MotionControllerService } from '../../../motions/services/common/motion-controller.service/motion-controller.service'; // GRUENE: Ä1
+import { ViewMotion } from '../../../motions/view-models/view-motion'; // GRUENE: Änderungswunsch Ä1
 import { HasPolls } from '../../../polls/view-models/has-polls';
 import { ProjectorControllerService } from '../../../projectors/services/projector-controller.service';
 import { ViewProjection } from '../../../projectors/view-models/view-projection';
 import { ViewProjector } from '../../../projectors/view-models/view-projector';
 import { AutopilotService } from '../../services/autopilot.service';
 import { AutopilotSettingsComponent } from '../autopilot-settings/autopilot-settings.component';
+import { GRUENE_AUTOPILOT_COMPARE_SUBSCRIPTION, grueneComparisonSideOf } from './gruene-autopilot-compare'; // GRUENE: Ä1
 
 @Component({
     selector: `os-autopilot`,
@@ -119,6 +138,42 @@ export class AutopilotComponent extends BaseMeetingComponent implements OnInit {
 
     private _currentProjection: ViewProjection | null = null;
 
+    /**
+     * GRUENE (Änderungswunsch Ä1): The id of the second motion, if the projected motion is
+     * compared with another one. The autopilot subscribes to this motion, see
+     * grueneUpdateCompareMotion().
+     */
+    public grueneCompareMotionId: Id | null = null;
+
+    public get grueneCompareMotion(): ViewMotion | null {
+        return this.grueneCompareMotionId
+            ? (this.grueneMotionRepo.getViewModel(this.grueneCompareMotionId) ?? null)
+            : null;
+    }
+
+    /**
+     * GRUENE (Änderungswunsch Ä1): The element around the projector. Its click listener runs after
+     * the listeners of the interactive projector inside the shadow root and before the link around
+     * the projector, see grueneOnProjectorClick(). Keyboard users reach both motions through the
+     * links of the title card.
+     */
+    @ViewChild(`grueneProjector`)
+    public set grueneProjectorElement(element: ElementRef<HTMLElement> | undefined) {
+        this.grueneRemoveProjectorListener?.();
+        this.grueneRemoveProjectorListener = element
+            ? this.grueneRenderer.listen(element.nativeElement, `click`, (event: MouseEvent) =>
+                  this.grueneOnProjectorClick(event)
+              )
+            : null;
+    }
+
+    private grueneRemoveProjectorListener: (() => void) | null = null;
+    private grueneSubscribedCompareMotionId: Id | null = null;
+    private readonly grueneRenderer = inject(Renderer2);
+    private readonly grueneMotionRepo = inject(MotionControllerService);
+    private readonly grueneModelRequestService = inject(ModelRequestService);
+    private readonly grueneRouter = inject(Router);
+
     public constructor(
         protected override translate: TranslateService,
         private operator: OperatorService,
@@ -152,6 +207,7 @@ export class AutopilotComponent extends BaseMeetingComponent implements OnInit {
                     if (this.projectedViewModel?.collection === `list_of_speakers`) {
                         this.listOfSpeakers = this.projectedViewModel as ViewListOfSpeakers;
                     }
+                    this.grueneUpdateCompareMotion(); // GRUENE: Änderungswunsch Ä1
                 }
             }),
             closService.currentListOfSpeakersObservable.subscribe(clos => {
@@ -170,6 +226,60 @@ export class AutopilotComponent extends BaseMeetingComponent implements OnInit {
 
     public ngOnInit(): void {
         super.setTitle(`Autopilot`);
+    }
+
+    // GRUENE: Änderungswunsch Ä1
+    public override ngOnDestroy(): void {
+        this.grueneRemoveProjectorListener?.();
+        if (this.grueneSubscribedCompareMotionId) {
+            this.grueneModelRequestService.closeSubscription(GRUENE_AUTOPILOT_COMPARE_SUBSCRIPTION);
+        }
+        super.ngOnDestroy();
+    }
+
+    /**
+     * GRUENE (Änderungswunsch Ä1): A click on the right motion of a projected comparison opens
+     * that motion. Every other click on the projector opens the projected element as before,
+     * through the link around the projector.
+     */
+    public grueneOnProjectorClick(event: MouseEvent): void {
+        const motion = this.grueneCompareMotion;
+        if (!motion || event.defaultPrevented || grueneComparisonSideOf(event.composedPath()) !== `right`) {
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        const url = motion.getDetailStateUrl();
+        if (event.ctrlKey || event.metaKey || event.shiftKey) {
+            window.open(url, `_blank`);
+        } else {
+            this.grueneRouter.navigateByUrl(url, { state: { back: `true` } });
+        }
+    }
+
+    /**
+     * GRUENE (Änderungswunsch Ä1): Follows the second motion of a projected comparison. The
+     * content subscription of the autopilot only loads the projected motion.
+     */
+    private grueneUpdateCompareMotion(): void {
+        const motionId =
+            this.projectedViewModel?.collection === ViewMotion.COLLECTION
+                ? grueneCompareMotionId(this._currentProjection?.options)
+                : null;
+        this.grueneCompareMotionId = motionId;
+        if (motionId === this.grueneSubscribedCompareMotionId) {
+            return;
+        }
+        if (this.grueneSubscribedCompareMotionId) {
+            this.grueneModelRequestService.closeSubscription(GRUENE_AUTOPILOT_COMPARE_SUBSCRIPTION);
+        }
+        this.grueneSubscribedCompareMotionId = motionId;
+        if (motionId) {
+            this.grueneModelRequestService.subscribeTo({
+                modelRequest: { viewModelCtor: ViewMotion, ids: [motionId], fieldset: GRUENE_COMPARE_MOTION_FIELDS },
+                subscriptionName: GRUENE_AUTOPILOT_COMPARE_SUBSCRIPTION
+            });
+        }
     }
 
     private announcer(): void {

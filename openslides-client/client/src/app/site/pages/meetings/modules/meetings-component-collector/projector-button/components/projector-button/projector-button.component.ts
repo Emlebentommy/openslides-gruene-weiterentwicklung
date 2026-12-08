@@ -123,6 +123,16 @@ export class ProjectorButtonComponent implements OnInit, OnDestroy {
         return this._isProjected;
     }
 
+    /**
+     * GRUENE (Änderungswunsch Ä2): True if the object is not projected itself, but as the second
+     * motion of a comparison.
+     */
+    private _grueneIsCompared = false;
+
+    public get grueneIsCompared(): boolean {
+        return this._grueneIsCompared;
+    }
+
     private projectorRepoSub: Subscription | null = null;
 
     /**
@@ -188,5 +198,8 @@ export class ProjectorButtonComponent implements OnInit, OnDestroy {
             this._isProjected = this.projectorService.isProjected(this.object);
             this._projection = null;
         }
+        // GRUENE: Änderungswunsch Ä2
+        this._grueneIsCompared =
+            !!this.object && !this._isProjected && this.projectorService.grueneIsCompared(this.object, this.projector);
     }
 }

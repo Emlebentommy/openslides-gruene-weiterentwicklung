@@ -19,6 +19,15 @@
                 videocam
             </mat-icon>
         }
+        <!-- GRUENE (Ä2): second motion of a comparison -->
+        @if (grueneIsComparedObservable | async) {
+            <mat-icon
+                class="gruene-compared-icon"
+                [matTooltip]="'Projected as the second motion of a comparison' | translate"
+            >
+                videocam
+            </mat-icon>
+        }
         <ng-content select="[append]"></ng-content>
     </div>
 </div>

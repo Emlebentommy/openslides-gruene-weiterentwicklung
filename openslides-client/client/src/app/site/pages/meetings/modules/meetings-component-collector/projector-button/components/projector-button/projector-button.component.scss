@@ -1,3 +1,11 @@
 .blend-in {
     display: inherit;
 }
+
+// GRUENE (Änderungswunsch Ä2): The second motion of a comparison is projected as well. Its
+// button gets a green ring and a green icon instead of the filled green bubble.
+.gruene-compared {
+    color: var(--theme-accent-500);
+    outline: 2px solid var(--theme-accent-500);
+    outline-offset: -2px;
+}
