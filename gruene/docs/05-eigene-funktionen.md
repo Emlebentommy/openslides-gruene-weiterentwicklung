@@ -500,8 +500,13 @@ weitere Schaltflächen:
   - Darauf greifen zu: `projector-button.component.*` (Klasse
     `gruene-compared`) und `projectable-title.component.*` (Klasse
     `gruene-compared-icon`).
+  - Die Optionen der aktuellen Projektionen lädt der Client mit den Daten der
+    Veranstaltung (`active-meeting.subscription.ts`). Sonst kennen
+    Antragsliste, Antrag und Tagesordnung `gruene_compare_motion_id` nicht,
+    denn sie haben kein eigenes Abo für die Projektoren.
 - Tests: `gruene_motion_comparison_test.go`, `gruene_interactive_test.go`,
-  `gruene-compare-options.spec.ts`, `gruene-autopilot-compare.spec.ts`.
+  `gruene-compare-options.spec.ts`, `gruene-autopilot-compare.spec.ts`,
+  `gruene-active-meeting.subscription.spec.ts`.
 
 ## Bewerbungen
 
