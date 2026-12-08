@@ -35,4 +35,5 @@ speakers countdown, see
 `openslides_backend/action/actions/speaker/gruene_los_countdown.py`.
 
 ## Permission
-The request user needs `list_of_speakers.can_manage`.
+The request user needs `list_of_speakers.gruene_can_manage_speaking_time`.
+`list_of_speakers.can_manage` includes it.

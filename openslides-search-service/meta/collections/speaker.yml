@@ -78,7 +78,9 @@ fields:
     restriction_mode: A
     constant: true
   # GRUENE: Individuelle Redezeit in Sekunden (Wunsch 10). Leer = Standardzeit.
+  # Modus B (Ä4): nur mit list_of_speakers.gruene_can_see_speaking_time oder
+  # für den eigenen Redebeitrag sichtbar.
   gruene_speaking_time:
     type: number
     minimum: 1
-    restriction_mode: A
+    restriction_mode: B

@@ -13,6 +13,10 @@ import (
 // The user can see a speaker if he has list_of_speakers.can_see or if user_id is the request_user.
 //
 // Mode A: The user can see the speaker.
+//
+// GRUENE: Mode B: The user can see the speaker and has
+// list_of_speakers.gruene_can_see_speaking_time, or the speaker is the request
+// user. See gruene_speaker.go.
 type Speaker struct{}
 
 // Name returns the collection name.
@@ -35,6 +39,8 @@ func (s Speaker) Modes(mode string) FieldRestricter {
 	switch mode {
 	case "A":
 		return s.see
+	case "B":
+		return s.grueneModeB // GRUENE: Individuelle Redezeiten (Ä4)
 	}
 	return nil
 }

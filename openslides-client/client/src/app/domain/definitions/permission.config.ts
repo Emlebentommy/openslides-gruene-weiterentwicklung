@@ -101,6 +101,22 @@ Optional combination of requests to speak with presence status is possible. ( > 
                 display_name: _(`Can manage moderation notes`),
                 help_text: _(`Can edit all moderation notes.`),
                 value: Permission.listOfSpeakersCanManageModeratorNotes
+            },
+            // GRUENE: Individuelle Redezeiten (Ä4)
+            {
+                display_name: _(`Can see individual speaking times`),
+                help_text: _(
+                    `Can see the individual speaking times of all speakers. Without this permission, participants only see their own individual speaking time.`
+                ),
+                anon_allowed: true,
+                value: Permission.listOfSpeakersGrueneCanSeeSpeakingTime
+            },
+            {
+                display_name: _(`Can manage individual speaking times`),
+                help_text: _(
+                    `Can set and remove individual speaking times in the lists of speakers. Includes the permission to see them. Everybody who can manage lists of speakers has this permission anyway.`
+                ),
+                value: Permission.listOfSpeakersGrueneCanManageSpeakingTime
             }
         ]
     },

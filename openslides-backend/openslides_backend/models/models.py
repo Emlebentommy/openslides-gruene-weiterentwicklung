@@ -404,6 +404,8 @@ class Group(Model):
                 "list_of_speakers.can_see",
                 "list_of_speakers.can_manage_moderator_notes",
                 "list_of_speakers.can_see_moderator_notes",
+                "list_of_speakers.gruene_can_manage_speaking_time",
+                "list_of_speakers.gruene_can_see_speaking_time",
                 "mediafile.can_manage",
                 "mediafile.can_see",
                 "meeting.can_manage_logos_and_fonts",

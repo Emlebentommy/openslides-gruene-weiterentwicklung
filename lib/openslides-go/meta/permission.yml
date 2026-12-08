@@ -26,6 +26,10 @@ gruene_custom_page:
 list_of_speakers:
   can_manage:
     can_see:
+    # GRUENE (Ä4): Individuelle Redezeiten verwalten und sehen. "can_manage"
+    # schließt beides ein, beides ist aber auch einzeln vergebbar.
+    gruene_can_manage_speaking_time:
+      gruene_can_see_speaking_time:
   can_be_speaker:
   can_manage_moderator_notes:
     can_see_moderator_notes:

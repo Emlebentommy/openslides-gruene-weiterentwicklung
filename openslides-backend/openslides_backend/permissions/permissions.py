@@ -33,6 +33,8 @@ class _ListOfSpeakers(Permission, StrEnum):
     CAN_MANAGE_MODERATOR_NOTES = "list_of_speakers.can_manage_moderator_notes"
     CAN_SEE = "list_of_speakers.can_see"
     CAN_SEE_MODERATOR_NOTES = "list_of_speakers.can_see_moderator_notes"
+    GRUENE_CAN_MANAGE_SPEAKING_TIME = "list_of_speakers.gruene_can_manage_speaking_time"
+    GRUENE_CAN_SEE_SPEAKING_TIME = "list_of_speakers.gruene_can_see_speaking_time"
 
 
 class _Mediafile(Permission, StrEnum):
@@ -117,6 +119,10 @@ permission_parents: dict[Permission, list[Permission]] = {
     _Chat.CAN_MANAGE: [],
     _GrueneCustomPage.CAN_MANAGE: [],
     _ListOfSpeakers.CAN_SEE: [_ListOfSpeakers.CAN_MANAGE],
+    _ListOfSpeakers.GRUENE_CAN_SEE_SPEAKING_TIME: [
+        _ListOfSpeakers.GRUENE_CAN_MANAGE_SPEAKING_TIME
+    ],
+    _ListOfSpeakers.GRUENE_CAN_MANAGE_SPEAKING_TIME: [_ListOfSpeakers.CAN_MANAGE],
     _ListOfSpeakers.CAN_MANAGE: [],
     _ListOfSpeakers.CAN_BE_SPEAKER: [],
     _ListOfSpeakers.CAN_SEE_MODERATOR_NOTES: [
