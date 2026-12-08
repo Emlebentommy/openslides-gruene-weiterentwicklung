@@ -2,6 +2,7 @@ import { Id } from '@app/domain/definitions/key-types';
 import { FULL_FIELDSET, MEETING_ROUTING_FIELDS } from '@app/domain/fieldsets/misc';
 import { MeetingUserFieldsets, UserFieldsets } from '@app/domain/fieldsets/user';
 import { SubscriptionConfigGenerator } from '@app/domain/interfaces/subscription-config';
+import { GRUENE_SPEECH_BOX_FOLLOW } from '@app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/gruene-speech-box.subscription'; // GRUENE
 import { ViewMeeting } from '@app/site/pages/meetings/view-models/view-meeting';
 import { FollowList } from '@app/site/services/model-request-builder';
 
@@ -205,7 +206,8 @@ export const getListOfSpeakersDetailSubscriptionConfig: SubscriptionConfigGenera
                         fieldset: [`content_object_id`, `item_number`]
                     }
                 ]
-            }
+            },
+            GRUENE_SPEECH_BOX_FOLLOW // GRUENE: Redeboxen
         ]
     },
     subscriptionName: LIST_OF_SPEAKERS_SUBSCRIPTION

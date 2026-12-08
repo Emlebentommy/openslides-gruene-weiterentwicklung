@@ -225,6 +225,9 @@ class MeetingUserMergeMixin(
                     "chat_message_ids",
                     "group_ids",
                     "structure_level_ids",
+                    # GRUENE: Redeboxen. Die Einträge in Redeboxen gehen auf
+                    # das Konto über, in das zusammengeführt wird.
+                    "gruene_speech_box_entry_ids",
                 ],
                 "deep_merge": {
                     "assignment_candidate_ids": "assignment_candidate",

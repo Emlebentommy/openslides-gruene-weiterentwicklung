@@ -12,6 +12,7 @@ import { PROJECTIONDEFAULTS } from '@app/domain/models/projector/projection-defa
 import { ViewProjectorMeetingUsageKey } from '@app/domain/models/projector/projector.constants';
 import { ViewHistoryEntry } from '@app/gateways/repositories/history-entry/view-history-entry';
 import { ViewHistoryPosition } from '@app/gateways/repositories/history-position/view-history-position';
+import { ViewGrueneSpeechBoxEntry } from '@app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/view-models/view-gruene-speech-box-entry'; // GRUENE
 import { ViewPointOfOrderCategory } from '@app/site/pages/meetings/pages/agenda/modules/list-of-speakers/view-models/view-point-of-order-category';
 import { ViewMeetingMediafile } from '@app/site/pages/meetings/pages/mediafiles/view-models/view-meeting-mediafile';
 import { ViewMotionEditor } from '@app/site/pages/meetings/pages/motions/modules/editors';
@@ -1164,6 +1165,29 @@ export const RELATIONS: Relation[] = [
         BField: `gruene_sherpa_rules`,
         AIdField: `group_ids`,
         BIdField: `gruene_sherpa_rule_ids`
+    }),
+    // GRUENE: Redeboxen (Weiterentwicklungen II)
+    ...makeM2O({
+        OViewModel: ViewMeeting,
+        MViewModel: ViewGrueneSpeechBoxEntry,
+        OField: `gruene_speech_box_entries`,
+        MField: `meeting`,
+        OIdField: `gruene_speech_box_entry_ids`,
+        isFullList: true
+    }),
+    ...makeM2O({
+        OViewModel: ViewListOfSpeakers,
+        MViewModel: ViewGrueneSpeechBoxEntry,
+        OField: `gruene_speech_box_entries`,
+        MField: `list_of_speakers`,
+        OIdField: `gruene_speech_box_entry_ids`
+    }),
+    ...makeM2O({
+        OViewModel: ViewMeetingUser,
+        MViewModel: ViewGrueneSpeechBoxEntry,
+        OField: `gruene_speech_box_entries`,
+        MField: `meeting_user`,
+        OIdField: `gruene_speech_box_entry_ids`
     }),
     // ########## Projector
     ...makeM2O({

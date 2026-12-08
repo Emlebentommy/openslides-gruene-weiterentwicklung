@@ -9,6 +9,7 @@ sich hier ein.
 | Redeliste | [Individuelle Redezeit](#individuelle-redezeit) | Wunsch 10 |
 | Redeliste | [Countdown nach Kurzinterventionen und Zwischenfragen](#countdown-nach-kurzinterventionen-und-zwischenfragen) | Korrektur |
 | Redeliste | [Unterbrochene Rede endet beim nächsten Aufruf](#unterbrochene-rede-endet-beim-nächsten-aufruf) | Korrektur |
+| Redeliste | [Redeboxen](#redeboxen) | Weiterentwicklungen II |
 | Anträge | [Anträge von Gremien](#anträge-von-gremien) | Wunsch 2 |
 | Anträge | [E-Mails über neue Anträge](#e-mails-über-neue-anträge) | Wunsch 9 |
 | E-Mail | [Umlaute im Betreff von E-Mails](#umlaute-im-betreff-von-e-mails) | Korrektur |
@@ -147,6 +148,101 @@ Reden der Redeliste, außer die Person stellt eine Zwischenfrage.
 - Tests: `openslides-backend/tests/system/action/speaker/test_gruene_end_speech.py`
   und `test_intervention_with_interposed_question_first_in_database` in
   `test_gruene_los_countdown.py`.
+
+## Redeboxen
+
+Statt sich selbst auf die Redeliste zu setzen, gehen Teilnehmende in eine
+Redebox. Die Redeleitung zieht daraus zufällig, wer auf die Redeliste kommt.
+Mit quotierten Redeboxen gibt es eine offene Box und eine Frauen-Box, gezogen
+wird abwechselnd.
+
+**Einschalten** (Einstellungen → Redeliste → Redebox, anfangs aus):
+
+- „Redebox statt „Füge mich hinzu““ gilt für alle Redelisten der
+  Veranstaltung.
+- „Quotierte Redeboxen (offene Box und Frauen-Box)“ teilt die Redebox in zwei
+  Boxen.
+
+**Teilnehmende** (mit „Darf auf die Redeliste“):
+
+- In der Redeliste steht statt „Füge mich hinzu“ der Knopf „In die Redebox“.
+  Quotiert sind es zwei Knöpfe: „In die offene Redebox“ und „In die
+  Frauen-Redebox“.
+- In die Frauen-Box kann nur, wer im Konto das Geschlecht „weiblich“ hat. Für
+  alle anderen ist der Knopf ausgegraut, darunter steht der Grund.
+- Jede Person ist je Redeliste in höchstens einer Box. Mit „Aus der Redebox
+  nehmen“ geht sie wieder heraus.
+- Nicht möglich ist das bei geschlossener Redeliste, für Personen, die schon
+  auf der Redeliste warten, und für Abwesende, wenn nur Anwesende auf die
+  Redeliste dürfen.
+- Geschäftsordnungsanträge, Zwischenfragen und Kurzinterventionen gehen wie
+  bisher direkt auf die Redeliste.
+- Alle, die die Redeliste sehen, sehen, wie viele Personen in jeder Box sind,
+  aber nicht, wer.
+
+**Redeleitung** („Darf Redelisten verwalten“):
+
+- Sie sieht die Namen in den Boxen, in der Reihenfolge, in der die Personen
+  hineingegangen sind, und kann einzelne Personen mit ✕ herausnehmen.
+- **„Aus der Redebox ziehen“:** erst die Anzahl wählen, von 1 bis zu allen in
+  der Box. Die Gezogenen kommen in der gezogenen Reihenfolge ans Ende der
+  Redeliste, als normaler Redebeitrag. Eine Meldung nennt ihre Namen. Alle
+  anderen bleiben in der Box.
+- **Quotiert** wird abwechselnd gezogen, die Frauen-Box zuerst. Ist eine Box
+  leer, geht es mit der anderen weiter. Der Wechsel gilt auch von einer
+  Ziehung zur nächsten: Endet eine Ziehung mit der Frauen-Box, beginnt die
+  nächste mit der offenen Box. Unter den Knöpfen steht, mit welcher Box die
+  nächste Ziehung beginnt.
+- Ohne Quotierung bilden alle Personen eine Box.
+- Wer gerade nicht auf die Redeliste kann, wird nicht gezogen und bleibt in
+  der Box: Abwesende, wenn nur Anwesende auf die Redeliste dürfen, und
+  Personen, die schon auf der Redeliste warten.
+- **„Redebox leeren“** nimmt alle heraus. Die nächste Ziehung beginnt dann
+  wieder mit der Frauen-Box.
+- Die Redeleitung kann Personen weiterhin direkt auf die Redeliste setzen,
+  auch sich selbst über die Personensuche. „Füge mich hinzu“ gibt es mit
+  eingeschalteter Redebox für niemanden. Wer direkt oder durch eine Ziehung
+  auf die Redeliste kommt, verlässt die Redebox dieser Redeliste.
+- Der Zufall kommt aus dem Zufallsgenerator des Betriebssystems auf dem
+  Server.
+
+Die Redebox steht in der Redeliste und im Autopilot. Auf dem Projektor
+erscheint sie nicht.
+
+**Datenschutz:** Die Namen in einer Redebox sehen nur die Redeleitung und die
+Person selbst. Beim Zusammenführen von Konten gehen die Einträge auf das Konto
+über, in das zusammengeführt wird.
+
+**Technik** (für die Weiterentwicklung):
+
+- Sammlung `gruene_speech_box_entry` mit `list_of_speakers_id`,
+  `meeting_user_id`, `box` (`open` oder `women`) und `created`. Einstellungen
+  `meeting/gruene_speech_box_enabled` und `meeting/gruene_speech_box_quoted`.
+  `list_of_speakers/gruene_speech_box_women_next` sagt, welche Box bei der
+  nächsten Ziehung dran ist. Migration `mig_0914_gruene_speech_box`. Die
+  Einträge werden mit der Redeliste, der teilnehmenden Person und der
+  Veranstaltung gelöscht.
+- Aktionen `gruene_speech_box_entry.create` und `.delete`,
+  `list_of_speakers.gruene_draw_speech_box` und
+  `list_of_speakers.gruene_clear_speech_box` in
+  `openslides-backend/openslides_backend/action/actions/gruene_speech_box_entry/`,
+  die Ziehung in `logic.py`, Beschreibung in `openslides-backend/docs/actions/`.
+- `speaker.create` lässt bei eingeschalteter Redebox niemanden ohne
+  „Darf Redelisten verwalten“ sich selbst mit einem normalen Redebeitrag
+  eintragen und nimmt Personen, die auf die Redeliste kommen, aus der Redebox
+  (`speaker/gruene_speech_box.py`, Stellen mit `GRUENE:` in `create.py`).
+- Zusammenführen von Konten: `gruene_speech_box_entry_ids` in
+  `user/merge_mixins.py` und `meeting_user/update.py` (Stellen mit `GRUENE:`).
+- Leserechte:
+  `openslides-autoupdate-service/internal/restrict/collection/gruene_speech_box_entry.go`.
+  Modus A: wer die Redeliste sieht, dazu die eigenen Einträge. Modus B
+  (`meeting_user_id`, `created`): die Redeleitung und die Person selbst. Test
+  `gruene_speech_box_entry_test.go`.
+- Client:
+  `openslides-client/client/src/app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/`,
+  die Logik mit Tests in `gruene-speech-box-logic.ts`, eingebunden in
+  `list-of-speakers-content.component.*`.
+- Tests: `openslides-backend/tests/system/action/gruene_speech_box_entry/test_gruene_speech_box.py`.
 
 ## Anträge von Gremien
 

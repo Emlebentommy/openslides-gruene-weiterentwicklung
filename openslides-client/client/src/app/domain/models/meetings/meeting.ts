@@ -106,6 +106,9 @@ export class Settings {
     public list_of_speakers_default_structure_level_time: number;
     public list_of_speakers_enable_interposed_question: boolean;
     public list_of_speakers_intervention_time: number;
+    // GRUENE: Redeboxen (Weiterentwicklungen II)
+    public gruene_speech_box_enabled!: boolean;
+    public gruene_speech_box_quoted!: boolean;
 
     // Motions
     public motions_default_workflow_id!: Id; // workflow/default_workflow_meeting_id;
@@ -268,6 +271,7 @@ export class Meeting extends BaseModel<Meeting> {
     public gruene_custom_page_ids!: Id[]; // (gruene_custom_page/meeting_id)[]; GRUENE: Eigene Seiten (Wunsch 5)
     // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
     public gruene_sherpa_rule_ids!: Id[]; // (gruene_sherpa_rule/meeting_id)[];
+    public gruene_speech_box_entry_ids!: Id[]; // (gruene_speech_box_entry/meeting_id)[]; GRUENE: Redeboxen
     public gruene_sherpa_synced_at!: number | null;
     public gruene_sherpa_sync_result!: GrueneSherpaSyncResult | null;
     public poll_candidate_list_ids!: Id[]; // (poll_candidate_list/meeting_id)[];
@@ -391,6 +395,8 @@ export class Meeting extends BaseModel<Meeting> {
         `list_of_speakers_default_structure_level_time`,
         `list_of_speakers_enable_interposed_question`,
         `list_of_speakers_intervention_time`,
+        `gruene_speech_box_enabled`, // GRUENE: Redeboxen
+        `gruene_speech_box_quoted`, // GRUENE: Redeboxen
         `motions_default_workflow_id`,
         `motions_default_amendment_workflow_id`,
         `motions_preamble`,
@@ -522,6 +528,7 @@ export class Meeting extends BaseModel<Meeting> {
         `chat_message_ids`,
         `gruene_custom_page_ids`, // GRUENE: Wunsch 5
         `gruene_sherpa_rule_ids`, // GRUENE: Wunsch 3
+        `gruene_speech_box_entry_ids`, // GRUENE: Redeboxen
         `gruene_sherpa_synced_at`, // GRUENE: Wunsch 3
         `gruene_sherpa_sync_result`, // GRUENE: Wunsch 3
         `gruene_vote_card_enabled`, // GRUENE: Wunsch 8

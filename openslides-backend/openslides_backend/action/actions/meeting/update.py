@@ -184,6 +184,8 @@ meeting_settings_keys = [
     "gruene_vote_card_delegate_group_ids",  # GRUENE: Wunsch 8
     "gruene_vote_card_substitute_group_ids",  # GRUENE: Wunsch 8
     "gruene_vote_card_gender_quota",  # GRUENE: Wunsch 8
+    "gruene_speech_box_enabled",  # GRUENE: Redeboxen
+    "gruene_speech_box_quoted",  # GRUENE: Redeboxen
 ]
 
 

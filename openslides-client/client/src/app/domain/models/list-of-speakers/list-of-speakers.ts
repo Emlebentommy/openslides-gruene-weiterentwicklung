@@ -20,6 +20,11 @@ export class ListOfSpeakers extends BaseModel<ListOfSpeakers> {
 
     public structure_level_list_of_speakers_ids: Id[]; // (structure_level_list_of_speakers/list_of_speakers_id)[];
 
+    // GRUENE: Redeboxen (Weiterentwicklungen II)
+    public gruene_speech_box_entry_ids!: Id[]; // (gruene_speech_box_entry/list_of_speakers_id)[];
+    /** With quoted speech boxes, whether the next draw begins with the box for women. */
+    public gruene_speech_box_women_next!: boolean;
+
     public constructor(input?: any) {
         super(ListOfSpeakers.COLLECTION, input);
     }
@@ -32,6 +37,8 @@ export class ListOfSpeakers extends BaseModel<ListOfSpeakers> {
         `content_object_id`,
         `speaker_ids`,
         `structure_level_list_of_speakers_ids`,
+        `gruene_speech_box_entry_ids`, // GRUENE: Redeboxen
+        `gruene_speech_box_women_next`, // GRUENE: Redeboxen
         `projection_ids`,
         `meeting_id`
     ];

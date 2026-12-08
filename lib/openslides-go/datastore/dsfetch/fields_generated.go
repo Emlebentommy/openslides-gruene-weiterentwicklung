@@ -1950,6 +1950,60 @@ func (r *Fetch) GrueneSherpaRule_Unit(grueneSherpaRuleID int) *ValueString {
 	return &ValueString{fetch: r, key: key}
 }
 
+func (r *Fetch) GrueneSpeechBoxEntry_Box(grueneSpeechBoxEntryID int) *ValueEnum[dstypes.GrueneSpeechBoxEntry_Box] {
+	key, err := dskey.FromParts("gruene_speech_box_entry", grueneSpeechBoxEntryID, "box")
+	if err != nil {
+		return &ValueEnum[dstypes.GrueneSpeechBoxEntry_Box]{err: err}
+	}
+
+	return &ValueEnum[dstypes.GrueneSpeechBoxEntry_Box]{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneSpeechBoxEntry_Created(grueneSpeechBoxEntryID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_speech_box_entry", grueneSpeechBoxEntryID, "created")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneSpeechBoxEntry_ID(grueneSpeechBoxEntryID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_speech_box_entry", grueneSpeechBoxEntryID, "id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneSpeechBoxEntry_ListOfSpeakersID(grueneSpeechBoxEntryID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_speech_box_entry", grueneSpeechBoxEntryID, "list_of_speakers_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneSpeechBoxEntry_MeetingID(grueneSpeechBoxEntryID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_speech_box_entry", grueneSpeechBoxEntryID, "meeting_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneSpeechBoxEntry_MeetingUserID(grueneSpeechBoxEntryID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_speech_box_entry", grueneSpeechBoxEntryID, "meeting_user_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
 func (r *Fetch) HistoryEntry_Entries(historyEntryID int) *ValueStringSlice {
 	key, err := dskey.FromParts("history_entry", historyEntryID, "entries")
 	if err != nil {
@@ -2110,6 +2164,24 @@ func (r *Fetch) ListOfSpeakers_ContentObjectID(listOfSpeakersID int) *ValueStrin
 	}
 
 	return &ValueString{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) ListOfSpeakers_GrueneSpeechBoxEntryIDs(listOfSpeakersID int) *ValueIntSlice {
+	key, err := dskey.FromParts("list_of_speakers", listOfSpeakersID, "gruene_speech_box_entry_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) ListOfSpeakers_GrueneSpeechBoxWomenNext(listOfSpeakersID int) *ValueBool {
+	key, err := dskey.FromParts("list_of_speakers", listOfSpeakersID, "gruene_speech_box_women_next")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
 }
 
 func (r *Fetch) ListOfSpeakers_ID(listOfSpeakersID int) *ValueInt {
@@ -2600,6 +2672,15 @@ func (r *Fetch) MeetingUser_GroupIDs(meetingUserID int) *ValueIntSlice {
 
 func (r *Fetch) MeetingUser_GrueneSherpaGroupIDs(meetingUserID int) *ValueIntSlice {
 	key, err := dskey.FromParts("meeting_user", meetingUserID, "gruene_sherpa_group_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) MeetingUser_GrueneSpeechBoxEntryIDs(meetingUserID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting_user", meetingUserID, "gruene_speech_box_entry_ids")
 	if err != nil {
 		return &ValueIntSlice{err: err}
 	}
@@ -3586,6 +3667,33 @@ func (r *Fetch) Meeting_GrueneSherpaSyncedAt(meetingID int) *ValueInt {
 	}
 
 	return &ValueInt{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneSpeechBoxEnabled(meetingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_speech_box_enabled")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneSpeechBoxEntryIDs(meetingID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_speech_box_entry_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneSpeechBoxQuoted(meetingID int) *ValueBool {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_speech_box_quoted")
+	if err != nil {
+		return &ValueBool{err: err}
+	}
+
+	return &ValueBool{fetch: r, key: key}
 }
 
 func (r *Fetch) Meeting_GrueneVoteCardDelegateGroupIDs(meetingID int) *ValueIntSlice {

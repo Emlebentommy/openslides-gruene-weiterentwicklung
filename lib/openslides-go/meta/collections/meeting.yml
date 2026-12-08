@@ -1237,3 +1237,19 @@ fields:
     default: false
     description: At least half of the vote cards of a structure level must stay with women.
     restriction_mode: B
+  # GRUENE: Redeboxen (Weiterentwicklungen II). Statt „Füge mich hinzu“ kommen
+  # Teilnehmende in eine Redebox, aus der die Redeleitung zufällig zieht.
+  gruene_speech_box_enabled:
+    type: boolean
+    default: false
+    restriction_mode: B
+  gruene_speech_box_quoted:
+    type: boolean
+    default: false
+    description: Two speech boxes, an open one and one for women. The draw alternates and begins with the box for women.
+    restriction_mode: B
+  gruene_speech_box_entry_ids:
+    type: relation-list
+    to: gruene_speech_box_entry/meeting_id
+    on_delete: CASCADE
+    restriction_mode: B

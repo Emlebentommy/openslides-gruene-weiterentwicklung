@@ -139,9 +139,16 @@
                 <span>{{ 'You have to be present to add yourself.' | translate }}</span>
             }
         </div>
+        <!-- GRUENE: Redeboxen -->
+        <os-gruene-speech-box
+            [canEnter]="addSelf"
+            [listOfSpeakers]="listOfSpeakers"
+            [present]="!addSelf || canAddDueToPresence"
+        />
         <div class="add-self-buttons">
             <!-- Add me and remove me if OP has correct permission -->
-            @if (addSelf && !isOpInWaitlist()) {
+            <!-- GRUENE: Redeboxen, mit Redebox geht es über sie auf die Redeliste -->
+            @if (addSelf && !isOpInWaitlist() && !grueneSpeechBoxEnabled) {
                 <button
                     mat-stroked-button
                     [attr.aria-label]="'Add me' | translate"

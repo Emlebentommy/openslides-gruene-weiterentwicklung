@@ -1190,3 +1190,113 @@ msgstr "Nutzt OpenSlides ein eigenes Zertifikat, muss das KI-Programm ihm vertra
 
 msgid "I have saved the key"
 msgstr "Ich habe den Schlüssel gespeichert"
+
+# Weiterentwicklungen II: Redeboxen
+
+msgid "Speech box"
+msgstr "Redebox"
+
+msgid "Speech box entry"
+msgstr "Redebox-Eintrag"
+
+msgid "Speech box entries"
+msgstr "Redebox-Einträge"
+
+msgid "Speech box instead of \"Add me\""
+msgstr "Redebox statt „Füge mich hinzu“"
+
+msgid "Participants go into the speech box instead of putting themselves on the list of speakers. Those who may manage lists of speakers draw from it at random. Points of order, interposed questions and interventions still go directly onto the list."
+msgstr "Teilnehmende gehen in die Redebox, statt sich selbst auf die Redeliste zu setzen. Wer Redelisten verwalten darf, zieht zufällig aus ihr. Geschäftsordnungsanträge, Zwischenfragen und Kurzinterventionen kommen weiter direkt auf die Redeliste."
+
+msgid "Quoted speech boxes (open box and box for women)"
+msgstr "Quotierte Redeboxen (offene Box und Frauen-Box)"
+
+msgid "Only participants with the gender \"female\" can go into the box for women. The draw alternates between the boxes and begins with the box for women. If one box is empty, the draw continues with the other one."
+msgstr "In die Frauen-Box können nur Teilnehmende mit dem Geschlecht „weiblich“. Gezogen wird abwechselnd aus beiden Boxen, beginnend mit der Frauen-Box. Ist eine Box leer, geht es mit der anderen weiter."
+
+msgid "Into the speech box"
+msgstr "In die Redebox"
+
+msgid "Into the open box"
+msgstr "In die offene Redebox"
+
+msgid "Into the box for women"
+msgstr "In die Frauen-Redebox"
+
+msgid "Only women can go into the speech box for women."
+msgstr "Nur Frauen können in die Frauen-Redebox."
+
+msgid "You are in the speech box."
+msgstr "Sie sind in der Redebox."
+
+msgid "You are in the box for women."
+msgstr "Sie sind in der Frauen-Redebox."
+
+msgid "You are in the open box."
+msgstr "Sie sind in der offenen Redebox."
+
+msgid "Leave the speech box"
+msgstr "Aus der Redebox nehmen"
+
+msgid "In the speech box"
+msgstr "In der Redebox"
+
+msgid "Box for women"
+msgstr "Frauen-Box"
+
+msgid "Open box"
+msgstr "Offene Box"
+
+msgid "Unknown participant"
+msgstr "Unbekannte Person"
+
+msgid "Remove from the speech box"
+msgstr "Aus der Redebox entfernen"
+
+msgid "Number to draw"
+msgstr "Anzahl"
+
+msgid "Draw from the speech box"
+msgstr "Aus der Redebox ziehen"
+
+msgid "Drawn: {{names}}"
+msgstr "Gezogen: {{names}}"
+
+msgid "Empty the speech box"
+msgstr "Redebox leeren"
+
+msgid "Empty the speech box?"
+msgstr "Redebox leeren?"
+
+msgid "All participants in the speech box are taken out of it."
+msgstr "Alle Personen werden aus der Redebox genommen."
+
+msgid "The next draw begins with the box for women."
+msgstr "Die nächste Ziehung beginnt mit der Frauen-Box."
+
+msgid "The next draw begins with the open box."
+msgstr "Die nächste Ziehung beginnt mit der offenen Box."
+
+msgid "To get on the list of speakers, please go into the speech box."
+msgstr "Um auf die Redeliste zu kommen, gehen Sie bitte in die Redebox."
+
+msgid "The speech box is not switched on in this meeting."
+msgstr "Die Redebox ist in dieser Veranstaltung nicht eingeschaltet."
+
+msgid "This meeting has no speech box for women."
+msgstr "Diese Veranstaltung hat keine Frauen-Redebox."
+
+msgid "Only present users can be on the list of speakers."
+msgstr "Nur anwesende Personen können auf die Redeliste."
+
+msgid "The participant is already in the speech box of this list of speakers."
+msgstr "Die Person ist schon in der Redebox dieser Redeliste."
+
+msgid "The participant is already on the list of speakers."
+msgstr "Die Person steht schon auf der Redeliste."
+
+msgid "The speech box is empty."
+msgstr "Die Redebox ist leer."
+
+msgid "Nobody in the speech box can be put on the list of speakers now."
+msgstr "Niemand in der Redebox kann gerade auf die Redeliste gesetzt werden."

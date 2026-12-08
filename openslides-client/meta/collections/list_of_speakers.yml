@@ -64,3 +64,15 @@ fields:
     required: true
     restriction_mode: A
     constant: true
+  # GRUENE: Redeboxen (Weiterentwicklungen II).
+  gruene_speech_box_entry_ids:
+    type: relation-list
+    to: gruene_speech_box_entry/list_of_speakers_id
+    on_delete: CASCADE
+    equal_fields: meeting_id
+    restriction_mode: A
+  gruene_speech_box_women_next:
+    type: boolean
+    default: true
+    description: With quoted speech boxes, whether the next draw begins with the box for women. The draws alternate between the boxes, also from one draw to the next.
+    restriction_mode: A
