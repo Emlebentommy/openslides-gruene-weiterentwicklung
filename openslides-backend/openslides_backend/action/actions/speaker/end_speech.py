@@ -35,7 +35,20 @@ class SpeakerEndSpeach(SingularActionMixin, CountdownControl, UpdateAction):
 
     def get_updated_instances(self, action_data: ActionData) -> ActionData:
         self.end_time = datetime.now(ZoneInfo("UTC"))
-        instance = next(iter(action_data))
+        # GRUENE: Alle übergebenen Reden beenden, nicht nur die erste, und jede
+        # nur einmal. speaker.speak übergibt alle laufenden und pausierten Reden
+        # in der Reihenfolge der Datenbank. Kam eine Zwischenfrage vor der
+        # unterbrochenen Rede, blieb die Rede pausiert.
+        handled_ids: set[int] = set()
+        for instance in action_data:
+            if instance["id"] not in handled_ids:
+                yield from self.gruene_end_with_questions(instance, handled_ids)
+
+    def gruene_end_with_questions(
+        self, instance: dict[str, Any], handled_ids: set[int]
+    ) -> ActionData:
+        """GRUENE: bisher get_updated_instances, jetzt für jede übergebene Rede."""
+        handled_ids.add(instance["id"])
         yield instance
         # additionally yield all child interposed questions
         db_instance = self.datastore.get(
@@ -58,6 +71,9 @@ class SpeakerEndSpeach(SingularActionMixin, CountdownControl, UpdateAction):
                 ["begin_time"],
             )
             for id, speaker in result.items():
+                if id in handled_ids:  # GRUENE: schon beendet oder gelöscht
+                    continue
+                handled_ids.add(id)  # GRUENE
                 if speaker.get("begin_time") is not None:
                     yield {"id": id}
                 else:

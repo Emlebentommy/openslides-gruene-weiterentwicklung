@@ -10,9 +10,11 @@ Speaker 890 ist die Hauptrednerin, 891 und 892 fragen oder intervenieren,
 from datetime import datetime, timedelta
 from time import time
 from typing import Any
+from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
 from openslides_backend.action.actions.speaker.speech_state import SpeechState
+from openslides_backend.services.database.extended_database import ExtendedDatabase
 from tests.system.action.base import BaseActionTestCase
 
 QUESTION = {"speech_state": SpeechState.INTERPOSED_QUESTION}
@@ -136,6 +138,33 @@ class SpeakerGrueneLosCountdownTester(BaseActionTestCase):
             s892=INTERVENTION,
         )
         self.request_ok("speaker.speak", 892)
+        self.assert_countdown(True, 100, default_time=100, normal=180)
+        self.request_ok("speaker.end_speech", 892)
+        self.assert_countdown(False, 180)
+
+    def test_intervention_with_interposed_question_first_in_database(self) -> None:
+        """
+        The same with the interposed question first in the database result.
+        The database returns rows in no fixed order.
+        """
+        self.set_state(
+            {"running": True, "default_time": 0, "gruene_normal_default_time": 180},
+            s890={"begin_time": self.ago(100), "pause_time": self.ago(10)},
+            s891={**QUESTION, "begin_time": self.ago(10)},
+            s892=INTERVENTION,
+        )
+        filter_ = ExtendedDatabase.filter
+
+        def question_first(
+            database: ExtendedDatabase, *args: Any, **kwargs: Any
+        ) -> dict[int, Any]:
+            result = filter_(database, *args, **kwargs)
+            return dict(sorted(result.items(), key=lambda item: item[0] != 891))
+
+        with patch.object(ExtendedDatabase, "filter", question_first):
+            self.request_ok("speaker.speak", 892)
+        self.assert_model_exists("speaker/890", {"pause_time": None})
+        assert self.get_model("speaker/890").get("end_time")
         self.assert_countdown(True, 100, default_time=100, normal=180)
         self.request_ok("speaker.end_speech", 892)
         self.assert_countdown(False, 180)
