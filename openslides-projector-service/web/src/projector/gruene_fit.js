@@ -12,9 +12,11 @@
 // localZoom) is added as well.
 
 // Limits of the fitted zoom in zoom steps of the projector (5 % font size per
-// step): 70 % to 200 %. Content that does not fit at 70 % can still be scrolled.
+// step): 70 % to 150 %. Content that does not fit at 70 % can still be scrolled.
+// Above 150 % short texts, e.g. a motion of one line, look far too big
+// (Änderungswunsch Ä5; until then the limit was 200 %).
 const MIN_SCALE = -6;
-const MAX_SCALE = 20;
+const MAX_SCALE = 10;
 // Precision of the search in zoom steps.
 const STEP = 0.25;
 // Free space below the content in px of the projector.

@@ -265,9 +265,10 @@ Projektion selbst.
   Zeilen auch bei 70 % um, z. B. bei zwei
   [gegenübergestellten Anträgen](#anträge-gegenüberstellen), zählt nur die
   Höhe.
-- **Grenzen:** 70 % bis 200 % der normalen Schriftgröße. Passt ein sehr langer
-  Antrag auch mit 70 % nicht, steht er mit 70 % da und lässt sich wie gewohnt
-  scrollen.
+- **Grenzen:** 70 % bis 150 % der normalen Schriftgröße. Auch ein sehr
+  kurzer Antrag, z. B. mit nur einer Zeile, wird höchstens 150 % groß, damit
+  er auf der Leinwand nicht übergroß wirkt. Passt ein sehr langer Antrag auch
+  mit 70 % nicht, steht er mit 70 % da und lässt sich wie gewohnt scrollen.
 - **Zoom-Schaltflächen:** Vergrößern und Verkleinern am Projektor wirken
   weiter, ausgehend vom optimierten Zoom. Der Zoom, der am Projektor
   eingestellt ist, bleibt für alle anderen Projektionen erhalten. Maßstab ist
