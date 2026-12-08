@@ -3,6 +3,7 @@ import { NgModule } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip'; // GRUENE: Änderungswunsch Ä2
 import { OpenSlidesTranslationModule } from '@app/site/modules/translations';
 import { DirectivesModule } from '@app/ui/directives';
 
@@ -19,6 +20,7 @@ const DECLARATIONS = [ProjectorButtonComponent];
         MatIconModule,
         MatButtonModule,
         MatMenuModule,
+        MatTooltipModule, // GRUENE: Änderungswunsch Ä2
         DirectivesModule,
         OpenSlidesTranslationModule,
         ProjectionDialogModule

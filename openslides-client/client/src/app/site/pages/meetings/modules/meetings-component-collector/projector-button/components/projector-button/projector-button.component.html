@@ -12,15 +12,25 @@
             }
         </button>
     } @else if (!blendIn) {
-        <button mat-mini-fab [color]="isProjected ? 'accent' : 'basic'" [disabled]="disabled" (click)="onClick($event)">
+        <!-- GRUENE (Ä2): gruene-compared for the second motion of a comparison -->
+        <button
+            mat-mini-fab
+            [class.gruene-compared]="grueneIsCompared"
+            [color]="isProjected ? 'accent' : 'basic'"
+            [disabled]="disabled"
+            [matTooltip]="grueneIsCompared ? ('Projected as the second motion of a comparison' | translate) : ''"
+            (click)="onClick($event)"
+        >
             <mat-icon>videocam</mat-icon>
         </button>
     } @else {
         <button
             class="blend-in"
             mat-icon-button
+            [class.gruene-compared]="grueneIsCompared"
             [color]="isProjected ? 'accent' : 'basic'"
             [disabled]="disabled"
+            [matTooltip]="grueneIsCompared ? ('Projected as the second motion of a comparison' | translate) : ''"
             (click)="onClick($event)"
         >
             <mat-icon>videocam</mat-icon>

@@ -107,6 +107,13 @@ msgstr "Eigene Ansicht bei jeder neuen Projektion zurücksetzen"
 msgid "Compare side by side with"
 msgstr "Gegenüberstellen mit"
 
+# Änderungswünsche Ä1/Ä2: Gegenüberstellung im Autopilot und in den Listen
+msgid "Projected as the second motion of a comparison"
+msgstr "Wird als zweiter Antrag einer Gegenüberstellung projiziert"
+
+msgid "compared with"
+msgstr "gegenübergestellt mit"
+
 # Wunsch 1: Bewerbungen
 
 msgid "Applications"

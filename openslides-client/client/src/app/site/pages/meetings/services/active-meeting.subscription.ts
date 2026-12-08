@@ -91,7 +91,8 @@ export function getActiveMeetingSubscriptionConfig(id: Id, settingsKeys: string[
                 {
                     idField: `projector_ids`,
                     fieldset: [`name`],
-                    follow: [{ idField: `current_projection_ids`, fieldset: [`content_object_id`] }]
+                    // GRUENE (Änderungswunsch Ä2): options, to mark the second motion of a comparison
+                    follow: [{ idField: `current_projection_ids`, fieldset: [`content_object_id`, `options`] }]
                 },
                 {
                     idField: `reference_projector_id`,

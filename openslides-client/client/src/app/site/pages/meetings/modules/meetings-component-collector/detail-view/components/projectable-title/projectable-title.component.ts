@@ -29,6 +29,15 @@ export class ProjectableTitleComponent {
         map(_ => this.isBeingProjected())
     );
 
+    /**
+     * GRUENE (Änderungswunsch Ä2): True if the model is not projected itself, but as the second
+     * motion of a comparison.
+     */
+    public grueneIsComparedObservable = this.projectorService.getViewModelListObservable().pipe(
+        distinctUntilChanged(),
+        map(_ => !!this.model && !this.isBeingProjected() && this.projectorService.grueneIsCompared(this.model))
+    );
+
     public constructor(
         private projectorService: ProjectorControllerService,
         private cd: ChangeDetectorRef

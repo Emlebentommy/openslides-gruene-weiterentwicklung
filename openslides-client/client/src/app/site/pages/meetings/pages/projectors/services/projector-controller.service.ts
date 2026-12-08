@@ -10,8 +10,14 @@ import { ProjectorRepositoryService } from '@app/gateways/repositories/projector
 import { Observable } from 'rxjs';
 
 import { BaseMeetingControllerService } from '../../../base/base-meeting-controller.service';
+// GRUENE: Gegenüberstellung (Änderungswunsch Ä2)
+import {
+    grueneCompareMotionId,
+    grueneMotionId
+} from '../../../modules/meetings-component-collector/projection-dialog/gruene-compare-options';
 import { isProjectable, Projectable } from '../../../view-models/projectable';
 import {
+    isMultiProjectionBuildDescriptor, // GRUENE: Änderungswunsch Ä2
     MultiProjectionBuildDescriptor,
     ProjectionBuildDescriptor
 } from '../../../view-models/projection-build-descriptor';
@@ -156,6 +162,32 @@ export class ProjectorControllerService extends BaseMeetingControllerService<Vie
         }
         const descriptor = this.ensureDescriptor(obj);
         return projector.current_projections.some(projection => projection.isEqualToDescriptor(descriptor));
+    }
+
+    /**
+     * GRUENE (Änderungswunsch Ä2): Checks if the object is a motion that is projected as the
+     * second motion of a comparison (projection option gruene_compare_motion_id), on the given
+     * projector or on any projector of the meeting.
+     */
+    public grueneIsCompared(
+        obj: ProjectionBuildDescriptor | MultiProjectionBuildDescriptor | Projectable | null,
+        projector?: ViewProjector | null
+    ): boolean {
+        if (!obj || isMultiProjectionBuildDescriptor(obj)) {
+            return false;
+        }
+        const motionId = grueneMotionId(this.ensureDescriptor(obj)?.content_object_id);
+        if (!motionId) {
+            return false;
+        }
+        const projectors = projector ? [projector] : this.activeMeetingService.meeting?.projectors || [];
+        return projectors.some(candidate =>
+            candidate?.current_projections.some(
+                projection =>
+                    grueneMotionId(projection.content_object_id) !== null &&
+                    grueneCompareMotionId(projection.options) === motionId
+            )
+        );
     }
 
     public getMatchingProjectionsFromProjector(
