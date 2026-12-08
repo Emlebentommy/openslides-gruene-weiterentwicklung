@@ -15,6 +15,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { OpenSlidesTranslationModule } from '@app/site/modules/translations';
 import { ProjectorButtonModule } from '@app/site/pages/meetings/modules/meetings-component-collector/projector-button/projector-button.module';
 import { PollModule } from '@app/site/pages/meetings/modules/poll';
+import { GrueneWomenVoteLabelComponent } from '@app/site/pages/meetings/modules/poll/gruene-women-vote/gruene-women-vote-label/gruene-women-vote-label.component'; // GRUENE: Frauenvotum
 import { PollService } from '@app/site/pages/meetings/modules/poll/services/poll.service';
 import { DirectivesModule } from '@app/ui/directives';
 import { ChoiceDialogComponent } from '@app/ui/modules/choice-dialog';
@@ -46,6 +47,7 @@ import { TopicPollServiceModule } from './services/topic-poll-service.module';
     imports: [
         CustomIconComponent,
         CommonModule,
+        GrueneWomenVoteLabelComponent, // GRUENE: Frauenvotum
         CommaSeparatedListingComponent,
         TopicPollServiceModule,
         TopicCommonServiceModule,

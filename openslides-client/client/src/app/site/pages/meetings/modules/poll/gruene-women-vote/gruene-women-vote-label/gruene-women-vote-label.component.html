@@ -1,0 +1,9 @@
+@if (poll?.gruene_women_vote) {
+    @if (separator) {
+        <span>&nbsp;&middot;&nbsp;</span>
+    }
+    <span class="gruene-women-vote-label">
+        <mat-icon class="gruene-women-vote-icon" inline>female</mat-icon>
+        {{ label | translate }}
+    </span>
+}

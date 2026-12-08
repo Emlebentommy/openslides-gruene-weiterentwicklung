@@ -15,6 +15,7 @@ from ..projector_countdown.mixins import CountdownCommand, CountdownControl
 from ..vote.create import VoteCreateExplicit
 from ..vote.user_token_helper import get_user_token
 from .functions import check_poll_or_option_perms
+from .gruene_women_vote import gruene_women_vote_entitled_users  # GRUENE
 
 
 class PollValidationMixin(Action):
@@ -256,7 +257,11 @@ class StopControl(CountdownControl, Action):
                 }
             )
 
-        return entitled_users
+        # GRUENE: Frauenvotum (Weiterentwicklungen II). Nur Stimmberechtigte,
+        # deren Stimme eine Frau abgeben kann.
+        return gruene_women_vote_entitled_users(
+            self.datastore, poll["id"], entitled_users
+        )
 
 
 class PollHistoryMixin(Action):

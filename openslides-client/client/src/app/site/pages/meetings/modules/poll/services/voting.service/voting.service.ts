@@ -7,6 +7,7 @@ import { _ } from '@ngx-translate/core';
 
 import { ActiveMeetingService } from '../../../../services/active-meeting.service';
 import { MeetingSettingsService } from '../../../../services/meeting-settings.service';
+import { GRUENE_WOMEN_VOTE_PROHIBITION, grueneIsFemale } from '../../gruene-women-vote/gruene-women-vote'; // GRUENE
 
 export enum VotingProhibition {
     POLL_WRONG_STATE = 1, // 1 so we can check with negation
@@ -15,7 +16,8 @@ export enum VotingProhibition {
     USER_IS_ANONYMOUS,
     USER_NOT_PRESENT,
     USER_HAS_DELEGATED_RIGHT,
-    USER_HAS_VOTED
+    USER_HAS_VOTED,
+    GRUENE_NOT_A_WOMAN // GRUENE: Frauenvotum
 }
 
 /**
@@ -28,7 +30,8 @@ const VotingProhibitionVerbose = {
     [VotingProhibition.USER_IS_ANONYMOUS]: _(`You have to be logged in to be able to vote.`),
     [VotingProhibition.USER_NOT_PRESENT]: _(`You have to be present to vote.`),
     [VotingProhibition.USER_HAS_DELEGATED_RIGHT]: _(`Your voting right was delegated to another person.`),
-    [VotingProhibition.USER_HAS_VOTED]: _(`You have already voted.`)
+    [VotingProhibition.USER_HAS_VOTED]: _(`You have already voted.`),
+    [VotingProhibition.GRUENE_NOT_A_WOMAN]: GRUENE_WOMEN_VOTE_PROHIBITION // GRUENE: Frauenvotum
 };
 
 @Service()
@@ -90,6 +93,11 @@ export class VotingService {
         }
         if (poll.type === PollType.Analog) {
             return VotingProhibition.POLL_WRONG_TYPE;
+        }
+        // GRUENE: Frauenvotum. Es zählt die Person, die abstimmt, also der
+        // Operator, auch bei einer übertragenen Stimme.
+        if (poll.gruene_women_vote && !grueneIsFemale(this._currentUser)) {
+            return VotingProhibition.GRUENE_NOT_A_WOMAN;
         }
         if (poll.state !== PollState.Started) {
             return VotingProhibition.POLL_WRONG_STATE;

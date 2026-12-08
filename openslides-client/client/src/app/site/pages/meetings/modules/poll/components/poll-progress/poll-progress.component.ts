@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
 import { Permission } from '@app/domain/definitions/permission';
 import { ViewPoll } from '@app/site/pages/meetings/pages/polls';
+import { ViewUser } from '@app/site/pages/meetings/view-models/view-user'; // GRUENE: Frauenvotum
 import { AutoupdateService } from '@app/site/services/autoupdate';
 import { ModelRequestBuilderService } from '@app/site/services/model-request-builder';
 import { OperatorService } from '@app/site/services/operator.service';
@@ -10,6 +11,7 @@ import { map } from 'rxjs';
 
 import { getParticipantVoteInfoSubscriptionConfig } from '../../../../pages/participants/participants.subscription';
 import { ActiveMeetingService } from '../../../../services/active-meeting.service';
+import { grueneIsFemale, grueneIsWomenVoteCountable } from '../../gruene-women-vote/gruene-women-vote'; // GRUENE
 
 @Component({
     selector: `os-poll-progress`,
@@ -71,7 +73,10 @@ export class PollProgressComponent extends BaseUiComponent implements OnInit {
                              * They are in one of the voting groups
                              */
                             return users.filter(user => {
-                                const countable = user.isVoteCountable;
+                                // GRUENE: Frauenvotum. Nur wessen Stimme eine Frau abgeben kann.
+                                const countable = this.poll.gruene_women_vote
+                                    ? this.grueneIsWomenVoteCountable(user)
+                                    : user.isVoteCountable;
                                 const inVoteGroup = this.poll.entitled_group_ids.intersect(user.group_ids()).length;
 
                                 return countable && inVoteGroup;
@@ -98,5 +103,17 @@ export class PollProgressComponent extends BaseUiComponent implements OnInit {
 
     public get valueInPercent(): number {
         return (this.votescast / this.max) * 100;
+    }
+
+    /** GRUENE: Frauenvotum. As ViewUser.isVoteCountable, but only women vote. */
+    private grueneIsWomenVoteCountable(user: ViewUser): boolean {
+        const delegate = user.vote_delegated_to(this.activeMeeting.meetingId);
+        return grueneIsWomenVoteCountable({
+            present: user.isPresentInMeeting(),
+            female: grueneIsFemale(user),
+            delegationEnabled: user.getDelegationSettingEnabled(),
+            selfVotingAllowedDespiteDelegation: user.isSelfVotingAllowedDespiteDelegation(),
+            delegate: delegate ? { present: delegate.isPresentInMeeting(), female: grueneIsFemale(delegate) } : null
+        });
     }
 }

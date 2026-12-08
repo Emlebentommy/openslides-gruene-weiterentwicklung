@@ -97,6 +97,13 @@ fields:
     default: false
     description: If true, the vote service sends the votes of the users to the autoupdate service.
     restriction_mode: A
+  # GRUENE: Frauenvotum (Weiterentwicklungen II). Bei einem Frauenvotum stimmen
+  # nur Frauen der stimmberechtigten Gruppen ab.
+  gruene_women_vote:
+    type: boolean
+    default: false
+    description: If true, only women vote, the vote service rejects the votes of everybody else. What counts is the person who votes, with a delegated vote the person who holds it.
+    restriction_mode: A
   live_votes:
     type: JSON
     calculated: true

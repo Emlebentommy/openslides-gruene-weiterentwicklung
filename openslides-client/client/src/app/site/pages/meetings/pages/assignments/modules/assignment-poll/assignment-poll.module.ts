@@ -16,6 +16,7 @@ import { RouterModule } from '@angular/router';
 import { OpenSlidesTranslationModule } from '@app/site/modules/translations';
 import { MeetingsComponentCollectorModule } from '@app/site/pages/meetings/modules/meetings-component-collector';
 import { PollModule } from '@app/site/pages/meetings/modules/poll';
+import { GrueneWomenVoteLabelComponent } from '@app/site/pages/meetings/modules/poll/gruene-women-vote/gruene-women-vote-label/gruene-women-vote-label.component'; // GRUENE: Frauenvotum
 import { PollService } from '@app/site/pages/meetings/modules/poll/services/poll.service';
 import { DirectivesModule } from '@app/ui/directives';
 import { ChoiceDialogComponent } from '@app/ui/modules/choice-dialog';
@@ -51,6 +52,7 @@ const COMPONENTS = [
         ArrowNavigationDirective,
         CustomIconComponent,
         CommonModule,
+        GrueneWomenVoteLabelComponent, // GRUENE: Frauenvotum
         CommaSeparatedListingComponent,
         AssignmentPollServiceModule,
         AssignmentCommonServiceModule,

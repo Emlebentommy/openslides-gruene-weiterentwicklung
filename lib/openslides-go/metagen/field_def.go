@@ -1240,6 +1240,7 @@ var RestrictionModes = map[string]string{
 	"poll/global_no":               "A",
 	"poll/global_option_id":        "A",
 	"poll/global_yes":              "A",
+	"poll/gruene_women_vote":       "A",
 	"poll/id":                      "A",
 	"poll/is_pseudoanonymized":     "A",
 	"poll/live_voting_enabled":     "A",

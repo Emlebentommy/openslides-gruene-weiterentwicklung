@@ -41,6 +41,9 @@ Payload:
 // Optional, only for type==named
     live_voting_enabled: boolean,
 
+// Optional, GRUENE: women's vote (Frauenvotum)
+    gruene_women_vote: boolean,
+
 // Only for non analog types
     entitled_group_ids: Id[],
 
@@ -74,6 +77,8 @@ The `live_voting_enabled` could be set for named motion and following named assi
 - polls with pollmethod `Y` and not `global_yes` and `max_votes_amount` of 1
 - polls with pollmethod `YNA` or `YN` and only one option
 - list polls
+
+GRUENE: With `gruene_women_vote`, only women (gender `female`) of the entitled groups vote. What counts is the person who votes, with a delegated vote the person who holds it. The vote service rejects all other votes. For analog polls, it is only a label.
 
 ## Permissions
 The request user needs:

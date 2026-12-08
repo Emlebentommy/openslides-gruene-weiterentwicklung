@@ -28,6 +28,11 @@ import { GroupControllerService } from '../../../../pages/participants/modules/g
 import { ViewGroup } from '../../../../pages/participants/modules/groups/view-models/view-group';
 import { ViewPoll } from '../../../../pages/polls/view-models/view-poll';
 import { MeetingSettingsService } from '../../../../services/meeting-settings.service';
+import {
+    GRUENE_WOMEN_VOTE_ANALOG_HINT,
+    GRUENE_WOMEN_VOTE_HINT,
+    GRUENE_WOMEN_VOTE_LABEL
+} from '../../gruene-women-vote/gruene-women-vote'; // GRUENE: Frauenvotum
 import { VotingPrivacyWarningDialogService } from '../../modules/voting-privacy-dialog/services/voting-privacy-warning-dialog.service';
 import { PollService } from '../../services/poll.service';
 
@@ -151,6 +156,21 @@ export abstract class BasePollFormComponent extends BaseComponent implements OnI
 
     public get isEVotingSelected(): boolean {
         return this.pollTypeControl?.value !== PollType.Analog || false;
+    }
+
+    // GRUENE: Frauenvotum (Weiterentwicklungen II)
+    public readonly grueneWomenVoteLabel = GRUENE_WOMEN_VOTE_LABEL;
+
+    /**
+     * GRUENE: Frauenvotum. Electronic polls can become women's votes until they
+     * start. With analog polls, it is only a label, which can change any time.
+     */
+    public get grueneShowWomenVote(): boolean {
+        return !this.data || !this.data.state || !!this.data.isCreated || !this.isEVotingSelected;
+    }
+
+    public get grueneWomenVoteHint(): string {
+        return this.isEVotingSelected ? GRUENE_WOMEN_VOTE_HINT : GRUENE_WOMEN_VOTE_ANALOG_HINT;
     }
 
     private get pollTypeControl(): AbstractControl {
@@ -565,7 +585,8 @@ export abstract class BasePollFormComponent extends BaseComponent implements OnI
             global_yes: [false],
             global_no: [false],
             global_abstain: [false],
-            live_voting_enabled: [false]
+            live_voting_enabled: [false],
+            gruene_women_vote: [false] // GRUENE: Frauenvotum
         });
     }
 

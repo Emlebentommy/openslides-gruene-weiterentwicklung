@@ -52,6 +52,7 @@ class PollUpdateAction(
             "votescast",
             "backend",
             "live_voting_enabled",
+            "gruene_women_vote",  # GRUENE: Frauenvotum
             *internal_fields,
         ],
         additional_optional_fields={
@@ -112,6 +113,14 @@ class PollUpdateAction(
         ):
             if "entitled_group_ids" in instance:
                 not_allowed.append("entitled_group_ids")
+        # GRUENE: Frauenvotum. Änderbar, bis die Abstimmung beginnt. Bei
+        # analogen Abstimmungen ist es nur eine Kennzeichnung.
+        if (
+            "gruene_women_vote" in instance
+            and poll.get("state") != Poll.STATE_CREATED
+            and poll.get("type") != Poll.TYPE_ANALOG
+        ):
+            not_allowed.append("gruene_women_vote")
         if not poll.get("type") == Poll.TYPE_ANALOG:
             for key in (
                 "votesvalid",

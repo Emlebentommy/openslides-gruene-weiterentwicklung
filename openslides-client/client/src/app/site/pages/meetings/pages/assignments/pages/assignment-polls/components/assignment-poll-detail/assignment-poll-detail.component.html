@@ -34,6 +34,8 @@
                 <span>
                     {{ poll.stateVerbose | translate }}
                 </span>
+                <!-- GRUENE: Frauenvotum -->
+                <os-gruene-women-vote-label [poll]="poll" [separator]="true" />
             </div>
             @if (poll) {
                 <div class="assignment-result-wrapper">

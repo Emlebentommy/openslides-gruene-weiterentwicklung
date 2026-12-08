@@ -17,6 +17,7 @@ sich hier ein.
 | Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
+| Abstimmungen | [Frauenvotum](#frauenvotum) | Weiterentwicklungen II |
 | Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
 | Teilnehmende | [Teilnehmende über den Sherpa-Import](#teilnehmende-über-den-sherpa-import) | Wunsch 3 |
 | Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
@@ -760,6 +761,65 @@ die Admins der Veranstaltung fest.
 - Tests: `openslides-backend/tests/system/action/assignment_candidate/test_gruene_application.py`,
   `gruene_assignment_candidate_test.go` und die Client-Tests
   `gruene-application*.spec.ts`.
+
+## Frauenvotum
+
+Bei einem Frauenvotum stimmen nur die Frauen der stimmberechtigten Gruppen ab.
+Das geht bei Abstimmungen zu Anträgen, Wahlen und Themen.
+
+**Einschalten:** im Dialog der Abstimmung mit der Checkbox „Frauenvotum“.
+Darunter steht: „Es zählen nur Frauen der stimmberechtigten Gruppen: Abstimmen
+darf nur, wer das Geschlecht „weiblich“ hat.“
+
+- Bei elektronischen Abstimmungen lässt sich das ändern, bis die Abstimmung
+  beginnt. Danach fehlt die Checkbox, nach „Zurücksetzen“ ist sie wieder da.
+- Bei analogen Abstimmungen ist es nur eine Kennzeichnung und lässt sich
+  jederzeit ändern. Gezählt wird von Hand. Der Hinweis lautet: „Nur eine
+  Kennzeichnung: Zählen Sie nur die Stimmen der Frauen.“
+
+**Wer abstimmen darf:**
+
+- Als Frau zählt, wer im Konto das Geschlecht „weiblich“ hat.
+- Es zählt die Person, die abstimmt. Bei einer übertragenen Stimme
+  (Stimmrechtsübertragung, auch die [Stimmkarte](#stimmkarte)) ist das die
+  Person, die die Stimme hält. Eine Frau kann also mit der übertragenen Stimme
+  eines Mannes abstimmen, ein Mann nicht mit der einer Frau.
+- Wer nicht abstimmen darf, sieht statt der Knöpfe den Grund: „Bei einem
+  Frauenvotum stimmen nur Frauen ab.“ Auch der Abstimmungsdienst lehnt solche
+  Stimmen ab.
+
+**Anzeige:**
+
+- Neben Art und Status der Abstimmung steht „Frauenvotum“: beim Antrag, bei
+  der Wahl und beim Thema, auf den Seiten mit dem Ergebnis, in der Liste der
+  Abstimmungen und auf dem Projektor unter dem Titel.
+- Der Fortschritt „Abgegebene Stimmen“ zählt nur Stimmen, die eine Frau
+  abgeben kann.
+- „Stimmberechtigte“ im Ergebnis zählt nur, wessen Stimme eine Frau abgeben
+  kann: Frauen, die selbst abstimmen dürfen, und alle, deren Stimme bei einer
+  Frau liegt. Wer abgestimmt hat, zählt immer. Damit stimmen auch die
+  Prozentwerte mit der Basis „Alle Stimmberechtigten“.
+
+**Technik** (für die Weiterentwicklung):
+
+- Feld `poll/gruene_women_vote`, Migration `mig_0915_gruene_women_vote`.
+  `poll.create` und `poll.update` nehmen es an. `poll.update` lehnt eine
+  Änderung bei begonnenen elektronischen Abstimmungen ab (Stelle mit
+  `GRUENE:` in `poll/update.py`).
+- Abstimmungsdienst: `openslides-vote-service/vote/gruene_women_vote.go`
+  prüft die Person, die abstimmt, und lädt die Geschlechter beim Start der
+  Abstimmung vor, damit eine Stimme keine Datenbankabfrage braucht (Stellen
+  mit `GRUENE:` in `vote.go`). Tests in `gruene_women_vote_test.go`.
+- Backend: `poll/gruene_women_vote.py` filtert `entitled_users_at_stop`
+  (Aufruf in `poll/mixins.py`). Tests in
+  `openslides-backend/tests/system/action/poll/test_gruene_women_vote.py`,
+  mit einem Stub für den Abstimmungsdienst.
+- Client: `openslides-client/client/src/app/site/pages/meetings/modules/poll/gruene-women-vote/`
+  (Logik mit Tests und die Kennzeichnung), die Checkbox in `base-poll-form`,
+  der Grund in `voting.service.ts`, der Fortschritt in
+  `poll-progress.component.ts`.
+- Projektor: `openslides-projector-service/pkg/projector/slide/gruene_poll.go`
+  und die Folien `templates/slides/poll*.html`.
 
 ## Eigene Seiten
 

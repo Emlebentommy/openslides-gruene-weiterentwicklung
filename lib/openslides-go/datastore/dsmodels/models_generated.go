@@ -6456,6 +6456,7 @@ type Poll struct {
 	GlobalNo              bool
 	GlobalOptionID        dsfetch.Maybe[int]
 	GlobalYes             bool
+	GrueneWomenVote       bool
 	ID                    int
 	IsPseudoanonymized    bool
 	LiveVotes             json.RawMessage
@@ -6499,6 +6500,7 @@ func (b *pollBuilder) lazy(ds *Fetch, id int) *Poll {
 	ds.Poll_GlobalNo(id).Lazy(&c.GlobalNo)
 	ds.Poll_GlobalOptionID(id).Lazy(&c.GlobalOptionID)
 	ds.Poll_GlobalYes(id).Lazy(&c.GlobalYes)
+	ds.Poll_GrueneWomenVote(id).Lazy(&c.GrueneWomenVote)
 	ds.Poll_ID(id).Lazy(&c.ID)
 	ds.Poll_IsPseudoanonymized(id).Lazy(&c.IsPseudoanonymized)
 	ds.Poll_LiveVotes(id).Lazy(&c.LiveVotes)
