@@ -1,10 +1,9 @@
-# GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
-from psycopg.types.json import Jsonb
-
+# GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 from openslides_backend.permissions.permissions import Permissions
 from tests.system.action.gruene_sherpa_rule.sherpa_fixture import (
     BAG_EUROPA,
-    WOMEN_TH,
+    KV_ERFURT,
+    LV_SN,
     sherpa_fixture,
 )
 
@@ -54,8 +53,27 @@ class GrueneSherpaPresenterTest(BasePresenterTestCase):
             },
             data["roles"],
         )
-        # The catalog does not contain members.
+        self.assertIn(
+            {
+                "unit": "kv-jena",
+                "key": "vorstand",
+                "name": "Kreisvorstand",
+                "category": "Vorstand und Kommissionen",
+            },
+            data["groups"],
+        )
+        self.assertIn(
+            {
+                "unit": "kv-jena",
+                "key": "mitglieder",
+                "name": "Alle Mitglieder der Gliederung",
+            },
+            data["groups"],
+        )
+        # The catalog contains neither members nor the roles behind the groups
+        # of the test data.
         self.assertNotIn("members", data)
+        self.assertTrue(all("roles" not in group for group in data["groups"]))
 
     def test_catalog_without_sherpa(self) -> None:
         with sherpa_fixture(enabled=False):
@@ -80,10 +98,7 @@ class GrueneSherpaPresenterTest(BasePresenterTestCase):
         # groups.
         self.set_models(
             {
-                "gruene_sherpa_rule/1": {
-                    "meeting_id": 1,
-                    "conditions": Jsonb(WOMEN_TH),
-                },
+                "gruene_sherpa_rule/1": {"meeting_id": 1, **LV_SN},
                 "group/3": {"gruene_sherpa_rule_ids": [1]},
             }
         )
@@ -102,8 +117,8 @@ class GrueneSherpaPresenterTest(BasePresenterTestCase):
                 "rule_members": [1],
                 "created_persons": [
                     {
-                        "name": "Anna Arndt",
-                        "member_number": "1001",
+                        "name": "Clara Conrad",
+                        "member_number": "1003",
                         "added_group_ids": [3],
                     }
                 ],
@@ -130,22 +145,19 @@ class GrueneSherpaPresenterTest(BasePresenterTestCase):
                     "member_number": "1002",
                     "is_active": True,
                 },
-                "gruene_sherpa_rule/1": {
-                    "meeting_id": 1,
-                    "conditions": Jsonb(WOMEN_TH),
-                },
+                "gruene_sherpa_rule/1": {"meeting_id": 1, **LV_SN},
                 "group/3": {"gruene_sherpa_rule_ids": [1]},
             }
         )
         self.set_user_groups(5, [4])
-        # Ben came through a rule that no longer matches him.
+        # Ben came through a permission group that no longer matches him.
         meeting_user_id = self.set_user_groups(6, [3])[0]
         self.set_models(
             {"group/3": {"gruene_sherpa_meeting_user_ids": [meeting_user_id]}}
         )
         status, data = self.request(
             "gruene_sherpa_preview",
-            {"meeting_id": 1, "rules": [{"conditions": BAG_EUROPA, "group_ids": [3]}]},
+            {"meeting_id": 1, "rules": [{**BAG_EUROPA, "group_ids": [3]}]},
         )
         self.assertEqual(status, 200)
         self.assertEqual(
@@ -185,12 +197,12 @@ class GrueneSherpaPresenterTest(BasePresenterTestCase):
             "gruene_sherpa_preview",
             {
                 "meeting_id": 1,
-                "rules": [{"conditions": BAG_EUROPA, "group_ids": [2, 9]}],
+                "rules": [{**BAG_EUROPA, "group_ids": [2, 9]}],
             },
         )
         self.assertEqual(status, 200)
         self.assertEqual(data["members"], 0)
-        # The rule matches two members, but has no allowed group.
+        # The permission group matches two members, but has no allowed group.
         self.assertEqual(data["rule_members"], [2])
 
     def test_preview_vote_running(self) -> None:
@@ -216,18 +228,38 @@ class GrueneSherpaPresenterTest(BasePresenterTestCase):
     def test_preview_rule_without_groups(self) -> None:
         status, data = self.request(
             "gruene_sherpa_preview",
-            {"meeting_id": 1, "rules": [{"conditions": BAG_EUROPA, "group_ids": []}]},
+            {"meeting_id": 1, "rules": [{**BAG_EUROPA, "group_ids": []}]},
         )
         self.assertEqual(status, 200)
         self.assertEqual(data["rule_members"], [2])
         self.assertEqual(data["created"], 0)
 
-    def test_preview_invalid_rules(self) -> None:
+    def test_preview_unknown_group(self) -> None:
+        # E.g. a group that Sherpa no longer has: it has no members.
         status, data = self.request(
             "gruene_sherpa_preview",
-            {"meeting_id": 1, "rules": [{"conditions": [], "group_ids": [3]}]},
+            {
+                "meeting_id": 1,
+                "rules": [
+                    {"unit": "kv-erfurt", "sherpa_group": "vorstand", "group_ids": [3]},
+                    {**KV_ERFURT, "group_ids": [3]},
+                ],
+            },
         )
-        self.assertEqual(status, 400)
+        self.assertEqual(status, 200)
+        self.assertEqual(data["rule_members"], [0, 2])
+        self.assertEqual(data["created"], 2)
+
+    def test_preview_invalid_rules(self) -> None:
+        for rule in (
+            {"unit": "", "sherpa_group": "mitglieder", "group_ids": [3]},
+            {"unit": "kv-jena", "group_ids": [3]},
+            {"conditions": [{"type": "unit", "values": ["kv-jena"]}], "group_ids": [3]},
+        ):
+            status, data = self.request(
+                "gruene_sherpa_preview", {"meeting_id": 1, "rules": [rule]}
+            )
+            self.assertEqual(status, 400)
 
     def test_preview_without_sherpa(self) -> None:
         with sherpa_fixture(enabled=False):

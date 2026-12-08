@@ -1,9 +1,9 @@
-"""GRUENE (Wunsch 3): Teilnehmende über Sherpa-Regeln, Abgleich.
+"""GRUENE (Wunsch 3, Änderungswunsch Ä7): Sherpa-Import, Abgleich.
 
-Gleicht die Teilnehmenden einer Veranstaltung mit ihren Regeln ab (die
-Berechnung steht in plan.py). Auslöser: „Jetzt abgleichen“ und Speichern der
-Regeln im Client, außerdem alle 15 Minuten der Zeitplan auf dem Server
-(gruene/scripts/instanz.sh sherpa-abgleich).
+Gleicht die Teilnehmenden einer Veranstaltung mit ihren Berechtigungsgruppen
+ab (die Berechnung steht in plan.py). Auslöser: „Jetzt abgleichen“ und
+Speichern der Berechtigungsgruppen im Client, außerdem alle 15 Minuten der
+Zeitplan auf dem Server (gruene/scripts/instanz.sh sherpa-abgleich).
 
 Während einer laufenden Abstimmung ändert der Abgleich nichts. Ein Aufruf aus
 dem Client bekommt eine Fehlermeldung, ein interner Aufruf (Zeitplan) wird
@@ -29,7 +29,7 @@ from ...util.typing import ActionData, ActionResultElement
 from ..user.create import UserCreate
 from ..user.update import UserUpdate
 from ..user.user_mixins import UsernameMixin
-from .conditions import gruene_require_sherpa
+from .checks import gruene_require_sherpa
 from .meeting_user import MeetingUserGrueneSetSherpaGroups
 from .plan import (
     GrueneSherpaPlan,
@@ -69,9 +69,9 @@ def gruene_account_payload(
 @register_action("meeting.gruene_sherpa_sync")
 class MeetingGrueneSherpaSync(UsernameMixin, UpdateAction):
     """
-    Action to synchronize the participants of a meeting with its Sherpa
-    rules. Creates missing accounts, adds and removes rule-managed
-    participants. Accounts are never deleted.
+    Action to synchronize the participants of a meeting with the permission
+    groups of its Sherpa import. Creates missing accounts, adds and removes
+    the participants managed by the import. Accounts are never deleted.
     """
 
     model = Meeting()

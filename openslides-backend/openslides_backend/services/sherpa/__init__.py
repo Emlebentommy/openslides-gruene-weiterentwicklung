@@ -12,10 +12,12 @@ import os
 
 from .interface import (  # noqa
     CONDITION_TYPES,
+    SHERPA_ALL_MEMBERS,
     SherpaAdapter,
     SherpaCatalog,
     SherpaCatalogEntry,
     SherpaCondition,
+    SherpaGroup,
     SherpaMember,
 )
 

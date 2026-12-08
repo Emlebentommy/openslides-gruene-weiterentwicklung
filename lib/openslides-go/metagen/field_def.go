@@ -582,11 +582,11 @@ var RestrictionModes = map[string]string{
 	"gruene_custom_page/weight":                "A",
 
 	// gruene_sherpa_rule
-	"gruene_sherpa_rule/conditions": "A",
-	"gruene_sherpa_rule/group_ids":  "A",
-	"gruene_sherpa_rule/id":         "A",
-	"gruene_sherpa_rule/meeting_id": "A",
-	"gruene_sherpa_rule/name":       "A",
+	"gruene_sherpa_rule/group_ids":    "A",
+	"gruene_sherpa_rule/id":           "A",
+	"gruene_sherpa_rule/meeting_id":   "A",
+	"gruene_sherpa_rule/sherpa_group": "A",
+	"gruene_sherpa_rule/unit":         "A",
 
 	// history_entry
 	"history_entry/entries":           "A",

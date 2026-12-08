@@ -1,4 +1,4 @@
-# GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+# GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 """
 Small Sherpa catalog with five members for the tests. The tests use it
 instead of the big testdaten.json, so that they can name every person.
@@ -67,6 +67,55 @@ SHERPA_FIXTURE: dict[str, Any] = {
             "category": "Vorstände",
         },
     ],
+    "groups": [
+        {"unit": "bv", "key": "mitglieder", "name": "Alle Mitglieder der Gliederung"},
+        {
+            "unit": "bv",
+            "key": "bag-europa",
+            "name": "Mitglieder der BAG Europa",
+            "category": "Bundesarbeitsgemeinschaften",
+            "roles": ["bag-europa"],
+        },
+        {
+            "unit": "bv",
+            "key": "bag-europa-sprecher",
+            "name": "Sprecher*innen-Team der BAG Europa",
+            "category": "Bundesarbeitsgemeinschaften",
+            "roles": ["bag-europa-sprecher"],
+        },
+        {
+            "unit": "lv-th",
+            "key": "mitglieder",
+            "name": "Alle Mitglieder der Gliederung",
+        },
+        {
+            "unit": "lv-sn",
+            "key": "mitglieder",
+            "name": "Alle Mitglieder der Gliederung",
+        },
+        {
+            "unit": "kv-erfurt",
+            "key": "mitglieder",
+            "name": "Alle Mitglieder der Gliederung",
+        },
+        {
+            "unit": "kv-jena",
+            "key": "mitglieder",
+            "name": "Alle Mitglieder der Gliederung",
+        },
+        {
+            "unit": "kv-jena",
+            "key": "vorstand",
+            "name": "Kreisvorstand",
+            "category": "Vorstand und Kommissionen",
+            "roles": ["kv-jena-vorstand"],
+        },
+        {
+            "unit": "kv-leipzig",
+            "key": "mitglieder",
+            "name": "Alle Mitglieder der Gliederung",
+        },
+    ],
     "members": [
         {
             "member_number": "1001",
@@ -126,12 +175,12 @@ SHERPA_FIXTURE: dict[str, Any] = {
     ],
 }
 
-WOMEN_TH = [
-    {"type": "gender", "values": ["female"]},
-    {"type": "unit", "values": ["lv-th"]},
-]
-BAG_EUROPA = [{"type": "role", "values": ["bag-europa"]}]
-KV_JENA = [{"type": "unit", "values": ["kv-jena"]}]
+# Permission groups of the Sherpa import: unit and Sherpa group.
+LV_SN = {"unit": "lv-sn", "sherpa_group": "mitglieder"}  # Clara
+BAG_EUROPA = {"unit": "bv", "sherpa_group": "bag-europa"}  # Anna, Clara
+KV_ERFURT = {"unit": "kv-erfurt", "sherpa_group": "mitglieder"}  # Anna, Ben
+KV_JENA = {"unit": "kv-jena", "sherpa_group": "mitglieder"}  # Dana, Emil
+KV_JENA_VORSTAND = {"unit": "kv-jena", "sherpa_group": "vorstand"}  # Dana, Emil
 
 
 @cache

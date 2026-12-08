@@ -1,4 +1,4 @@
-// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+// GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 import { Service } from '@angular/core';
 import { Id } from '@app/domain/definitions/key-types';
 import { GrueneSherpaRule } from '@app/domain/models/gruene-sherpa/gruene-sherpa-rule';
@@ -8,11 +8,11 @@ import { Action } from '../../actions';
 import { BaseMeetingRelatedRepository } from '../base-meeting-related-repository';
 import { GrueneSherpaRuleAction } from './gruene-sherpa-rule.action';
 
-export type GrueneSherpaRulePayload = Pick<GrueneSherpaRule, `name` | `conditions` | `group_ids`>;
+export type GrueneSherpaRulePayload = Pick<GrueneSherpaRule, `unit` | `sherpa_group` | `group_ids`>;
 
 /**
- * Changes of the rules of a meeting, sent together with the synchronization in
- * one request, so that both succeed or fail together.
+ * Changes of the permission groups of a meeting, sent together with the
+ * synchronization in one request, so that both succeed or fail together.
  */
 export interface GrueneSherpaRuleChanges {
     create: GrueneSherpaRulePayload[];
@@ -27,11 +27,14 @@ export class GrueneSherpaRuleRepositoryService extends BaseMeetingRelatedReposit
 > {
     public baseModelCtor = GrueneSherpaRule;
 
-    public getVerboseName = (plural?: boolean): string => (plural ? `Sherpa rules` : `Sherpa rule`);
-    public getTitle = (viewModel: ViewGrueneSherpaRule): string => viewModel.name || ``;
+    public getVerboseName = (plural?: boolean): string =>
+        plural ? `Sherpa permission groups` : `Sherpa permission group`;
+
+    public getTitle = (viewModel: ViewGrueneSherpaRule): string =>
+        [viewModel.unit, viewModel.sherpa_group].filter(key => key).join(` · `);
 
     /**
-     * Saves the changes of the rules. With sync, the participants are
+     * Saves the changes of the permission groups. With sync, the participants are
      * synchronized in the same request. Without, they change with the next
      * synchronization (for example after a vote, during which no
      * synchronization is possible).

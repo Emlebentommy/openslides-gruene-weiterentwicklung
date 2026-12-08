@@ -1,4 +1,4 @@
-// GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+// GRUENE: Sherpa-Import (Wunsch 3, Änderungswunsch Ä7)
 .gruene-warning,
 .gruene-hint,
 .gruene-count {
@@ -33,7 +33,7 @@
 
 .gruene-rule-header,
 .gruene-actions,
-.gruene-condition {
+.gruene-sherpa-group {
     display: flex;
     gap: 8px;
     align-items: center;
@@ -47,36 +47,25 @@
     flex: 1 1 auto;
 }
 
-.gruene-rule-name {
+.gruene-rule-title {
+    margin: 0;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.gruene-sherpa-group {
+    flex-wrap: wrap;
+    margin: 4px 0 12px;
+}
+
+.gruene-unit-field {
+    flex: 1 1 280px;
+    max-width: 420px;
+}
+
+.gruene-group-field {
     flex: 1 1 320px;
     max-width: 480px;
-}
-
-.gruene-conditions {
-    margin: 12px 0;
-    padding-left: 12px;
-    border-left: 3px solid rgba(128, 128, 128, 0.4);
-}
-
-.gruene-condition {
-    margin: 4px 0;
-}
-
-.gruene-type-field {
-    flex: 0 0 220px;
-}
-
-.gruene-values-field {
-    flex: 1 1 auto;
-    min-width: 0;
-}
-
-.gruene-and {
-    margin: 2px 0 2px 8px;
-    font-size: 0.85em;
-    font-weight: 500;
-    text-transform: uppercase;
-    opacity: 0.7;
 }
 
 .gruene-groups-field {
@@ -95,22 +84,8 @@
     opacity: 0.8;
 }
 
-.gruene-unknown {
-    font-style: italic;
-}
-
 .gruene-entry-meta {
     margin-left: 8px;
     font-size: 0.85em;
     opacity: 0.7;
-}
-
-@media (max-width: 700px) {
-    .gruene-condition {
-        flex-wrap: wrap;
-    }
-
-    .gruene-type-field {
-        flex: 1 1 100%;
-    }
 }

@@ -707,10 +707,16 @@ class GrueneSherpaRule(Model):
     verbose_name = "gruene sherpa rule"
 
     id = fields.IntegerField(required=True, constant=True)
-    name = fields.CharField(constraints={"maxLength": 256})
-    conditions = fields.JSONField(
+    unit = fields.CharField(
         constraints={
-            "description": "List of conditions that a member must all meet: {type: gender | unit | role, values: keys from the Sherpa catalog}. A member meets a condition if the member has any of its values."
+            "maxLength": 256,
+            "description": "Key of the unit (Gliederung) in the Sherpa catalog.",
+        }
+    )
+    sherpa_group = fields.CharField(
+        constraints={
+            "maxLength": 256,
+            "description": 'Key of a group of the unit in the Sherpa catalog, e.g. "mitglieder" for all members of the unit.',
         }
     )
     group_ids = fields.RelationListField(

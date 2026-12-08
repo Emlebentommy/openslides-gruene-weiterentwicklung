@@ -599,25 +599,28 @@ msgstr "Baustein {{number}} nimmt nur Bilder an."
 msgid "You may not use the file {{title}} in block {{number}}."
 msgstr "Sie dürfen die Datei „{{title}}“ in Baustein {{number}} nicht verwenden."
 
-# Wunsch 3: Teilnehmende über Sherpa-Regeln
+# Wunsch 3 und Änderungswunsch Ä7: Teilnehmende über den Sherpa-Import
 
-msgid "Sherpa rules"
-msgstr "Sherpa-Regeln"
+msgid "Sherpa import"
+msgstr "Sherpa-Import"
 
-msgid "Sherpa rule"
-msgstr "Sherpa-Regel"
+msgid "Sherpa permission groups"
+msgstr "Sherpa-Berechtigungsgruppen"
 
-msgid "Members of the member database Sherpa who meet all conditions of a rule become participants of this meeting and get the groups of the rule. Several values of a condition mean: at least one of them. A member who meets several rules gets the groups of all of them."
-msgstr "Mitglieder aus der Mitgliederdatenbank Sherpa, die alle Bedingungen einer Regel erfüllen, werden Teilnehmende dieser Veranstaltung und erhalten die Gruppen der Regel. Mehrere Werte in einer Bedingung bedeuten: mindestens einer davon. Wer mehrere Regeln erfüllt, erhält die Gruppen aller dieser Regeln."
+msgid "Sherpa permission group"
+msgstr "Sherpa-Berechtigungsgruppe"
 
-msgid "The synchronization runs automatically every 15 minutes, never during a vote. It only removes participants who came through a rule and no longer meet any rule. Groups that were given by hand stay."
-msgstr "Der Abgleich läuft automatisch alle 15 Minuten, aber nie während einer Abstimmung. Er entfernt nur Teilnehmende, die über eine Regel hinzugekommen sind und keine Regel mehr erfüllen. Von Hand vergebene Gruppen bleiben erhalten."
+msgid "Members of the member database Sherpa who belong to a permission group become participants of this meeting and get its groups. A permission group consists of an organizational unit and a group of this unit in Sherpa, for example the Kreisvorstand of a Kreisverband. A member who belongs to several permission groups gets the groups of all of them."
+msgstr "Mitglieder aus der Mitgliederdatenbank Sherpa, die zu einer Berechtigungsgruppe gehören, werden Teilnehmende dieser Veranstaltung und erhalten deren Gruppen. Eine Berechtigungsgruppe besteht aus einer Gliederung und einer Gruppe dieser Gliederung in Sherpa, zum Beispiel dem Kreisvorstand eines Kreisverbands. Wer zu mehreren Berechtigungsgruppen gehört, erhält die Gruppen aller dieser Berechtigungsgruppen."
+
+msgid "The synchronization runs automatically every 15 minutes, never during a vote. It only removes participants who came through a permission group and no longer belong to any. Groups that were given by hand stay."
+msgstr "Der Abgleich läuft automatisch alle 15 Minuten, aber nie während einer Abstimmung. Er entfernt nur Teilnehmende, die über eine Berechtigungsgruppe hinzugekommen sind und zu keiner mehr gehören. Von Hand vergebene Gruppen bleiben erhalten."
 
 msgid "The data of Sherpa could not be loaded."
 msgstr "Die Daten aus Sherpa konnten nicht geladen werden."
 
-msgid "Sherpa is not connected. The rules cannot be changed now."
-msgstr "Sherpa ist nicht angebunden. Die Regeln können zurzeit nicht geändert werden."
+msgid "Sherpa is not connected. The permission groups cannot be changed now."
+msgstr "Sherpa ist nicht angebunden. Die Berechtigungsgruppen können zurzeit nicht geändert werden."
 
 msgid "Last synchronization"
 msgstr "Letzter Abgleich"
@@ -628,50 +631,41 @@ msgstr "Noch nicht abgeglichen."
 msgid "Synchronize now"
 msgstr "Jetzt abgleichen"
 
-msgid "Name of the rule"
-msgstr "Name der Regel"
+msgid "Permission group"
+msgstr "Berechtigungsgruppe"
 
-msgid "Rule"
-msgstr "Regel"
-
-msgid "Delete rule"
-msgstr "Regel löschen"
-
-msgid "Property"
-msgstr "Eigenschaft"
+msgid "Delete permission group"
+msgstr "Berechtigungsgruppe löschen"
 
 msgid "Organizational unit"
 msgstr "Gliederung"
 
-msgid "Role, function or mandate"
-msgstr "Rolle, Funktion oder Mandat"
+msgid "Group in Sherpa"
+msgstr "Gruppe"
+
+msgid "Groups in the meeting"
+msgstr "Gruppen der Veranstaltung"
 
 msgid "This entry does not exist in Sherpa."
 msgstr "Diesen Eintrag gibt es in Sherpa nicht."
 
-msgid "Remove condition"
-msgstr "Bedingung entfernen"
+msgid "Members of the permission group get these groups in the meeting."
+msgstr "Mitglieder der Berechtigungsgruppe erhalten diese Gruppen in der Veranstaltung."
 
-msgid "Add condition"
-msgstr "Bedingung hinzufügen"
+msgid "Choose an organizational unit and a group in Sherpa."
+msgstr "Bitte eine Gliederung und eine Gruppe wählen."
 
-msgid "Members who meet the rule get these groups in the meeting."
-msgstr "Mitglieder, die die Regel erfüllen, erhalten diese Gruppen in der Veranstaltung."
+msgid "1 member of Sherpa belongs to this group."
+msgstr "1 Mitglied aus Sherpa gehört zu dieser Gruppe."
 
-msgid "Choose at least one entry for each condition."
-msgstr "Bitte für jede Bedingung mindestens einen Eintrag wählen."
+msgid "{{count}} members of Sherpa belong to this group."
+msgstr "{{count}} Mitglieder aus Sherpa gehören zu dieser Gruppe."
 
-msgid "1 member of Sherpa meets all conditions."
-msgstr "1 Mitglied aus Sherpa erfüllt alle Bedingungen."
+msgid "Choose at least one group of the meeting."
+msgstr "Bitte mindestens eine Gruppe der Veranstaltung wählen."
 
-msgid "{{count}} members of Sherpa meet all conditions."
-msgstr "{{count}} Mitglieder aus Sherpa erfüllen alle Bedingungen."
-
-msgid "Choose at least one group."
-msgstr "Bitte mindestens eine Gruppe wählen."
-
-msgid "There are no rules yet."
-msgstr "Es gibt noch keine Regeln."
+msgid "There are no permission groups yet."
+msgstr "Es gibt noch keine Berechtigungsgruppen."
 
 msgid "When saving"
 msgstr "Beim Speichern"
@@ -694,20 +688,20 @@ msgstr "Aus der Veranstaltung entfernt"
 msgid "Unchanged"
 msgstr "Unverändert"
 
-msgid "Add rule"
-msgstr "Regel hinzufügen"
+msgid "Add permission group"
+msgstr "Berechtigungsgruppe hinzufügen"
 
 msgid "Discard changes"
 msgstr "Änderungen verwerfen"
 
-msgid "Discard all unsaved changes of the rules?"
-msgstr "Alle nicht gespeicherten Änderungen an den Regeln verwerfen?"
+msgid "Discard all unsaved changes of the permission groups?"
+msgstr "Alle nicht gespeicherten Änderungen an den Berechtigungsgruppen verwerfen?"
 
 msgid "Save and synchronize"
 msgstr "Speichern und abgleichen"
 
-msgid "Save rules and synchronize"
-msgstr "Regeln speichern und abgleichen"
+msgid "Save permission groups and synchronize"
+msgstr "Berechtigungsgruppen speichern und abgleichen"
 
 msgid "Synchronize with Sherpa"
 msgstr "Mit Sherpa abgleichen"
@@ -715,8 +709,8 @@ msgstr "Mit Sherpa abgleichen"
 msgid "Synchronize"
 msgstr "Abgleichen"
 
-msgid "The rules have been saved and the participants synchronized."
-msgstr "Die Regeln wurden gespeichert und die Teilnehmenden abgeglichen."
+msgid "The permission groups have been saved and the participants synchronized."
+msgstr "Die Berechtigungsgruppen wurden gespeichert und die Teilnehmenden abgeglichen."
 
 msgid "The participants have been synchronized."
 msgstr "Die Teilnehmenden wurden abgeglichen."
@@ -724,8 +718,8 @@ msgstr "Die Teilnehmenden wurden abgeglichen."
 msgid "A vote is running. The participants can be synchronized when it has ended."
 msgstr "Es läuft eine Abstimmung. Die Teilnehmenden können abgeglichen werden, sobald sie beendet ist."
 
-msgid "A vote is running. The rules can be saved now. The participants can be synchronized when the vote has ended."
-msgstr "Es läuft eine Abstimmung. Die Regeln können jetzt gespeichert werden. Die Teilnehmenden können abgeglichen werden, sobald die Abstimmung beendet ist."
+msgid "A vote is running. The permission groups can be saved now. The participants can be synchronized when the vote has ended."
+msgstr "Es läuft eine Abstimmung. Die Berechtigungsgruppen können jetzt gespeichert werden. Die Teilnehmenden können abgeglichen werden, sobald die Abstimmung beendet ist."
 
 msgid "Only save"
 msgstr "Nur speichern"
@@ -733,8 +727,8 @@ msgstr "Nur speichern"
 msgid "The participants change with the next synchronization."
 msgstr "Die Teilnehmenden ändern sich erst beim nächsten Abgleich."
 
-msgid "The rules have been saved. The participants change with the next synchronization."
-msgstr "Die Regeln wurden gespeichert. Die Teilnehmenden ändern sich erst beim nächsten Abgleich."
+msgid "The permission groups have been saved. The participants change with the next synchronization."
+msgstr "Die Berechtigungsgruppen wurden gespeichert. Die Teilnehmenden ändern sich erst beim nächsten Abgleich."
 
 msgid "Nothing changes in the meeting."
 msgstr "In der Veranstaltung ändert sich nichts."
@@ -745,17 +739,17 @@ msgstr "und {{count}} weitere"
 msgid "Sherpa is not connected."
 msgstr "Sherpa ist nicht angebunden."
 
-msgid "The Sherpa key {{key}} does not exist."
-msgstr "Den Sherpa-Schlüssel {{key}} gibt es nicht."
+msgid "The Sherpa group {{group}} of the unit {{unit}} does not exist."
+msgstr "Die Gruppe {{group}} der Gliederung {{unit}} gibt es in Sherpa nicht."
 
 msgid "The group {{id}} does not belong to this meeting."
 msgstr "Die Gruppe {{id}} gehört nicht zu dieser Veranstaltung."
 
-msgid "A rule must not add participants to the admin group or the group for anonymous users."
-msgstr "Eine Regel darf niemanden zur Admin-Gruppe oder zur Gruppe für anonyme Nutzer*innen hinzufügen."
+msgid "A permission group must not add participants to the admin group or the group for anonymous users."
+msgstr "Eine Berechtigungsgruppe darf niemanden zur Admin-Gruppe oder zur Gruppe für anonyme Nutzer*innen hinzufügen."
 
-msgid "A meeting can have at most {{max}} Sherpa rules."
-msgstr "Eine Veranstaltung kann höchstens {{max}} Sherpa-Regeln haben."
+msgid "A meeting can have at most {{max}} Sherpa permission groups."
+msgstr "Eine Veranstaltung kann höchstens {{max}} Sherpa-Berechtigungsgruppen haben."
 
 msgid "Participants cannot be synchronized with Sherpa while a vote is running."
 msgstr "Während einer Abstimmung können die Teilnehmenden nicht mit Sherpa abgeglichen werden."

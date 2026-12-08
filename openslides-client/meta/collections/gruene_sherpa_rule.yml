@@ -1,6 +1,8 @@
-# GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3). Eine Regel einer
-# Veranstaltung: Wer in der Mitgliederdatenbank Sherpa alle Bedingungen der
-# Regel erfüllt, kommt in ihre Gruppen. Den Abgleich macht die Aktion
+# GRUENE: Teilnehmende über den Sherpa-Import (Wunsch 3, Änderungswunsch Ä7).
+# Eine Berechtigungsgruppe einer Veranstaltung (in der Oberfläche
+# "Berechtigungsgruppe", intern weiter gruene_sherpa_rule): Wer in der
+# Mitgliederdatenbank Sherpa zur Gruppe sherpa_group der Gliederung unit
+# gehört, kommt in ihre Gruppen. Den Abgleich macht die Aktion
 # meeting.gruene_sherpa_sync (openslides_backend/action/actions/meeting/gruene_sherpa_sync.py).
 fields:
   id:
@@ -8,13 +10,17 @@ fields:
     restriction_mode: A
     constant: true
     required: true
-  name:
+  # GRUENE (Änderungswunsch Ä7): unit and sherpa_group replace name and
+  # conditions (migration 0913).
+  unit:
     type: string
     maxLength: 256
+    description: Key of the unit (Gliederung) in the Sherpa catalog.
     restriction_mode: A
-  conditions:
-    type: JSON
-    description: "List of conditions that a member must all meet: {type: gender | unit | role, values: keys from the Sherpa catalog}. A member meets a condition if the member has any of its values."
+  sherpa_group:
+    type: string
+    maxLength: 256
+    description: Key of a group of the unit in the Sherpa catalog, e.g. "mitglieder" for all members of the unit.
     restriction_mode: A
   group_ids:
     type: relation-list

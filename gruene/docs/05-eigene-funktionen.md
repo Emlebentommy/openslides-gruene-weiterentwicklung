@@ -17,7 +17,7 @@ sich hier ein.
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
 | Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
-| Teilnehmende | [Teilnehmende über Sherpa-Regeln](#teilnehmende-über-sherpa-regeln) | Wunsch 3 |
+| Teilnehmende | [Teilnehmende über den Sherpa-Import](#teilnehmende-über-den-sherpa-import) | Wunsch 3 |
 | Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
 | Teilnehmende | [Teilnehmende über den GrünesNetz-Namen hinzufügen](#teilnehmende-über-den-grünesnetz-namen-hinzufügen) | Wunsch 4 |
 | Teilnehmende | [Stimmkarte](#stimmkarte) | Wunsch 8 |
@@ -779,48 +779,63 @@ dem Handy steht er im Menü (☰).
 - Tests: `openslides-backend/tests/system/action/gruene_custom_page/test_gruene_custom_page.py`,
   `gruene_custom_page_test.go` und `gruene-custom-page-logic.spec.ts`.
 
-## Teilnehmende über Sherpa-Regeln
+## Teilnehmende über den Sherpa-Import
 
 Teilnehmende kommen nicht mehr nur einzeln oder per CSV-Import in eine
-Veranstaltung, sondern auch über Regeln aus der Mitgliederdatenbank Sherpa,
-z. B. „alle Frauen aus dem Landesverband Thüringen“ oder „alle Mitglieder der
-Bundesarbeitsgemeinschaft Europa“. Die Regeln bleiben gespeichert. Ein
-regelmäßiger Abgleich hält die Teilnehmenden aktuell: Wer neu dazukommt, wird
-hinzugefügt, wer eine Regel nicht mehr erfüllt, wird entfernt.
+Veranstaltung, sondern auch über den Sherpa-Import aus der
+Mitgliederdatenbank Sherpa. Dafür legt man Berechtigungsgruppen fest, z. B.
+„Kreisvorstand im KV Jena“ oder „Mitglieder der BAG Europa im
+Bundesverband“, und gibt jeder Berechtigungsgruppe Gruppen der Veranstaltung.
+Die Berechtigungsgruppen bleiben gespeichert. Ein regelmäßiger Abgleich hält
+die Teilnehmenden aktuell: Wer neu dazukommt, wird hinzugefügt, wer zu keiner
+Berechtigungsgruppe mehr gehört, wird entfernt.
 
-- **Wo:** Teilnehmende → Menü (⋮) → „Sherpa-Regeln“. Das braucht das Recht
+- **Wo:** Teilnehmende → Menü (⋮) → „Sherpa-Import“. Das braucht das Recht
   „Darf Teilnehmende verwalten“.
-- **Regel:** Eine Regel hat einen Namen (frei wählbar), eine oder mehrere
-  Bedingungen und die Gruppen, die ihre Mitglieder in der Veranstaltung
-  bekommen.
-  - Eine **Bedingung** besteht aus einer Eigenschaft und einem oder mehreren
-    Werten. Eigenschaften sind „Gliederung“ (Bundesverband, Landesverbände,
-    Kreisverbände, Grüne Jugend), „Rolle, Funktion oder Mandat“ (z. B.
-    Landesvorstand, BAG Europa, Sprecher*innen BAG Europa, Delegierte,
-    Abgeordnete) und „Geschlecht“. Gliederungen und Rollen findet die
-    Suche im Feld, auch ohne Umlaute („thuringen“ findet „Thüringen“).
-  - **Verknüpfung:** Alle Bedingungen einer Regel müssen erfüllt sein (und).
-    Mehrere Werte in einer Bedingung bedeuten: mindestens einer davon (oder).
-    Wer mehrere Regeln erfüllt, bekommt die Gruppen aller dieser Regeln.
-  - **Beispiele:** „Gliederung: LV Thüringen“ und „Geschlecht: weiblich“ sind
-    alle Frauen aus Thüringen. „Rolle: BAG Europa“ sind alle Mitglieder der
-    Bundesarbeitsgemeinschaft Europa, „Rolle: Sprecher*innen BAG Europa,
-    stellv. Sprecher*innen BAG Europa“ nur ihre Sprecher*innen. Mitglieder
-    eines Kreisverbands gehören auch zu ihrem Landesverband und zum
-    Bundesverband.
-  - **Gruppen:** alle Gruppen der Veranstaltung außer der Admin-Gruppe und der
-    Gruppe für anonyme Nutzer*innen. Neue Regeln bekommen die Standardgruppe.
-  - Unter jeder Regel steht, wie viele Mitglieder aus Sherpa sie gerade
-    erfüllen.
-- **Speichern und abgleichen:** Änderungen an den Regeln werden erst mit
-  „Speichern und abgleichen“ wirksam. Vorher zeigt ein Fenster, was sich
-  ändert: neue Konten, hinzugefügte bestehende Konten, geänderte Gruppen und
-  entfernte Teilnehmende, jeweils mit Namen. Erst nach „Speichern und
+- **Berechtigungsgruppe:** besteht aus einer Gliederung und einer Gruppe
+  dieser Gliederung in Sherpa. Dazu kommen die Gruppen der Veranstaltung, die
+  ihre Mitglieder bekommen.
+  - **Gliederung:** der Bundesverband, die 16 Landesverbände und die
+    Kreisverbände. Die Liste zeigt die Kreisverbände unter ihrem
+    Landesverband. Die Suche im Feld findet Namen auch ohne Umlaute
+    („thuringen“ findet „Thüringen“) und über den Landesverband: „kreis
+    thüringen“ zeigt alle Kreisverbände in Thüringen. Die Grüne Jugend und
+    die Ortsverbände sind (noch) nicht dabei.
+  - **Gruppe:** je nach Gliederung.
+    - Bundesverband: „Alle Mitglieder der Gliederung“, „Bundesvorstand“,
+      „BDK-Antragskommission“, dazu für jede Bundesarbeitsgemeinschaft
+      „Mitglieder der BAG ‹Name›“ und „Sprecher*innen-Team der BAG ‹Name›“.
+    - Landesverband: „Alle Mitglieder der Gliederung“, „Landesvorstand“,
+      „LDK-Antragskommission“, dazu für jede Landesarbeitsgemeinschaft dieses
+      Landesverbands „Mitglieder der LAG ‹Name›“ und „Sprecher*innen-Team der
+      LAG ‹Name›“.
+    - Kreisverband: „Alle Mitglieder der Gliederung“ und „Kreisvorstand“.
+
+    Das Sprecher*innen-Team umfasst die Sprecher*innen und, wo es sie gibt,
+    die stellvertretenden Sprecher*innen. Mitglieder eines Kreisverbands
+    gehören auch zu „Alle Mitglieder der Gliederung“ ihres Landesverbands und
+    des Bundesverbands. Wer die Gliederung wechselt, behält die Gruppe, wenn
+    es sie dort auch gibt (z. B. „Alle Mitglieder der Gliederung“).
+  - **Gruppen der Veranstaltung:** eine oder mehrere, alle außer der
+    Admin-Gruppe und der Gruppe für anonyme Nutzer*innen. Neue
+    Berechtigungsgruppen bekommen die Standardgruppe.
+  - Wer zu mehreren Berechtigungsgruppen gehört, bekommt die Gruppen aller
+    dieser Berechtigungsgruppen.
+  - Unter jeder Berechtigungsgruppe steht, wie viele Mitglieder aus Sherpa
+    gerade dazugehören.
+  - Gibt es eine Gliederung oder Gruppe in Sherpa nicht mehr, steht ein
+    Warnzeichen davor („Diesen Eintrag gibt es in Sherpa nicht.“). Über diese
+    Berechtigungsgruppe kommt dann niemand mehr in die Veranstaltung.
+  - Eine Veranstaltung kann bis zu 100 Berechtigungsgruppen haben.
+- **Speichern und abgleichen:** Änderungen an den Berechtigungsgruppen werden
+  erst mit „Speichern und abgleichen“ wirksam. Vorher zeigt ein Fenster, was
+  sich ändert: neue Konten, hinzugefügte bestehende Konten, geänderte Gruppen
+  und entfernte Teilnehmende, jeweils mit Namen. Erst nach „Speichern und
   abgleichen“ in diesem Fenster wird gespeichert und abgeglichen, beides
-  zusammen. „Nur speichern“ im selben Fenster speichert nur die Regeln; die
-  Teilnehmenden ändern sich dann erst beim nächsten Abgleich (automatisch
-  oder mit „Jetzt abgleichen“). „Änderungen verwerfen“ stellt den
-  gespeicherten Stand wieder her.
+  zusammen. „Nur speichern“ im selben Fenster speichert nur die
+  Berechtigungsgruppen; die Teilnehmenden ändern sich dann erst beim nächsten
+  Abgleich (automatisch oder mit „Jetzt abgleichen“). „Änderungen verwerfen“
+  stellt den gespeicherten Stand wieder her.
 - **Abgleich:** läuft automatisch alle 15 Minuten (siehe unten) und mit
   „Jetzt abgleichen“, das vorher dieselbe Vorschau zeigt. Oben auf der Seite
   stehen Zeit und Zahlen des letzten Abgleichs.
@@ -831,20 +846,39 @@ hinzugefügt, wer eine Regel nicht mehr erfüllt, wird entfernt.
   - Bei bestehenden Konten füllt der Abgleich nur leere Felder (Name, E-Mail,
     Geschlecht, Mitgliedsnummer). Benutzername, Passwort und alles andere
     bleiben, wie sie sind.
-  - Entfernt werden nur Gruppen, die über eine Regel kamen. Von Hand
-    vergebene Gruppen bleiben, auch bei Personen, die über eine Regel kamen.
-    Bleibt keine Gruppe übrig, verlässt die Person die Veranstaltung. Konten
-    werden nie gelöscht.
-  - Wer von Hand aus einer Regelgruppe genommen wird, bekommt sie beim
-    nächsten Abgleich zurück, solange die Person die Regel erfüllt. Wer
-    jemanden dauerhaft ausschließen will, ändert die Regel.
+  - Entfernt werden nur Gruppen, die über eine Berechtigungsgruppe kamen. Von
+    Hand vergebene Gruppen bleiben, auch bei Personen, die über eine
+    Berechtigungsgruppe kamen. Bleibt keine Gruppe übrig, verlässt die Person
+    die Veranstaltung. Konten werden nie gelöscht.
+  - Wer von Hand aus einer dieser Gruppen genommen wird, bekommt sie beim
+    nächsten Abgleich zurück, solange die Person zur Berechtigungsgruppe
+    gehört. Wer jemanden dauerhaft ausschließen will, ändert die
+    Berechtigungsgruppe.
   - Während einer Abstimmung gleicht OpenSlides nicht ab. Die Vorschau weist
-    darauf hin, Regeln lassen sich mit „Nur speichern“ trotzdem speichern.
-    Der automatische Abgleich holt den Abgleich nach dem Ende der Abstimmung
-    nach (spätestens 15 Minuten später).
-- **Veranstaltung klonen:** Die Regeln werden mitkopiert (mit den Gruppen
-  des Klons), und der Klon gleicht dann ebenfalls automatisch ab. Wer das
-  nicht will, löscht im Klon die Regeln.
+    darauf hin, Berechtigungsgruppen lassen sich mit „Nur speichern“
+    trotzdem speichern. Der automatische Abgleich holt den Abgleich nach dem
+    Ende der Abstimmung nach (spätestens 15 Minuten später).
+- **Von den Sherpa-Regeln zu Berechtigungsgruppen:** Bis Dezember 2026 hieß
+  die Seite „Sherpa-Regeln“. Eine Regel hatte einen Namen und frei
+  kombinierbare Bedingungen (Gliederung, Rolle, Geschlecht). Beim
+  Aktualisieren (Migration 0913) werden die Regeln umgestellt, die genau einer
+  Berechtigungsgruppe entsprechen. Ihre Gruppen der Veranstaltung bleiben.
+  - Nur eine Gliederung (Bundesverband, Landes- oder Kreisverband) wird „Alle
+    Mitglieder der Gliederung“.
+  - Eine Rolle wird die passende Gruppe, auch wenn die Regel zusätzlich die
+    passende Gliederung nannte: Bundes-, Landes- oder Kreisvorstand,
+    Mitglieder einer BAG oder LAG, Sprecher*innen einer LAG. Die
+    Sprecher*innen einer BAG werden das Sprecher*innen-Team nur zusammen mit
+    den stellvertretenden Sprecher*innen.
+  - Alle anderen Regeln werden gelöscht, z. B. Regeln mit Geschlecht, mit
+    mehreren Gliederungen oder Rollen, mit Grüner Jugend, Delegierten oder
+    Mandaten. Wer über eine gelöschte Regel kam, bleibt bis zum nächsten
+    Abgleich in der Veranstaltung. Gehört die Person dann zu keiner
+    Berechtigungsgruppe, entfernt der Abgleich sie, wie oben beschrieben.
+    Wer das nicht will, legt vorher passende Berechtigungsgruppen an.
+- **Veranstaltung klonen:** Die Berechtigungsgruppen werden mitkopiert (mit
+  den Gruppen des Klons), und der Klon gleicht dann ebenfalls automatisch ab.
+  Wer das nicht will, löscht im Klon die Berechtigungsgruppen.
 - **Anmeldung der neuen Konten:** Konten mit SSO-ID melden sich über das
   GrünesNetz an und haben kein eigenes Passwort. Auf der Test-VM gibt es kein
   SSO, diese Konten können sich dort nicht anmelden. Konten ohne SSO-ID
@@ -860,63 +894,81 @@ hinzugefügt, wer eine Regel nicht mehr erfüllt, wird entfernt.
   ```
 
   Abgeglichen werden alle aktiven (nicht archivierten) Veranstaltungen mit
-  mindestens einer Regel, außerdem die Admins aller Gremien mit Sherpa-Rollen
-  (siehe [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen)).
+  mindestens einer Berechtigungsgruppe oder mit Teilnehmenden, die über den
+  Sherpa-Import kamen. So verlassen diese Teilnehmenden die Veranstaltung
+  auch dann, wenn die letzte Berechtigungsgruppe gelöscht wurde. Dazu kommen
+  die Admins aller Gremien mit Sherpa-Rollen (siehe
+  [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen)).
   Das Protokoll steht in `~/openslides-instanz/sherpa-abgleich.log`.
 - **Testdaten:** Auf der Test-VM gibt es keine Verbindung zu Sherpa. Das
-  Backend liest stattdessen 290 erfundene Mitglieder aus
+  Backend liest stattdessen 608 erfundene Mitglieder aus
   `openslides-backend/openslides_backend/services/sherpa/testdaten.json`:
-  Kreisverbände in Thüringen, Sachsen, Hessen und Berlin, Grüne Jugend,
-  Vorstände, Landes- und Bundesarbeitsgemeinschaften mit Sprecher*innen,
-  Delegierte und Mandate. Neu erzeugen mit
+  alle 16 Landesverbände mit je zwei bis fünf Kreisverbänden, Grüne Jugend,
+  Vorstände, BDK- und LDK-Antragskommissionen, 20
+  Bundesarbeitsgemeinschaften und drei bis vier Landesarbeitsgemeinschaften
+  je Landesverband, jeweils mit Sprecher*innen, dazu Delegierte und Mandate.
+  Die Gruppen je Gliederung stehen unter `groups`. Neu erzeugen mit
   `python3 gruene/sherpa/testdaten-erzeugen.py` (gleicher Startwert, gleiches
-  Ergebnis). Eingeschaltet ist das mit `GRUENE_SHERPA: testdaten` in
-  `gruene/instanz/config.yml`. Ohne diese Einstellung meldet die Seite
-  „Sherpa ist nicht angebunden“.
-- **Datenschutz:** Wer Teilnehmende verwalten darf, kann über Regeln
-  Mitglieder aus ganz Sherpa in die Veranstaltung holen und sieht ihre Namen
-  in der Vorschau. Für das Livesystem ist noch zu klären, wer Regeln anlegen
-  darf. Die Regeln selbst sehen nur Personen mit dem Recht „Darf Teilnehmende
-  verwalten“ (oder der Verwaltung der Organisation).
+  Ergebnis). Die 290 Mitglieder aus der ersten Fassung der Testdaten sind
+  unverändert, die Ergänzungen kommen aus einem zweiten Startwert. So bleiben
+  Testkonten und die Gremienadmins der Test-VM gültig. Eingeschaltet ist das
+  mit `GRUENE_SHERPA: testdaten` in `gruene/instanz/config.yml`. Ohne diese
+  Einstellung meldet die Seite „Sherpa ist nicht angebunden“.
+- **Datenschutz:** Wer Teilnehmende verwalten darf, kann über
+  Berechtigungsgruppen Mitglieder aus ganz Sherpa in die Veranstaltung holen
+  und sieht ihre Namen in der Vorschau. Für das Livesystem ist noch zu klären,
+  wer Berechtigungsgruppen anlegen darf. Die Berechtigungsgruppen selbst
+  sehen nur Personen mit dem Recht „Darf Teilnehmende verwalten“ (oder der
+  Verwaltung der Organisation).
 
 **Technik** (für die Weiterentwicklung):
 
-- Neue Sammlung `gruene_sherpa_rule` mit `name`, `conditions` (JSON-Liste
-  `{type: gender | unit | role, values: [...]}`), `group_ids` und
-  `meeting_id`. Neue Felder `meeting.gruene_sherpa_synced_at`,
-  `meeting.gruene_sherpa_sync_result` und
-  `meeting_user.gruene_sherpa_group_ids` (die Gruppen, die über Regeln kamen;
-  Gegenfeld `group.gruene_sherpa_meeting_user_ids`). Migration
-  `mig_0907_gruene_sherpa_rules`.
+- Sammlung `gruene_sherpa_rule` (der Name stammt aus der Zeit der Regeln) mit
+  `unit` (Schlüssel der Gliederung, z. B. `kv-jena`), `sherpa_group`
+  (Schlüssel der Gruppe, z. B. `mitglieder`, `vorstand`, `bag-europa`,
+  `bag-europa-sprecher`), `group_ids` und `meeting_id`. Neue Felder
+  `meeting.gruene_sherpa_synced_at`, `meeting.gruene_sherpa_sync_result` und
+  `meeting_user.gruene_sherpa_group_ids` (die Gruppen, die über
+  Berechtigungsgruppen kamen; Gegenfeld `group.gruene_sherpa_meeting_user_ids`).
+  Migrationen `mig_0907_gruene_sherpa_rules` (Wunsch 3) und
+  `mig_0913_gruene_sherpa_import`: Sie ersetzt `name` und `conditions` durch
+  `unit` und `sherpa_group` und stellt die Regeln wie oben beschrieben um.
+  Die Zuordnung steht in `migration.py` und hängt nur an den Schlüsseln, nicht
+  am Katalog.
 - Sherpa-Anbindung: `openslides-backend/openslides_backend/services/sherpa/`
-  mit der Schnittstelle `SherpaAdapter` (Katalog, Suche nach Bedingungen,
-  Suche nach GrünesNetz-Name) und dem Adapter für die Testdaten. Welcher
-  Adapter gilt, steuert die Umgebungsvariable `GRUENE_SHERPA`. Ein Adapter
-  für die echte Sherpa fehlt noch.
+  mit der Schnittstelle `SherpaAdapter` und dem Adapter für die Testdaten.
+  Der Katalog enthält Gliederungen, Rollen und die Gruppen je Gliederung
+  (`groups`). `find_group_members(unit, group)` liefert die Mitglieder einer
+  Gruppe, `find_members(conditions)` sucht weiter nach Bedingungen (für die
+  Gremienadmins), dazu die Suche nach GrünesNetz-Name. Welcher Adapter gilt,
+  steuert die Umgebungsvariable `GRUENE_SHERPA`. Ein Adapter für die echte
+  Sherpa fehlt noch. Er muss die Gruppen je Gliederung liefern.
 - Backend: Aktionen `gruene_sherpa_rule.create`, `.update`, `.delete` und
   `meeting.gruene_sherpa_sync` in
   `openslides-backend/openslides_backend/action/actions/gruene_sherpa_rule/`
-  (die Berechnung des Abgleichs in `plan.py`), Presenter
-  `gruene_sherpa_catalog` und `gruene_sherpa_preview` in
+  (Prüfungen in `checks.py`, die Berechnung des Abgleichs in `plan.py`),
+  Presenter `gruene_sherpa_catalog` und `gruene_sherpa_preview` in
   `presenter/gruene_sherpa.py`. Beschreibung in
   `openslides-backend/docs/actions/` und `docs/presenters/`.
 - Autoupdate: `openslides-autoupdate-service/internal/restrict/collection/gruene_sherpa_rule.go`
-  (Regeln und Regelgruppen sieht nur, wer Teilnehmende verwalten darf),
-  eingebunden in `collection.go`, `group.go` und `restrict.go`.
+  (Berechtigungsgruppen und die Gruppen, die über sie kamen, sieht nur, wer
+  Teilnehmende verwalten darf), eingebunden in `collection.go`, `group.go`
+  und `restrict.go`.
 - Client: `openslides-client/client/src/app/site/pages/meetings/pages/participants/pages/gruene-sherpa/`
-  (Regel-Seite, Vorschau; Logik in `gruene-sherpa-logic.ts`), Modell in
-  `domain/models/gruene-sherpa/`, Repository in
-  `gateways/repositories/gruene-sherpa/`, Presenter in
+  (Seite, Vorschau; Logik mit Suche und Abschnitten in
+  `gruene-sherpa-logic.ts`), Modell in `domain/models/gruene-sherpa/`,
+  Repository in `gateways/repositories/gruene-sherpa/`, Presenter in
   `gateways/presenter/gruene-sherpa-presenter.service.ts`. Route in
   `participants-routing.module.ts`, Menüeintrag in
   `participant-list.component.html`, Beziehungen in `relations.ts`. Stellen
   mit `GRUENE:`.
 - Zeitplan: `instanz.sh sherpa-abgleich` legt einen cron-Eintrag an, der
   `instanz.sh sherpa-abgleich zeitplan` aufruft. Das liest die Veranstaltungen
-  aus der Datenbank und ruft je Veranstaltung
+  aus der Datenbank (`sherpa_veranstaltungen`) und ruft je Veranstaltung
   `osmanage action meeting.gruene_sherpa_sync` auf.
 - Tests: `openslides-backend/tests/system/action/gruene_sherpa_rule/`,
   `tests/system/presenter/test_gruene_sherpa.py`,
+  `tests/system/migrations/test_0913_gruene_sherpa_import.py`,
   `gruene_sherpa_rule_test.go` und `gruene-sherpa-logic.spec.ts`.
 
 ## Gremienadmins aus Sherpa-Rollen
@@ -944,9 +996,9 @@ Gremiums. Wer sie verliert, ist beim nächsten Abgleich kein Admin mehr.
   abgeglichen: beim Bearbeiten zusammen mit den anderen Änderungen am
   Gremium, beim Anlegen direkt nach dem Anlegen.
 - **Abgleich:** läuft außerdem automatisch alle 15 Minuten (derselbe
-  Zeitplan wie bei den [Sherpa-Regeln](#teilnehmende-über-sherpa-regeln)) und
+  Zeitplan wie beim [Sherpa-Import](#teilnehmende-über-den-sherpa-import)) und
   mit „Jetzt abgleichen“ in der Ansicht des Gremiums.
-  - Konten werden wie bei den Sherpa-Regeln über die SSO-ID oder die
+  - Konten werden wie beim Sherpa-Import über die SSO-ID oder die
     Mitgliedsnummer gefunden. Fehlt ein Konto, legt der Abgleich es an (ohne
     Veranstaltung). Bei bestehenden Konten füllt er nur leere Felder.
   - Von Hand gesetzte Admins bleiben immer Admins. Wer schon Admin war, als
@@ -964,7 +1016,7 @@ Gremiums. Wer sie verliert, ist beim nächsten Abgleich kein Admin mehr.
   Abgleichs.
 - **Testdaten:** In den Testdaten haben Svenja Jung und Ida Engel die Rolle
   „Sprecher*innen BAG Europa“, Sarah Voigt und Sarah Beck „stellv.
-  Sprecher*innen BAG Europa“. Wie bei den Sherpa-Regeln können sich Konten
+  Sprecher*innen BAG Europa“. Wie beim Sherpa-Import können sich Konten
   mit SSO-ID auf der Test-VM nicht anmelden.
 - **Zum Ausprobieren auf der Test-VM:** Das Gremium „Test Wunsch 6: BAG
   Europa“ hat beide Sprecher*innen-Rollen, das übergeordnete Gremium „Test
@@ -1045,8 +1097,8 @@ Mitgliedsnummer und SSO-ID kommen aus der Mitgliederdatenbank Sherpa.
 - **Ohne Sherpa:** Ist Sherpa nicht angebunden, fehlt die Sektion, und der
   Assistent arbeitet wie bisher.
 - **Testdaten:** Die GrünesNetz-Namen haben die Form `vorname.nachname` in
-  Kleinbuchstaben, Umlaute umschrieben (z. B. `franziska.oeztuerk`). Wie bei
-  den Sherpa-Regeln können sich Accounts mit SSO-ID auf der Test-VM nicht
+  Kleinbuchstaben, Umlaute umschrieben (z. B. `franziska.oeztuerk`). Wie beim
+  Sherpa-Import können sich Accounts mit SSO-ID auf der Test-VM nicht
   anmelden.
 - **Zum Ausprobieren auf der Test-VM:** Veranstaltung „Test Wunsch 4:
   Mitgliederversammlung“ im Gremium „Test Wunsch 4: GrünesNetz-Name“. Dort
@@ -1097,7 +1149,7 @@ ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
   - „Gruppen der Delegierten“ und „Gruppen der Ersatzdelegierten“: Wer in
     einer dieser Gruppen ist, ist delegiert bzw. ersatzdelegiert. Wer in
     beiden ist, zählt als delegiert. Eine Gruppe kann nicht beides sein. So
-    funktionieren auch Import und Sherpa-Regeln, die Personen Gruppen
+    funktionieren auch Import und Sherpa-Import, die Personen Gruppen
     zuweisen.
   - „Mindestquotierung“ (siehe unten).
   - Unter „Stimmrechtsübertragung“ muss „Stimmrechtsübertragung aktivieren“
@@ -1187,7 +1239,7 @@ ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
   `mig_0909_gruene_vote_card`.
 - Abweichung vom ursprünglichen Plan: Die Rollen kommen aus Gruppen statt aus
   einem eigenen Feld an der Person. So lassen sie sich wie alle Gruppen über
-  den Import, die Sherpa-Regeln und die Teilnehmendenliste pflegen, und
+  den Import, den Sherpa-Import und die Teilnehmendenliste pflegen, und
   Delegierte brauchen ohnehin eine Gruppe mit Stimmrecht.
 - Backend: Aktionen `meeting_user.gruene_vote_card_transfer` und
   `meeting_user.gruene_vote_card_revoke` in
