@@ -87,7 +87,9 @@ Einige Dateien werden aus dem Datenmodell erzeugt. Konflikte darin nicht von
 Hand lösen, sondern die Dateien neu erzeugen:
 
 1. Konflikte in `openslides-backend/meta/collections/*.yml` von Hand lösen.
-   Unsere Felder heißen `gruene_…` und sind mit `GRUENE:` kommentiert.
+   Unsere Felder heißen `gruene_…` und sind mit `GRUENE:` kommentiert. In
+   `openslides-backend/data/initial-data.json` und `example-data.json` bei
+   einem Konflikt in der Zeile `_migration_index` die höhere Nummer behalten.
 2. Bei allen erzeugten Dateien die OpenSlides-Fassung nehmen
    (`git checkout --theirs <datei>`). Das sind:
    - `meta/dev/sql/schema_relational.sql` und die übrigen meta-Kopien in

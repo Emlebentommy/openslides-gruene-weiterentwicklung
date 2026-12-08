@@ -2,7 +2,7 @@
 #
 # datenmodell.sh – erzeugt nach einer Änderung am Datenmodell alle
 # abgeleiteten Dateien: SQL der Migration, Datenbankschema, Python-Modelle,
-# meta-Kopien und Go-Code.
+# meta-Kopien und Go-Code, dazu den _migration_index der Startdaten.
 #
 #   gruene/scripts/datenmodell.sh vorbereiten [<git-stand>]
 #       VOR der Änderung: legt das Datenmodell aus <git-stand> (Standard:
@@ -105,6 +105,25 @@ sql_der_migration_erzeugen() {
   echo "    Bitte prüfen: ${MIGRATIONEN#"$REPO_ROOT"/}/$ordner/schema_diff.sql"
 }
 
+# Schritt 1b: Die Startdaten (data/initial-data.json für neue Instanzen,
+# data/example-data.json für den Entwicklungsmodus) geben in
+# "_migration_index" ihren Migrationsstand an. Der Backend-Test
+# test_play_with_migrations verlangt dort die höchste Migrationsnummer.
+# OpenSlides erhöht den Wert mit jeder eigenen Migration: Bei einem
+# Merge-Konflikt in dieser Zeile die höhere Nummer behalten.
+startdaten_migrationsindex_setzen() {
+  local muster='^([[:space:]]*"_migration_index":[[:space:]]*)[0-9]+' nummer datei
+  [[ "$(letzte_migration)" =~ ^mig_([0-9]{4})_ ]] ||
+    fehler "Die höchste Migrationsnummer ist nicht lesbar: $(letzte_migration)"
+  nummer=$((10#${BASH_REMATCH[1]}))
+  for datei in "$BACKEND/data/initial-data.json" "$BACKEND/data/example-data.json"; do
+    [[ "$(grep -cE "$muster" "$datei")" == 1 ]] ||
+      fehler "${datei#"$REPO_ROOT"/}: keine eindeutige Zeile \"_migration_index\" (Merge-Konflikt?)."
+    sed -i -E "s/$muster/\1$nummer/" "$datei"
+  done
+  echo "    Startdaten: _migration_index $nummer (data/initial-data.json, data/example-data.json)"
+}
+
 # Schritt 2b: Der Generator vergisst bei neuen n:m-Beziehungen manchmal die
 # View einer Seite. views-pruefen.py vergleicht das Schema vor und nach der
 # Änderung und ergänzt fehlende Views in schema_diff.sql.
@@ -140,6 +159,7 @@ cmd_erzeugen() {
   else
     info "1/5 SQL der Migration: übersprungen (--ohne-migration)."
   fi
+  startdaten_migrationsindex_setzen
 
   info "2/5 Datenbankschema (meta/dev/sql/schema_relational.sql) …"
   im_backend 'make --no-print-directory -C meta/dev generate-relational-schema >/dev/null'
