@@ -1,6 +1,15 @@
 // GRUENE (Wunsch 2): "Einreichen als" natürliche Person oder Gremium im Antragsformular.
 import { TextFieldModule } from '@angular/cdk/text-field';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    DestroyRef,
+    EventEmitter,
+    inject,
+    Input,
+    OnInit,
+    Output
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
     AbstractControl,
@@ -112,6 +121,14 @@ export class GrueneMotionBodyFormComponent implements OnInit {
 
     public readonly submitAs = new FormControl<GrueneSubmitAs>(`person`, { nonNullable: true });
 
+    /**
+     * Emits when the choice between natural person and body changes, but not
+     * for the initial value. The motion form hides the submitter fields for a
+     * body (Änderungswunsch Ä3).
+     */
+    @Output()
+    public readonly submitAsChange = new EventEmitter<GrueneSubmitAs>();
+
     /** The day for the date picker. The form control holds the timestamp. */
     public readonly dateControl = new FormControl<Date | null>(null);
 
@@ -148,6 +165,7 @@ export class GrueneMotionBodyFormComponent implements OnInit {
                 this.contactControl.setValue(``);
             }
             this.updateValidators();
+            this.submitAsChange.emit(submitAs);
         });
         this.dateControl.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(date => {
             this.timestampControl.setValue(grueneDateToTimestamp(date));

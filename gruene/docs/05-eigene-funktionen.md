@@ -129,6 +129,11 @@ z. B. einem Kreisvorstand oder einer LAG.
 
   Das geht auch bei Änderungsanträgen. Einreichen für ein Gremium darf jede
   Person, die Anträge stellen darf.
+
+  Bei „Gremium“ blendet das Formular die Felder „Antragsteller*innen“,
+  „Erweiterung“ und „Gremien“ aus. Diese Felder sieht sonst nur die
+  Antragsverwaltung. Was dort schon eingetragen war, wird geleert. Als
+  „Eingereicht von“ steht dann die Person, die den Antrag anlegt.
 - **Anzeige:** Das Gremium steht überall dort, wo sonst die
   Antragsteller*innen stehen: Antragsliste, Antrag, Projektor, PDF, Export,
   Suche und Tagesordnung. Im Antrag stehen bei den Angaben zum Antrag (dort,
@@ -166,7 +171,10 @@ erlaubt.
   `motion.create_forwarded.md`.
 - Client: Formular `gruene-motion-body-form`, Anzeige
   `gruene-motion-body-info`; Antragsteller*innen-Anzeige in `view-motion.ts`
-  (`mapSubmittersWithAdditional`).
+  (`mapSubmittersWithAdditional`). Das Formular meldet den Wechsel zwischen
+  Person und Gremium über `submitAsChange`. `motion-form.component.*` blendet
+  daraufhin die Felder für Antragsteller*innen aus (`grueneSubmitAsChange`,
+  Stellen mit `GRUENE:`).
 - Projektor: `openslides-projector-service/pkg/projector/slide/gruene_motion.go`.
 - Tests: `openslides-backend/tests/system/action/motion/test_gruene_body.py`,
   `gruene_motion_test.go` im Autoupdate- und im Projektor-Dienst und die

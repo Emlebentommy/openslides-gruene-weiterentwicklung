@@ -45,7 +45,7 @@ import { MOTION_DETAIL_SUBSCRIPTION } from '../../../../../../motions.subscripti
 import { AmendmentControllerService } from '../../../../../../services/common/amendment-controller.service/amendment-controller.service';
 import { MotionControllerService } from '../../../../../../services/common/motion-controller.service/motion-controller.service';
 import { MotionPermissionService } from '../../../../../../services/common/motion-permission.service/motion-permission.service';
-import { grueneBodyFormControls } from '../gruene-motion-body-form/gruene-motion-body-form.component'; // GRUENE
+import { grueneBodyFormControls, GrueneSubmitAs } from '../gruene-motion-body-form/gruene-motion-body-form.component'; // GRUENE
 
 /**
  * fields that are required for the motion form but are not part of any motion payload
@@ -138,6 +138,13 @@ export class MotionFormComponent extends BaseMeetingComponent implements OnInit 
     public committeeValues: Selectable[] = [];
 
     private committeeDisabledIds: number[] = [];
+
+    /**
+     * GRUENE (Änderungswunsch Ä3): True while a new motion is submitted for a
+     * party body. Then the form hides the submitters, the extension and the
+     * committees, see grueneSubmitAsChange().
+     */
+    public grueneIsBody = false;
 
     public set canSaveParagraphBasedAmendment(can: boolean) {
         this._canSaveParagraphBasedAmendment = can;
@@ -338,6 +345,21 @@ export class MotionFormComponent extends BaseMeetingComponent implements OnInit 
     public async createNewSubmitter(username: string): Promise<void> {
         const newUserObj = await this.createNewUser(username);
         this.addNewUserToFormCtrl(newUserObj, `submitter_meeting_user_ids`);
+    }
+
+    /**
+     * GRUENE (Änderungswunsch Ä3): A motion of a party body needs no
+     * submitters. The fields for them are emptied, so the person who submits
+     * the motion becomes its submitter ("Submitted by"), like with an empty
+     * field.
+     */
+    public grueneSubmitAsChange(submitAs: GrueneSubmitAs): void {
+        this.grueneIsBody = submitAs === `body`;
+        if (this.grueneIsBody && this.newMotion) {
+            this.contentForm.patchValue({ submitter_ids: [], additional_submitter: `` });
+            this.committeeControl.setValue(null, { emitEvent: false });
+            this.committeeDisabledIds = [];
+        }
     }
 
     public async createNewSupporter(username: string): Promise<void> {
