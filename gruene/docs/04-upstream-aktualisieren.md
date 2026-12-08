@@ -118,10 +118,17 @@ alles und führt nötige Datenbank-Migrationen aus.
 **Immer `aktualisieren` verwenden, nicht nur `start`.** Unsere eigenen
 Migrationen haben die Nummern ab 0900 (siehe [3.
 Weiterentwickeln](03-weiterentwickeln.md#änderungen-am-datenmodell)). Bringt
-OpenSlides eine neue Migration mit kleinerer Nummer mit (z. B. 0104), merkt
-das Backend nicht von selbst, dass sie fehlt: Es vergleicht nur die höchste
-Nummer. `aktualisieren` führt die fehlenden Migrationen aus. Die Ausgabe von
-`migrations stats` zeigt, welche nötig waren.
+OpenSlides eine neue Migration mit kleinerer Nummer mit (z. B. 0104), bemerkt
+das Backend sie erst bei `migrations migrate`. Bis dahin vergleicht es nur die
+höchste Nummer und lässt weiter Änderungen zu. Auch `migrations stats` zeigt
+sie vorher nicht an. `aktualisieren` ruft `migrations migrate` auf und führt
+die fehlenden Migrationen aus, auch solche unter unserer höchsten Nummer.
+
+Eine Instanz, die neu eingerichtet oder zurückgesetzt wurde, bevor diese
+Korrektur übernommen war, vor dem ersten solchen Update einmal prüfen. Wie,
+steht in [5. Eigene Funktionen und
+Korrekturen](05-eigene-funktionen.md#datenbank-migrationen-neuer-openslides-versionen)
+unter „Bestehende Instanzen“.
 
 Neue OpenSlides-Migrationen kurz ansehen:
 
