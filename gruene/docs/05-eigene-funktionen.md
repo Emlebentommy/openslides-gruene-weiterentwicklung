@@ -8,6 +8,7 @@ sich hier ein.
 |---|---|---|
 | Redeliste | [Individuelle Redezeit](#individuelle-redezeit) | Wunsch 10 |
 | Redeliste | [Countdown nach Kurzinterventionen und Zwischenfragen](#countdown-nach-kurzinterventionen-und-zwischenfragen) | Korrektur |
+| Redeliste | [Unterbrochene Rede endet beim nächsten Aufruf](#unterbrochene-rede-endet-beim-nächsten-aufruf) | Korrektur |
 | Anträge | [Anträge von Gremien](#anträge-von-gremien) | Wunsch 2 |
 | Anträge | [E-Mail an die Admins bei neuen Anträgen](#e-mail-an-die-admins-bei-neuen-anträgen) | Wunsch 9 |
 | E-Mail | [Umlaute im Betreff von E-Mails](#umlaute-im-betreff-von-e-mails) | Korrektur |
@@ -86,6 +87,33 @@ Rede.
 - Behebt OpenSlides den Fehler in einer neuen Version selbst, können diese
   Stellen beim Übernehmen des Updates entfallen
   ([Neue OpenSlides-Version übernehmen](04-upstream-aktualisieren.md)).
+
+## Unterbrochene Rede endet beim nächsten Aufruf
+
+**Der Fehler in OpenSlides 4.3.9:** Wird während einer Zwischenfrage jemand
+anderes aufgerufen, z. B. eine Kurzintervention oder die nächste Person auf
+der Liste, soll OpenSlides die Zwischenfrage und die unterbrochene Rede
+beenden. Manchmal beendete es nur die Zwischenfrage. Die unterbrochene Rede
+blieb dann pausiert, und die Redeliste hatte zwei aktuelle Reden. In dieser
+Version zeigte der Redezeit-Countdown nach der neuen Rede die Restzeit der
+unterbrochenen Rede statt der normalen Redezeit. Ob der Fehler auftrat, hing
+davon ab, in welcher Reihenfolge die Datenbank die Reden lieferte. Er steckt
+auch in der aktuellen Entwicklungsversion von OpenSlides und tritt nur auf,
+wenn Zwischenfragen aktiviert sind (Einstellungen → Redeliste, anfangs aus).
+
+**Jetzt** enden beim Aufruf einer Person immer alle laufenden und pausierten
+Reden der Redeliste, außer die Person stellt eine Zwischenfrage.
+
+**Technik** (für die Weiterentwicklung):
+
+- `speaker.speak` übergibt alle laufenden und pausierten Reden in einem Aufruf
+  an `speaker.end_speech`. Diese Aktion beendete nur die erste davon und, wenn
+  das keine Zwischenfrage war, die Zwischenfragen der Liste. Jetzt beendet sie
+  alle übergebenen Reden, jede nur einmal (`end_speech.py`, Stellen mit
+  `GRUENE:`).
+- Tests: `openslides-backend/tests/system/action/speaker/test_gruene_end_speech.py`
+  und `test_intervention_with_interposed_question_first_in_database` in
+  `test_gruene_los_countdown.py`.
 
 ## Anträge von Gremien
 
