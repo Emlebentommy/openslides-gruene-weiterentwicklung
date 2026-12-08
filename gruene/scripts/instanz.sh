@@ -386,12 +386,34 @@ cmd_status() {
   fi
 }
 
+# Der Migrationsstand aus der Ausgabe von "migrations stats" (leer, wenn unbekannt).
+migrationsindex() {
+  sed -n '/^current_migration_index:/{s/^current_migration_index: *//p;q}'
+}
+
 cmd_aktualisieren() {
+  local stats vorher nachher port _
   cmd_start
   info "Prüfe Datenbank-Migrationen …"
-  ( cd "$INSTANZ_DIR" && "$OSMANAGE" migrations stats ) || true
+  stats="$( cd "$INSTANZ_DIR" && "$OSMANAGE" migrations stats 2>&1 )" || true
+  printf '%s\n' "$stats"
+  vorher="$(migrationsindex <<<"$stats")"
   ( cd "$INSTANZ_DIR" && "$OSMANAGE" migrations migrate ) ||
     warnung "Migration fehlgeschlagen – bitte '$0 logs backendManage' prüfen."
+  # Die Go-Dienste lesen die Enum-Typen der Datenbank nur beim Start
+  # (lib/openslides-go/datastore/flow_postgres.go, updateEnums). Legt eine
+  # Migration einen neuen Typ an, stürzen sie beim ersten Datensatz damit ab
+  # ("unsupported postgres type"). Deshalb nach jeder Migration neu starten.
+  nachher="$( ( cd "$INSTANZ_DIR" && "$OSMANAGE" migrations stats 2>/dev/null ) | migrationsindex )" || true
+  if [[ "$nachher" != "$vorher" ]]; then
+    info "Starte die Go-Dienste neu, damit sie die neuen Datentypen kennen …"
+    dc restart autoupdate icc projector search vote
+    port="$(port_der_instanz)"
+    for _ in $(seq 1 30); do
+      curl -sfk -o /dev/null "https://127.0.0.1:$port/system/autoupdate/health" && break
+      sleep 2
+    done
+  fi
 }
 
 cmd_logs() {

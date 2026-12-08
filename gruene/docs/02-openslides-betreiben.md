@@ -18,7 +18,7 @@ gruene/scripts/instanz.sh <befehl>
 | `status` | Version, Herkunft jedes Dienstes (offiziell oder selbst gebaut), Zustand der Container |
 | `logs [dienst]` | Protokolle live verfolgen (Strg+C beendet), z. B. `logs backendAction` |
 | `passwort` | Passwort des Benutzers `superadmin` anzeigen |
-| `aktualisieren` | Nach `git pull` oder einem OpenSlides-Update: neu bauen, starten, Datenbank migrieren |
+| `aktualisieren` | Nach `git pull` oder einem OpenSlides-Update: neu bauen, starten, Datenbank migrieren, nach einer Migration die Go-Dienste neu starten |
 | `sicherung` | Datenbank sichern |
 | `wiederherstellen <datei>` | Sicherung zurückspielen |
 | `zuruecksetzen` | **Alle** Daten löschen (fragt vorher nach) |
