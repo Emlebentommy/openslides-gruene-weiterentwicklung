@@ -20,6 +20,7 @@ export class MeetingUser extends BaseDecimalModel<MeetingUser> {
 
     public group_ids!: Id[]; // (group/meeting_user_ids)[];
     public speaker_ids!: Id[]; // (speaker/meeting_user_id)[];
+    public gruene_speech_box_entry_ids!: Id[]; // (gruene_speech_box_entry/meeting_user_id)[]; GRUENE: Redeboxen
     public personal_note_ids!: Id[]; // (personal_note/meeting_user_id)[];
     public motion_supporter_ids!: Id[]; // (motion_supporter/meeting_user_id);
     public submitted_motion_ids!: Id[]; // (motion_submitter/meeting_user_id)[];
@@ -48,6 +49,7 @@ export class MeetingUser extends BaseDecimalModel<MeetingUser> {
         `meeting_id`,
         `personal_note_ids`,
         `speaker_ids`,
+        `gruene_speech_box_entry_ids`, // GRUENE: Redeboxen
         `motion_supporter_ids`,
         `assignment_candidate_ids`,
         `vote_delegated_to_id`,

@@ -238,6 +238,15 @@ func (MeetingUser) RequiredObjects(ctx context.Context, ds *dsfetch.Fetch) []Use
 			false,
 		},
 
+		// GRUENE: Redeboxen. Wer den Namen in einer Redebox sehen darf (Modus
+		// B: die Redeleitung und die Person selbst), sieht die Person.
+		{
+			"gruene speech box entry",
+			ds.MeetingUser_GrueneSpeechBoxEntryIDs,
+			Collection(ctx, GrueneSpeechBoxEntry{}.Name()).Modes("B"),
+			false,
+		},
+
 		{
 			"poll voted",
 			ds.User_PollVotedIDs,

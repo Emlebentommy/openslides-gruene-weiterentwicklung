@@ -511,6 +511,7 @@ var collectionOrder = map[string]int{
 	"topic":                            47,
 	"list_of_speakers":                 48,
 	"speaker":                          49,
+	"gruene_speech_box_entry":          49, // GRUENE: Redeboxen
 	"user":                             50,
 	"meeting_user":                     51,
 	"action_worker":                    52,

@@ -735,6 +735,35 @@ class GrueneSherpaRule(Model):
     )
 
 
+class GrueneSpeechBoxEntry(Model):
+    collection = "gruene_speech_box_entry"
+    verbose_name = "gruene speech box entry"
+
+    id = fields.IntegerField(required=True, constant=True)
+    box = fields.CharField(
+        default="open",
+        constraints={
+            "enum": ["open", "women"],
+            "description": "The box of the entry. Without quoted speech boxes, all entries form one box.",
+        },
+    )
+    created = fields.TimestampField(
+        constant=True,
+        constraints={"description": "Time when the person went into the speech box."},
+    )
+    list_of_speakers_id = fields.RelationField(
+        to={"list_of_speakers": "gruene_speech_box_entry_ids"},
+        required=True,
+        constant=True,
+    )
+    meeting_user_id = fields.RelationField(
+        to={"meeting_user": "gruene_speech_box_entry_ids"}, required=True
+    )
+    meeting_id = fields.RelationField(
+        to={"meeting": "gruene_speech_box_entry_ids"}, required=True, constant=True
+    )
+
+
 class HistoryEntry(Model):
     collection = "history_entry"
     verbose_name = "history entry"
@@ -832,6 +861,17 @@ class ListOfSpeakers(Model):
     )
     meeting_id = fields.RelationField(
         to={"meeting": "list_of_speakers_ids"}, required=True, constant=True
+    )
+    gruene_speech_box_entry_ids = fields.RelationListField(
+        to={"gruene_speech_box_entry": "list_of_speakers_id"},
+        on_delete=fields.OnDelete.CASCADE,
+        is_view_field=True,
+    )
+    gruene_speech_box_women_next = fields.BooleanField(
+        default=True,
+        constraints={
+            "description": "With quoted speech boxes, whether the next draw begins with the box for women. The draws alternate between the boxes, also from one draw to the next."
+        },
     )
 
 
@@ -1641,6 +1681,18 @@ class Meeting(Model, MeetingModelMixin):
             "description": "At least half of the vote cards of a structure level must stay with women."
         },
     )
+    gruene_speech_box_enabled = fields.BooleanField(default=False)
+    gruene_speech_box_quoted = fields.BooleanField(
+        default=False,
+        constraints={
+            "description": "Two speech boxes, an open one and one for women. The draw alternates and begins with the box for women."
+        },
+    )
+    gruene_speech_box_entry_ids = fields.RelationListField(
+        to={"gruene_speech_box_entry": "meeting_id"},
+        on_delete=fields.OnDelete.CASCADE,
+        is_view_field=True,
+    )
 
 
 class MeetingMediafile(Model):
@@ -1857,6 +1909,11 @@ class MeetingUser(Model):
             "group_id",
             [],
         ),
+    )
+    gruene_speech_box_entry_ids = fields.RelationListField(
+        to={"gruene_speech_box_entry": "meeting_user_id"},
+        on_delete=fields.OnDelete.CASCADE,
+        is_view_field=True,
     )
 
 

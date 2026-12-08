@@ -37,6 +37,14 @@ const (
 	BallotPaperSelectionCUSTOMNUMBER            BallotPaperSelection = "CUSTOM_NUMBER"
 )
 
+// GrueneSpeechBoxEntry_Box represents the GrueneSpeechBoxEntry_Box enum type.
+type GrueneSpeechBoxEntry_Box string
+
+const (
+	GrueneSpeechBoxEntry_BoxOpen  GrueneSpeechBoxEntry_Box = "open"
+	GrueneSpeechBoxEntry_BoxWomen GrueneSpeechBoxEntry_Box = "women"
+)
+
 // ImportPreview_Name represents the ImportPreview_Name enum type.
 type ImportPreview_Name string
 

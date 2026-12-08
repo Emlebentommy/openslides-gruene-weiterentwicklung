@@ -5,6 +5,7 @@ import { MeetingUserAppConfig } from '@app/gateways/repositories/meeting_user/me
 import { AppConfig } from '@app/infrastructure/definitions/app-config';
 import { OnAfterAppsLoaded } from '@app/infrastructure/definitions/hooks/after-apps-loaded';
 import { OpenSlidesInjector } from '@app/infrastructure/utils/di/openslides-injector';
+import { GrueneSpeechBoxAppConfig } from '@app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/gruene-speech-box.config'; // GRUENE
 import { AgendaAppConfig } from '@app/site/pages/meetings/pages/agenda/agenda.config';
 import { AssignmentsAppConfig } from '@app/site/pages/meetings/pages/assignments/assignments.config';
 import { ChatAppConfig } from '@app/site/pages/meetings/pages/chat/chat.config';
@@ -60,6 +61,7 @@ const appConfigs: AppConfig[] = [
     ChatAppConfig,
     GrueneCustomPagesAppConfig, // GRUENE: Eigene Seiten (Wunsch 5)
     GrueneSherpaAppConfig, // GRUENE: Sherpa-Regeln (Wunsch 3)
+    GrueneSpeechBoxAppConfig, // GRUENE: Redeboxen
     GrueneAiAppConfig, // GRUENE: KI-Schnittstelle (Wunsch 13)
     ActionWorkerAppConfig,
     MeetingUserAppConfig,

@@ -1,0 +1,46 @@
+# GRUENE: Redeboxen (Weiterentwicklungen II). Ein Eintrag in der Redebox einer
+# Redeliste: Die Person möchte sprechen. Die Redeleitung zieht zufällig aus der
+# Redebox (Aktion list_of_speakers.gruene_draw_speech_box), die Gezogenen
+# kommen auf die Redeliste. Den Namen sehen nur die Redeleitung und die Person
+# selbst (Modus B), alle anderen nur die Zahl der Einträge je Box.
+fields:
+  id:
+    type: number
+    restriction_mode: A
+    constant: true
+    required: true
+  box:
+    type: string
+    enum:
+      - open
+      - women
+    default: open
+    description: The box of the entry. Without quoted speech boxes, all entries form one box.
+    restriction_mode: A
+  created:
+    type: timestamp
+    description: Time when the person went into the speech box.
+    restriction_mode: B
+    constant: true
+  list_of_speakers_id:
+    type: relation
+    reference: list_of_speakers
+    to: list_of_speakers/gruene_speech_box_entry_ids
+    required: true
+    equal_fields: meeting_id
+    restriction_mode: A
+    constant: true
+  meeting_user_id:
+    type: relation
+    reference: meeting_user
+    to: meeting_user/gruene_speech_box_entry_ids
+    required: true
+    equal_fields: meeting_id
+    restriction_mode: B
+  meeting_id:
+    type: relation
+    reference: meeting
+    to: meeting/gruene_speech_box_entry_ids
+    required: true
+    restriction_mode: A
+    constant: true

@@ -15,6 +15,7 @@ import { ViewCommittee } from '../../organization/pages/committees/view-models/v
 import { HasOrganizationTags } from '../../organization/pages/organization-tags/view-models/has-organization-tags';
 import { ViewOrganization } from '../../organization/view-models/view-organization';
 import { BaseHasMeetingUsersViewModel } from '../base/base-has-meeting-user-view-model';
+import type { ViewGrueneSpeechBoxEntry } from '../modules/list-of-speakers-content/modules/gruene-speech-box/view-models/view-gruene-speech-box-entry'; // GRUENE
 import { ViewListOfSpeakers } from '../pages/agenda/modules/list-of-speakers/view-models/view-list-of-speakers';
 import { ViewPointOfOrderCategory } from '../pages/agenda/modules/list-of-speakers/view-models/view-point-of-order-category';
 import { ViewSpeaker } from '../pages/agenda/modules/list-of-speakers/view-models/view-speaker';
@@ -213,6 +214,7 @@ interface IMeetingRelations {
     chat_messages: ViewChatMessage[];
     gruene_custom_pages: ViewGrueneCustomPage[]; // GRUENE: Eigene Seiten (Wunsch 5)
     gruene_sherpa_rules: ViewGrueneSherpaRule[]; // GRUENE: Sherpa-Regeln (Wunsch 3)
+    gruene_speech_box_entries: ViewGrueneSpeechBoxEntry[]; // GRUENE: Redeboxen
     committee: ViewCommittee;
     template_meeting_for_committee?: ViewCommittee;
     default_meeting_for_committee?: ViewCommittee;

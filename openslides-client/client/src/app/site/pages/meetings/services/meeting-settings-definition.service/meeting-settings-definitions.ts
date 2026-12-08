@@ -380,6 +380,30 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                     }
                 ]
             },
+            // GRUENE: Redeboxen (Weiterentwicklungen II)
+            {
+                label: _(`Speech box`),
+                settings: [
+                    {
+                        key: `gruene_speech_box_enabled`,
+                        label: _(`Speech box instead of "Add me"`),
+                        type: `boolean`,
+                        helpText: _(
+                            `Participants go into the speech box instead of putting themselves on the list of speakers. Those who may manage lists of speakers draw from it at random. Points of order, interposed questions and interventions still go directly onto the list.`
+                        )
+                    },
+                    {
+                        key: `gruene_speech_box_quoted`,
+                        label: _(`Quoted speech boxes (open box and box for women)`),
+                        type: `boolean`,
+                        helpText: _(
+                            `Only participants with the gender "female" can go into the box for women. The draw alternates between the boxes and begins with the box for women. If one box is empty, the draw continues with the other one.`
+                        ),
+                        indentation: 1,
+                        disable: settings => !settings.gruene_speech_box_enabled
+                    }
+                ]
+            },
             {
                 label: _(`Speech type`),
                 settings: [

@@ -2,6 +2,7 @@ import { Id } from '@app/domain/definitions/key-types';
 import { MeetingUser } from '@app/domain/models/meeting-users/meeting-user';
 import { BaseViewModel, ViewModelRelations } from '@app/site/base/base-view-model';
 
+import type { ViewGrueneSpeechBoxEntry } from '../modules/list-of-speakers-content/modules/gruene-speech-box/view-models/view-gruene-speech-box-entry'; // GRUENE
 import { ViewSpeaker } from '../pages/agenda/modules/list-of-speakers/view-models/view-speaker';
 import { ViewAssignmentCandidate } from '../pages/assignments/view-models/view-assignment-candidate';
 import { ViewChatMessage } from '../pages/chat/view-models/view-chat-message';
@@ -38,6 +39,7 @@ interface IMeetingUserRelations {
     assignment_candidates: ViewAssignmentCandidate[];
     chat_messages: ViewChatMessage[];
     speakers: ViewSpeaker[];
+    gruene_speech_box_entries: ViewGrueneSpeechBoxEntry[]; // GRUENE: Redeboxen
     personal_notes: ViewPersonalNote[];
     motion_supporters: ViewMotionSupporter[];
     submitted_motions: ViewMotionSubmitter[];

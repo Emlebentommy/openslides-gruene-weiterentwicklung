@@ -1449,6 +1449,81 @@ func (r *Fetch) GrueneSherpaRule(ids ...int) *grueneSherpaRuleBuilder {
 	}
 }
 
+// GrueneSpeechBoxEntry has all fields from gruene_speech_box_entry.
+type GrueneSpeechBoxEntry struct {
+	Box              dstypes.GrueneSpeechBoxEntry_Box
+	Created          int
+	ID               int
+	ListOfSpeakersID int
+	MeetingID        int
+	MeetingUserID    int
+	ListOfSpeakers   *ListOfSpeakers
+	Meeting          *Meeting
+	MeetingUser      *MeetingUser
+}
+
+type grueneSpeechBoxEntryBuilder struct {
+	builder[grueneSpeechBoxEntryBuilder, *grueneSpeechBoxEntryBuilder, GrueneSpeechBoxEntry]
+}
+
+func (b *grueneSpeechBoxEntryBuilder) lazy(ds *Fetch, id int) *GrueneSpeechBoxEntry {
+	c := GrueneSpeechBoxEntry{}
+	ds.GrueneSpeechBoxEntry_Box(id).Lazy(&c.Box)
+	ds.GrueneSpeechBoxEntry_Created(id).Lazy(&c.Created)
+	ds.GrueneSpeechBoxEntry_ID(id).Lazy(&c.ID)
+	ds.GrueneSpeechBoxEntry_ListOfSpeakersID(id).Lazy(&c.ListOfSpeakersID)
+	ds.GrueneSpeechBoxEntry_MeetingID(id).Lazy(&c.MeetingID)
+	ds.GrueneSpeechBoxEntry_MeetingUserID(id).Lazy(&c.MeetingUserID)
+	return &c
+}
+
+func (b *grueneSpeechBoxEntryBuilder) Preload(rel builderWrapperI) *grueneSpeechBoxEntryBuilder {
+	b.builder.Preload(rel)
+	return b
+}
+
+func (b *grueneSpeechBoxEntryBuilder) ListOfSpeakers() *listOfSpeakersBuilder {
+	return &listOfSpeakersBuilder{
+		builder: builder[listOfSpeakersBuilder, *listOfSpeakersBuilder, ListOfSpeakers]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "ListOfSpeakersID",
+			relField: "ListOfSpeakers",
+		},
+	}
+}
+
+func (b *grueneSpeechBoxEntryBuilder) Meeting() *meetingBuilder {
+	return &meetingBuilder{
+		builder: builder[meetingBuilder, *meetingBuilder, Meeting]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "MeetingID",
+			relField: "Meeting",
+		},
+	}
+}
+
+func (b *grueneSpeechBoxEntryBuilder) MeetingUser() *meetingUserBuilder {
+	return &meetingUserBuilder{
+		builder: builder[meetingUserBuilder, *meetingUserBuilder, MeetingUser]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "MeetingUserID",
+			relField: "MeetingUser",
+		},
+	}
+}
+
+func (r *Fetch) GrueneSpeechBoxEntry(ids ...int) *grueneSpeechBoxEntryBuilder {
+	return &grueneSpeechBoxEntryBuilder{
+		builder: builder[grueneSpeechBoxEntryBuilder, *grueneSpeechBoxEntryBuilder, GrueneSpeechBoxEntry]{
+			ids:   ids,
+			fetch: r,
+		},
+	}
+}
+
 // HistoryEntry has all fields from history_entry.
 type HistoryEntry struct {
 	Entries         []string
@@ -1615,6 +1690,8 @@ func (r *Fetch) ImportPreview(ids ...int) *importPreviewBuilder {
 type ListOfSpeakers struct {
 	Closed                           bool
 	ContentObjectID                  string
+	GrueneSpeechBoxEntryIDs          []int
+	GrueneSpeechBoxWomenNext         bool
 	ID                               int
 	MeetingID                        int
 	ModeratorNotes                   string
@@ -1622,6 +1699,7 @@ type ListOfSpeakers struct {
 	SequentialNumber                 int
 	SpeakerIDs                       []int
 	StructureLevelListOfSpeakersIDs  []int
+	GrueneSpeechBoxEntryList         []GrueneSpeechBoxEntry
 	Meeting                          *Meeting
 	ProjectionList                   []Projection
 	SpeakerList                      []Speaker
@@ -1636,6 +1714,8 @@ func (b *listOfSpeakersBuilder) lazy(ds *Fetch, id int) *ListOfSpeakers {
 	c := ListOfSpeakers{}
 	ds.ListOfSpeakers_Closed(id).Lazy(&c.Closed)
 	ds.ListOfSpeakers_ContentObjectID(id).Lazy(&c.ContentObjectID)
+	ds.ListOfSpeakers_GrueneSpeechBoxEntryIDs(id).Lazy(&c.GrueneSpeechBoxEntryIDs)
+	ds.ListOfSpeakers_GrueneSpeechBoxWomenNext(id).Lazy(&c.GrueneSpeechBoxWomenNext)
 	ds.ListOfSpeakers_ID(id).Lazy(&c.ID)
 	ds.ListOfSpeakers_MeetingID(id).Lazy(&c.MeetingID)
 	ds.ListOfSpeakers_ModeratorNotes(id).Lazy(&c.ModeratorNotes)
@@ -1649,6 +1729,18 @@ func (b *listOfSpeakersBuilder) lazy(ds *Fetch, id int) *ListOfSpeakers {
 func (b *listOfSpeakersBuilder) Preload(rel builderWrapperI) *listOfSpeakersBuilder {
 	b.builder.Preload(rel)
 	return b
+}
+
+func (b *listOfSpeakersBuilder) GrueneSpeechBoxEntryList() *grueneSpeechBoxEntryBuilder {
+	return &grueneSpeechBoxEntryBuilder{
+		builder: builder[grueneSpeechBoxEntryBuilder, *grueneSpeechBoxEntryBuilder, GrueneSpeechBoxEntry]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneSpeechBoxEntryIDs",
+			relField: "GrueneSpeechBoxEntryList",
+			many:     true,
+		},
+	}
 }
 
 func (b *listOfSpeakersBuilder) Meeting() *meetingBuilder {
@@ -1908,6 +2000,9 @@ type Meeting struct {
 	GrueneSherpaRuleIDs                          []int
 	GrueneSherpaSyncResult                       json.RawMessage
 	GrueneSherpaSyncedAt                         int
+	GrueneSpeechBoxEnabled                       bool
+	GrueneSpeechBoxEntryIDs                      []int
+	GrueneSpeechBoxQuoted                        bool
 	GrueneVoteCardDelegateGroupIDs               []int
 	GrueneVoteCardEnabled                        bool
 	GrueneVoteCardGenderQuota                    bool
@@ -2110,6 +2205,7 @@ type Meeting struct {
 	GroupList                                    []Group
 	GrueneCustomPageList                         []GrueneCustomPage
 	GrueneSherpaRuleList                         []GrueneSherpaRule
+	GrueneSpeechBoxEntryList                     []GrueneSpeechBoxEntry
 	GrueneVoteCardDelegateGroupList              []Group
 	GrueneVoteCardSubstituteGroupList            []Group
 	IsActiveInOrganization                       *dsfetch.Maybe[Organization]
@@ -2269,6 +2365,9 @@ func (b *meetingBuilder) lazy(ds *Fetch, id int) *Meeting {
 	ds.Meeting_GrueneSherpaRuleIDs(id).Lazy(&c.GrueneSherpaRuleIDs)
 	ds.Meeting_GrueneSherpaSyncResult(id).Lazy(&c.GrueneSherpaSyncResult)
 	ds.Meeting_GrueneSherpaSyncedAt(id).Lazy(&c.GrueneSherpaSyncedAt)
+	ds.Meeting_GrueneSpeechBoxEnabled(id).Lazy(&c.GrueneSpeechBoxEnabled)
+	ds.Meeting_GrueneSpeechBoxEntryIDs(id).Lazy(&c.GrueneSpeechBoxEntryIDs)
+	ds.Meeting_GrueneSpeechBoxQuoted(id).Lazy(&c.GrueneSpeechBoxQuoted)
 	ds.Meeting_GrueneVoteCardDelegateGroupIDs(id).Lazy(&c.GrueneVoteCardDelegateGroupIDs)
 	ds.Meeting_GrueneVoteCardEnabled(id).Lazy(&c.GrueneVoteCardEnabled)
 	ds.Meeting_GrueneVoteCardGenderQuota(id).Lazy(&c.GrueneVoteCardGenderQuota)
@@ -2879,6 +2978,18 @@ func (b *meetingBuilder) GrueneSherpaRuleList() *grueneSherpaRuleBuilder {
 			parent:   b,
 			idField:  "GrueneSherpaRuleIDs",
 			relField: "GrueneSherpaRuleList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingBuilder) GrueneSpeechBoxEntryList() *grueneSpeechBoxEntryBuilder {
+	return &grueneSpeechBoxEntryBuilder{
+		builder: builder[grueneSpeechBoxEntryBuilder, *grueneSpeechBoxEntryBuilder, GrueneSpeechBoxEntry]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneSpeechBoxEntryIDs",
+			relField: "GrueneSpeechBoxEntryList",
 			many:     true,
 		},
 	}
@@ -3944,6 +4055,7 @@ type MeetingUser struct {
 	Comment                       string
 	GroupIDs                      []int
 	GrueneSherpaGroupIDs          []int
+	GrueneSpeechBoxEntryIDs       []int
 	ID                            int
 	LockedOut                     bool
 	MeetingID                     int
@@ -3963,6 +4075,7 @@ type MeetingUser struct {
 	ChatMessageList               []ChatMessage
 	GroupList                     []Group
 	GrueneSherpaGroupList         []Group
+	GrueneSpeechBoxEntryList      []GrueneSpeechBoxEntry
 	Meeting                       *Meeting
 	MotionEditorList              []MotionEditor
 	MotionSubmitterList           []MotionSubmitter
@@ -3988,6 +4101,7 @@ func (b *meetingUserBuilder) lazy(ds *Fetch, id int) *MeetingUser {
 	ds.MeetingUser_Comment(id).Lazy(&c.Comment)
 	ds.MeetingUser_GroupIDs(id).Lazy(&c.GroupIDs)
 	ds.MeetingUser_GrueneSherpaGroupIDs(id).Lazy(&c.GrueneSherpaGroupIDs)
+	ds.MeetingUser_GrueneSpeechBoxEntryIDs(id).Lazy(&c.GrueneSpeechBoxEntryIDs)
 	ds.MeetingUser_ID(id).Lazy(&c.ID)
 	ds.MeetingUser_LockedOut(id).Lazy(&c.LockedOut)
 	ds.MeetingUser_MeetingID(id).Lazy(&c.MeetingID)
@@ -4054,6 +4168,18 @@ func (b *meetingUserBuilder) GrueneSherpaGroupList() *groupBuilder {
 			parent:   b,
 			idField:  "GrueneSherpaGroupIDs",
 			relField: "GrueneSherpaGroupList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingUserBuilder) GrueneSpeechBoxEntryList() *grueneSpeechBoxEntryBuilder {
+	return &grueneSpeechBoxEntryBuilder{
+		builder: builder[grueneSpeechBoxEntryBuilder, *grueneSpeechBoxEntryBuilder, GrueneSpeechBoxEntry]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneSpeechBoxEntryIDs",
+			relField: "GrueneSpeechBoxEntryList",
 			many:     true,
 		},
 	}

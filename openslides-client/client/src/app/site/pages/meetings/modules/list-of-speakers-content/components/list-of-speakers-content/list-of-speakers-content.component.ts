@@ -185,6 +185,9 @@ export class ListOfSpeakersContentComponent extends BaseMeetingComponent impleme
 
     private _interventionEnabled = false;
 
+    /** GRUENE: Redeboxen. "Add me" is replaced by the speech box. */
+    public grueneSpeechBoxEnabled = false;
+
     private get onlyPresentUsers(): boolean {
         return this.meetingSettingsService.instant(`list_of_speakers_present_users_only`) ?? false;
     }
@@ -610,6 +613,11 @@ export class ListOfSpeakersContentComponent extends BaseMeetingComponent impleme
             }),
             this.meetingSettingsService.get(`list_of_speakers_intervention_time`).subscribe(time => {
                 this._interventionEnabled = time > 0;
+            }),
+            // GRUENE: Redeboxen
+            this.meetingSettingsService.get(`gruene_speech_box_enabled`).subscribe(enabled => {
+                this.grueneSpeechBoxEnabled = !!enabled;
+                this.cd.markForCheck();
             })
         );
     }

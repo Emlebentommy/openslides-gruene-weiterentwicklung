@@ -113,7 +113,10 @@ gruene/scripts/instanz.sh aktualisieren
 ```
 
 Das baut geänderte Dienste neu, lädt die neuen offiziellen Images, startet
-alles und führt nötige Datenbank-Migrationen aus.
+alles und führt nötige Datenbank-Migrationen aus. Lief eine Migration, startet
+es danach die Go-Dienste (`autoupdate`, `icc`, `projector`, `search`, `vote`)
+neu. Sie lesen die Auswahl-Datentypen der Datenbank (Enum-Typen) nur beim
+Start. Ohne Neustart stürzen sie beim ersten Datensatz mit einem neuen Typ ab.
 
 **Immer `aktualisieren` verwenden, nicht nur `start`.** Unsere eigenen
 Migrationen haben die Nummern ab 0900 (siehe [3.

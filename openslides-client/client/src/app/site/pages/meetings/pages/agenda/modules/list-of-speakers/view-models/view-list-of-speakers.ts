@@ -3,6 +3,7 @@ import { ListOfSpeakers } from '@app/domain/models/list-of-speakers/list-of-spea
 import { PROJECTIONDEFAULT, ProjectiondefaultValue } from '@app/domain/models/projector/projection-default';
 import { SpeakerState } from '@app/domain/models/speakers/speaker-state';
 import { BaseViewModel, ViewModelRelations } from '@app/site/base/base-view-model';
+import type { ViewGrueneSpeechBoxEntry } from '@app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/view-models/view-gruene-speech-box-entry'; // GRUENE
 import { ViewStructureLevelListOfSpeakers } from '@app/site/pages/meetings/pages/participants/pages/structure-levels/view-models';
 import { Projectable } from '@app/site/pages/meetings/view-models';
 import { BaseProjectableViewModel } from '@app/site/pages/meetings/view-models/base-projectable-model';
@@ -91,5 +92,6 @@ interface IListOfSpeakersRelations {
     content_object?: BaseViewModel & HasListOfSpeakers & HasAgendaItem & Projectable;
     speakers: ViewSpeaker[];
     structure_level_list_of_speakers: ViewStructureLevelListOfSpeakers[];
+    gruene_speech_box_entries: ViewGrueneSpeechBoxEntry[]; // GRUENE: Redeboxen
 }
 export interface ViewListOfSpeakers extends ListOfSpeakers, ViewModelRelations<IListOfSpeakersRelations>, HasMeeting {}

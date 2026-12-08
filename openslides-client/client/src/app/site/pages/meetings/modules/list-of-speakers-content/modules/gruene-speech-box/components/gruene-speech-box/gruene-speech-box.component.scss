@@ -1,0 +1,69 @@
+// GRUENE: Redeboxen (Weiterentwicklungen II)
+.gruene-speech-box {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 8px;
+
+    .gruene-speech-box-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .gruene-speech-box-boxes {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px 24px;
+
+        &.gruene-quoted {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+    }
+
+    .gruene-speech-box-count {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .gruene-speech-box-count-icon {
+        font-size: 18px;
+        height: 18px;
+        width: 18px;
+    }
+
+    .gruene-speech-box-entry {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 40px;
+    }
+
+    .gruene-speech-box-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .gruene-speech-box-actions,
+    .gruene-speech-box-enter,
+    .gruene-speech-box-own {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .gruene-speech-box-draw-count {
+        width: 140px;
+    }
+
+    .gruene-speech-box-hint {
+        margin-top: 8px;
+        font-size: 90%;
+        opacity: 0.8;
+    }
+}

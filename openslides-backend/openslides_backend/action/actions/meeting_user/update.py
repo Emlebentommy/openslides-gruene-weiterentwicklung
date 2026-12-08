@@ -33,6 +33,7 @@ class MeetingUserUpdate(
         "motion_supporter_ids",
         "motion_submitter_ids",
         "chat_message_ids",
+        "gruene_speech_box_entry_ids",  # GRUENE: Redeboxen, für user.merge_together
     ]
 
     model = MeetingUser()

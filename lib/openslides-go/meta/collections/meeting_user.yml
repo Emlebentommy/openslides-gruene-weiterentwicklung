@@ -107,3 +107,12 @@ fields:
     to: group/gruene_sherpa_meeting_user_ids
     equal_fields: meeting_id
     restriction_mode: D
+  # GRUENE: Redeboxen (Weiterentwicklungen II). Das Autoupdate zeigt hier nur
+  # die Einträge, deren meeting_user_id (Modus B) die anfragende Person sehen
+  # darf: die eigenen, für die Redeleitung alle.
+  gruene_speech_box_entry_ids:
+    type: relation-list
+    to: gruene_speech_box_entry/meeting_user_id
+    on_delete: CASCADE
+    equal_fields: meeting_id
+    restriction_mode: A

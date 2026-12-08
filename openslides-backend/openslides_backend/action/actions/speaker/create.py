@@ -16,6 +16,10 @@ from ...mixins.create_action_with_inferred_meeting import (
 from ...mixins.delegation_based_restriction_mixin import DelegationBasedRestrictionMixin
 from ...util.default_schema import DefaultSchema
 from ...util.register import register_action
+from .gruene_speech_box import (  # GRUENE: Redeboxen
+    gruene_check_speech_box,
+    gruene_leave_speech_box,
+)
 from .mixins import CheckSpeechState, PointOfOrderPermissionMixin, StructureLevelMixin
 from .sort import SpeakerSort
 from .speech_state import SpeechState
@@ -51,6 +55,9 @@ class SpeakerCreateAction(
 
     def update_instance(self, instance: dict[str, Any]) -> dict[str, Any]:
         instance = super().update_instance(instance)
+        # GRUENE: Redeboxen. Wer regulär auf die Redeliste kommt, verlässt die
+        # Redebox dieser Redeliste.
+        gruene_leave_speech_box(self, instance)
 
         self.handle_structure_level(instance)
 
@@ -364,9 +371,13 @@ class SpeakerCreateAction(
                 "list_of_speakers_present_users_only",
                 "list_of_speakers_closing_disables_point_of_order",
                 "list_of_speakers_allow_multiple_speakers",
+                "gruene_speech_box_enabled",  # GRUENE: Redeboxen
             ],
         )
         self.check_point_of_order_fields(instance, meeting, user_id)
+        # GRUENE: Redeboxen. Mit eingeschalteter Redebox geht es mit einem
+        # normalen Redebeitrag nur über die Redebox auf die Redeliste.
+        gruene_check_speech_box(self, instance, meeting, user_id, meeting_id)
 
         if (
             (

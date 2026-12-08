@@ -29,6 +29,7 @@ import { ListOfSpeakersContentComponent } from './components/list-of-speakers-co
 import { ListOfSpeakersEntryComponent } from './components/list-of-speakers-entry/list-of-speakers-entry.component';
 import { ModerationNoteComponent } from './components/moderation-note/moderation-note.component';
 import { ListOfSpeakersContentTitleDirective } from './directives/list-of-speakers-content-title.directive';
+import { GrueneSpeechBoxComponent } from './modules/gruene-speech-box/components/gruene-speech-box/gruene-speech-box.component'; // GRUENE
 import { PointOfOrderDialogModule } from './modules/point-of-order-dialog/point-of-order-dialog.module';
 import { SpeakerUserSelectDialogModule } from './modules/speaker-user-select-dialog/speaker-user-select-dialog.module';
 
@@ -69,7 +70,8 @@ const DECLARATIONS = [
         DirectivesModule,
         OpenSlidesTranslationModule,
         PipesModule,
-        MeetingExportModule
+        MeetingExportModule,
+        GrueneSpeechBoxComponent // GRUENE: Redeboxen
     ]
 })
 export class ListOfSpeakersContentModule {}

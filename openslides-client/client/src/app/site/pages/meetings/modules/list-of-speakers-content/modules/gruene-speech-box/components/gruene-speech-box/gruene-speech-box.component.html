@@ -1,0 +1,105 @@
+<!-- GRUENE: Redeboxen (Weiterentwicklungen II) -->
+@if (enabled && listOfSpeakers) {
+    <div class="gruene-speech-box">
+        <div class="gruene-speech-box-title">
+            <mat-icon>inbox</mat-icon>
+            <span>{{ 'Speech box' | translate }}</span>
+        </div>
+
+        <!-- How many are in each box, for those who manage the list also who -->
+        <div class="gruene-speech-box-boxes" [class.gruene-quoted]="quoted">
+            @for (box of boxes; track box.box) {
+                <div class="gruene-speech-box-box">
+                    <div class="gruene-speech-box-count">
+                        @if (box.box === WOMEN) {
+                            <mat-icon class="gruene-speech-box-count-icon">female</mat-icon>
+                        }
+                        <span>{{ box.label | translate }}:</span>
+                        <strong>{{ box.entries.length }}</strong>
+                    </div>
+                    @if (canManage) {
+                        @for (entry of box.entries; track entry.id) {
+                            <div class="gruene-speech-box-entry">
+                                <span class="gruene-speech-box-name">{{ entryName(entry) }}</span>
+                                <button
+                                    mat-icon-button
+                                    [attr.aria-label]="'Remove from the speech box' | translate"
+                                    [disabled]="busy"
+                                    [matTooltip]="'Remove from the speech box' | translate"
+                                    (click)="leave(entry)"
+                                >
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            </div>
+                        }
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Draw and empty, for those who manage the list -->
+        @if (canManage) {
+            <div class="gruene-speech-box-actions">
+                <mat-form-field class="gruene-speech-box-draw-count" subscriptSizing="dynamic">
+                    <mat-label>{{ 'Number to draw' | translate }}</mat-label>
+                    <input
+                        #countInput
+                        matInput
+                        min="1"
+                        type="number"
+                        [disabled]="!total || busy"
+                        [max]="total"
+                        [value]="drawCount"
+                        (change)="countInput.value = onDrawCountChange(countInput.value)"
+                    />
+                </mat-form-field>
+                <button color="primary" mat-flat-button [disabled]="!total || busy" (click)="draw()">
+                    <mat-icon>casino</mat-icon>
+                    <span>{{ 'Draw from the speech box' | translate }}</span>
+                </button>
+                <button mat-stroked-button [disabled]="!total || busy" (click)="clear()">
+                    <mat-icon>delete_sweep</mat-icon>
+                    <span>{{ 'Empty the speech box' | translate }}</span>
+                </button>
+            </div>
+            @if (quoted) {
+                <div class="gruene-speech-box-hint">
+                    @if (womenNext) {
+                        {{ 'The next draw begins with the box for women.' | translate }}
+                    } @else {
+                        {{ 'The next draw begins with the open box.' | translate }}
+                    }
+                </div>
+            }
+        }
+
+        <!-- The own entry or the buttons to go in -->
+        @if (own.ownEntry; as ownEntry) {
+            <div class="gruene-speech-box-own">
+                <mat-icon>how_to_reg</mat-icon>
+                <span>{{ ownText | translate }}</span>
+                <button mat-stroked-button [disabled]="busy" (click)="leave(ownEntry)">
+                    <mat-icon>remove</mat-icon>
+                    <span>{{ 'Leave the speech box' | translate }}</span>
+                </button>
+            </div>
+        } @else if (own.buttons.length) {
+            <div class="gruene-speech-box-enter">
+                @for (button of own.buttons; track button.box) {
+                    <button
+                        mat-stroked-button
+                        [attr.aria-label]="button.label | translate"
+                        [disabled]="!!button.disabledReason || busy"
+                        (click)="enter(button.box)"
+                    >
+                        <mat-icon>{{ button.box === WOMEN ? 'female' : 'add' }}</mat-icon>
+                        <span>{{ button.label | translate }}</span>
+                    </button>
+                }
+            </div>
+            @for (hint of hints; track hint) {
+                <div class="gruene-speech-box-hint">{{ hint | translate }}</div>
+            }
+        }
+    </div>
+}

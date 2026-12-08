@@ -2,6 +2,7 @@ import { Id } from '@app/domain/definitions/key-types';
 import { FULL_FIELDSET, MEETING_ROUTING_FIELDS, mergeSubscriptionFollow } from '@app/domain/fieldsets/misc';
 import { MeetingUserFieldsets } from '@app/domain/fieldsets/user';
 import { SubscriptionConfig, SubscriptionConfigGenerator } from '@app/domain/interfaces/subscription-config';
+import { GRUENE_SPEECH_BOX_FOLLOW } from '@app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/gruene-speech-box.subscription'; // GRUENE
 import { ViewMeeting } from '@app/site/pages/meetings/view-models/view-meeting';
 
 import { pollModelRequest } from '../polls/polls.subscription';
@@ -83,9 +84,15 @@ export const getAutopilotContentSubscriptionConfig = (id: Id): SubscriptionConfi
                     },
                     {
                         idField: `list_of_speakers_id`,
-                        fieldset: [`closed`, `moderator_notes`, ...MEETING_ROUTING_FIELDS],
+                        fieldset: [
+                            `closed`,
+                            `moderator_notes`,
+                            `gruene_speech_box_women_next`, // GRUENE: Redeboxen
+                            ...MEETING_ROUTING_FIELDS
+                        ],
                         follow: [
                             speakersFields,
+                            GRUENE_SPEECH_BOX_FOLLOW, // GRUENE: Redeboxen
                             {
                                 idField: `structure_level_list_of_speakers_ids`,
                                 fieldset: FULL_FIELDSET
