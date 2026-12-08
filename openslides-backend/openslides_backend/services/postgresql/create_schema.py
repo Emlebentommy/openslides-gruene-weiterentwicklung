@@ -46,6 +46,12 @@ def fill_empty_version(curs: Cursor[rows.DictRow], mig_nmbr: int) -> None:
     print("Migration info written:")
     if not MigrationHelper.get_database_migration_index(curs):
         for nmbr in range(100, MigrationHelper.get_backend_migration_index() + 1):
+            # GRUENE: Nur vorhandene Migrationen eintragen, nicht jede Nummer bis
+            # zur höchsten. Unsere Migrationen haben die Nummern 0900–0999. Sonst
+            # stünde z. B. 0104 als erledigt in der Tabelle, und eine spätere
+            # OpenSlides-Migration 0104 liefe nie.
+            if nmbr not in MigrationHelper.migrations:
+                continue
             MigrationHelper.set_database_migration_info(
                 curs,
                 nmbr,

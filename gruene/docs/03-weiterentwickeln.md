@@ -173,10 +173,15 @@ auskommen. Falls doch nötig, gelten zwei Regeln:
   OpenSlides später selbst einführt.
 - **Eigene Migrationen haben die Nummern 0900 bis 0999**
   (`mig_0900_gruene_…`, `mig_0901_gruene_…`). OpenSlides selbst ist bei etwa
-  0100. Die Datenbank vermerkt jede Migration einzeln. Eine spätere
+  0100. Die Datenbank vermerkt jede Migration einzeln, und das Backend führt
+  jede aus, die dort nicht als erledigt vermerkt ist. Eine spätere
   OpenSlides-Migration 0104 läuft deshalb auch dann noch, wenn unsere 0900
-  schon gelaufen ist. Hätten wir selbst die 0104 belegt, hielte die Datenbank
-  die gleichnamige OpenSlides-Migration später für erledigt.
+  schon gelaufen ist. Dafür sorgen zwei Stellen mit `GRUENE:`, denn
+  OpenSlides selbst rechnet mit lückenlosen Nummern (siehe [5. Eigene
+  Funktionen und
+  Korrekturen](05-eigene-funktionen.md#datenbank-migrationen-neuer-openslides-versionen)).
+  Hätten wir selbst die 0104 belegt, hielte die Datenbank die gleichnamige
+  OpenSlides-Migration später für erledigt.
 
 Ablauf:
 

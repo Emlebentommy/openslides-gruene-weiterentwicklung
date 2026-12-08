@@ -36,11 +36,21 @@ class MigrationHandler(BaseHandler):
         self.migration_cursor = curs
         self.ver_conn = version_connection
         with version_connection.cursor() as ver_curs:
-            database_m_idx = MigrationHelper.get_database_migration_index(ver_curs)
+            # GRUENE: Offen ist jede Migration, die in der Tabelle version nicht
+            # finalized ist, nicht nur jede über der höchsten Nummer. Unsere
+            # Migrationen haben die Nummern 0900–0999, eine spätere
+            # OpenSlides-Migration (z. B. 0104) liegt also darunter.
+            finalized_indices = {
+                row["migration_index"]
+                for row in ver_curs.execute(
+                    "SELECT migration_index FROM version WHERE migration_state = %s;",
+                    (MigrationState.FINALIZED,),
+                ).fetchall()
+            }
         self.pending_migrations = {
             mig: directory
             for mig, directory in MigrationHelper.migrations.items()
-            if mig > database_m_idx
+            if mig not in finalized_indices  # GRUENE: statt mig > database_m_idx
         }
 
     def update_sequence(self, name: str, maximum: int) -> None:

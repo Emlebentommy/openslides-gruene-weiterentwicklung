@@ -21,6 +21,7 @@ sich hier ein.
 | Teilnehmende | [Teilnehmende über den GrünesNetz-Namen hinzufügen](#teilnehmende-über-den-grünesnetz-namen-hinzufügen) | Wunsch 4 |
 | Teilnehmende | [Stimmkarte](#stimmkarte) | Wunsch 8 |
 | Organisation | [KI-Schnittstelle (MCP)](#ki-schnittstelle-mcp) | Wunsch 13 |
+| Updates | [Datenbank-Migrationen neuer OpenSlides-Versionen](#datenbank-migrationen-neuer-openslides-versionen) | Korrektur |
 
 ## Individuelle Redezeit
 
@@ -1284,3 +1285,83 @@ Aufträge:
   und `gruene-ai-logic.spec.ts`. Die Testumgebung
   (`gruene/testumgebung/backend.yml`) bindet dafür `openslides-backend/docs`
   ein.
+
+## Datenbank-Migrationen neuer OpenSlides-Versionen
+
+**Der Fehler:** Unsere eigenen Datenbank-Migrationen haben die Nummern ab 0900,
+damit sie nie mit denen von OpenSlides zusammenstoßen (siehe [3.
+Weiterentwickeln](03-weiterentwickeln.md#änderungen-am-datenmodell)).
+OpenSlides 4.3.9 endet bei 0103. Bringt eine neue OpenSlides-Version eine
+Migration 0104 mit, liegt sie also unter unserer höchsten Nummer. OpenSlides
+geht aber davon aus, dass die Nummern lückenlos aufsteigen. Deshalb wäre die
+0104 nie gelaufen:
+
+- **Neu eingerichtete Instanzen** haben beim ersten Start jede Nummer von 0100
+  bis zur höchsten Migration als erledigt eingetragen, auch die Nummern 0104
+  bis 0899, die es gar nicht gibt. Eine spätere 0104 galt dort von Anfang an
+  als erledigt.
+- **Instanzen, die schon vor unseren Migrationen liefen** und sie mit
+  `instanz.sh aktualisieren` bekommen haben: Hier hätte `aktualisieren` die
+  0104 zwar als nötig erkannt, die Migration aber mit einem Fehler
+  abgebrochen (`max() iterable argument is empty`). Danach hätte das Backend
+  alle Änderungen abgelehnt („Migration has failed for 104.“).
+
+Bemerkt hätte man das erst beim ersten OpenSlides-Update mit einer neuen
+Migration.
+
+**Jetzt:**
+
+- Eine neue Instanz trägt beim ersten Start nur die Migrationen ein, die es
+  gibt.
+- Das Backend führt jede Migration aus, die in der Datenbank nicht als
+  erledigt vermerkt ist, auch wenn ihre Nummer unter der höchsten liegt.
+
+Eine neue OpenSlides-Migration läuft damit wie vorgesehen mit
+`gruene/scripts/instanz.sh aktualisieren` (siehe [4. Neue OpenSlides-Version
+übernehmen](04-upstream-aktualisieren.md#5-testen-und-übernehmen)).
+
+**Bestehende Instanzen:** Vom ersten Punkt betroffen sind nur Instanzen, die
+neu eingerichtet oder mit `instanz.sh zuruecksetzen` geleert wurden, nachdem
+unsere erste Migration (0900 aus Wunsch 10) dazukam und bevor diese Korrektur
+übernommen war. Prüfen, im Verzeichnis der Instanz:
+
+```bash
+cd ~/openslides-instanz
+docker compose exec -T --user postgres postgres psql -U openslides -d openslides -c \
+  "SELECT count(*) FROM version WHERE migration_index = 899"
+```
+
+Bei `0` ist nichts zu tun. Bei `1` ist die Instanz betroffen. Dann einmal die
+überzähligen Einträge löschen, vorher eine Sicherung anlegen
+(`gruene/scripts/instanz.sh sicherung`):
+
+```bash
+docker compose exec -T --user postgres postgres psql -U openslides -d openslides -c "
+  DELETE FROM version
+   WHERE migration_index BETWEEN 104 AND 899
+     AND migration_state = 'finalized'
+     AND replace_tables IS NULL
+     AND EXISTS (SELECT 1 FROM version WHERE migration_index = 899)"
+```
+
+Der Befehl löscht nur Einträge, die der Fehler angelegt hat, und ändert auf
+anderen Instanzen nichts. Am besten vor dem nächsten OpenSlides-Update
+ausführen. War das Update schon übernommen, danach noch einmal
+`gruene/scripts/instanz.sh aktualisieren`, erst dann läuft die neue
+Migration.
+
+**Technik** (für die Weiterentwicklung):
+
+- `fill_empty_version` in
+  `openslides-backend/openslides_backend/services/postgresql/create_schema.py`
+  und `MigrationHandler.__init__` in
+  `openslides-backend/openslides_backend/migrations/migration_handler.py`
+  (Stellen mit `GRUENE:`). Bei einem Merge-Konflikt dort unsere Änderung
+  behalten.
+- Tests: `openslides-backend/tests/system/migrations/test_gruene_upstream_migrations.py`.
+  Sie spielen eine spätere OpenSlides-Migration 0104 nach, die es nur im Test
+  gibt, und prüfen den Befehl zum Reparieren.
+- Weiterhin gilt: Bis `migrations migrate` läuft, vergleicht das Backend nur
+  die höchste Nummer. Eine neue 0104 bemerkt es erst dabei, auch
+  `migrations stats` zeigt sie vorher nicht an. Deshalb nach einem Update
+  immer `aktualisieren`, nicht nur `start`.
