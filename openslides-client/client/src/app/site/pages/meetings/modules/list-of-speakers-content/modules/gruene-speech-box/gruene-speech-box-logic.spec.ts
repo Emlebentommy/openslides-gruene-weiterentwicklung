@@ -9,6 +9,7 @@ import {
     grueneDrawCount,
     grueneDrawnNames,
     grueneEntriesOfBox,
+    grueneEntriesOfList,
     grueneIsWaiting,
     GrueneOwnBoxInput,
     grueneOwnBoxState,
@@ -41,6 +42,24 @@ describe(`gruene speech box logic`, () => {
         { id: 3, box: `open`, meeting_user_id: 22, created: 200 },
         { id: 4, box: `open` }
     ];
+
+    it(`shows only the entries that the list of speakers still names`, () => {
+        const stored = [
+            { id: 1, box: `open` as const, list_of_speakers_id: 7 },
+            { id: 2, box: `women` as const, list_of_speakers_id: 7 },
+            { id: 3, box: `open` as const, list_of_speakers_id: 8 },
+            { id: 4, box: `open` as const, list_of_speakers_id: 7 }
+        ];
+        const ids = (list: { id: number }[]): number[] => list.map(entry => entry.id);
+        expect(ids(grueneEntriesOfList(stored, 7, [1, 2, 4]))).toEqual([1, 2, 4]);
+        // Entry 2 was drawn, the store still has it.
+        expect(ids(grueneEntriesOfList(stored, 7, [1, 4]))).toEqual([1, 4]);
+        // An id of another list of speakers does not count.
+        expect(ids(grueneEntriesOfList(stored, 7, [1, 3]))).toEqual([1]);
+        // The box is empty: the autoupdate sends null.
+        expect(grueneEntriesOfList(stored, 7, null)).toEqual([]);
+        expect(grueneEntriesOfList(stored, undefined, [1, 2])).toEqual([]);
+    });
 
     it(`counts the entries per box`, () => {
         expect(grueneCountEntries(entries)).toEqual({ open: 3, women: 1, total: 4 });

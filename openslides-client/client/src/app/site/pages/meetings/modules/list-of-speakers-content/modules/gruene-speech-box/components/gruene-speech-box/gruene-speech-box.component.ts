@@ -26,6 +26,7 @@ import {
     grueneDrawCount,
     grueneDrawnNames,
     grueneEntriesOfBox,
+    grueneEntriesOfList,
     GrueneOwnBoxState,
     grueneOwnBoxState,
     grueneOwnEntryText,
@@ -199,10 +200,11 @@ export class GrueneSpeechBoxComponent extends BaseMeetingComponent implements On
     }
 
     private update(): void {
-        const listOfSpeakersId = this.listOfSpeakers?.id;
-        this.entries = listOfSpeakersId
-            ? this.allEntries.filter(entry => entry.list_of_speakers_id === listOfSpeakersId)
-            : [];
+        this.entries = grueneEntriesOfList(
+            this.allEntries,
+            this.listOfSpeakers?.id,
+            this.listOfSpeakers?.gruene_speech_box_entry_ids
+        );
         this.total = grueneCountEntries(this.entries).total;
         this.drawCount = grueneDrawCount(this.drawCount, this.total);
         // Without quoting, all entries form one box, also those that went

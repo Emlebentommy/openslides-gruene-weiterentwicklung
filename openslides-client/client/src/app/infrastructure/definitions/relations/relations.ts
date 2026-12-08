@@ -1180,7 +1180,11 @@ export const RELATIONS: Relation[] = [
         MViewModel: ViewGrueneSpeechBoxEntry,
         OField: `gruene_speech_box_entries`,
         MField: `list_of_speakers`,
-        OIdField: `gruene_speech_box_entry_ids`
+        OIdField: `gruene_speech_box_entry_ids`,
+        // An entry belongs to one list of speakers only. When it is drawn or
+        // taken out, the autoupdate sends just the shorter list of ids. As an
+        // exclusive list, the client then deletes the entry from its store.
+        isExclusiveList: true
     }),
     ...makeM2O({
         OViewModel: ViewMeetingUser,

@@ -38,6 +38,23 @@ export interface GrueneBoxCounts {
     total: number;
 }
 
+/**
+ * The entries of a list of speakers: only those that the list still names.
+ * When entries are drawn or taken out, the autoupdate sends just the shorter
+ * list of ids, so the deleted entries can stay in the client's store.
+ */
+export function grueneEntriesOfList<T extends GrueneBoxEntryData & { list_of_speakers_id?: Id }>(
+    entries: T[],
+    listOfSpeakersId: Id | null | undefined,
+    entryIds: Id[] | null | undefined
+): T[] {
+    if (!listOfSpeakersId) {
+        return [];
+    }
+    const ids = new Set(entryIds ?? []);
+    return entries.filter(entry => entry.list_of_speakers_id === listOfSpeakersId && ids.has(entry.id));
+}
+
 export function grueneCountEntries(entries: GrueneBoxEntryData[]): GrueneBoxCounts {
     const women = entries.filter(entry => entry.box === GRUENE_SPEECH_BOX_WOMEN).length;
     return { open: entries.length - women, women, total: entries.length };
