@@ -37,7 +37,9 @@ candidate of the assignment yet, the action creates the candidate (like
   `meeting_mediafile/gruene_application_candidate_id` and
   `meeting_mediafile/gruene_application_field`. Replaced and removed files are
   deleted.
-- On the first save it sends an email to the admins of the meeting, if
+- On the first save it sends an email to the members of the admin group and
+  of all groups with the permission
+  `assignment.gruene_can_receive_notifications`, if
   `meeting/gruene_notify_admins_new_application` is set (like the emails about
   new motions of `motion.create`).
 

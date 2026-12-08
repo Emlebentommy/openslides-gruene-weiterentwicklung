@@ -11,6 +11,7 @@ export const permissionChildren: PermissionsMap = {
     'assignment.can_nominate_other': [Permission.assignmentCanSee],
     'assignment.can_nominate_self': [Permission.assignmentCanSee],
     'assignment.can_see': [],
+    'assignment.gruene_can_receive_notifications': [Permission.assignmentCanSee],
     'chat.can_manage': [],
     'gruene_custom_page.can_manage': [],
     'list_of_speakers.can_be_speaker': [],
@@ -49,6 +50,7 @@ export const permissionChildren: PermissionsMap = {
     'motion.can_see_internal': [Permission.motionCanSee],
     'motion.can_see_origin': [Permission.motionCanSee],
     'motion.can_support': [Permission.motionCanSee],
+    'motion.gruene_can_receive_notifications': [Permission.motionCanSee],
     'poll.can_manage': [Permission.pollCanSeeProgress],
     'poll.can_see_progress': [],
     'projector.can_manage': [Permission.projectorCanSee],
@@ -79,8 +81,10 @@ export const permissionParents: PermissionsMap = {
         Permission.assignmentCanNominateOther,
         Permission.assignmentCanManage,
         Permission.assignmentCanManagePolls,
-        Permission.assignmentCanNominateSelf
+        Permission.assignmentCanNominateSelf,
+        Permission.assignmentGrueneCanReceiveNotifications
     ],
+    'assignment.gruene_can_receive_notifications': [],
     'chat.can_manage': [],
     'gruene_custom_page.can_manage': [],
     'list_of_speakers.can_be_speaker': [],
@@ -116,11 +120,13 @@ export const permissionParents: PermissionsMap = {
         Permission.motionCanForward,
         Permission.motionCanManagePolls,
         Permission.motionCanSupport,
-        Permission.motionCanSeeOrigin
+        Permission.motionCanSeeOrigin,
+        Permission.motionGrueneCanReceiveNotifications
     ],
     'motion.can_see_internal': [Permission.motionCanManage],
     'motion.can_see_origin': [],
     'motion.can_support': [],
+    'motion.gruene_can_receive_notifications': [],
     'poll.can_manage': [],
     'poll.can_see_progress': [Permission.pollCanManage],
     'projector.can_manage': [],

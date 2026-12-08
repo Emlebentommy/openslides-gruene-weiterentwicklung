@@ -802,3 +802,31 @@ class AssignmentCandidateGrueneApplicationNotifyTest(GrueneApplicationBase):
         )
         self.assert_status_code(response, 200)
         self.assertEqual(sorted(self.mails(handler)), ["bodo@example.org"])
+
+    def test_group_with_permission(self) -> None:
+        """Änderungswunsch Ä6: groups with the permission get the email, too."""
+        self.set_models(
+            {
+                "group/4": {
+                    "meeting_id": 1,
+                    "name": "Wahlkommission",
+                    "permissions": [
+                        Permissions.Assignment.GRUENE_CAN_RECEIVE_NOTIFICATIONS
+                    ],
+                }
+            }
+        )
+        self.create_person("carla", [4], "Carla", "Kommission", "carla@example.org")
+        handler = AIOHandler()
+        response = self.apply_with_mail(self.anna, handler)
+        self.assert_status_code(response, 200)
+        mails = self.mails(handler)
+        self.assertEqual(sorted(mails), ["ada@example.org", "carla@example.org"])
+        part = mails["carla@example.org"].get_body(("plain",))
+        assert part is not None
+        self.assertIn(
+            "Diese Nachricht wurde automatisch verschickt, weil in der Veranstaltung "
+            "die E-Mail-Benachrichtigung über neue Bewerbungen eingeschaltet ist und "
+            "Sie zu einer Gruppe gehören, die sie erhält.",
+            " ".join(cast(EmailMessage, part).get_content().split()),
+        )

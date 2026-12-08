@@ -105,8 +105,8 @@ TEXTS = {
         "link": "Wahl in OpenSlides öffnen",
         "footer": (
             "Diese Nachricht wurde automatisch verschickt, weil in der "
-            "Veranstaltung die E-Mail-Benachrichtigung der Admins über neue "
-            "Bewerbungen eingeschaltet ist."
+            "Veranstaltung die E-Mail-Benachrichtigung über neue Bewerbungen "
+            "eingeschaltet ist und Sie zu einer Gruppe gehören, die sie erhält."
         ),
     },
     "en": {
@@ -126,7 +126,8 @@ TEXTS = {
         "link": "Open the election in OpenSlides",
         "footer": (
             "This message was sent automatically because the email notification "
-            "of the admins about new applications is switched on in the meeting."
+            "about new applications is switched on in the meeting and you belong "
+            "to a group that receives it."
         ),
     },
 }
@@ -907,6 +908,7 @@ class AssignmentCandidateGrueneSaveApplication(GrueneNotifyAdminsMixin, UpdateAc
                 "name",
                 "language",
                 "admin_group_id",
+                "group_ids",
                 "users_email_sender",
                 "users_email_replyto",
                 GRUENE_NOTIFY_APPLICATION_SETTING,
@@ -914,7 +916,9 @@ class AssignmentCandidateGrueneSaveApplication(GrueneNotifyAdminsMixin, UpdateAc
         )
         if not meeting.get(GRUENE_NOTIFY_APPLICATION_SETTING):
             return []
-        recipients = self.gruene_recipients(meeting.get("admin_group_id"))
+        recipients = self.gruene_recipients(
+            meeting, Permissions.Assignment.GRUENE_CAN_RECEIVE_NOTIFICATIONS
+        )
         if not recipients:
             return []
         sender = self.gruene_sender(meeting)

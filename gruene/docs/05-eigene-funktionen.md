@@ -10,7 +10,7 @@ sich hier ein.
 | Redeliste | [Countdown nach Kurzinterventionen und Zwischenfragen](#countdown-nach-kurzinterventionen-und-zwischenfragen) | Korrektur |
 | Redeliste | [Unterbrochene Rede endet beim nächsten Aufruf](#unterbrochene-rede-endet-beim-nächsten-aufruf) | Korrektur |
 | Anträge | [Anträge von Gremien](#anträge-von-gremien) | Wunsch 2 |
-| Anträge | [E-Mail an die Admins bei neuen Anträgen](#e-mail-an-die-admins-bei-neuen-anträgen) | Wunsch 9 |
+| Anträge | [E-Mails über neue Anträge](#e-mails-über-neue-anträge) | Wunsch 9 |
 | E-Mail | [Umlaute im Betreff von E-Mails](#umlaute-im-betreff-von-e-mails) | Korrektur |
 | Projektor | [Projektor für Projektion optimieren](#projektor-für-projektion-optimieren) | Wunsch 12 |
 | Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
@@ -213,18 +213,28 @@ erlaubt.
   `gruene_motion_test.go` im Autoupdate- und im Projektor-Dienst und die
   Client-Tests `gruene-*.spec.ts`.
 
-## E-Mail an die Admins bei neuen Anträgen
+## E-Mails über neue Anträge
 
-Die Admins einer Veranstaltung können sich per E-Mail benachrichtigen lassen,
-sobald ein neuer Antrag oder Änderungsantrag eingereicht wird.
+Die Admins einer Veranstaltung und Gruppen mit einem eigenen Recht können sich
+per E-Mail benachrichtigen lassen, sobald ein neuer Antrag oder
+Änderungsantrag eingereicht wird.
 
-- **Einschalten:** Einstellungen → Anträge → Benachrichtigungen → „Admins per
-  E-Mail über neue Anträge benachrichtigen“. Anfangs ist das aus. Umstellen
-  dürfen alle mit dem Recht „Darf Einstellungen verwalten“.
-- **Empfänger*innen:** alle Mitglieder der Admin-Gruppe der Veranstaltung mit
-  gültiger E-Mail-Adresse, jede*r mit einer eigenen E-Mail. Keine E-Mail
-  bekommen die Person, die den Antrag eingereicht hat, und deaktivierte
-  Konten. Steht dieselbe Adresse bei mehreren Konten, geht nur eine E-Mail
+- **Einschalten:** Einstellungen → Anträge → Benachrichtigungen → „Per E-Mail
+  über neue Anträge benachrichtigen“. Anfangs ist das aus. Umstellen dürfen
+  alle mit dem Recht „Darf Einstellungen verwalten“.
+- **Empfänger*innen:** die Mitglieder der Admin-Gruppe und aller Gruppen mit
+  dem Recht „Erhält E-Mails über neue Anträge“ (Teilnehmende → Gruppen), jede*r
+  mit einer eigenen E-Mail an die eigene gültige Adresse. Das Recht schließt
+  „Darf Anträge sehen“ ein. Anfangs hat es keine Gruppe, dann bekommen wie
+  bisher nur die Admins die E-Mails.
+- **Nur wer den Antrag sehen darf:** Hat der Status des neuen Antrags eine
+  Zugriffsbeschränkung (Arbeitsablauf → Status), bekommt die E-Mail nur, wer
+  eine der Bedingungen erfüllt, z. B. „Darf interne Anträge sehen“ hat oder
+  Antragsteller*in ist. Bei einem Änderungsantrag gilt das auch für den
+  Antrag, zu dem er gehört. Admins dürfen alles sehen.
+- **Keine E-Mail** bekommen die Person, die den Antrag eingereicht hat,
+  deaktivierte Konten und Personen, die aus der Veranstaltung ausgeschlossen
+  sind. Steht dieselbe Adresse bei mehreren Konten, geht nur eine E-Mail
   hinaus.
 - **Inhalt:** Betreff „Neuer Antrag in ‹Veranstaltung›: ‹Nummer› ‹Titel›“
   (bzw. „Neuer Änderungsantrag …“). Im Text stehen Titel, Nummer,
@@ -257,7 +267,15 @@ Benachrichtigungen über neue Bewerbungen auf Wahlen gibt es auch, siehe
 
 - Einstellung `meeting.gruene_notify_admins_new_motion` (Migration
   `mig_0903_gruene_meeting_notify_new_motion`), in `meeting.update` freigegeben
-  (`update.py`, Stelle mit `GRUENE:`).
+  (`update.py`, Stelle mit `GRUENE:`). Der Name stammt aus der Zeit, als nur
+  die Admins E-Mails bekamen.
+- Rechte `motion.gruene_can_receive_notifications` und
+  `assignment.gruene_can_receive_notifications` in
+  `openslides-backend/meta/permission.yml` (Migration
+  `mig_0912_gruene_notification_permissions`, nur die Liste der Rechte).
+  Empfänger*innen ermittelt `gruene_recipients`, die Sichtbarkeit eines
+  Antrags `gruene_may_see_motion` nach den Regeln von
+  `openslides-autoupdate-service/internal/restrict/collection/motion.go`.
 - Backend: `openslides-backend/openslides_backend/action/actions/motion/gruene_notify.py`,
   als Mixin in `create.py` eingebunden (Stelle mit `GRUENE:`). Die Daten
   werden nach dem Schreiben noch in der Transaktion gesammelt, verschickt wird
@@ -266,7 +284,8 @@ Benachrichtigungen über neue Bewerbungen auf Wahlen gibt es auch, siehe
   Sekunden (Standard 5). Beschreibung in
   `openslides-backend/docs/actions/motion.create.md` und `meeting.update.md`.
 - Client: Einstellung in `meeting-settings-definitions.ts`, Feld in
-  `meeting.ts` (Stellen mit `GRUENE:`).
+  `meeting.ts` (Stellen mit `GRUENE:`), Texte der Rechte in
+  `permission.config.ts`.
 - Tests: `openslides-backend/tests/system/action/motion/test_gruene_notify.py`.
 
 ## Umlaute im Betreff von E-Mails
@@ -594,13 +613,14 @@ die Admins der Veranstaltung fest.
   eine Kandidatur zurückgezogen oder eine Wahl gelöscht, löscht OpenSlides die
   Dateien mit. Den leeren Ordner einer gelöschten Wahl können Admins selbst
   löschen.
-- **E-Mail an die Admins:** Mit „Admins per E-Mail über neue Bewerbungen
+- **E-Mail über neue Bewerbungen:** Mit „Per E-Mail über neue Bewerbungen
   benachrichtigen“ (gleiche Stelle in den Einstellungen) bekommen die Admins
-  bei jeder neuen Bewerbung eine E-Mail mit dem Betreff „Neue Bewerbung in
-  ‹Veranstaltung›: ‹Name› (‹Wahl›)“ und einem Link zur Wahl, außer der Person,
-  die sich beworben hat. Änderungen an einer Bewerbung lösen keine E-Mail aus.
-  Empfänger*innen, Absender, Sprache und Link wie bei
-  [neuen Anträgen](#e-mail-an-die-admins-bei-neuen-anträgen).
+  und alle Gruppen mit dem Recht „Erhält E-Mails über neue Bewerbungen“
+  (schließt „Darf Wahlen sehen“ ein) bei jeder neuen Bewerbung eine E-Mail mit
+  dem Betreff „Neue Bewerbung in ‹Veranstaltung›: ‹Name› (‹Wahl›)“ und einem
+  Link zur Wahl, außer der Person, die sich beworben hat. Änderungen an einer
+  Bewerbung lösen keine E-Mail aus. Empfänger*innen, Absender, Sprache und Link
+  wie bei [neuen Anträgen](#e-mails-über-neue-anträge).
 - **Felder später ändern:** Neue Felder gelten sofort für alle Bewerbungen.
   Wird ein Feld nachträglich Pflicht, muss es eine bestehende Bewerbung erst
   beim nächsten Speichern enthalten. Entfernte Felder verschwinden aus der

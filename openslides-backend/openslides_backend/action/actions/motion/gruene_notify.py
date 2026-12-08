@@ -1,10 +1,13 @@
-"""GRUENE (Wunsch 9): E-Mail an die Admins einer Veranstaltung bei neuen Anträgen.
+"""GRUENE (Wunsch 9): E-Mail bei neuen Anträgen.
 
 Ist meeting/gruene_notify_admins_new_motion gesetzt, bekommen nach
-motion.create alle Mitglieder der Admin-Gruppe mit gültiger E-Mail-Adresse eine
-Nachricht, außer der Person, die den Antrag eingereicht hat. Das gilt auch für
-Änderungsanträge, aber nicht für Anträge, die eine andere Aktion anlegt
-(Import, Weiterleitung).
+motion.create die Mitglieder der Admin-Gruppe und, seit Änderungswunsch Ä6, die
+Mitglieder aller Gruppen mit dem Recht motion.gruene_can_receive_notifications
+eine Nachricht. Sie geht nur an aktive Konten mit gültiger E-Mail-Adresse, die
+den Antrag sehen dürfen (Einschränkungen des Status wie im Autoupdate-Dienst),
+und nicht an die Person, die den Antrag eingereicht hat. Jede Adresse bekommt
+sie nur einmal. Das gilt auch für Änderungsanträge, aber nicht für Anträge, die
+eine andere Aktion anlegt (Import, Weiterleitung).
 
 Die Daten werden nach dem Schreiben noch in der Transaktion gelesen, verschickt
 wird erst nach dem Commit. Fehler beim Versand werden protokolliert und
@@ -17,8 +20,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from email.headerregistry import Address
 from html import escape
-from typing import Any
+from typing import Any, cast
 
+from ....permissions.permission_helper import is_child_permission
+from ....permissions.permissions import Permission, Permissions, permission_parents
 from ....services.database.commands import GetManyRequest
 from ....shared.filters import FilterOperator
 from ....shared.interfaces.logging import Logger
@@ -48,8 +53,8 @@ TEXTS = {
         "link": "Antrag in OpenSlides öffnen",
         "footer": (
             "Diese Nachricht wurde automatisch verschickt, weil in der "
-            "Veranstaltung die E-Mail-Benachrichtigung der Admins über neue "
-            "Anträge eingeschaltet ist."
+            "Veranstaltung die E-Mail-Benachrichtigung über neue Anträge "
+            "eingeschaltet ist und Sie zu einer Gruppe gehören, die sie erhält."
         ),
     },
     "en": {
@@ -64,10 +69,30 @@ TEXTS = {
         "link": "Open the motion in OpenSlides",
         "footer": (
             "This message was sent automatically because the email notification "
-            "of the admins about new motions is switched on in the meeting."
+            "about new motions is switched on in the meeting and you belong to a "
+            "group that receives it."
         ),
     },
 }
+
+
+@dataclass
+class GrueneRecipient:
+    """A member of a notified group, for checks of what the person may see."""
+
+    user_id: int
+    is_admin: bool
+    permissions: set[str]
+
+    def has_perm(self, permission: str) -> bool:
+        if self.is_admin:
+            return True
+        if permission not in permission_parents:
+            return False
+        return any(
+            is_child_permission(cast(Permission, permission), cast(Permission, own))
+            for own in self.permissions
+        )
 
 
 @dataclass
@@ -105,9 +130,10 @@ def gruene_one_line(text: str, max_length: int = 0) -> str:
 
 class GrueneNotifyAdminsMixin(Action):
     """
-    Notifies the admins of the meeting about the motions created by this
-    action. The ActionHandler collects the callbacks only for actions of the
-    request, not for actions that another action executes.
+    Notifies the admins of the meeting and the groups with the permission for
+    the notification (Ä6) about the motions created by this action. The
+    ActionHandler collects the callbacks only for actions of the request, not
+    for actions that another action executes.
 
     Other actions override gruene_prepare_mails, e.g. the applications of
     Wunsch 1 (assignment_candidate/gruene_application.py).
@@ -191,6 +217,7 @@ class GrueneNotifyAdminsMixin(Action):
                 "name",
                 "language",
                 "admin_group_id",
+                "group_ids",
                 "users_email_sender",
                 "users_email_replyto",
                 GRUENE_NOTIFY_SETTING,
@@ -198,7 +225,11 @@ class GrueneNotifyAdminsMixin(Action):
         )
         if not meeting.get(GRUENE_NOTIFY_SETTING):
             return []
-        recipients = self.gruene_recipients(meeting.get("admin_group_id"))
+        recipients = self.gruene_recipients(
+            meeting,
+            Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS,
+            self.gruene_may_see_motion(motion_id),
+        )
         if not recipients:
             return []
         sender = self.gruene_sender(meeting)
@@ -274,28 +305,131 @@ class GrueneNotifyAdminsMixin(Action):
             reply_to = ""
         return from_, reply_to
 
-    def gruene_recipients(self, admin_group_id: int | None) -> list[str]:
-        """The email addresses of the admins, without the request user."""
-        if not admin_group_id:
-            return []
-        group = self.gruene_get("group", admin_group_id, ["meeting_user_ids"])
-        meeting_users = self.gruene_get_many(
-            "meeting_user", group.get("meeting_user_ids") or [], ["user_id"]
+    def gruene_recipients(
+        self,
+        meeting: dict[str, Any],
+        permission: Permission,
+        may_see: Callable[[GrueneRecipient], bool] | None = None,
+    ) -> list[str]:
+        """
+        The email addresses of the members of the admin group and of all groups
+        with `permission` (Änderungswunsch Ä6), without the request user and
+        without people locked out of the meeting. Only active accounts with a
+        valid address, each address once. `may_see` checks whether the person
+        may see what the email is about.
+        """
+        admin_group_id = meeting.get("admin_group_id")
+        groups = self.gruene_get_many(
+            "group", meeting.get("group_ids") or [], ["permissions", "meeting_user_ids"]
         )
-        user_ids = [
-            user_id
-            for meeting_user in meeting_users.values()
-            if (user_id := meeting_user.get("user_id")) and user_id != self.user_id
-        ]
-        users = self.gruene_get_many("user", user_ids, ["email", "is_active"])
+        meeting_user_ids = sorted(
+            {
+                meeting_user_id
+                for group_id, group in groups.items()
+                if group_id == admin_group_id
+                or any(
+                    is_child_permission(permission, own)
+                    for own in group.get("permissions") or []
+                )
+                for meeting_user_id in group.get("meeting_user_ids") or []
+            }
+        )
+        meeting_users = self.gruene_get_many(
+            "meeting_user", meeting_user_ids, ["user_id", "group_ids", "locked_out"]
+        )
+        candidates: dict[int, GrueneRecipient] = {}
+        for meeting_user in meeting_users.values():
+            user_id = meeting_user.get("user_id")
+            if not user_id or user_id == self.user_id or meeting_user.get("locked_out"):
+                continue
+            group_ids = meeting_user.get("group_ids") or []
+            candidates[user_id] = GrueneRecipient(
+                user_id,
+                admin_group_id in group_ids,
+                {
+                    own
+                    for group_id in group_ids
+                    for own in groups.get(group_id, {}).get("permissions") or []
+                },
+            )
+        users = self.gruene_get_many("user", sorted(candidates), ["email", "is_active"])
         recipients: dict[str, str] = {}
         for user_id in sorted(users):
             email = (users[user_id].get("email") or "").strip()
             if users[user_id].get("is_active") is False:
                 continue
-            if EmailUtils.check_email(email):
-                recipients.setdefault(email.lower(), email)
+            if not EmailUtils.check_email(email):
+                continue
+            if may_see and not may_see(candidates[user_id]):
+                continue
+            recipients.setdefault(email.lower(), email)
         return list(recipients.values())
+
+    def gruene_may_see_motion(
+        self, motion_id: int
+    ) -> Callable[[GrueneRecipient], bool]:
+        """
+        Whether a recipient may see the motion, as in the autoupdate service
+        (restrict/collection/motion.go, see): Admins see every motion. The
+        others see it with motion.can_see (included in the permission for the
+        notification) if its state has no restrictions or they meet one of
+        them. For an amendment, the same applies to its lead motion.
+        """
+        checks: list[tuple[list[str], set[int]]] = []
+        current: int | None = motion_id
+        while current and len(checks) < 10:
+            motion = self.gruene_get("motion", current, ["state_id", "lead_motion_id"])
+            state = (
+                self.gruene_get("motion_state", motion["state_id"], ["restrictions"])
+                if motion.get("state_id")
+                else {}
+            )
+            restrictions = state.get("restrictions") or []
+            submitters = (
+                self.gruene_submitter_user_ids(current)
+                if "is_submitter" in restrictions
+                else set()
+            )
+            checks.append((restrictions, submitters))
+            current = motion.get("lead_motion_id")
+
+        def may_see(recipient: GrueneRecipient) -> bool:
+            return recipient.is_admin or all(
+                not restrictions
+                or any(
+                    (
+                        recipient.user_id in submitters
+                        if restriction == "is_submitter"
+                        else recipient.has_perm(restriction)
+                    )
+                    for restriction in restrictions
+                )
+                for restrictions, submitters in checks
+            )
+
+        return may_see
+
+    def gruene_submitter_user_ids(self, motion_id: int) -> set[int]:
+        submitters = self.datastore.filter(
+            "motion_submitter",
+            FilterOperator("motion_id", "=", motion_id),
+            ["meeting_user_id"],
+            lock_result=False,
+        )
+        meeting_users = self.gruene_get_many(
+            "meeting_user",
+            [
+                meeting_user_id
+                for submitter in submitters.values()
+                if (meeting_user_id := submitter.get("meeting_user_id"))
+            ],
+            ["user_id"],
+        )
+        return {
+            user_id
+            for meeting_user in meeting_users.values()
+            if (user_id := meeting_user.get("user_id"))
+        }
 
     def gruene_submitters(self, motion_id: int, motion: dict[str, Any]) -> str:
         names: list[str] = []

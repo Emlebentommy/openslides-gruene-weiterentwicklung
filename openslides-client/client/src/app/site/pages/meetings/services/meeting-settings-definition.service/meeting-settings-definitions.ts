@@ -911,10 +911,11 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                 settings: [
                     {
                         key: `gruene_notify_admins_new_motion`,
-                        label: _(`Notify admins by email about new motions`),
+                        // GRUENE (Ä6): nicht mehr nur die Admins
+                        label: _(`Notify by email about new motions`),
                         type: `boolean`,
                         helpText: _(
-                            `All members of the admin group with a valid email address get an email for each new motion and amendment, except the person who submitted it. Sender name and reply address are taken from the email settings of the participants.`
+                            `The members of the admin group and of all groups with the permission [Receives emails about new motions] get an email for each new motion and amendment. Only people with a valid email address who may see the motion get it, and not the person who submitted it. Sender name and reply address are taken from the email settings of the participants.`
                         )
                     }
                 ]
@@ -1029,10 +1030,11 @@ export const meetingSettings: SettingsGroup[] = fillInSettingsDefaults([
                     },
                     {
                         key: `gruene_notify_admins_new_application`,
-                        label: _(`Notify admins by email about new applications`),
+                        // GRUENE (Ä6): nicht mehr nur die Admins
+                        label: _(`Notify by email about new applications`),
                         type: `boolean`,
                         helpText: _(
-                            `All members of the admin group with a valid email address get an email for each new application, except the person who submitted it. Changes to an application do not send an email.`
+                            `The members of the admin group and of all groups with the permission [Receives emails about new applications] get an email for each new application if they have a valid email address, except the person who submitted it. Changes to an application do not send an email.`
                         )
                     }
                 ]

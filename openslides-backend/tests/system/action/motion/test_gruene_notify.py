@@ -4,7 +4,7 @@ from email import message_from_string, policy
 from email.message import EmailMessage
 from typing import Any, cast
 
-from openslides_backend.permissions.permissions import Permissions
+from openslides_backend.permissions.permissions import Permission, Permissions
 from openslides_backend.shared.util import ONE_ORGANIZATION_FQID
 from tests.system.action.base import BaseActionTestCase
 from tests.system.action.mail_base import (
@@ -301,4 +301,175 @@ class MotionGrueneNotifyTest(BaseActionTestCase):
         self.assert_status_code(response, 200)
         self.assert_model_exists(
             "meeting/1", {"gruene_notify_admins_new_motion": False}
+        )
+
+    # Änderungswunsch Ä6: groups with motion.gruene_can_receive_notifications
+
+    def add_group(self, group_id: int, permissions: list[Permission]) -> None:
+        self.set_models(
+            {
+                f"group/{group_id}": {
+                    "meeting_id": 1,
+                    "name": f"Gruppe {group_id}",
+                    "permissions": permissions,
+                }
+            }
+        )
+
+    def meeting_user_id(self, user_id: int) -> int:
+        return self.get_model(f"user/{user_id}")["meeting_user_ids"][0]
+
+    def test_group_with_permission(self) -> None:
+        self.add_group(4, [Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS])
+        self.create_person("carla", [4], "Carla", "Kommission", "carla@example.org")
+        self.create_person("dora", [3], "Dora", "Delegierte", "dora@example.org")
+        handler = AIOHandler()
+        response = self.create_motion_as(self.anna, handler)
+        self.assert_status_code(response, 200)
+        mails = self.mails(handler)
+        self.assertEqual(
+            sorted(mails), ["ada@example.org", "bodo@example.org", "carla@example.org"]
+        )
+        self.assertIn(
+            "Diese Nachricht wurde automatisch verschickt, weil in der Veranstaltung "
+            "die E-Mail-Benachrichtigung über neue Anträge eingeschaltet ist und Sie "
+            "zu einer Gruppe gehören, die sie erhält.",
+            " ".join(self.plain(mails["carla@example.org"]).split()),
+        )
+
+    def test_group_with_permission_setting_off(self) -> None:
+        self.set_models({"meeting/1": {"gruene_notify_admins_new_motion": False}})
+        self.add_group(4, [Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS])
+        self.create_person("carla", [4], "Carla", "Kommission", "carla@example.org")
+        handler = AIOHandler()
+        response = self.create_motion_as(self.anna, handler)
+        self.assert_status_code(response, 200)
+        self.assertEqual(handler.emails, [])
+
+    def test_restricted_state(self) -> None:
+        """Only people who may see the motion in its state get the email."""
+        self.set_models(
+            {"motion_state/1": {"restrictions": ["motion.can_see_internal"]}}
+        )
+        self.add_group(4, [Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS])
+        self.add_group(
+            5,
+            [
+                Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS,
+                Permissions.Motion.CAN_SEE_INTERNAL,
+            ],
+        )
+        # Motion managers may see internal motions, the permission for the
+        # notification comes from another group.
+        self.add_group(6, [Permissions.Motion.CAN_MANAGE])
+        self.create_person("carla", [4], "Carla", "Kommission", "carla@example.org")
+        self.create_person("emil", [5], "Emil", "Präsidium", "emil@example.org")
+        self.create_person("frieda", [4, 6], "Frieda", "Büro", "frieda@example.org")
+        handler = AIOHandler()
+        response = self.create_motion_as(self.anna, handler)
+        self.assert_status_code(response, 200)
+        self.assertEqual(
+            sorted(self.mails(handler)),
+            [
+                "ada@example.org",
+                "bodo@example.org",
+                "emil@example.org",
+                "frieda@example.org",
+            ],
+        )
+
+    def test_is_submitter_restriction(self) -> None:
+        """Only admins and submitters may see the motion."""
+        self.set_models({"motion_state/1": {"restrictions": ["is_submitter"]}})
+        self.add_group(4, [Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS])
+        carla = self.create_person(
+            "carla", [4], "Carla", "Kommission", "carla@example.org"
+        )
+        self.create_person("dora", [4], "Dora", "Kommission", "dora@example.org")
+        handler = AIOHandler()
+        response = self.create_motion_as(
+            self.ada,
+            handler,
+            submitter_meeting_user_ids=[self.meeting_user_id(carla)],
+        )
+        self.assert_status_code(response, 200)
+        self.assertEqual(
+            sorted(self.mails(handler)), ["bodo@example.org", "carla@example.org"]
+        )
+
+    def test_amendment_to_restricted_lead_motion(self) -> None:
+        """For an amendment, the lead motion must be visible as well."""
+        self.set_models(
+            {
+                "motion_state/2": {
+                    "name": "intern",
+                    "weight": 2,
+                    "workflow_id": 1,
+                    "meeting_id": 1,
+                    "restrictions": ["motion.can_see_internal"],
+                }
+            }
+        )
+        self.create_motion(
+            1, 5, state_id=2, motion_data={"title": "Leitantrag", "number": "A1"}
+        )
+        self.add_group(4, [Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS])
+        self.add_group(
+            5,
+            [
+                Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS,
+                Permissions.Motion.CAN_SEE_INTERNAL,
+            ],
+        )
+        self.create_person("carla", [4], "Carla", "Kommission", "carla@example.org")
+        self.create_person("emil", [5], "Emil", "Präsidium", "emil@example.org")
+        handler = AIOHandler()
+        response = self.create_motion_as(
+            self.anna, handler, title="Ergänzung", lead_motion_id=5
+        )
+        self.assert_status_code(response, 200)
+        self.assertEqual(
+            sorted(self.mails(handler)),
+            ["ada@example.org", "bodo@example.org", "emil@example.org"],
+        )
+
+    def test_locked_out_not_notified(self) -> None:
+        self.add_group(4, [Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS])
+        carla = self.create_person(
+            "carla", [4], "Carla", "Kommission", "carla@example.org"
+        )
+        self.set_models(
+            {f"meeting_user/{self.meeting_user_id(carla)}": {"locked_out": True}}
+        )
+        handler = AIOHandler()
+        response = self.create_motion_as(self.anna, handler)
+        self.assert_status_code(response, 200)
+        self.assertEqual(
+            sorted(self.mails(handler)), ["ada@example.org", "bodo@example.org"]
+        )
+
+    def test_same_address_once(self) -> None:
+        self.add_group(4, [Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS])
+        self.create_person("carla", [4], "Carla", "Kommission", "Ada@example.org")
+        handler = AIOHandler()
+        response = self.create_motion_as(self.anna, handler)
+        self.assert_status_code(response, 200)
+        self.assertEqual(len(handler.emails), 2)
+        self.assertEqual(
+            sorted(self.mails(handler)), ["ada@example.org", "bodo@example.org"]
+        )
+
+    def test_submitter_with_permission_not_notified(self) -> None:
+        self.set_group_permissions(
+            3,
+            [
+                Permissions.Motion.CAN_CREATE,
+                Permissions.Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS,
+            ],
+        )
+        handler = AIOHandler()
+        response = self.create_motion_as(self.anna, handler)
+        self.assert_status_code(response, 200)
+        self.assertEqual(
+            sorted(self.mails(handler)), ["ada@example.org", "bodo@example.org"]
         )

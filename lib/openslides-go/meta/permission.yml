@@ -18,6 +18,9 @@ assignment:
     can_see:
   can_nominate_self:
     can_see:
+  # GRUENE (Ä6): E-Mails über neue Bewerbungen
+  gruene_can_receive_notifications:
+    can_see:
 chat:
   can_manage:
 # GRUENE: Eigene Seiten (Wunsch 5)
@@ -60,6 +63,9 @@ motion:
   can_support:
     can_see:
   can_see_origin:
+    can_see:
+  # GRUENE (Ä6): E-Mails über neue Anträge
+  gruene_can_receive_notifications:
     can_see:
 poll:
   can_manage:
