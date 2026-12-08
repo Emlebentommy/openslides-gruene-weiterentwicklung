@@ -91,11 +91,17 @@ msgstr "Ein Antrag eines Gremiums braucht das Datum des Beschlusses und Kontaktd
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-msgid "Notify admins by email about new motions"
-msgstr "Admins per E-Mail über neue Anträge benachrichtigen"
+msgid "Notify by email about new motions"
+msgstr "Per E-Mail über neue Anträge benachrichtigen"
 
-msgid "All members of the admin group with a valid email address get an email for each new motion and amendment, except the person who submitted it. Sender name and reply address are taken from the email settings of the participants."
-msgstr "Alle Mitglieder der Admin-Gruppe mit gültiger E-Mail-Adresse bekommen bei jedem neuen Antrag und Änderungsantrag eine E-Mail, außer der Person, die ihn eingereicht hat. Absendername und Antwortadresse kommen aus den E-Mail-Einstellungen der Teilnehmenden."
+msgid "The members of the admin group and of all groups with the permission [Receives emails about new motions] get an email for each new motion and amendment. Only people with a valid email address who may see the motion get it, and not the person who submitted it. Sender name and reply address are taken from the email settings of the participants."
+msgstr "Die Mitglieder der Admin-Gruppe und aller Gruppen mit dem Recht „Erhält E-Mails über neue Anträge“ bekommen bei jedem neuen Antrag und Änderungsantrag eine E-Mail. Sie geht nur an Personen mit gültiger E-Mail-Adresse, die den Antrag sehen dürfen, und nicht an die Person, die ihn eingereicht hat. Absendername und Antwortadresse kommen aus den E-Mail-Einstellungen der Teilnehmenden."
+
+msgid "Receives emails about new motions"
+msgstr "Erhält E-Mails über neue Anträge"
+
+msgid "Gets an email for each new motion and amendment if [Notify by email about new motions] is switched on in the settings. Only for motions the person may see and not for their own motions. Requires a valid email address. Includes [Can see motions]."
+msgstr "Bekommt bei jedem neuen Antrag und Änderungsantrag eine E-Mail, wenn in den Einstellungen „Per E-Mail über neue Anträge benachrichtigen“ eingeschaltet ist. Nur für Anträge, die die Person sehen darf, und nicht für eigene Anträge. Dafür ist eine gültige E-Mail-Adresse nötig. Schließt „Darf Anträge sehen“ ein."
 
 # Wunsch 12: Projektor für Projektion optimieren
 
@@ -145,11 +151,17 @@ msgstr "Statt „Füge mich hinzu“ bewerben sich Teilnehmende, die sich selbst
 msgid "Fields of an application"
 msgstr "Felder einer Bewerbung"
 
-msgid "Notify admins by email about new applications"
-msgstr "Admins per E-Mail über neue Bewerbungen benachrichtigen"
+msgid "Notify by email about new applications"
+msgstr "Per E-Mail über neue Bewerbungen benachrichtigen"
 
-msgid "All members of the admin group with a valid email address get an email for each new application, except the person who submitted it. Changes to an application do not send an email."
-msgstr "Alle Mitglieder der Admin-Gruppe mit gültiger E-Mail-Adresse bekommen bei jeder neuen Bewerbung eine E-Mail, außer der Person, die sie eingereicht hat. Änderungen an einer Bewerbung lösen keine E-Mail aus."
+msgid "The members of the admin group and of all groups with the permission [Receives emails about new applications] get an email for each new application if they have a valid email address, except the person who submitted it. Changes to an application do not send an email."
+msgstr "Die Mitglieder der Admin-Gruppe und aller Gruppen mit dem Recht „Erhält E-Mails über neue Bewerbungen“ bekommen bei jeder neuen Bewerbung eine E-Mail, wenn sie eine gültige E-Mail-Adresse haben, außer der Person, die sie eingereicht hat. Änderungen an einer Bewerbung lösen keine E-Mail aus."
+
+msgid "Receives emails about new applications"
+msgstr "Erhält E-Mails über neue Bewerbungen"
+
+msgid "Gets an email for each new application if [Notify by email about new applications] is switched on in the settings, but not for their own applications. Requires a valid email address. Includes [Can see elections]."
+msgstr "Bekommt bei jeder neuen Bewerbung eine E-Mail, wenn in den Einstellungen „Per E-Mail über neue Bewerbungen benachrichtigen“ eingeschaltet ist, aber nicht für eigene Bewerbungen. Dafür ist eine gültige E-Mail-Adresse nötig. Schließt „Darf Wahlen sehen“ ein."
 
 msgid "Fields with \"Only election managers\" can only be seen by the election managers and the candidate. Pictures and PDF files are stored in the files of the meeting, in the folder \"Applications\"."
 msgstr "Felder mit „Nur Wahlleitung“ sehen nur Personen, die Wahlen verwalten dürfen, und die Person, die sich bewirbt. Bilder und PDF-Dateien liegen in den Dateien der Veranstaltung, im Ordner „Bewerbungen“."

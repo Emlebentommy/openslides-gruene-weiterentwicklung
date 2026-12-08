@@ -161,11 +161,16 @@ the motion may submit it for a party body. `gruene_body_contact` has the
 restriction mode F: only users with `motion.can_manage` and the submitters of
 the motion can see it.
 
-## GRUENE: Email to the admins (Wunsch 9)
+## GRUENE: Email about new motions (Wunsch 9, Ä6)
 Fork of Bündnis 90/Die Grünen. If `meeting/gruene_notify_admins_new_motion` is
-set, each member of the admin group of the meeting with a valid email address
-gets an email about every motion or amendment created by this action. The
-request user and inactive users are left out. An address used by several
+set, the members of the admin group of the meeting and of all groups with the
+permission `motion.gruene_can_receive_notifications` get an email about every
+motion or amendment created by this action. Only users with a valid email
+address get it who may see the motion as in the autoupdate service: admins
+always, the others only if the state of the motion (and of the lead motion of
+an amendment) has no restrictions or they meet one of them
+(`is_submitter` or one of the permissions). The request user, inactive users
+and users locked out of the meeting are left out. An address used by several
 users gets one email.
 
 The email contains title, number, submitters (the party body if set, never its

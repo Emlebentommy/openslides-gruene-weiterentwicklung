@@ -25,6 +25,8 @@ fields:
         - assignment.can_nominate_other
         - assignment.can_nominate_self
         - assignment.can_see
+        # GRUENE: E-Mails über neue Bewerbungen (Ä6)
+        - assignment.gruene_can_receive_notifications
         - chat.can_manage
         # GRUENE: Eigene Seiten (Wunsch 5)
         - gruene_custom_page.can_manage
@@ -54,6 +56,8 @@ fields:
         - motion.can_see_internal
         - motion.can_see_origin
         - motion.can_support
+        # GRUENE: E-Mails über neue Anträge (Ä6)
+        - motion.gruene_can_receive_notifications
         - poll.can_manage
         - poll.can_see_progress
         - projector.can_manage

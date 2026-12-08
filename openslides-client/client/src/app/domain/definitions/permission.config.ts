@@ -196,6 +196,14 @@ Further requirements:
                 display_name: _(`Can manage motion polls`),
                 help_text: _(`Can create, modify, start/stop and delete votings.`),
                 value: Permission.motionCanManagePolls
+            },
+            // GRUENE: E-Mails über neue Anträge (Ä6)
+            {
+                display_name: _(`Receives emails about new motions`),
+                help_text: _(
+                    `Gets an email for each new motion and amendment if [Notify by email about new motions] is switched on in the settings. Only for motions the person may see and not for their own motions. Requires a valid email address. Includes [Can see motions].`
+                ),
+                value: Permission.motionGrueneCanReceiveNotifications
             }
         ]
     },
@@ -235,6 +243,14 @@ Requires group permission: [Can see participants]`),
                 display_name: _(`Can nominate oneself`),
                 help_text: _(`Can add their name to the list of candidates in the [Search for candidates] phase.`),
                 value: Permission.assignmentCanNominateSelf
+            },
+            // GRUENE: E-Mails über neue Bewerbungen (Ä6)
+            {
+                display_name: _(`Receives emails about new applications`),
+                help_text: _(
+                    `Gets an email for each new application if [Notify by email about new applications] is switched on in the settings, but not for their own applications. Requires a valid email address. Includes [Can see elections].`
+                ),
+                value: Permission.assignmentGrueneCanReceiveNotifications
             }
         ]
     },

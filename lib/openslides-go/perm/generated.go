@@ -10,6 +10,7 @@ const (
 	AssignmentCanNominateOther                TPermission = "assignment.can_nominate_other"
 	AssignmentCanNominateSelf                 TPermission = "assignment.can_nominate_self"
 	AssignmentCanSee                          TPermission = "assignment.can_see"
+	AssignmentGrueneCanReceiveNotifications   TPermission = "assignment.gruene_can_receive_notifications"
 	ChatCanManage                             TPermission = "chat.can_manage"
 	GrueneCustomPageCanManage                 TPermission = "gruene_custom_page.can_manage"
 	ListOfSpeakersCanBeSpeaker                TPermission = "list_of_speakers.can_be_speaker"
@@ -37,6 +38,7 @@ const (
 	MotionCanSeeInternal                      TPermission = "motion.can_see_internal"
 	MotionCanSeeOrigin                        TPermission = "motion.can_see_origin"
 	MotionCanSupport                          TPermission = "motion.can_support"
+	MotionGrueneCanReceiveNotifications       TPermission = "motion.gruene_can_receive_notifications"
 	PollCanManage                             TPermission = "poll.can_manage"
 	PollCanSeeProgress                        TPermission = "poll.can_see_progress"
 	ProjectorCanManage                        TPermission = "projector.can_manage"
@@ -59,6 +61,7 @@ var derivatePerms = map[TPermission][]TPermission{
 	"assignment.can_nominate_other":                    {"assignment.can_see"},
 	"assignment.can_nominate_self":                     {"assignment.can_see"},
 	"assignment.can_see":                               {},
+	"assignment.gruene_can_receive_notifications":      {"assignment.can_see"},
 	"chat.can_manage":                                  {},
 	"gruene_custom_page.can_manage":                    {},
 	"list_of_speakers.can_be_speaker":                  {},
@@ -86,6 +89,7 @@ var derivatePerms = map[TPermission][]TPermission{
 	"motion.can_see_internal":                          {"motion.can_see"},
 	"motion.can_see_origin":                            {"motion.can_see"},
 	"motion.can_support":                               {"motion.can_see"},
+	"motion.gruene_can_receive_notifications":          {"motion.can_see"},
 	"poll.can_manage":                                  {"poll.can_see_progress"},
 	"poll.can_see_progress":                            {},
 	"projector.can_manage":                             {"projector.can_see"},

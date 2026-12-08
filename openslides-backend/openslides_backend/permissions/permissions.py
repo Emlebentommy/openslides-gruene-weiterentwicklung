@@ -17,6 +17,7 @@ class _Assignment(Permission, StrEnum):
     CAN_NOMINATE_OTHER = "assignment.can_nominate_other"
     CAN_NOMINATE_SELF = "assignment.can_nominate_self"
     CAN_SEE = "assignment.can_see"
+    GRUENE_CAN_RECEIVE_NOTIFICATIONS = "assignment.gruene_can_receive_notifications"
 
 
 class _Chat(Permission, StrEnum):
@@ -62,6 +63,7 @@ class _Motion(Permission, StrEnum):
     CAN_SEE_INTERNAL = "motion.can_see_internal"
     CAN_SEE_ORIGIN = "motion.can_see_origin"
     CAN_SUPPORT = "motion.can_support"
+    GRUENE_CAN_RECEIVE_NOTIFICATIONS = "motion.gruene_can_receive_notifications"
 
 
 class _Poll(Permission, StrEnum):
@@ -111,11 +113,13 @@ permission_parents: dict[Permission, list[Permission]] = {
         _Assignment.CAN_NOMINATE_OTHER,
         _Assignment.CAN_MANAGE_POLLS,
         _Assignment.CAN_NOMINATE_SELF,
+        _Assignment.GRUENE_CAN_RECEIVE_NOTIFICATIONS,
     ],
     _Assignment.CAN_NOMINATE_OTHER: [_Assignment.CAN_MANAGE],
     _Assignment.CAN_MANAGE: [],
     _Assignment.CAN_MANAGE_POLLS: [],
     _Assignment.CAN_NOMINATE_SELF: [],
+    _Assignment.GRUENE_CAN_RECEIVE_NOTIFICATIONS: [],
     _Chat.CAN_MANAGE: [],
     _GrueneCustomPage.CAN_MANAGE: [],
     _ListOfSpeakers.CAN_SEE: [_ListOfSpeakers.CAN_MANAGE],
@@ -146,6 +150,7 @@ permission_parents: dict[Permission, list[Permission]] = {
         _Motion.CAN_MANAGE_POLLS,
         _Motion.CAN_SUPPORT,
         _Motion.CAN_SEE_ORIGIN,
+        _Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS,
     ],
     _Motion.CAN_MANAGE_METADATA: [_Motion.CAN_MANAGE],
     _Motion.CAN_SEE_INTERNAL: [_Motion.CAN_MANAGE],
@@ -156,6 +161,7 @@ permission_parents: dict[Permission, list[Permission]] = {
     _Motion.CAN_MANAGE_POLLS: [],
     _Motion.CAN_SUPPORT: [],
     _Motion.CAN_SEE_ORIGIN: [],
+    _Motion.GRUENE_CAN_RECEIVE_NOTIFICATIONS: [],
     _Poll.CAN_SEE_PROGRESS: [_Poll.CAN_MANAGE],
     _Poll.CAN_MANAGE: [],
     _Projector.CAN_SEE: [_Projector.CAN_MANAGE],

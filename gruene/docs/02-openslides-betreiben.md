@@ -101,7 +101,7 @@ Alle Möglichkeiten: `openslides-cli/contrib/example-config.yml` und
 ## Test-Postfach für E-Mails
 
 Zum Ausprobieren von E-Mails (Zugangsdaten, [Benachrichtigung über neue
-Anträge](05-eigene-funktionen.md#e-mail-an-die-admins-bei-neuen-anträgen))
+Anträge](05-eigene-funktionen.md#e-mails-über-neue-anträge))
 gibt es ein Test-Postfach ([Mailpit](https://mailpit.axllent.org/)). Es fängt
 **alle** E-Mails von OpenSlides ab. Nichts geht an die echten Adressen, auch
 wenn in `lokal.yml` ein E-Mail-Server eingetragen ist.
