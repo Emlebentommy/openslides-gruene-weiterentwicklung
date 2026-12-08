@@ -1,5 +1,5 @@
 {
-    "_migration_index": 103,
+    "_migration_index": 910,
     "gender":{
         "1":{
             "id": 1,
@@ -25,6 +25,7 @@
     "organization": {
         "1": {
             "id": 1,
+            "gruene_ai_enabled": false,
             "name": "[Your organization]",
             "legal_notice": "The organizer is responsible for the content under press law.",
             "login_text": "",

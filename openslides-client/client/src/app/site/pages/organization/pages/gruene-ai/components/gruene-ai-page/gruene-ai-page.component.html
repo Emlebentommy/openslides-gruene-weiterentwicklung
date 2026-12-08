@@ -1,0 +1,109 @@
+<os-head-bar [hasMainButton]="true" [mainActionTooltip]="'New AI access' | translate" (mainEvent)="createAccess()">
+    <div class="title-slot">
+        <h1 class="mock-h2">{{ 'AI interface' | translate }}</h1>
+    </div>
+</os-head-bar>
+
+<div class="spacer-bottom-60">
+    <mat-card class="os-card">
+        <mat-card-content>
+            <p>
+                {{
+                    'AI programs such as Claude can read and change data of OpenSlides through the AI interface (Model Context Protocol, MCP). Every AI access belongs to a superadmin. The AI acts with the rights of this person, and the history shows its changes under their name.'
+                        | translate
+                }}
+            </p>
+
+            <mat-slide-toggle class="switch" [checked]="enabled" (change)="setEnabled($event)">
+                {{ 'Switch on AI interface' | translate }}
+            </mat-slide-toggle>
+            <p class="hint">
+                @if (enabled) {
+                    {{ 'Switched on. Switching off stops all AI accesses immediately.' | translate }}
+                } @else {
+                    {{ 'Switched off. No AI access works, not even with a valid key.' | translate }}
+                }
+            </p>
+
+            <div class="endpoint">
+                <div class="endpoint-text">
+                    <div class="label">{{ 'Address of the interface' | translate }}</div>
+                    <code>{{ endpoint }}</code>
+                </div>
+                <button mat-icon-button type="button" [matTooltip]="'Copy' | translate" (click)="copy(endpoint)">
+                    <mat-icon>content_copy</mat-icon>
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="os-card">
+        <mat-card-content>
+            <h2>{{ 'AI accesses' | translate }}</h2>
+            @for (row of rows; track row.access.id) {
+                <div class="access" [class.inactive]="!!row.problem">
+                    <mat-icon class="access-icon">{{ row.access.read_only ? 'visibility' : 'smart_toy' }}</mat-icon>
+                    <div class="access-text">
+                        <div class="access-name">
+                            {{ row.access.name }}
+                            @if (row.access.token_hint) {
+                                <span class="key-hint">…{{ row.access.token_hint }}</span>
+                            }
+                        </div>
+                        <div class="access-details">
+                            <span>{{ row.person }}</span>
+                            <span>{{ (row.access.read_only ? 'Only read' : 'Read and change') | translate }}</span>
+                            <span>
+                                @if (row.access.expires_at) {
+                                    {{ 'Valid until' | translate }} {{ row.access.expires_at | localizedDate: 'P' }}
+                                } @else {
+                                    {{ 'Without time limit' | translate }}
+                                }
+                            </span>
+                            <span>
+                                @if (row.access.last_used_at) {
+                                    {{ 'Last used' | translate }} {{ row.access.last_used_at | localizedDate }}
+                                } @else {
+                                    {{ 'Never used' | translate }}
+                                }
+                            </span>
+                        </div>
+                        @if (row.problem) {
+                            <div class="access-problem">
+                                <mat-icon>warning</mat-icon>
+                                <span>
+                                    {{ row.problem | translate }} {{ 'This AI access does not work.' | translate }}
+                                </span>
+                            </div>
+                        }
+                    </div>
+                    <button
+                        mat-icon-button
+                        type="button"
+                        [matTooltip]="'Edit' | translate"
+                        (click)="editAccess(row.access)"
+                    >
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button
+                        class="red-warning-text"
+                        mat-icon-button
+                        type="button"
+                        [matTooltip]="'Revoke' | translate"
+                        (click)="revokeAccess(row.access)"
+                    >
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            } @empty {
+                <p class="hint">{{ 'There are no AI accesses yet. Create one with the plus button.' | translate }}</p>
+            }
+            <p class="hint">
+                {{
+                    'The AI never sees passwords or keys. It cannot grant organization rights, set passwords, change the login or manage AI accesses.'
+                        | translate
+                }}
+            </p>
+        </mat-card-content>
+    </mat-card>
+</div>

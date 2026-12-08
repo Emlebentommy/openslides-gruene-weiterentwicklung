@@ -77,6 +77,14 @@ export class OrganizationNavigationComponent {
             icon: `settings`,
             permission: OML.can_manage_organization,
             weight: 400
+        },
+        // GRUENE: KI-Schnittstelle (Wunsch 13)
+        {
+            route: `/ai`,
+            displayName: `AI interface`,
+            icon: `smart_toy`,
+            permission: OML.superadmin,
+            weight: 450
         }
     ];
 

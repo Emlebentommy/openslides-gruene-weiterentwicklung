@@ -20,6 +20,7 @@ sich hier ein.
 | Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
 | Teilnehmende | [Teilnehmende über den GrünesNetz-Namen hinzufügen](#teilnehmende-über-den-grünesnetz-namen-hinzufügen) | Wunsch 4 |
 | Teilnehmende | [Stimmkarte](#stimmkarte) | Wunsch 8 |
+| Organisation | [KI-Schnittstelle (MCP)](#ki-schnittstelle-mcp) | Wunsch 13 |
 
 ## Individuelle Redezeit
 
@@ -1094,3 +1095,192 @@ ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
 - Tests: `openslides-backend/tests/system/action/gruene_vote_card/`,
   `tests/system/presenter/test_gruene_vote_card.py` und
   `gruene-vote-card-logic.spec.ts`.
+
+## KI-Schnittstelle (MCP)
+
+Superadmins können OpenSlides mit einer KI steuern, zum Beispiel mit Claude.
+Die KI liest Veranstaltungen, Tagesordnung, Anträge, Wahlen und Teilnehmende.
+Sie kann auch handeln, etwa Tagesordnungspunkte und Anträge anlegen,
+projizieren oder Abstimmungen starten und stoppen. KI-Programme verbinden sich
+dafür über das Model Context Protocol (MCP) mit OpenSlides.
+
+Die KI handelt immer mit den Rechten der Person, der der KI-Zugang gehört, und
+nur über die normalen Aktionen von OpenSlides. Alle Prüfungen von OpenSlides
+gelten also auch für sie, und die Chronik zeigt ihre Änderungen unter dem
+Namen dieser Person.
+
+- **Wo:** Organisation → „KI-Schnittstelle“ in der Seitenleiste. Den
+  Menüpunkt sehen nur Superadmins.
+- **Einschalten:** „KI-Schnittstelle einschalten“ (Standard: aus). Der
+  Schalter ist zugleich der Not-Aus: Ist er aus, funktioniert kein KI-Zugang,
+  auch nicht mit gültigem Schlüssel.
+- **Adresse:** Die Seite zeigt die Adresse der Schnittstelle zum Kopieren, zum
+  Beispiel `https://openslides.example.org/system/mcp`.
+- **KI-Zugang anlegen:** Plus-Knopf oben („Neuer KI-Zugang“):
+  - „Name“: wofür der Zugang ist, zum Beispiel „Claude Code auf dem Laptop“.
+  - „Nur Daten lesen“: Die KI liest dann alles, was die Person lesen kann,
+    außer Passwörtern und Schlüsseln. Ändern kann sie nichts.
+  - „Gültig bis“: Vorschlag in 90 Tagen. Der Zugang gilt bis zum Ende des
+    gewählten Tages. Leer bedeutet: ohne Ablaufdatum.
+  - „Schlüssel erzeugen“ zeigt den Schlüssel (`osmcp_…`) **nur dieses eine
+    Mal**, dazu fertige Zeilen für KI-Programme (siehe unten). Den Schlüssel
+    sofort sicher ablegen, etwa in einem Passwortmanager, und wie ein Passwort
+    behandeln: Wer ihn hat, kann mit den Rechten der Person in OpenSlides
+    arbeiten. OpenSlides speichert nur einen Fingerabdruck (SHA-256) und kann
+    den Schlüssel nicht noch einmal zeigen. Ist er verloren, einen neuen
+    Zugang anlegen und den alten widerrufen.
+  - Der Schlüssel entsteht im Browser. Das geht nur über eine sichere
+    Verbindung (HTTPS).
+- **Liste der KI-Zugänge:** Name mit den letzten vier Zeichen des Schlüssels,
+  Person, „Nur lesen“ oder „Lesen und ändern“, „Gültig bis“ und „Zuletzt
+  verwendet“ (höchstens alle 5 Minuten aktualisiert). Funktioniert ein Zugang
+  nicht, steht der Grund dabei: Der Schlüssel ist abgelaufen, der Account ist
+  inaktiv oder hat keine Superadmin-Rechte mehr.
+- **Bearbeiten und widerrufen:** Name, „Nur Daten lesen“ und „Gültig bis“
+  lassen sich ändern, Schlüssel und Person nicht. „Widerrufen“ löscht den
+  Zugang, sein Schlüssel funktioniert sofort nicht mehr. Jeder Superadmin kann
+  jeden KI-Zugang bearbeiten und widerrufen.
+
+**KI-Programm einrichten.** Nach „Schlüssel erzeugen“ zeigt OpenSlides drei
+fertige Varianten mit Adresse und Schlüssel:
+
+- **Claude Code:** den angezeigten Befehl in einem Terminal ausführen:
+
+  ```bash
+  claude mcp add --transport http openslides https://openslides.example.org/system/mcp --header "Authorization: Bearer osmcp_…"
+  ```
+
+  Der Zugang gilt dann für das aktuelle Verzeichnis, mit `--scope user`
+  (direkt nach `add`) für alle. In Claude Code zeigt `/mcp`, ob „openslides“
+  verbunden ist.
+- **Programme, die sich über HTTP verbinden** (zum Beispiel die Datei
+  `.mcp.json` von Claude Code oder die MCP-Einstellungen von Cursor): die
+  angezeigte JSON-Konfiguration mit Adresse und Kopfzeile `Authorization`.
+  Die Datei enthält dann den Schlüssel, also nicht in Git einchecken oder
+  weitergeben.
+- **Claude Desktop:** Die angezeigte Konfiguration kommt in die Datei
+  `claude_desktop_config.json` (in den Einstellungen von Claude Desktop unter
+  „Entwickler“). Sie startet das Hilfsprogramm `mcp-remote` und braucht dafür
+  Node.js. Danach Claude Desktop neu starten.
+
+**Eigenes Zertifikat, zum Beispiel auf der Test-VM.** Die Test-VM nutzt ein
+selbst signiertes Zertifikat für den Namen `localhost`. KI-Programme vertrauen
+ihm nicht von selbst:
+
+- Die Adresse muss `https://localhost:8000/system/mcp` sein: auf der VM
+  selbst, bei VirtualBox über die Port-Weiterleitung oder vom eigenen Rechner
+  über einen SSH-Tunnel (`ssh -L 8000:localhost:8000 ubuntu@<IP-der-VM>`,
+  siehe [Zugang per SSH](01-vm-einrichten.md#zugang-per-ssh-und-vs-code-zum-entwickeln)).
+  Die Adresse mit der IP der VM passt nicht zum Zertifikat.
+- Das Zertifikat liegt auf der VM in `~/openslides-instanz/secrets/cert_crt`.
+  Diese eine Datei ist öffentlich und darf auf den eigenen Rechner kopiert
+  werden. Alle anderen Dateien in `secrets/` bleiben geheim.
+- Claude Code und `mcp-remote` vertrauen dem Zertifikat über die
+  Umgebungsvariable `NODE_EXTRA_CA_CERTS`. Auf der VM zum Beispiel:
+
+  ```bash
+  NODE_EXTRA_CA_CERTS=~/openslides-instanz/secrets/cert_crt claude
+  ```
+
+  Bei Claude Desktop kommt sie in der Konfiguration zu `env`:
+  `"NODE_EXTRA_CA_CERTS": "<Pfad zur kopierten Datei>"`.
+
+Mit einem Zertifikat einer bekannten Stelle, etwa Let's Encrypt, entfällt das.
+
+**Was die KI kann.** Die KI bekommt eine kurze Einführung in OpenSlides und
+diese Werkzeuge:
+
+| Werkzeug | Zweck |
+|---|---|
+| `overview` | Überblick: Organisation, Gremien, Veranstaltungen und der eigene KI-Zugang |
+| `meeting_overview` | Eine Veranstaltung auf einen Blick: Einstellungen, Gruppen, Gliederungsebenen, Tagesordnung, Anträge, Wahlen, Abstimmungen und Projektoren |
+| `get_models` | Beliebige Daten lesen, nach IDs, Veranstaltung oder Filter, höchstens 500 auf einmal |
+| `describe_collection` | Die Felder einer Datenart erklären |
+| `list_actions`, `describe_action` | Die Aktionen von OpenSlides und ihre Beschreibung |
+| `execute_actions` | Aktionen ausführen, standardmäßig alle oder keine. Fehlt bei „Nur Daten lesen“. |
+
+`execute_actions` ist als ändernd gekennzeichnet. KI-Programme wie Claude
+fragen deshalb je nach Einstellung vor jeder Änderung nach. Beispiele für
+Aufträge:
+
+- „Welche Anträge der Landesdelegiertenkonferenz haben mit Klimaschutz zu
+  tun?“
+- „Lege in der Veranstaltung ‚Landesdelegiertenkonferenz‘ die
+  Tagesordnungspunkte Begrüßung, Bericht des Vorstands und Verschiedenes an.“
+- „Projiziere Antrag A3 auf den Standardprojektor.“
+- „Starte die Abstimmung zu Antrag A3.“
+
+**Schutz:**
+
+- Passwörter und Schlüssel sieht die KI nie: Passwörter der Accounts, den
+  SAML-Schlüssel, Jitsi- und WLAN-Passwort von Veranstaltungen und die
+  Abstimmungs-Tokens. KI-Zugänge sieht sie gar nicht.
+- Immer gesperrt, auch mit Superadmin-Rechten: KI-Zugänge verwalten,
+  Organisationsrechte vergeben, Passwörter setzen oder zurücksetzen, die
+  Anmeldung (SAML) ändern, Accounts zusammenführen (das kann
+  Organisationsrechte übertragen) und die KI-Schnittstelle aus- oder
+  einschalten. Das schützt auch davor, dass ein präparierter Antragstext die
+  KI zu solchen Schritten verleitet.
+- Abstimmen kann die KI nicht. Stimmen gibt nur die angemeldete Person selbst
+  ab.
+- Bei jeder Anfrage prüft OpenSlides: Die Schnittstelle ist eingeschaltet, der
+  Schlüssel ist bekannt und nicht abgelaufen, die Person ist aktiv und hat
+  Superadmin-Rechte. Verliert jemand die Superadmin-Rechte, funktionieren die
+  Zugänge dieser Person sofort nicht mehr.
+- Nachvollziehbar: Die Chronik zeigt jede Änderung unter der Person. Das
+  Protokoll des Backends hat je Werkzeugaufruf eine Zeile mit Zugang, Person
+  und den Namen der Aktionen, ohne Inhalte:
+  `gruene/scripts/instanz.sh logs backendAction | grep KI-Zugang`.
+
+**Grenzen, vorerst:**
+
+- Nur Superadmins können KI-Zugänge anlegen und nutzen.
+- Ein KI-Zugang gilt immer für die ganze Organisation, nicht für einzelne
+  Veranstaltungen.
+- Die Anmeldung geht nur mit Schlüssel. Connectoren in claude.ai, der
+  Claude-App oder ChatGPT brauchen stattdessen eine Anmeldung per OAuth und
+  eine aus dem Internet erreichbare Instanz. Das kommt später.
+
+**Technik** (für die Weiterentwicklung):
+
+- Neue Sammlung `gruene_ai_access` (`name`, `user_id`, `token_hash`,
+  `token_hint`, `read_only`, `expires_at`, `created_at`, `last_used_at`) und
+  neue Felder `organization/gruene_ai_enabled` und `gruene_ai_access_ids`.
+  Migration `mig_0910_gruene_ai_access`. `user_id` ist bewusst eine Zahl ohne
+  Relation zu `user`. So bleiben das Zusammenführen von Accounts und der
+  Export von Veranstaltungen unberührt.
+- Backend: MCP-Endpunkt `/system/mcp` in
+  `openslides-backend/openslides_backend/gruene_ai/` (`server.py` für HTTP
+  und JSON-RPC, `access.py` für die Schlüsselprüfung, `tools.py` für die
+  Werkzeuge, `guard.py` für ausgeblendete Felder und Sperren), eingebunden mit
+  `GRUENE:` in `http/application.py`. Er versteht die MCP-Versionen
+  2026-07-28 (`server/discover`) und 2025-11-25, 2025-06-18 und 2025-03-26
+  (`initialize`), zustandslos und nur mit JSON-Antworten. Aktionen
+  `gruene_ai_access.create`, `update` und `delete` sowie die interne Aktion
+  `touch` für „Zuletzt verwendet“. Der Schalter steht in
+  `organization/update.py` bei den Superadmin-Feldern. Das `Dockerfile`
+  kopiert `docs/actions` ins Image, damit `describe_action` die
+  Beschreibungen findet. Beschreibung des Endpunkts:
+  `openslides-backend/docs/gruene_ai_mcp.md`.
+- Proxy: Route für `/system/mcp` in `openslides-proxy/services/action.router`.
+- Autoupdate: Restricter `gruene_ai_access.go`. Er zeigt KI-Zugänge nur
+  Superadmins und `token_hash` niemandem.
+- Client: Seite unter
+  `openslides-client/client/src/app/site/pages/organization/pages/gruene-ai/`
+  (Schlüssel, Konfigurationszeilen und Datumslogik in `gruene-ai-logic.ts`),
+  Modell und Repository unter `domain/models/gruene-ai/` und
+  `gateways/repositories/gruene-ai/`. Eingebunden mit `GRUENE:` in
+  `organization-routing.module.ts`, `organization-navigation.component.ts`,
+  `organization.ts`, `view-organization.ts`, `relations.ts` und
+  `app-load.service.ts`.
+- Startdaten: Felder mit Standardwert müssen auch in
+  `openslides-backend/data/initial-data.json` (neue Instanzen) und
+  `data/example-data.json` (Entwicklungsmodus) stehen, sonst bricht der erste
+  Start einer neuen Instanz in `organization.initial_import` ab. Beide Dateien
+  sind jetzt vollständig; in den Beispieldaten fehlten auch Felder früherer
+  Wünsche.
+- Tests: `openslides-backend/tests/system/action/gruene_ai_access/`,
+  `openslides-autoupdate-service/internal/restrict/collection/gruene_ai_access_test.go`
+  und `gruene-ai-logic.spec.ts`. Die Testumgebung
+  (`gruene/testumgebung/backend.yml`) bindet dafür `openslides-backend/docs`
+  ein.

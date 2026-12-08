@@ -30,6 +30,7 @@ var RelationFields = map[string]string{
 	"group/used_as_motion_poll_default_id":                                   "meeting/motion_poll_default_group_ids",
 	"group/used_as_poll_default_id":                                          "meeting/poll_default_group_ids",
 	"group/used_as_topic_poll_default_id":                                    "meeting/topic_poll_default_group_ids",
+	"gruene_ai_access/organization_id":                                       "organization/gruene_ai_access_ids",
 	"gruene_custom_page/meeting_id":                                          "meeting/gruene_custom_page_ids",
 	"gruene_sherpa_rule/meeting_id":                                          "meeting/gruene_sherpa_rule_ids",
 	"history_entry/meeting_id":                                               "meeting/relevant_history_entry_ids",
@@ -363,6 +364,7 @@ var RelationListFields = map[string]string{
 	"organization/archived_meeting_ids":                             "meeting/is_archived_in_organization_id",
 	"organization/committee_ids":                                    "committee/organization_id",
 	"organization/gender_ids":                                       "gender/organization_id",
+	"organization/gruene_ai_access_ids":                             "gruene_ai_access/organization_id",
 	"organization/mediafile_ids":                                    "mediafile/owner_id",
 	"organization/organization_tag_ids":                             "organization_tag/organization_id",
 	"organization/published_mediafile_ids":                          "mediafile/published_to_meetings_in_organization_id",
@@ -555,6 +557,18 @@ var RestrictionModes = map[string]string{
 	"group/write_comment_section_ids":                    "A",
 	"group/gruene_sherpa_meeting_user_ids":               "B",
 	"group/gruene_sherpa_rule_ids":                       "B",
+
+	// gruene_ai_access
+	"gruene_ai_access/created_at":      "A",
+	"gruene_ai_access/expires_at":      "A",
+	"gruene_ai_access/id":              "A",
+	"gruene_ai_access/last_used_at":    "A",
+	"gruene_ai_access/name":            "A",
+	"gruene_ai_access/organization_id": "A",
+	"gruene_ai_access/read_only":       "A",
+	"gruene_ai_access/token_hint":      "A",
+	"gruene_ai_access/user_id":         "A",
+	"gruene_ai_access/token_hash":      "B",
 
 	// gruene_custom_page
 	"gruene_custom_page/content":               "A",
@@ -1166,6 +1180,8 @@ var RestrictionModes = map[string]string{
 	"organization/limit_of_meetings":                            "C",
 	"organization/limit_of_users":                               "C",
 	"organization/user_ids":                                     "C",
+	"organization/gruene_ai_access_ids":                         "D",
+	"organization/gruene_ai_enabled":                            "D",
 	"organization/saml_attr_mapping":                            "D",
 	"organization/saml_metadata_idp":                            "D",
 	"organization/saml_metadata_sp":                             "D",

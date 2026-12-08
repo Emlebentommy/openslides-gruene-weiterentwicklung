@@ -37,6 +37,7 @@
     saml_metadata_idp: text;
     saml_metadata_sp: text;
     saml_private_key: text;
+    gruene_ai_enabled: boolean;  // GRUENE (Wunsch 13)
 }
 ```
 
@@ -135,6 +136,10 @@ This is an example of the saml_attr_mapping, where you can see the mappable fiel
    "is_physical_person": "is_person"
 }
 ```
+
+GRUENE (fork of Bündnis 90/Die Grünen, Wunsch 13): `gruene_ai_enabled` switches
+the AI interface (MCP endpoint `/system/mcp`) on or off, see
+[the AI interface](../gruene_ai_mcp.md).
 
 ## Permissions
 - Users with OML of `can_manage_organization` can modify group A

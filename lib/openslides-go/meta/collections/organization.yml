@@ -171,3 +171,13 @@ fields:
     type: string
     default: https://example.com
     restriction_mode: A
+  # GRUENE: KI-Schnittstelle (Wunsch 13), siehe gruene_ai_access.yml.
+  gruene_ai_enabled:
+    type: boolean
+    default: false
+    description: Switches the AI interface (MCP, /system/mcp) on for all AI accesses. Only superadmins can change it.
+    restriction_mode: D
+  gruene_ai_access_ids:
+    type: relation-list
+    to: gruene_ai_access/organization_id
+    restriction_mode: D

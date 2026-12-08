@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>{{ 'Your new key' | translate }}</h2>
+<mat-dialog-content>
+    <p class="gruene-warning">
+        <mat-icon>warning</mat-icon>
+        <span>
+            {{
+                'Copy the key now. OpenSlides only stores a fingerprint and cannot show the key again. Treat it like a password: whoever has it can work in OpenSlides with your rights.'
+                    | translate
+            }}
+        </span>
+    </p>
+
+    <div class="value-row">
+        <div class="value">
+            <div class="label">{{ 'Key for' | translate }} „{{ data.name }}“</div>
+            <code class="key">{{ data.key }}</code>
+        </div>
+        <button mat-icon-button type="button" [matTooltip]="'Copy' | translate" (click)="copy(data.key)">
+            <mat-icon>content_copy</mat-icon>
+        </button>
+    </div>
+
+    <div class="value-row">
+        <div class="value">
+            <div class="label">{{ 'Address of the interface' | translate }}</div>
+            <code>{{ data.endpoint }}</code>
+        </div>
+        <button mat-icon-button type="button" [matTooltip]="'Copy' | translate" (click)="copy(data.endpoint)">
+            <mat-icon>content_copy</mat-icon>
+        </button>
+    </div>
+
+    <h3>{{ 'Set up an AI program' | translate }}</h3>
+    @for (snippet of snippets; track snippet.title) {
+        <div class="snippet">
+            <div class="snippet-head">
+                <div>
+                    <div class="snippet-title">{{ snippet.title | translate }}</div>
+                    <div class="snippet-hint">{{ snippet.hint | translate }}</div>
+                </div>
+                <button mat-icon-button type="button" [matTooltip]="'Copy' | translate" (click)="copy(snippet.text)">
+                    <mat-icon>content_copy</mat-icon>
+                </button>
+            </div>
+            <pre>{{ snippet.text }}</pre>
+        </div>
+    }
+    <p class="snippet-hint">
+        {{
+            'If OpenSlides uses its own certificate, the AI program must trust it. The instructions explain how.'
+                | translate
+        }}
+    </p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button color="accent" mat-dialog-close mat-flat-button type="button">
+        {{ 'I have saved the key' | translate }}
+    </button>
+</mat-dialog-actions>

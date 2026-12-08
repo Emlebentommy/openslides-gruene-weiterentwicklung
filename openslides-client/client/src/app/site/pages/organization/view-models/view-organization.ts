@@ -7,6 +7,7 @@ import { ViewUser } from '../../meetings/view-models/view-user';
 import { ViewGender } from '../pages/accounts/pages/gender/view-models/view-gender';
 import { ViewCommittee } from '../pages/committees/view-models/view-committee';
 import { ViewTheme } from '../pages/designs/view-models/view-theme';
+import { ViewGrueneAiAccess } from '../pages/gruene-ai/view-models/view-gruene-ai-access'; // GRUENE
 import { ViewOrganizationTag } from '../pages/organization-tags/view-models/view-organization-tag';
 import { ViewResource } from '../pages/resources/view-models/view-resource';
 
@@ -30,5 +31,6 @@ interface IOrganizationRelations {
     users: ViewUser[];
     genders: ViewGender[];
     published_mediafiles: ViewMediafile[];
+    gruene_ai_accesses: ViewGrueneAiAccess[]; // GRUENE: KI-Schnittstelle (Wunsch 13)
 }
 export interface ViewOrganization extends Organization, ViewModelRelations<IOrganizationRelations> {}

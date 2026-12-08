@@ -1,0 +1,58 @@
+# GRUENE: KI-Schnittstelle (Wunsch 13). Ein Zugang, mit dem ein KI-Programm
+# über MCP (Endpunkt /system/mcp) mit den Rechten eines Superadmins arbeitet.
+# Den Schlüssel erzeugt der Browser, gespeichert wird nur sein SHA-256-Hash.
+# Endpunkt und Prüfungen: openslides_backend/gruene_ai/.
+fields:
+  id:
+    type: number
+    restriction_mode: A
+    constant: true
+    required: true
+  name:
+    type: string
+    required: true
+    maxLength: 256
+    restriction_mode: A
+  user_id:
+    type: number
+    required: true
+    constant: true
+    description: The superadmin whose rights the AI uses. Deliberately not a relation, so that merging users and exporting meetings are not affected.
+    restriction_mode: A
+  token_hash:
+    type: string
+    required: true
+    constant: true
+    description: Hex encoded SHA-256 hash of the secret key. Nobody can read it.
+    restriction_mode: B
+  token_hint:
+    type: string
+    maxLength: 16
+    constant: true
+    description: The last characters of the key, so that people can recognize it.
+    restriction_mode: A
+  read_only:
+    type: boolean
+    default: false
+    description: The AI may only read data and not execute actions.
+    restriction_mode: A
+  expires_at:
+    type: timestamp
+    description: The key stops working at this time. Empty means no expiry.
+    restriction_mode: A
+  created_at:
+    type: timestamp
+    constant: true
+    restriction_mode: A
+  last_used_at:
+    type: timestamp
+    description: Updated at most every few minutes.
+    restriction_mode: A
+  organization_id:
+    type: relation
+    reference: organization
+    default: 1
+    to: organization/gruene_ai_access_ids
+    restriction_mode: A
+    constant: true
+    required: true

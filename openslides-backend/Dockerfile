@@ -108,6 +108,8 @@ COPY entrypoint.sh ./
 COPY openslides_backend openslides_backend
 COPY data data
 COPY meta meta
+# GRUENE: KI-Schnittstelle (Wunsch 13), die KI liest die Doku der Aktionen.
+COPY docs/actions docs/actions
 
 RUN chown appuser ./scripts/ && \
  chown appuser ./entrypoint.sh && \
