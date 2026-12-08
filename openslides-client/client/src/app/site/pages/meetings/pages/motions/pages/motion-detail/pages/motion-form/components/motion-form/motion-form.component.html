@@ -36,10 +36,14 @@
                                 }"
                             >
                                 <!-- GRUENE: Einreichen als natürliche Person oder Gremium (Wunsch 2) -->
-                                <os-gruene-motion-body-form [form]="contentForm"></os-gruene-motion-body-form>
+                                <os-gruene-motion-body-form
+                                    [form]="contentForm"
+                                    (submitAsChange)="grueneSubmitAsChange($event)"
+                                ></os-gruene-motion-body-form>
 
                                 <!-- Submitter -->
-                                @if (newMotion) {
+                                <!-- GRUENE (Ä3): not for a motion of a party body -->
+                                @if (newMotion && !grueneIsBody) {
                                     <div class="content-field">
                                         @if (canChangeMetadata && canSeeUsers) {
                                             <mat-form-field>
@@ -69,7 +73,8 @@
                                     </div>
                                 }
 
-                                @if (newMotion && allowAdditionalSubmitter && canChangeMetadata) {
+                                <!-- GRUENE (Ä3): not for a motion of a party body -->
+                                @if (newMotion && allowAdditionalSubmitter && canChangeMetadata && !grueneIsBody) {
                                     <div class="additional-submitter">
                                         <div class="content-field">
                                             <mat-form-field>

@@ -91,6 +91,20 @@ describe(`GrueneMotionBodyFormComponent`, () => {
         expect(grueneBodyControlsValid(form)).toBeFalse();
         expect(grueneBodyControlsValid(new UntypedFormBuilder().group({ title: [``] }))).toBeTrue();
     });
+
+    // Änderungswunsch Ä3: the motion form hides the submitter fields for a body.
+    it(`tells the motion form when the choice changes, but not initially`, () => {
+        const component = TestBed.runInInjectionContext(() => new GrueneMotionBodyFormComponent());
+        component.form = createForm({ gruene_body_name: `Kreisvorstand KV Jena` });
+        const emitted: string[] = [];
+        component.submitAsChange.subscribe(value => emitted.push(value));
+        component.ngOnInit();
+        expect(component.isBody).toBeTrue();
+        expect(emitted).toEqual([]);
+        component.submitAs.setValue(`person`);
+        component.submitAs.setValue(`body`);
+        expect(emitted).toEqual([`person`, `body`]);
+    });
 });
 
 describe(`GRUENE motion body helpers`, () => {
