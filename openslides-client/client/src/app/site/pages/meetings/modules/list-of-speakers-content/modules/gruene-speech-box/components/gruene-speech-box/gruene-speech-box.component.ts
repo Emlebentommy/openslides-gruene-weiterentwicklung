@@ -305,13 +305,19 @@ export class GrueneSpeechBoxComponent extends BaseMeetingComponent implements On
         });
     }
 
-    /** Whether the participant of an entry is present, null if not known. */
+    /**
+     * Whether the participant of an entry is present, null if not known.
+     * GRUENE_SPEECH_BOX_FOLLOW loads is_present_in_meeting_ids. The
+     * autoupdate leaves the field out for people who are not present
+     * anywhere, so a missing field means absent.
+     */
     private entryPresent(entry: ViewGrueneSpeechBoxEntry): boolean | null {
         const user = entry.user;
-        if (!user || user.is_present_in_meeting_ids === undefined || !this.activeMeetingId) {
+        const meetingId = this.activeMeetingId;
+        if (!user || !meetingId) {
             return null;
         }
-        return user.isPresentInMeeting(this.activeMeetingId);
+        return !!user.is_present_in_meeting_ids?.includes(meetingId);
     }
 
     private entryView(entry: ViewGrueneSpeechBoxEntry): GrueneEntryView {
