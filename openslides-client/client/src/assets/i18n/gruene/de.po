@@ -1326,3 +1326,52 @@ msgstr "{{count}} von {{total}} Gliederungsebenen"
 
 msgid "No structure level matches the search."
 msgstr "Keine Gliederungsebene passt zur Suche."
+
+# Weiterentwicklungen II, Ä1: Redeboxen, Personen hinzufügen und neues Aussehen
+msgid "1 person"
+msgstr "1 Person"
+
+msgid "{{count}} people"
+msgstr "{{count}} Personen"
+
+msgid "Next draw"
+msgstr "Nächste Ziehung"
+
+msgid "The next draw begins with this box."
+msgstr "Die nächste Ziehung beginnt mit dieser Box."
+
+msgid "Participants in this box"
+msgstr "Personen in dieser Box"
+
+msgid "Nobody in this box"
+msgstr "Niemand in dieser Box"
+
+msgid "Put into the speech box"
+msgstr "In die Redebox setzen"
+
+msgid "Into which box"
+msgstr "In welche Box"
+
+msgid "Put a participant into the speech box"
+msgstr "Person in die Redebox setzen"
+
+msgid "Put a participant into the box for women"
+msgstr "Person in die Frauen-Box setzen"
+
+msgid "Put a participant into the open box"
+msgstr "Person in die offene Box setzen"
+
+msgid "{{drawable}} of {{total}} can be drawn now."
+msgstr "{{drawable}} von {{total}} können gerade gezogen werden."
+
+msgid "The others are skipped and stay in the speech box."
+msgstr "Die übrigen werden übersprungen und bleiben in der Redebox."
+
+msgid "Is skipped in the draw and stays in the speech box."
+msgstr "Wird bei der Ziehung übersprungen und bleibt in der Redebox."
+
+msgid "On the list of speakers"
+msgstr "Steht auf der Redeliste"
+
+msgid "The participant is not part of this meeting."
+msgstr "Die Person gehört nicht zu dieser Veranstaltung."

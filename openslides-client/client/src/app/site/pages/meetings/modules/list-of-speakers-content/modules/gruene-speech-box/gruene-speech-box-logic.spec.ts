@@ -3,6 +3,7 @@ import { SpeechState } from '@app/domain/models/speakers/speech-state';
 
 import {
     GRUENE_MAX_DRAW,
+    grueneAddLabel,
     GrueneBoxEntryData,
     grueneButtonHints,
     grueneCountEntries,
@@ -11,9 +12,13 @@ import {
     grueneEntriesOfBox,
     grueneEntriesOfList,
     grueneIsWaiting,
+    grueneNextBox,
+    grueneNotAddableUserIds,
     GrueneOwnBoxInput,
     grueneOwnBoxState,
     grueneOwnEntryText,
+    GrueneParticipantData,
+    grueneSkipReason,
     grueneSortEntries
 } from './gruene-speech-box-logic';
 
@@ -166,5 +171,97 @@ describe(`gruene speech box logic`, () => {
             { meeting_user_id: 23, name: `` }
         ];
         expect(grueneDrawnNames([22, 20, 23, 99], named, `?`)).toEqual([`Carl`, `Anna`, `?`, `?`]);
+    });
+
+    // Ä1 (Weiterentwicklungen II): Personen in die Redebox setzen
+    describe(`putting participants into the box`, () => {
+        const users: GrueneParticipantData[] = [
+            { id: 1, meetingUserId: 11, present: true, female: true },
+            { id: 2, meetingUserId: 12, present: true, female: false },
+            { id: 3, meetingUserId: 13, present: false, female: true },
+            { id: 4, meetingUserId: 14, present: true, female: true },
+            { id: 5, meetingUserId: null, present: true, female: true }
+        ];
+        const base = {
+            users,
+            entries: [{ id: 1, box: `open` as const, meeting_user_id: 14 }],
+            speakers: [{ meeting_user_id: 12 }],
+            allowMultipleSpeakers: false,
+            presentOnly: false,
+            womenBox: false
+        };
+
+        it(`leaves out who is in a box, waits or is not in the meeting`, () => {
+            expect(grueneNotAddableUserIds(base)).toEqual([2, 4, 5]);
+        });
+
+        it(`allows who waits if several speeches are allowed`, () => {
+            expect(grueneNotAddableUserIds({ ...base, allowMultipleSpeakers: true })).toEqual([4, 5]);
+        });
+
+        it(`allows who waits with a point of order or has spoken`, () => {
+            const speakers = [
+                { meeting_user_id: 12, point_of_order: true },
+                { meeting_user_id: 12, begin_time: 100 }
+            ];
+            expect(grueneNotAddableUserIds({ ...base, speakers })).toEqual([4, 5]);
+        });
+
+        it(`leaves out absent participants if only present ones may speak`, () => {
+            expect(grueneNotAddableUserIds({ ...base, presentOnly: true })).toEqual([2, 3, 4, 5]);
+        });
+
+        it(`leaves out everybody but women for the box for women`, () => {
+            expect(grueneNotAddableUserIds({ ...base, speakers: [], womenBox: true })).toEqual([2, 4, 5]);
+        });
+
+        it(`names the box in the label`, () => {
+            expect(grueneAddLabel(false, `women`)).toBe(`Put a participant into the speech box`);
+            expect(grueneAddLabel(true, `open`)).toBe(`Put a participant into the open box`);
+            expect(grueneAddLabel(true, `women`)).toBe(`Put a participant into the box for women`);
+        });
+    });
+
+    describe(`skipped in the draw`, () => {
+        const skip = {
+            meetingUserId: 12,
+            speakers: [],
+            allowMultipleSpeakers: false,
+            presentOnly: false,
+            present: true as boolean | null
+        };
+
+        it(`skips nobody by default`, () => {
+            expect(grueneSkipReason(skip)).toBeNull();
+        });
+
+        it(`skips who waits on the list of speakers`, () => {
+            const speakers = [{ meeting_user_id: 12 }];
+            expect(grueneSkipReason({ ...skip, speakers })).toBe(`waiting`);
+            expect(grueneSkipReason({ ...skip, speakers, allowMultipleSpeakers: true })).toBeNull();
+            expect(grueneSkipReason({ ...skip, speakers: [{ meeting_user_id: 12, begin_time: 5 }] })).toBeNull();
+        });
+
+        it(`skips absent participants only if only present ones may speak`, () => {
+            expect(grueneSkipReason({ ...skip, present: false })).toBeNull();
+            expect(grueneSkipReason({ ...skip, present: false, presentOnly: true })).toBe(`absent`);
+            expect(grueneSkipReason({ ...skip, present: null, presentOnly: true })).toBeNull();
+        });
+    });
+
+    describe(`next box`, () => {
+        it(`takes the box whose turn it is`, () => {
+            expect(grueneNextBox(true, 2, 3)).toBe(`women`);
+            expect(grueneNextBox(false, 2, 3)).toBe(`open`);
+        });
+
+        it(`takes the other box if nobody can be drawn from it`, () => {
+            expect(grueneNextBox(true, 0, 3)).toBe(`open`);
+            expect(grueneNextBox(false, 2, 0)).toBe(`women`);
+        });
+
+        it(`has no box if nobody can be drawn`, () => {
+            expect(grueneNextBox(true, 0, 0)).toBeNull();
+        });
     });
 });

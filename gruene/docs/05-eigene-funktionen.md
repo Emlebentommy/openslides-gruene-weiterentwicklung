@@ -181,10 +181,33 @@ wird abwechselnd.
 - Alle, die die Redeliste sehen, sehen, wie viele Personen in jeder Box sind,
   aber nicht, wer.
 
+**Aussehen:** Die Redebox steht als eigener Kasten unter der Redeliste. Oben
+steht, wie viele Personen insgesamt in der Redebox sind. Darunter folgt jede
+Box mit ihrer Zahl, quotiert die Frauen-Box und die offene Box nebeneinander
+(auf schmalen Bildschirmen untereinander). Unten stehen die eigenen Knöpfe.
+
 **Redeleitung** („Darf Redelisten verwalten“):
 
-- Sie sieht die Namen in den Boxen, in der Reihenfolge, in der die Personen
-  hineingegangen sind, und kann einzelne Personen mit ✕ herausnehmen.
+- Sie sieht in jeder Box die Namen, nummeriert in der Reihenfolge, in der die
+  Personen hineingegangen sind, mit der Uhrzeit, und kann einzelne Personen
+  mit ✕ herausnehmen. Lange Listen lassen sich in der Box scrollen.
+- **Personen in die Redebox setzen** (Weiterentwicklungen II, Ä1): Unter den
+  Boxen steht „In die Redebox setzen“ mit einer Personensuche, wie beim
+  Hinzufügen zur Redeliste. Quotiert wählt die Redeleitung davor „Offene Box“
+  oder „Frauen-Box“. Die Suche bietet nur Personen an, die in diese Box
+  dürfen: nicht, wer schon in einer Box dieser Redeliste ist, wer schon mit
+  einem normalen Redebeitrag auf der Redeliste wartet (außer mehrere
+  Redebeiträge sind erlaubt), wer abwesend ist, wenn nur Anwesende auf die
+  Redeliste dürfen, und für die Frauen-Box niemand ohne das Geschlecht
+  „weiblich“. Auch bei geschlossener Redeliste kann die Redeleitung Personen
+  hineinsetzen. Wer Teilnehmende verwalten darf, kann über die Suche wie bei
+  der Redeliste eine neue Person anlegen.
+- **Wer übersprungen wird:** Steht eine Person in der Box, die gerade nicht
+  gezogen werden kann, steht bei ihr „Steht auf der Redeliste“ oder „Nicht
+  anwesend“, und ihr Name ist blasser. Über den Knöpfen steht dann z. B. „2 von
+  3 können gerade gezogen werden. Die übrigen werden übersprungen und bleiben
+  in der Redebox.“ Kann niemand gezogen werden, ist „Aus der Redebox ziehen“
+  ausgegraut.
 - **„Aus der Redebox ziehen“:** erst die Anzahl wählen, von 1 bis zu allen in
   der Box. Die Gezogenen kommen in der gezogenen Reihenfolge ans Ende der
   Redeliste, als normaler Redebeitrag. Eine Meldung nennt ihre Namen. Alle
@@ -192,8 +215,9 @@ wird abwechselnd.
 - **Quotiert** wird abwechselnd gezogen, die Frauen-Box zuerst. Ist eine Box
   leer, geht es mit der anderen weiter. Der Wechsel gilt auch von einer
   Ziehung zur nächsten: Endet eine Ziehung mit der Frauen-Box, beginnt die
-  nächste mit der offenen Box. Unter den Knöpfen steht, mit welcher Box die
-  nächste Ziehung beginnt.
+  nächste mit der offenen Box. Die Box, mit der die nächste Ziehung beginnt,
+  ist grün umrandet und trägt „Nächste Ziehung“. Kann aus der Box, die dran
+  ist, niemand gezogen werden, ist es die andere.
 - Ohne Quotierung bilden alle Personen eine Box.
 - Wer gerade nicht auf die Redeliste kann, wird nicht gezogen und bleibt in
   der Box: Abwesende, wenn nur Anwesende auf die Redeliste dürfen, und
@@ -243,6 +267,14 @@ Person selbst. Beim Zusammenführen von Konten gehen die Einträge auf das Konto
   `openslides-client/client/src/app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/`,
   die Logik mit Tests in `gruene-speech-box-logic.ts`, eingebunden in
   `list-of-speakers-content.component.*`.
+- Personen hinzufügen (Ä1): nur im Client. Die Komponente nutzt die
+  Personensuche `os-participant-search-selector` und ruft
+  `gruene_speech_box_entry.create` mit der gewählten Person auf; das Backend
+  erlaubt das der Redeleitung schon immer. Wer nicht ausgewählt werden kann,
+  berechnet `grueneNotAddableUserIds`, wer übersprungen wird
+  `grueneSkipReason` (dieselben Regeln wie die Ziehung). Damit die Anwesenheit
+  bekannt ist, lädt `GRUENE_SPEECH_BOX_FOLLOW` zusätzlich
+  `user/is_present_in_meeting_ids`.
 - Tests: `openslides-backend/tests/system/action/gruene_speech_box_entry/test_gruene_speech_box.py`.
 
 ## Anträge von Gremien
