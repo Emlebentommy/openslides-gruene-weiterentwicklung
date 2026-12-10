@@ -154,3 +154,18 @@
 .gruene-own h3 {
     margin-top: 0;
 }
+
+// Ä2 (Weiterentwicklungen II): search for structure levels, as wide as the cards.
+.gruene-level-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    box-sizing: border-box;
+    max-width: 770px;
+    margin: 16px auto 0;
+
+    mat-form-field {
+        flex: 1 1 280px;
+    }
+}

@@ -159,3 +159,28 @@ export function grueneVoteCardMenuVisible(
 ): boolean {
     return enabled && (canSeeParticipants || inRoleGroup);
 }
+
+/** A text for searching: lower case, without accents and surplus spaces. */
+export function grueneSearchText(text: string | null | undefined): string {
+    return (text ?? ``).normalize(`NFD`).replace(/[̀-ͯ]/g, ``).toLocaleLowerCase(`de`).replace(/\s+/g, ` `).trim();
+}
+
+/**
+ * Ä2 (Weiterentwicklungen II): The structure levels whose name contains every
+ * word of the search, in their order. An empty search finds all levels.
+ */
+export function grueneFilterLevels(
+    levels: GrueneVoteCardLevel[],
+    search: string | null | undefined
+): GrueneVoteCardLevel[] {
+    const words = grueneSearchText(search)
+        .split(` `)
+        .filter(word => !!word);
+    if (!words.length) {
+        return levels;
+    }
+    return levels.filter(level => {
+        const name = grueneSearchText(level.name);
+        return words.every(word => name.includes(word));
+    });
+}

@@ -1313,3 +1313,16 @@ msgstr "Nur eine Kennzeichnung: Zählen Sie nur die Stimmen der Frauen."
 
 msgid "In a women's vote, only women vote."
 msgstr "Bei einem Frauenvotum stimmen nur Frauen ab."
+
+# Weiterentwicklungen II, Ä2: Stimmkarte, Gliederungsebenen suchen
+msgid "Search structure levels"
+msgstr "Gliederungsebenen suchen"
+
+msgid "Clear search"
+msgstr "Suche leeren"
+
+msgid "{{count}} of {{total}} structure levels"
+msgstr "{{count}} von {{total}} Gliederungsebenen"
+
+msgid "No structure level matches the search."
+msgstr "Keine Gliederungsebene passt zur Suche."

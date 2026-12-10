@@ -6,12 +6,14 @@ import type {
 } from '@app/gateways/presenter/gruene-vote-card-presenter.service';
 
 import {
+    grueneFilterLevels,
     grueneFindMember,
     grueneGenderText,
     grueneLevelWarnings,
     grueneOwnLevelNames,
     grueneProblemText,
     grueneQuotaText,
+    grueneSearchText,
     grueneSeatsText,
     grueneTransferTargets,
     grueneVoteCardMenuVisible,
@@ -149,5 +151,40 @@ describe(`gruene vote card logic`, () => {
         expect(grueneVoteCardMenuVisible(true, true, false)).toBeTrue();
         expect(grueneVoteCardMenuVisible(true, false, false)).toBeFalse();
         expect(grueneVoteCardMenuVisible(false, true, true)).toBeFalse();
+    });
+
+    // Ä2 (Weiterentwicklungen II): Gliederungen suchen
+    describe(`search for structure levels`, () => {
+        const levels = [
+            level([], { id: 1, name: `KV Erfurt` }),
+            level([], { id: 2, name: `KV Weimarer Land` }),
+            level([], { id: 3, name: `KV Saale-Holzland-Kreis` }),
+            level([], { id: 4, name: `Grüne Jugend Thüringen` })
+        ];
+        const ids = (result: GrueneVoteCardLevel[]): number[] => result.map(item => item.id);
+
+        it(`finds all levels without a search`, () => {
+            expect(ids(grueneFilterLevels(levels, ``))).toEqual([1, 2, 3, 4]);
+            expect(ids(grueneFilterLevels(levels, `   `))).toEqual([1, 2, 3, 4]);
+            expect(ids(grueneFilterLevels(levels, null))).toEqual([1, 2, 3, 4]);
+        });
+
+        it(`finds parts of names regardless of case`, () => {
+            expect(ids(grueneFilterLevels(levels, `erf`))).toEqual([1]);
+            expect(ids(grueneFilterLevels(levels, `kv`))).toEqual([1, 2, 3]);
+            expect(ids(grueneFilterLevels(levels, `HOLZLAND`))).toEqual([3]);
+        });
+
+        it(`needs every word, in any order`, () => {
+            expect(ids(grueneFilterLevels(levels, `land kv`))).toEqual([2, 3]);
+            expect(ids(grueneFilterLevels(levels, `weimar land`))).toEqual([2]);
+            expect(ids(grueneFilterLevels(levels, `kv jugend`))).toEqual([]);
+        });
+
+        it(`ignores accents`, () => {
+            expect(ids(grueneFilterLevels(levels, `grune`))).toEqual([4]);
+            expect(ids(grueneFilterLevels(levels, `thüringen`))).toEqual([4]);
+            expect(grueneSearchText(`  Grüne   Jugend `)).toBe(`grune jugend`);
+        });
     });
 });

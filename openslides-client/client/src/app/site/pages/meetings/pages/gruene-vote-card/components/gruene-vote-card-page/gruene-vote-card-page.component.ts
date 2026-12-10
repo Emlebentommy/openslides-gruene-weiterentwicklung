@@ -3,7 +3,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -25,6 +27,7 @@ import { _, TranslatePipe } from '@ngx-translate/core';
 import { distinctUntilChanged, map, skip } from 'rxjs';
 
 import {
+    grueneFilterLevels,
     grueneFindMember,
     grueneGenderText,
     grueneLevelWarnings,
@@ -62,7 +65,9 @@ const REFRESH_INTERVAL = 10_000;
         HeadBarModule,
         MatButtonModule,
         MatCardModule,
+        MatFormFieldModule,
         MatIconModule,
+        MatInputModule,
         MatMenuModule,
         MatProgressSpinnerModule,
         MatTooltipModule,
@@ -76,6 +81,8 @@ export class GrueneVoteCardPageComponent extends BaseMeetingComponent implements
     /** Loading failed. The page stops asking until the next click on "Reload". */
     public failed = false;
     public busy = false;
+    /** Ä2 (Weiterentwicklungen II): the search for structure levels. */
+    public levelSearch = ``;
 
     private presenter = inject(GrueneVoteCardPresenterService);
     private actions = inject(GrueneVoteCardActionService);
@@ -105,6 +112,20 @@ export class GrueneVoteCardPageComponent extends BaseMeetingComponent implements
 
     public get withoutLevel(): GrueneVoteCardMember[] {
         return this.data?.without_structure_level ?? [];
+    }
+
+    /** Ä2: The search appears for those who see all structure levels, if there are several. */
+    public get showLevelSearch(): boolean {
+        return !!this.data?.can_see_all && this.levels.length > 1;
+    }
+
+    /** Ä2: The structure levels that match the search. */
+    public get filteredLevels(): GrueneVoteCardLevel[] {
+        return this.showLevelSearch ? grueneFilterLevels(this.levels, this.levelSearch) : this.levels;
+    }
+
+    public get searching(): boolean {
+        return this.showLevelSearch && !!this.levelSearch.trim();
     }
 
     public ngOnInit(): void {
@@ -196,6 +217,18 @@ export class GrueneVoteCardPageComponent extends BaseMeetingComponent implements
 
     public async revoke(delegate: GrueneVoteCardMember): Promise<void> {
         await this.act(() => this.actions.revoke(delegate.meeting_user_id));
+    }
+
+    public onLevelSearch(value: string): void {
+        this.levelSearch = value;
+        this.cd.markForCheck();
+    }
+
+    public levelSearchResultText(): string {
+        return this.translate.instant(`{{count}} of {{total}} structure levels`, {
+            count: this.filteredLevels.length,
+            total: this.levels.length
+        });
     }
 
     public text(text: GrueneText): string {

@@ -183,8 +183,43 @@
             </mat-card>
         }
 
+        <!-- Ä2 (Weiterentwicklungen II): search for structure levels -->
+        @if (showLevelSearch) {
+            <div class="gruene-level-search" data-cy="grueneVoteCardLevelSearch">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-label>{{ 'Search structure levels' | translate }}</mat-label>
+                    <mat-icon matPrefix>search</mat-icon>
+                    <input
+                        #levelSearchInput
+                        autocomplete="off"
+                        matInput
+                        type="search"
+                        [value]="levelSearch"
+                        (input)="onLevelSearch(levelSearchInput.value)"
+                        (keydown.escape)="levelSearchInput.value = ''; onLevelSearch('')"
+                    />
+                    @if (levelSearch) {
+                        <button
+                            mat-icon-button
+                            matSuffix
+                            [attr.aria-label]="'Clear search' | translate"
+                            [matTooltip]="'Clear search' | translate"
+                            (click)="levelSearchInput.value = ''; onLevelSearch('')"
+                        >
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    }
+                </mat-form-field>
+                @if (searching) {
+                    <span class="gruene-hint" data-cy="grueneVoteCardLevelSearchResult">
+                        {{ levelSearchResultText() }}
+                    </span>
+                }
+            </div>
+        }
+
         <!-- Structure levels -->
-        @for (level of levels; track level.id) {
+        @for (level of filteredLevels; track level.id) {
             <mat-card class="os-card" data-cy="grueneVoteCardLevel">
                 <mat-card-content>
                     <div class="gruene-level-head">
@@ -219,8 +254,16 @@
             </mat-card>
         }
 
+        @if (searching && !filteredLevels.length) {
+            <mat-card class="os-card" data-cy="grueneVoteCardLevelSearchEmpty">
+                <mat-card-content>
+                    <p>{{ 'No structure level matches the search.' | translate }}</p>
+                </mat-card-content>
+            </mat-card>
+        }
+
         <!-- Without structure level -->
-        @if (withoutLevel.length) {
+        @if (withoutLevel.length && !searching) {
             <mat-card class="os-card" data-cy="grueneVoteCardWithoutLevel">
                 <mat-card-content>
                     <h3>{{ 'Without structure level' | translate }}</h3>

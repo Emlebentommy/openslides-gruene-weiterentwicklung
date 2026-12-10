@@ -1362,6 +1362,16 @@ ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
     selbst. Gedacht zum Beispiel für Delegierte, die nicht da sind.
   - Wer „Darf Teilnehmende sehen“ hat und selbst keine Rolle, sieht alle
     Gliederungsebenen ohne Schaltflächen.
+- **Gliederungsebenen suchen** (Weiterentwicklungen II, Ä2): Wer alle
+  Gliederungsebenen sieht, findet über den Karten das Feld „Gliederungsebenen
+  suchen“, sobald es mehr als eine gibt. Es zeigt nur die Gliederungsebenen,
+  deren Name jedes eingegebene Wort enthält, egal in welcher Reihenfolge und
+  ohne auf Groß- und Kleinschreibung oder Akzente zu achten („kv land“ findet
+  „KV Weimarer Land“, „grune“ findet „Grüne Jugend“). Darunter steht, wie
+  viele Gliederungsebenen passen, z. B. „3 von 40 Gliederungsebenen“.
+  Während der Suche ist „Ohne Gliederungsebene“ ausgeblendet. Das ✕ im Feld
+  oder die Escape-Taste leert die Suche. Die Suche bleibt beim automatischen
+  Aktualisieren der Seite erhalten.
 - **Profil:** Ist die Stimmkarte eingeschaltet, können Delegierte und
   Ersatzdelegierte ihre Stimmrechtsübertragung nicht mehr selbst im Profil
   ändern, auch nicht mit „Darf eigene Stimmrechtsübertragung anpassen“. So
@@ -1421,6 +1431,8 @@ ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
   (`meetings-navigation-wrapper`), den Einstellungen
   (`meeting-settings-definitions.ts`) und dem Dialog der Gliederungsebenen
   (`structure-level-list`, Abo in `participants.subscription.ts`).
+- Suche nach Gliederungsebenen (Ä2): `grueneFilterLevels` in
+  `gruene-vote-card-logic.ts`, nur im Client.
 - Tests: `openslides-backend/tests/system/action/gruene_vote_card/`,
   `tests/system/presenter/test_gruene_vote_card.py` und
   `gruene-vote-card-logic.spec.ts`.
