@@ -665,6 +665,12 @@ class GrueneCustomPage(Model):
             "description": "Unpublished pages can only be seen by users with gruene_custom_page.can_manage."
         },
     )
+    external_url = fields.CharField(
+        constraints={
+            "maxLength": 2000,
+            "description": "If set, the page is a link to this address (http or https). The menu entry opens it in a new tab, the content is not shown.",
+        }
+    )
     content = fields.JSONField(
         constraints={
             "description": "List of the blocks of the page. Each block is an object with a type (text, media, gallery, html or iframe) and its properties."

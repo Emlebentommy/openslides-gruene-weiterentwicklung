@@ -578,6 +578,7 @@ var RestrictionModes = map[string]string{
 
 	// gruene_custom_page
 	"gruene_custom_page/content":               "A",
+	"gruene_custom_page/external_url":          "A",
 	"gruene_custom_page/group_ids":             "A",
 	"gruene_custom_page/icon":                  "A",
 	"gruene_custom_page/id":                    "A",

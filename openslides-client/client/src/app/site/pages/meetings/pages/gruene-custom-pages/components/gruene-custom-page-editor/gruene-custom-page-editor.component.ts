@@ -21,7 +21,10 @@ import {
     GrueneGallerySize
 } from '@app/domain/models/gruene-custom-pages/gruene-custom-page';
 import { GroupRepositoryService } from '@app/gateways/repositories/groups/group-repository.service';
-import { GrueneCustomPageRepositoryService } from '@app/gateways/repositories/gruene-custom-pages/gruene-custom-page-repository.service';
+import {
+    GrueneCustomPagePayload,
+    GrueneCustomPageRepositoryService
+} from '@app/gateways/repositories/gruene-custom-pages/gruene-custom-page-repository.service';
 import { MeetingMediafileRepositoryService } from '@app/gateways/repositories/meeting-mediafile/meeting-mediafile-repository.service';
 import { BaseMeetingComponent } from '@app/site/pages/meetings/base/base-meeting.component';
 import { OperatorService } from '@app/site/services/operator.service';
@@ -46,6 +49,7 @@ import {
     GrueneDraftBlock,
     grueneDraftBlocks,
     GrueneDraftGalleryItem,
+    grueneExternalUrl,
     grueneFileKind,
     grueneFindBlockProblem,
     grueneMenuIcon,
@@ -126,6 +130,9 @@ export class GrueneCustomPageEditorComponent extends BaseMeetingComponent implem
     public published = false;
     public groupIds: Id[] = [];
     public blocks: GrueneDraftBlock[] = [];
+    /** Ä3 (Weiterentwicklungen II): a page with content or a link to another website. */
+    public kind: `content` | `link` = `content`;
+    public externalUrl = ``;
 
     public mode: `edit` | `preview` = `edit`;
     public previewBlocks: GrueneCustomPageBlock[] = [];
@@ -154,7 +161,17 @@ export class GrueneCustomPageEditorComponent extends BaseMeetingComponent implem
     }
 
     public get canSave(): boolean {
-        return this.canManage && !!this.title.trim() && (this.isNew || this.loaded);
+        return (
+            this.canManage &&
+            !!this.title.trim() &&
+            (this.isNew || this.loaded) &&
+            (this.kind === `content` || this.urlValid)
+        );
+    }
+
+    /** Ä3: The address of the link is an absolute http or https address. */
+    public get urlValid(): boolean {
+        return !!grueneExternalUrl({ external_url: this.externalUrl });
     }
 
     public readonly saveAction = (): Promise<void> => this.save();
@@ -186,6 +203,8 @@ export class GrueneCustomPageEditorComponent extends BaseMeetingComponent implem
                         this.published = !!page!.published;
                         this.groupIds = [...(page!.group_ids ?? [])];
                         this.blocks = grueneDraftBlocks(page!.content);
+                        this.externalUrl = page!.external_url ?? ``;
+                        this.kind = this.externalUrl ? `link` : `content`;
                         this.loaded = true;
                     })
             );
@@ -328,19 +347,30 @@ export class GrueneCustomPageEditorComponent extends BaseMeetingComponent implem
             this.raiseError(this.translate.instant(`A page needs a title.`));
             return;
         }
-        const blocks = this.collectBlocks();
-        const problem = grueneFindBlockProblem(blocks);
-        if (problem) {
-            this.raiseError(this.translate.instant(problem.message, problem.params));
-            return;
-        }
-        const payload = {
+        const settings: GrueneCustomPagePayload = {
             title,
             icon: this.icon || ``,
             published: this.published,
-            group_ids: this.groupIds,
-            content: grueneCleanBlocks(blocks)
+            group_ids: this.groupIds
         };
+        let payload: GrueneCustomPagePayload;
+        if (this.kind === `link`) {
+            // Ä3: The blocks stay as they are, the page is a link.
+            const url = grueneExternalUrl({ external_url: this.externalUrl });
+            if (!url) {
+                this.raiseError(this.translate.instant(`The address must start with http:// or https://.`));
+                return;
+            }
+            payload = { ...settings, external_url: url };
+        } else {
+            const blocks = this.collectBlocks();
+            const problem = grueneFindBlockProblem(blocks);
+            if (problem) {
+                this.raiseError(this.translate.instant(problem.message, problem.params));
+                return;
+            }
+            payload = { ...settings, content: grueneCleanBlocks(blocks), external_url: `` };
+        }
         try {
             let id = this.pageId;
             if (id) {

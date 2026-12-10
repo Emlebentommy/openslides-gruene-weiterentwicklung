@@ -1833,6 +1833,15 @@ func (r *Fetch) GrueneCustomPage_Content(grueneCustomPageID int) *ValueJSON {
 	return &ValueJSON{fetch: r, key: key}
 }
 
+func (r *Fetch) GrueneCustomPage_ExternalUrl(grueneCustomPageID int) *ValueString {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "external_url")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
+}
+
 func (r *Fetch) GrueneCustomPage_GroupIDs(grueneCustomPageID int) *ValueIntSlice {
 	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "group_ids")
 	if err != nil {

@@ -75,3 +75,9 @@
 .gruene-page-list.cdk-drop-list-dragging .gruene-page-row:not(.cdk-drag-placeholder) {
     transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
 }
+
+// Ä3 (Weiterentwicklungen II): das Zeichen für externe Links
+.gruene-external-mark {
+    margin-left: 2px;
+    opacity: 0.7;
+}

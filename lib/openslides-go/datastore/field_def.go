@@ -12,7 +12,7 @@ var collectionFields = map[string][]string{
 	"gender":                           {"id", "name", "organization_id", "user_ids"},
 	"group":                            {"admin_group_for_meeting_id", "anonymous_group_for_meeting_id", "default_group_for_meeting_id", "external_id", "gruene_custom_page_ids", "gruene_sherpa_meeting_user_ids", "gruene_sherpa_rule_ids", "gruene_vote_card_delegate_for_meeting_id", "gruene_vote_card_substitute_for_meeting_id", "id", "meeting_id", "meeting_mediafile_access_group_ids", "meeting_mediafile_inherited_access_group_ids", "meeting_user_ids", "name", "permissions", "poll_ids", "read_chat_group_ids", "read_comment_section_ids", "used_as_assignment_poll_default_id", "used_as_motion_poll_default_id", "used_as_poll_default_id", "used_as_topic_poll_default_id", "weight", "write_chat_group_ids", "write_comment_section_ids"},
 	"gruene_ai_access":                 {"created_at", "expires_at", "id", "last_used_at", "name", "organization_id", "read_only", "token_hash", "token_hint", "user_id"},
-	"gruene_custom_page":               {"content", "group_ids", "icon", "id", "meeting_id", "meeting_mediafile_ids", "published", "title", "weight"},
+	"gruene_custom_page":               {"content", "external_url", "group_ids", "icon", "id", "meeting_id", "meeting_mediafile_ids", "published", "title", "weight"},
 	"gruene_sherpa_rule":               {"group_ids", "id", "meeting_id", "sherpa_group", "unit"},
 	"gruene_speech_box_entry":          {"box", "created", "id", "list_of_speakers_id", "meeting_id", "meeting_user_id"},
 	"history_entry":                    {"entries", "id", "meeting_id", "model_id", "original_model_id", "position_id"},

@@ -1307,6 +1307,7 @@ func (r *Fetch) GrueneAiAccess(ids ...int) *grueneAiAccessBuilder {
 // GrueneCustomPage has all fields from gruene_custom_page.
 type GrueneCustomPage struct {
 	Content              json.RawMessage
+	ExternalUrl          string
 	GroupIDs             []int
 	ID                   int
 	Icon                 string
@@ -1327,6 +1328,7 @@ type grueneCustomPageBuilder struct {
 func (b *grueneCustomPageBuilder) lazy(ds *Fetch, id int) *GrueneCustomPage {
 	c := GrueneCustomPage{}
 	ds.GrueneCustomPage_Content(id).Lazy(&c.Content)
+	ds.GrueneCustomPage_ExternalUrl(id).Lazy(&c.ExternalUrl)
 	ds.GrueneCustomPage_GroupIDs(id).Lazy(&c.GroupIDs)
 	ds.GrueneCustomPage_ID(id).Lazy(&c.ID)
 	ds.GrueneCustomPage_Icon(id).Lazy(&c.Icon)

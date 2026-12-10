@@ -655,3 +655,92 @@ class GrueneReplaceContentIdsTest(BaseActionTestCase):
             ],
         )
         self.assertIsNone(gruene_replace_content_ids(None, {}))
+
+
+class GrueneCustomPageLinkTest(GrueneCustomPageBase):
+    """Weiterentwicklungen II, Ä3: Seiten als externe Links."""
+
+    def test_create_link(self) -> None:
+        response = self.create_page(
+            title="Antragsgrün",
+            external_url="  https://antraege.example.org/ldk?x=1  ",
+            published=True,
+        )
+        self.assert_status_code(response, 200)
+        self.assert_model_exists(
+            "gruene_custom_page/1",
+            {
+                "title": "Antragsgrün",
+                "external_url": "https://antraege.example.org/ldk?x=1",
+                "published": True,
+            },
+        )
+
+    def test_empty_link_is_no_link(self) -> None:
+        response = self.create_page(external_url="   ")
+        self.assert_status_code(response, 200)
+        self.assert_model_exists("gruene_custom_page/1", {"external_url": None})
+
+    def test_invalid_link(self) -> None:
+        for url in [
+            "javascript:alert(1)",
+            "/1/motions",
+            "https://",
+            "ftp://x.de",
+            "https://x.de/a b",
+            "www.gruene.de",
+        ]:
+            response = self.create_page(external_url=url)
+            self.assert_status_code(response, 400)
+            self.assertEqual(
+                self.message(response),
+                "The address of the link must start with http:// or https://.",
+            )
+        self.assert_model_not_exists("gruene_custom_page/1")
+
+    def test_link_too_long(self) -> None:
+        response = self.create_page(external_url="https://x.de/" + "a" * 2000)
+        self.assert_status_code(response, 400)
+
+    def test_update_link_keeps_content(self) -> None:
+        self.create_page(content=[TEXT, {"type": "media", "meeting_mediafile_id": 11}])
+        response = self.request(
+            "gruene_custom_page.update",
+            {"id": 1, "external_url": "http://gruene.de"},
+        )
+        self.assert_status_code(response, 200)
+        self.assert_model_exists(
+            "gruene_custom_page/1",
+            {
+                "external_url": "http://gruene.de",
+                "meeting_mediafile_ids": [11],
+            },
+        )
+        self.assertEqual(len(self.get_model("gruene_custom_page/1")["content"]), 2)
+        response = self.request(
+            "gruene_custom_page.update", {"id": 1, "external_url": ""}
+        )
+        self.assert_status_code(response, 200)
+        self.assert_model_exists("gruene_custom_page/1", {"external_url": None})
+
+    def test_link_no_permission(self) -> None:
+        self.create_page()
+        user_id = self.create_user("ohne", [3])
+        self.login(user_id)
+        response = self.request(
+            "gruene_custom_page.update",
+            {"id": 1, "external_url": "https://gruene.de"},
+        )
+        self.assert_status_code(response, 403)
+
+    def test_clone_link(self) -> None:
+        self.set_models({"meeting/1": {"template_for_organization_id": 1}})
+        self.set_user_groups(1, [2])
+        self.create_page(external_url="https://gruene.de", published=True)
+        response = self.request("meeting.clone", {"meeting_id": 1})
+        self.assert_status_code(response, 200)
+        meeting = self.get_model(f"meeting/{response.json['results'][0][0]['id']}")
+        [page_id] = meeting["gruene_custom_page_ids"]
+        self.assert_model_exists(
+            f"gruene_custom_page/{page_id}", {"external_url": "https://gruene.de"}
+        )

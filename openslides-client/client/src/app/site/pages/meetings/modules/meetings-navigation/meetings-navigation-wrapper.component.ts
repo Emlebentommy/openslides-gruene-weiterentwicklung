@@ -22,7 +22,7 @@ import { Observable, Subscription } from 'rxjs';
 import { ChatService } from '../../pages/chat/services/chat.service';
 import { ChatNotificationService } from '../../pages/chat/services/chat-notification.service';
 // GRUENE: Eigene Seiten (Wunsch 5)
-import { grueneMenuIcon } from '../../pages/gruene-custom-pages/gruene-custom-page-logic';
+import { grueneExternalUrl, grueneMenuIcon } from '../../pages/gruene-custom-pages/gruene-custom-page-logic';
 import { GrueneCustomPageMenuService } from '../../pages/gruene-custom-pages/services/gruene-custom-page-menu.service';
 import type { ViewGrueneCustomPage } from '../../pages/gruene-custom-pages/view-models/view-gruene-custom-page';
 // GRUENE: Stimmkarte (Wunsch 8)
@@ -126,6 +126,11 @@ export class MeetingsNavigationWrapperComponent extends BaseMeetingComponent imp
     // GRUENE: Eigene Seiten (Wunsch 5)
     public grueneMenuIcon(icon: string | null | undefined): string {
         return grueneMenuIcon(icon);
+    }
+
+    // GRUENE: Ä3 (Weiterentwicklungen II), Seiten als externe Links
+    public grueneExternalUrl(page: ViewGrueneCustomPage): string | null {
+        return grueneExternalUrl(page);
     }
 
     public isRouteExact(route: string): boolean {

@@ -1,7 +1,7 @@
 
 -- schema_relational.sql for initial database setup OpenSlides
 -- Code generated. DO NOT EDIT.
--- MODELS_YML_CHECKSUM = '6692bd8b447f51ade4147f4a4add4c8e'
+-- MODELS_YML_CHECKSUM = '581835a2edccb21299eca57814f268d6'
 
 
 -- ENUM definitions
@@ -1137,6 +1137,7 @@ CREATE TABLE gruene_custom_page_t (
         CONSTRAINT default_gruene_custom_page_weight DEFAULT 10000,
     published boolean
         CONSTRAINT default_gruene_custom_page_published DEFAULT False,
+    external_url varchar(2000),
     content jsonb,
     meeting_id integer
         CONSTRAINT required_gruene_custom_page_meeting_id NOT NULL
@@ -1146,6 +1147,7 @@ CREATE TABLE gruene_custom_page_t (
 
 comment on column gruene_custom_page_t.icon is 'Name of a Material icon for the menu entry.';
 comment on column gruene_custom_page_t.published is 'Unpublished pages can only be seen by users with gruene_custom_page.can_manage.';
+comment on column gruene_custom_page_t.external_url is 'If set, the page is a link to this address (http or https). The menu entry opens it in a new tab, the content is not shown.';
 comment on column gruene_custom_page_t.content is 'List of the blocks of the page. Each block is an object with a type (text, media, gallery, html or iframe) and its properties.';
 
 

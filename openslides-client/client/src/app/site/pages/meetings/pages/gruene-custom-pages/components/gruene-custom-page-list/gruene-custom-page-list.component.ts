@@ -16,7 +16,13 @@ import { PromptService } from '@app/ui/modules/prompt-dialog';
 import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest } from 'rxjs';
 
-import { grueneMenuIcon, grueneMove, grueneSortPages } from '../../gruene-custom-page-logic';
+import {
+    grueneExternalUrl,
+    grueneMenuIcon,
+    grueneMove,
+    grueneSortPages,
+    grueneUrlHost
+} from '../../gruene-custom-page-logic';
 import { ViewGrueneCustomPage } from '../../view-models/view-gruene-custom-page';
 
 /**
@@ -65,6 +71,15 @@ export class GrueneCustomPageListComponent extends BaseMeetingComponent implemen
 
     public icon(page: ViewGrueneCustomPage): string {
         return grueneMenuIcon(page.icon);
+    }
+
+    /** Ä3: The address if the page is a link. */
+    public externalUrl(page: ViewGrueneCustomPage): string | null {
+        return grueneExternalUrl(page);
+    }
+
+    public urlHost(url: string): string {
+        return grueneUrlHost(url);
     }
 
     public groupNames(page: ViewGrueneCustomPage): string[] {

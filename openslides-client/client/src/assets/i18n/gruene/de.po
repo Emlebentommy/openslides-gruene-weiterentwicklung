@@ -1375,3 +1375,43 @@ msgstr "Steht auf der Redeliste"
 
 msgid "The participant is not part of this meeting."
 msgstr "Die Person gehört nicht zu dieser Veranstaltung."
+
+# Weiterentwicklungen II, Ä3: Eigene Seiten als externe Links
+msgid "Kind of page"
+msgstr "Art der Seite"
+
+msgid "Page with content"
+msgstr "Seite mit Inhalt"
+
+msgid "External link"
+msgstr "Externer Link"
+
+msgid "Address of the link"
+msgstr "Adresse des Links"
+
+msgid "The address must start with http:// or https://."
+msgstr "Die Adresse muss mit http:// oder https:// beginnen."
+
+msgid "The menu entry opens this address in a new tab and is marked with ↗."
+msgstr "Der Menüeintrag öffnet diese Adresse in einem neuen Tab und ist mit ↗ gekennzeichnet."
+
+msgid "The blocks of the page are kept but not shown while the page is a link."
+msgstr "Die Bausteine der Seite bleiben gespeichert, werden aber nicht angezeigt, solange die Seite ein Link ist."
+
+msgid "opens in a new tab"
+msgstr "öffnet sich in einem neuen Tab"
+
+msgid "Link to"
+msgstr "Link zu"
+
+msgid "This page is a link to another website. It opens in a new tab."
+msgstr "Diese Seite ist ein Link auf eine andere Webseite. Sie öffnet sich in einem neuen Tab."
+
+msgid "Open link"
+msgstr "Link öffnen"
+
+msgid "The address of the link must start with http:// or https://."
+msgstr "Die Adresse des Links muss mit http:// oder https:// beginnen."
+
+msgid "The address of the link is too long (at most {{max}} characters)."
+msgstr "Die Adresse des Links ist zu lang (höchstens {{max}} Zeichen)."

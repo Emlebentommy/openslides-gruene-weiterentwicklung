@@ -73,7 +73,8 @@ export function getActiveMeetingSubscriptionConfig(id: Id, settingsKeys: string[
                 // GRUENE: Eigene Seiten (Wunsch 5), for the menu
                 {
                     idField: `gruene_custom_page_ids`,
-                    fieldset: [`title`, `icon`, `weight`, `published`, `group_ids`, `meeting_id`]
+                    // GRUENE: external_url for Ä3 (Weiterentwicklungen II)
+                    fieldset: [`title`, `icon`, `weight`, `published`, `group_ids`, `meeting_id`, `external_url`]
                 },
                 {
                     idField: `group_ids`,

@@ -19,7 +19,14 @@ class GrueneCustomPageUpdate(UpdateAction):
 
     model = GrueneCustomPage()
     schema = DefaultSchema(GrueneCustomPage()).get_update_schema(
-        optional_properties=["title", "icon", "published", "content", "group_ids"],
+        optional_properties=[
+            "title",
+            "icon",
+            "published",
+            "content",
+            "group_ids",
+            "external_url",  # GRUENE: Ä3
+        ],
     )
     permission = Permissions.GrueneCustomPage.CAN_MANAGE
 

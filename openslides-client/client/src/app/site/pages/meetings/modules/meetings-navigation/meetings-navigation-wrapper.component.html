@@ -87,18 +87,39 @@
                 @if (grueneCustomPages.length) {
                     <mat-divider></mat-divider>
                     @for (page of grueneCustomPages; track page.id) {
-                        <a
-                            animate.enter="nav-slide-in"
-                            animate.leave="nav-slide-out"
-                            class="foreground-icon nav-item gruene-custom-page-entry"
-                            mat-menu-item
-                            routerLinkActive="active"
-                            [routerLink]="['custom-pages', page.id]"
-                            (click)="mobileAutoCloseNav()"
-                        >
-                            <mat-icon matListItemIcon>{{ grueneMenuIcon(page.icon) }}</mat-icon>
-                            <span class="nav-row-text" matListItemTitle>{{ page.title }}</span>
-                        </a>
+                        <!-- GRUENE: Ä3 (Weiterentwicklungen II), Seiten als externe Links -->
+                        @if (grueneExternalUrl(page); as url) {
+                            <a
+                                animate.enter="nav-slide-in"
+                                animate.leave="nav-slide-out"
+                                class="foreground-icon nav-item gruene-custom-page-entry"
+                                mat-menu-item
+                                rel="noopener noreferrer"
+                                target="_blank"
+                                [attr.aria-label]="page.title + ' (' + ('opens in a new tab' | translate) + ')'"
+                                [href]="url"
+                                (click)="mobileAutoCloseNav()"
+                            >
+                                <mat-icon matListItemIcon>{{ grueneMenuIcon(page.icon) }}</mat-icon>
+                                <span class="nav-row-text" matListItemTitle>
+                                    {{ page.title }}
+                                    <span aria-hidden="true" class="gruene-external-mark">↗</span>
+                                </span>
+                            </a>
+                        } @else {
+                            <a
+                                animate.enter="nav-slide-in"
+                                animate.leave="nav-slide-out"
+                                class="foreground-icon nav-item gruene-custom-page-entry"
+                                mat-menu-item
+                                routerLinkActive="active"
+                                [routerLink]="['custom-pages', page.id]"
+                                (click)="mobileAutoCloseNav()"
+                            >
+                                <mat-icon matListItemIcon>{{ grueneMenuIcon(page.icon) }}</mat-icon>
+                                <span class="nav-row-text" matListItemTitle>{{ page.title }}</span>
+                            </a>
+                        }
                     }
                 }
             }

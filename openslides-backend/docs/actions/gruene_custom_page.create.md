@@ -10,6 +10,7 @@
     published: boolean;  // default false
     content: Block[];    // see below
     group_ids: Id[];     // empty: everybody who can see the meeting
+    external_url: string;  // Ä3: http(s) address, empty: no link
 }
 ```
 
@@ -51,6 +52,12 @@ by its number and carry `message_args`.
 
 `meeting_mediafile_ids` is set to the files of all blocks. Everybody who can
 see the page may see and download these files.
+
+`external_url` (Weiterentwicklungen II, Ä3) makes the page a link: the menu
+entry opens the address in a new tab instead of the page. It must be an
+absolute `http` or `https` address without whitespace and at most 2,000
+characters. It is trimmed; an empty address is stored as `null`, and the page
+shows its content again. The content of a link page is kept but not shown.
 
 ## Permissions
 The request user needs `gruene_custom_page.can_manage`.

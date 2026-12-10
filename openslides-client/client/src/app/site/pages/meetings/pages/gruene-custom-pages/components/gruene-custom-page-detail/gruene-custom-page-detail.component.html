@@ -23,7 +23,19 @@
                 </div>
             }
             <h1 class="gruene-page-heading">{{ page.title }}</h1>
-            <os-gruene-custom-page-blocks [blocks]="page.content" />
+            <!-- Ä3 (Weiterentwicklungen II): Seiten als externe Links -->
+            @if (externalUrl; as url) {
+                <div class="gruene-link-page" data-cy="grueneCustomPageLink">
+                    <p>{{ 'This page is a link to another website. It opens in a new tab.' | translate }}</p>
+                    <a color="primary" mat-flat-button rel="noopener noreferrer" target="_blank" [href]="url">
+                        <mat-icon>open_in_new</mat-icon>
+                        {{ 'Open link' | translate }} ↗
+                    </a>
+                    <p class="gruene-link-url">{{ url }}</p>
+                </div>
+            } @else {
+                <os-gruene-custom-page-blocks [blocks]="page.content" />
+            }
         } @else if (loaded) {
             <p class="gruene-page-missing">{{ 'This page does not exist or you may not see it.' | translate }}</p>
         }

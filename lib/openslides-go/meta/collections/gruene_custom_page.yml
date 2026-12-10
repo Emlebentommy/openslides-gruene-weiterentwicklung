@@ -26,6 +26,12 @@ fields:
     default: false
     description: Unpublished pages can only be seen by users with gruene_custom_page.can_manage.
     restriction_mode: A
+  # GRUENE (Weiterentwicklungen II, Ä3): Seite als externer Link.
+  external_url:
+    type: string
+    maxLength: 2000
+    description: "If set, the page is a link to this address (http or https). The menu entry opens it in a new tab, the content is not shown."
+    restriction_mode: A
   content:
     type: JSON
     description: "List of the blocks of the page. Each block is an object with a type (text, media, gallery, html or iframe) and its properties."

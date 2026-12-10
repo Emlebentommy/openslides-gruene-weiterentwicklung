@@ -1,5 +1,6 @@
 // GRUENE: Eigene Seiten (Wunsch 5)
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute } from '@angular/router';
@@ -11,6 +12,7 @@ import { HeadBarModule } from '@app/ui/modules/head-bar';
 import { TranslatePipe } from '@ngx-translate/core';
 import { distinctUntilChanged, map, switchMap } from 'rxjs';
 
+import { grueneExternalUrl } from '../../gruene-custom-page-logic';
 import { GRUENE_CUSTOM_PAGES_SUBSCRIPTION } from '../../gruene-custom-pages.subscription';
 import { ViewGrueneCustomPage } from '../../view-models/view-gruene-custom-page';
 import { GrueneCustomPageBlocksComponent } from '../gruene-custom-page-blocks/gruene-custom-page-blocks.component';
@@ -23,7 +25,14 @@ import { GrueneCustomPageBlocksComponent } from '../gruene-custom-page-blocks/gr
     templateUrl: `./gruene-custom-page-detail.component.html`,
     styleUrls: [`./gruene-custom-page-detail.component.scss`],
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [HeadBarModule, MatCardModule, MatIconModule, TranslatePipe, GrueneCustomPageBlocksComponent]
+    imports: [
+        HeadBarModule,
+        MatButtonModule,
+        MatCardModule,
+        MatIconModule,
+        TranslatePipe,
+        GrueneCustomPageBlocksComponent
+    ]
 })
 export class GrueneCustomPageDetailComponent extends BaseMeetingComponent implements OnInit {
     public page: ViewGrueneCustomPage | null = null;
@@ -33,6 +42,11 @@ export class GrueneCustomPageDetailComponent extends BaseMeetingComponent implem
      * reported too early.
      */
     public loaded = false;
+
+    /** Ä3: The address if the page is a link. */
+    public get externalUrl(): string | null {
+        return grueneExternalUrl(this.page);
+    }
 
     public get canManage(): boolean {
         return this.operator.hasPerms(Permission.grueneCustomPageCanManage);

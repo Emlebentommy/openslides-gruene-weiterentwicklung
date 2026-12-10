@@ -106,6 +106,8 @@ export interface GrueneMenuPage {
     weight?: number;
     published?: boolean;
     group_ids?: Id[];
+    /** Ä3: The address if the page is a link. */
+    external_url?: string | null;
 }
 
 /**
@@ -442,4 +444,28 @@ export function grueneMove<T>(list: T[], from: number, to: number): T[] {
     const [entry] = result.splice(from, 1);
     result.splice(to, 0, entry);
     return result;
+}
+
+/** Ä3 (Weiterentwicklungen II): The arrow that marks links to other websites. */
+export const GRUENE_EXTERNAL_LINK_MARK = `↗`;
+
+/**
+ * Ä3: The address of a page that is a link, or null. Only absolute http and
+ * https addresses count, like the backend demands.
+ */
+export function grueneExternalUrl(page: { external_url?: string | null } | null | undefined): string | null {
+    const url = page?.external_url?.trim();
+    return url && grueneIsValidUrl(url) ? url : null;
+}
+
+/** Ä3: The host of an address for display, e.g. "antraege.gruene.de", or the address itself. */
+export function grueneUrlHost(url: string | null | undefined): string {
+    if (!url) {
+        return ``;
+    }
+    try {
+        return new URL(url).host || url;
+    } catch {
+        return url;
+    }
 }

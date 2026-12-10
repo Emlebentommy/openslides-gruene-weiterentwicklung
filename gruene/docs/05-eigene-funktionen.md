@@ -18,7 +18,7 @@ sich hier ein.
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
 | Abstimmungen | [Frauenvotum](#frauenvotum) | Weiterentwicklungen II |
-| Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
+| Veranstaltung | [Eigene Seiten](#eigene-seiten), auch als externe Links | Wunsch 5, Weiterentwicklungen II |
 | Teilnehmende | [Teilnehmende über den Sherpa-Import](#teilnehmende-über-den-sherpa-import) | Wunsch 3 |
 | Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
 | Teilnehmende | [Teilnehmende über den GrünesNetz-Namen hinzufügen](#teilnehmende-über-den-grünesnetz-namen-hinzufügen) | Wunsch 4 |
@@ -898,6 +898,25 @@ dem Handy steht er im Menü (☰).
   „Vorschau“ zeigt die Seite vor dem Speichern so, wie sie erscheinen wird.
   Eine Seite hat bis zu 100 Bausteine, eine Galerie bis zu 100 Bilder.
   Dateien und Bilder vorher unter „Dateien“ hochladen.
+- **Externe Links** (Weiterentwicklungen II, Ä3): Eine eigene Seite kann
+  statt Inhalt auf eine andere Webseite verweisen, z. B. auf Antragsgrün, die
+  Webseite des Landesverbands oder ein Formular. Im Editor unter „Art der
+  Seite“ „Externer Link“ wählen und die „Adresse des Links“ eintragen. Sie muss
+  mit `http://` oder `https://` beginnen. Titel, Symbol, „Sichtbar für“ und
+  „Veröffentlicht“ gelten wie bei anderen Seiten.
+  - Im Menü steht hinter dem Titel ein ↗. Ein Klick öffnet die Adresse in
+    einem neuen Tab, OpenSlides bleibt offen.
+  - In der Liste „Eigene Seiten“ hat der Eintrag ebenfalls ein ↗ und den
+    Hinweis „Link zu ‹Adresse›“. Ein Klick auf den Titel öffnet den Link,
+    „Bearbeiten“ steht wie bisher im Menü (⋮).
+  - Ruft jemand die Seite selbst auf (z. B. über ein Lesezeichen), steht dort
+    „Link öffnen ↗“.
+  - Bausteine, die eine Seite schon hatte, bleiben gespeichert, werden aber
+    nicht angezeigt. Mit „Seite mit Inhalt“ ist die Seite wieder wie vorher.
+    Dateien in diesen Bausteinen bleiben für alle, die die Seite sehen,
+    zugänglich; wer das nicht möchte, entfernt die Bausteine vor dem Umstellen.
+  - Datenschutz: Erst der Klick führt zur anderen Webseite. Beim Anzeigen des
+    Menüs wird nichts von dort geladen.
 - **Reihenfolge:** In der Liste „Eigene Seiten“ die Seiten am Griff links
   neben dem Symbol ziehen. In dieser Reihenfolge stehen sie auch im Menü.
 - **Veröffentlichen, zurückziehen, löschen:** über das Menü (⋮) einer Seite in
@@ -964,6 +983,13 @@ dem Handy steht er im Menü (☰).
   bekommen `allow-same-origin`, Adressen von OpenSlides selbst nicht. PDF-Dateien
   lädt der Client als Blob, weil der Mediendienst Dateien nur zum
   Herunterladen ausliefert.
+- Externe Links (Ä3): Feld `gruene_custom_page/external_url`, Migration
+  `mig_0916_gruene_custom_page_link`. `content.py` prüft die Adresse
+  (`gruene_check_external_url`), leer heißt `null`. Im Client
+  `grueneExternalUrl` in `gruene-custom-page-logic.ts` (nimmt nur http und
+  https), der Menüeintrag mit `target="_blank"` und `rel="noopener noreferrer"`
+  in `meetings-navigation-wrapper.component.html` (Stelle mit `GRUENE:`), das
+  Feld im Abo des Menüs in `active-meeting.subscription.ts`.
 - Tests: `openslides-backend/tests/system/action/gruene_custom_page/test_gruene_custom_page.py`,
   `gruene_custom_page_test.go` und `gruene-custom-page-logic.spec.ts`.
 
