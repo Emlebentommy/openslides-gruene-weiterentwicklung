@@ -45,7 +45,7 @@ Alle Dateien dazu liegen in `gruene/dokploy/`:
 
    ```
    OS_REGISTRY=<registry>/openslides
-   OS_TAG=4.3.9-gruene
+   OS_TAG=4.3.9-gruene-<Commit>   (Ausgabe von bauen.sh)
    OS_UPSTREAM_TAG=4.3.9
    GRUENE_SHERPA=testdaten
    ```
@@ -71,21 +71,34 @@ Benutzername `superadmin`, Passwort aus dem Datei-Mount `secrets/superadmin`
 
 ## Neue Version einspielen
 
-1. In der VM `git pull`, dann `bauen.sh` (lädt die neuen Images hoch).
-2. In Dokploy `OS_TAG` bzw. `OS_UPSTREAM_TAG` anpassen, falls sich die
-   Version geändert hat, und neu deployen. Bei gleichem Tag vorher unter
-   *Advanced* „Pull images“ einschalten oder die alten Images löschen.
-3. **Datenbank migrieren** (im Dokploy-Terminal des Containers
-   `backendManage`):
+1. **Images bauen** (in der VM): `git pull`, dann `bauen.sh`. Die Images
+   bekommen den Tag `<VERSION>-gruene-<Commit>`, z. B. `4.3.9-gruene-1f822bd`.
+2. **Datenbank sichern:** In Dokploy unter *Schedules* den Eintrag
+   „OpenSlides: Datenbank sichern“ mit *Run* starten (siehe unten).
+3. **Deployen:** In Dokploy `OS_TAG` auf den neuen Tag setzen (bei einem
+   Upstream-Update auch `OS_UPSTREAM_TAG`) und *Deploy* drücken.
+4. **Datenbank migrieren:** Schedule „OpenSlides: Datenbank migrieren“
+   starten. Das Log zeigt am Ende `current_migration_index` und
+   `target_migration_index`; beide müssen gleich sein.
+5. **Go-Dienste neu starten,** wenn sich der Migrationsstand geändert hat:
+   autoupdate, icc, projector, search und vote (Dokploy → Dienst →
+   *Logs/Containers* → Restart). Sie lesen neue Datentypen der Datenbank nur
+   beim Start (siehe `instanz.sh aktualisieren`).
 
-   ```bash
-   python openslides_backend/migrations/migrate.py stats
-   python openslides_backend/migrations/migrate.py migrate
-   ```
+### Schedules für Wartung
 
-4. Hat sich der Migrationsstand geändert, die Go-Dienste neu starten
-   (autoupdate, icc, projector, search, vote). Sie lesen neue Datentypen der
-   Datenbank nur beim Start (siehe `instanz.sh aktualisieren`).
+Befehle im Container laufen am einfachsten über *Schedules* des
+Compose-Dienstes (Zeitplan aus, nur manuell mit *Run*):
+
+| Name | Dienst | Befehl |
+|---|---|---|
+| OpenSlides: Migrationsstand anzeigen | `backendManage` | `export PGPASSWORD="$(cat "$DATABASE_PASSWORD_FILE")" && python openslides_backend/migrations/migrate.py stats` |
+| OpenSlides: Datenbank migrieren | `backendManage` | `export PGPASSWORD="$(cat "$DATABASE_PASSWORD_FILE")" && python openslides_backend/migrations/migrate.py migrate && python openslides_backend/migrations/migrate.py stats` |
+| OpenSlides: Datenbank sichern | `postgres` | `mkdir -p /var/lib/postgresql/data/sicherungen && pg_dump -U openslides -d openslides -Fc -f /var/lib/postgresql/data/sicherungen/openslides-$(date +%Y%m%d-%H%M).dump` |
+
+`PGPASSWORD` muss gesetzt werden: Beim normalen Start setzt es das
+Einstiegsskript des Backends, ein nachträglich ausgeführter Befehl hat es
+nicht und scheitert sonst mit „password authentication failed“.
 
 ## Was hier fehlt
 

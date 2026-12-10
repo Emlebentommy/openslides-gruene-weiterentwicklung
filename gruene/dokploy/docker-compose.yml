@@ -14,7 +14,7 @@
 #
 # Variablen (Dokploy → Environment):
 #   OS_REGISTRY      Registry mit den eigenen Images, z. B. registry.example.org/openslides
-#   OS_TAG           Tag der eigenen Images, z. B. 4.3.9-gruene
+#   OS_TAG           Tag der eigenen Images, z. B. 4.3.9-gruene-1f822bd
 #   OS_UPSTREAM_TAG  Tag der offiziellen Images, z. B. 4.3.9
 #   GRUENE_SHERPA    "testdaten" oder leer (siehe gruene/instanz/config.yml)
 #

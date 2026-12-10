@@ -11,12 +11,14 @@
 #   OS_REGISTRY=<registry>/openslides gruene/dokploy/bauen.sh [dienst …]
 #
 # Ohne Dienstnamen werden alle acht Dienste gebaut, die die Compose-Datei aus
-# der Registry erwartet: proxy client backend autoupdate icc projector search
+# der Registry erwartet (alle mit demselben Tag, auch unveränderte): proxy client backend autoupdate icc projector search
 # vote. auth und media kommen als offizielle Images von ghcr.io.
 #
 # Die Go-Dienste werden wie in gruene/scripts/instanz.sh mit der lokalen
 # Bibliothek lib/openslides-go gebaut (Docker-Ziel prod-gowork).
 #
+# OS_TAG=<tag> setzt den Tag selbst. Ohne Angabe: <VERSION>-gruene-<Commit>,
+# damit jede neue Version einen eigenen Tag hat und Dokploy sie sicher lädt.
 # OS_PUSH=0 baut nur und lädt nichts hoch.
 #
 set -euo pipefail
@@ -24,7 +26,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../.." && pwd)"
 REG="${OS_REGISTRY:?Bitte OS_REGISTRY setzen, z. B. registry.example.org/openslides}"
 VERSION="$(tr -d '[:space:]' < "$REPO_ROOT/VERSION")"
-TAG="${VERSION}-gruene"
+TAG="${OS_TAG:-${VERSION}-gruene-$(git -C "$REPO_ROOT" rev-parse --short=7 HEAD)}"
 PUSH="${OS_PUSH:-1}"
 
 ALLE=(proxy client backend autoupdate icc projector search vote)
