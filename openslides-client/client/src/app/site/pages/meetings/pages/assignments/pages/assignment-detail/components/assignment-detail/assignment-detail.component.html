@@ -144,6 +144,16 @@
                         </os-chip-select>
                     </div>
                 </div>
+                <!-- GRUENE: Wahlblöcke (Weiterentwicklungen III, 1) -->
+                @if (assignment.gruene_assignment_block; as grueneBlock) {
+                    <div class="gruene-assignment-block">
+                        <h4>{{ 'Election block' | translate }}</h4>
+                        <a [routerLink]="grueneBlock.getDetailStateUrl()">
+                            <mat-icon>account_tree</mat-icon>
+                            {{ grueneBlock.title }}
+                        </a>
+                    </div>
+                }
                 @if (sortedAttachments?.length) {
                     <div>
                         <h4>{{ 'Election documents' | translate }}</h4>
@@ -419,6 +429,23 @@
                         }
                     </mat-form-field>
                 </div>
+
+                <!-- GRUENE: Wahlblöcke (Weiterentwicklungen III, 1) -->
+                @if (grueneBlocksObservable | async; as grueneBlocks) {
+                    @if (grueneBlocks.length) {
+                        <div>
+                            <mat-form-field>
+                                <mat-label>{{ 'Election block' | translate }}</mat-label>
+                                <mat-select formControlName="gruene_assignment_block_id">
+                                    <mat-option [value]="null">{{ 'No election block' | translate }}</mat-option>
+                                    @for (block of grueneBlocks; track block.id) {
+                                        <mat-option [value]="block.id">{{ block.title }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    }
+                }
 
                 <!-- Number candidates -->
                 <div>

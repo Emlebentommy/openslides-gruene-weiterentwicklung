@@ -1415,3 +1415,85 @@ msgstr "Die Adresse des Links muss mit http:// oder https:// beginnen."
 
 msgid "The address of the link is too long (at most {{max}} characters)."
 msgstr "Die Adresse des Links ist zu lang (höchstens {{max}} Zeichen)."
+
+# Weiterentwicklungen III, 1: Wahlblöcke
+msgid "Election block"
+msgstr "Wahlblock"
+
+msgid "Election blocks"
+msgstr "Wahlblöcke"
+
+msgid "No election block"
+msgstr "Kein Wahlblock"
+
+msgid "New election block"
+msgstr "Neuer Wahlblock"
+
+msgid "An election block groups several elections, e.g. \"Wahl Landesvorstand\". Open a block to see all its elections and their candidates."
+msgstr "Ein Wahlblock fasst mehrere Wahlen zusammen, z. B. „Wahl Landesvorstand“. Ein Klick auf einen Wahlblock zeigt alle seine Wahlen mit den Kandidierenden."
+
+msgid "Title of the election block"
+msgstr "Titel des Wahlblocks"
+
+msgid "There are no election blocks yet."
+msgstr "Es gibt noch keine Wahlblöcke."
+
+msgid "Create one with the plus button."
+msgstr "Legen Sie einen mit dem Plus-Knopf an."
+
+msgid "1 election"
+msgstr "1 Wahl"
+
+msgid "{{count}} elections"
+msgstr "{{count}} Wahlen"
+
+msgid "1 candidate"
+msgstr "1 kandidierende Person"
+
+msgid "{{count}} candidates"
+msgstr "{{count}} Kandidierende"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Remove from the election block"
+msgstr "Aus dem Wahlblock nehmen"
+
+msgid "Application submitted"
+msgstr "Bewerbung eingereicht"
+
+msgid "No candidates yet."
+msgstr "Noch keine Kandidierenden."
+
+msgid "This election block has no elections yet."
+msgstr "Dieser Wahlblock enthält noch keine Wahlen."
+
+msgid "Add election to the block"
+msgstr "Wahl zum Wahlblock hinzufügen"
+
+msgid "moves from"
+msgstr "bisher in"
+
+msgid "All elections of the meeting are in this block."
+msgstr "Alle Wahlen der Veranstaltung sind in diesem Wahlblock."
+
+msgid "An election is in at most one block. New elections come last."
+msgstr "Eine Wahl gehört zu höchstens einem Wahlblock. Hinzugefügte Wahlen kommen ans Ende."
+
+msgid "This election block does not exist or you may not see it."
+msgstr "Diesen Wahlblock gibt es nicht oder Sie dürfen ihn nicht sehen."
+
+msgid "Delete the election block?"
+msgstr "Wahlblock löschen?"
+
+msgid "The elections stay, without election block."
+msgstr "Die Wahlen bleiben erhalten, nur ohne Wahlblock."
+
+msgid "An election block needs a title."
+msgstr "Ein Wahlblock braucht einen Titel."
+
+msgid "An election can only be in a block once."
+msgstr "Eine Wahl kann nur einmal im Wahlblock stehen."
+
+msgid "The election {{id}} does not belong to the meeting of the block."
+msgstr "Die Wahl {{id}} gehört nicht zur Veranstaltung des Wahlblocks."

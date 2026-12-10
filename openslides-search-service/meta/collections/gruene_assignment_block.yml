@@ -1,0 +1,28 @@
+# GRUENE: Wahlblöcke (Weiterentwicklungen III, 1). Ein Wahlblock fasst mehrere
+# Wahlen einer Veranstaltung zusammen, z. B. „Wahl Landesvorstand“ mit den
+# Wahlen der Landessprecher*innen und der Schatzmeister*in. Die Reihenfolge
+# der Wahlen im Block steht an assignment/gruene_assignment_block_weight.
+fields:
+  id:
+    type: number
+    restriction_mode: A
+    constant: true
+    required: true
+  title:
+    type: string
+    required: true
+    maxLength: 256
+    restriction_mode: A
+  assignment_ids:
+    type: relation-list
+    to: assignment/gruene_assignment_block_id
+    equal_fields: meeting_id
+    description: The elections of the block. Their order is assignment/gruene_assignment_block_weight.
+    restriction_mode: A
+  meeting_id:
+    type: relation
+    reference: meeting
+    to: meeting/gruene_assignment_block_ids
+    required: true
+    restriction_mode: A
+    constant: true

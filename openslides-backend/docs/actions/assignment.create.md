@@ -13,6 +13,7 @@
     number_poll_candidates: boolean;
     tag_ids: Id[];
     attachment_mediafile_ids: Id[];
+    gruene_assignment_block_id: Id;  // GRUENE: Wahlblöcke
 
 // Non-model fields for customizing the agenda item creation, optional
     agenda_create: boolean;
@@ -27,6 +28,9 @@
 
 ## Action
 Creates an assignment. For the agenda fields see [Agenda](https://github.com/OpenSlides/OpenSlides/wiki/Agenda#additional-fields-during-creation-of-agenda-content-objects).
+
+GRUENE (Wahlblöcke): With `gruene_assignment_block_id`, the assignment goes
+to the end of that election block.
 
 ## Permissions
 The user needs `assignment.can_manage`.

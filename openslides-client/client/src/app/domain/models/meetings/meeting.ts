@@ -272,6 +272,7 @@ export class Meeting extends BaseModel<Meeting> {
     // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
     public gruene_sherpa_rule_ids!: Id[]; // (gruene_sherpa_rule/meeting_id)[];
     public gruene_speech_box_entry_ids!: Id[]; // (gruene_speech_box_entry/meeting_id)[]; GRUENE: Redeboxen
+    public gruene_assignment_block_ids!: Id[]; // (gruene_assignment_block/meeting_id)[]; GRUENE: Wahlblöcke
     public gruene_sherpa_synced_at!: number | null;
     public gruene_sherpa_sync_result!: GrueneSherpaSyncResult | null;
     public poll_candidate_list_ids!: Id[]; // (poll_candidate_list/meeting_id)[];
@@ -529,6 +530,7 @@ export class Meeting extends BaseModel<Meeting> {
         `gruene_custom_page_ids`, // GRUENE: Wunsch 5
         `gruene_sherpa_rule_ids`, // GRUENE: Wunsch 3
         `gruene_speech_box_entry_ids`, // GRUENE: Redeboxen
+        `gruene_assignment_block_ids`, // GRUENE: Wahlblöcke
         `gruene_sherpa_synced_at`, // GRUENE: Wunsch 3
         `gruene_sherpa_sync_result`, // GRUENE: Wunsch 3
         `gruene_vote_card_enabled`, // GRUENE: Wunsch 8

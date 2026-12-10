@@ -1,0 +1,82 @@
+<!-- GRUENE: Wahlblöcke (Weiterentwicklungen III, 1) -->
+<os-head-bar
+    prevUrl=".."
+    [hasMainButton]="canManage"
+    [mainActionTooltip]="'New election block' | translate"
+    [nav]="false"
+    (mainEvent)="startCreating()"
+>
+    <div class="title-slot">
+        <h2>{{ 'Election blocks' | translate }}</h2>
+    </div>
+</os-head-bar>
+
+<mat-card class="os-card spacer-bottom-60">
+    <mat-card-content>
+        <p class="gruene-intro">
+            {{
+                'An election block groups several elections, e.g. "Wahl Landesvorstand". Open a block to see all its elections and their candidates.'
+                    | translate
+            }}
+        </p>
+
+        @if (creating) {
+            <form
+                class="gruene-create"
+                data-cy="grueneAssignmentBlockCreate"
+                (submit)="$event.preventDefault(); create()"
+            >
+                <mat-form-field class="gruene-create-title" subscriptSizing="dynamic">
+                    <mat-label>{{ 'Title of the election block' | translate }}</mat-label>
+                    <input
+                        #titleInput
+                        autocomplete="off"
+                        matInput
+                        maxlength="256"
+                        name="title"
+                        required
+                        [value]="newTitle"
+                        (input)="newTitle = titleInput.value"
+                    />
+                </mat-form-field>
+                <button color="primary" mat-flat-button type="submit" [disabled]="busy || !newTitle.trim()">
+                    {{ 'Create' | translate }}
+                </button>
+                <button mat-button type="button" (click)="cancelCreating()">{{ 'Cancel' | translate }}</button>
+            </form>
+        }
+
+        <div class="gruene-blocks">
+            @for (block of blocks; track block.id) {
+                <a class="gruene-block" data-cy="grueneAssignmentBlock" [routerLink]="[block.id]">
+                    <mat-icon class="gruene-block-icon">account_tree</mat-icon>
+                    <div class="gruene-block-info">
+                        <span class="gruene-block-title">{{ block.title }}</span>
+                        <span class="gruene-block-meta">
+                            {{ electionsText(assignments(block).length) }} ·
+                            {{ candidatesText(candidateCount(block)) }}
+                        </span>
+                        @if (assignments(block).length) {
+                            <span class="gruene-block-elections">
+                                @for (assignment of assignments(block); track assignment.id; let last = $last) {
+                                    {{ assignment.title }}
+                                    @if (!last) {
+                                        <span class="gruene-separator">·</span>
+                                    }
+                                }
+                            </span>
+                        }
+                    </div>
+                    <mat-icon class="gruene-chevron">chevron_right</mat-icon>
+                </a>
+            } @empty {
+                <p class="gruene-empty">
+                    {{ 'There are no election blocks yet.' | translate }}
+                    @if (canManage) {
+                        {{ 'Create one with the plus button.' | translate }}
+                    }
+                </p>
+            }
+        </div>
+    </mat-card-content>
+</mat-card>

@@ -1,0 +1,185 @@
+<!-- GRUENE: Wahlblöcke (Weiterentwicklungen III, 1) -->
+<os-head-bar prevUrl=".." [nav]="false">
+    <div class="title-slot">
+        <h2>{{ block?.title ?? ('Election block' | translate) }}</h2>
+    </div>
+    <div class="menu-slot">
+        @if (canManage && block) {
+            <button mat-icon-button type="button" [matMenuTriggerFor]="blockMenu" [matTooltip]="'More' | translate">
+                <mat-icon>more_vert</mat-icon>
+            </button>
+        }
+    </div>
+</os-head-bar>
+
+<mat-menu #blockMenu="matMenu">
+    <button mat-menu-item (click)="startRenaming()">
+        <mat-icon>edit</mat-icon>
+        <span>{{ 'Rename' | translate }}</span>
+    </button>
+    <button class="red-warning-text" mat-menu-item (click)="delete()">
+        <mat-icon>delete</mat-icon>
+        <span>{{ 'Delete' | translate }}</span>
+    </button>
+</mat-menu>
+
+<div class="gruene-block-page spacer-bottom-60">
+    @if (block) {
+        <mat-card class="os-card">
+            <mat-card-content>
+                @if (renaming) {
+                    <form class="gruene-rename" (submit)="$event.preventDefault(); rename()">
+                        <mat-form-field class="gruene-rename-title" subscriptSizing="dynamic">
+                            <mat-label>{{ 'Title of the election block' | translate }}</mat-label>
+                            <input
+                                #titleInput
+                                autocomplete="off"
+                                matInput
+                                maxlength="256"
+                                name="title"
+                                required
+                                [value]="newTitle"
+                                (input)="newTitle = titleInput.value"
+                            />
+                        </mat-form-field>
+                        <button color="primary" mat-flat-button type="submit" [disabled]="busy || !newTitle.trim()">
+                            {{ 'Save' | translate }}
+                        </button>
+                        <button mat-button type="button" (click)="cancelRenaming()">{{ 'Cancel' | translate }}</button>
+                    </form>
+                } @else {
+                    <div class="gruene-block-head">
+                        <mat-icon>account_tree</mat-icon>
+                        <h1>{{ block.title }}</h1>
+                    </div>
+                }
+                <p class="gruene-block-summary" data-cy="grueneAssignmentBlockSummary">
+                    {{ electionsText(assignments.length) }} · {{ candidatesText(totalCandidates()) }}
+                </p>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- The elections of the block with their candidates -->
+        @for (assignment of assignments; track assignment.id; let index = $index, first = $first, last = $last) {
+            <mat-card class="os-card gruene-election" data-cy="grueneAssignmentBlockElection">
+                <mat-card-content>
+                    <div class="gruene-election-head">
+                        <span class="gruene-position">{{ index + 1 }}</span>
+                        <a class="gruene-election-title" [routerLink]="assignment.getDetailStateUrl()">
+                            {{ assignment.title }}
+                        </a>
+                        <span class="gruene-spacer"></span>
+                        @if (canManage) {
+                            <div class="gruene-election-actions">
+                                <button
+                                    mat-icon-button
+                                    type="button"
+                                    [attr.aria-label]="'Move up' | translate"
+                                    [disabled]="busy || first"
+                                    [matTooltip]="'Move up' | translate"
+                                    (click)="move(index, index - 1)"
+                                >
+                                    <mat-icon>arrow_upward</mat-icon>
+                                </button>
+                                <button
+                                    mat-icon-button
+                                    type="button"
+                                    [attr.aria-label]="'Move down' | translate"
+                                    [disabled]="busy || last"
+                                    [matTooltip]="'Move down' | translate"
+                                    (click)="move(index, index + 1)"
+                                >
+                                    <mat-icon>arrow_downward</mat-icon>
+                                </button>
+                                <button
+                                    mat-icon-button
+                                    type="button"
+                                    [attr.aria-label]="'Remove from the election block' | translate"
+                                    [disabled]="busy"
+                                    [matTooltip]="'Remove from the election block' | translate"
+                                    (click)="remove(assignment)"
+                                >
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                    <div class="gruene-election-meta">
+                        <span class="gruene-chip gruene-chip-phase">{{ assignment.phaseString | translate }}</span>
+                        @if (assignment.open_posts) {
+                            <span class="gruene-chip">
+                                {{ 'Number of persons to be elected' | translate }}: {{ assignment.open_posts }}
+                            </span>
+                        }
+                        <span class="gruene-chip">{{ candidatesText(candidates(assignment).length) }}</span>
+                    </div>
+                    @if (candidates(assignment).length) {
+                        <ol class="gruene-candidates" data-cy="grueneAssignmentBlockCandidates">
+                            @for (candidate of candidates(assignment); track candidate.id) {
+                                <li class="gruene-candidate">
+                                    <span class="gruene-candidate-name">{{ candidateName(candidate) }}</span>
+                                    @if (candidate.gruene_application_submitted_at) {
+                                        <mat-icon
+                                            class="gruene-application"
+                                            [matTooltip]="'Application submitted' | translate"
+                                        >
+                                            description
+                                        </mat-icon>
+                                    }
+                                </li>
+                            }
+                        </ol>
+                    } @else {
+                        <p class="gruene-no-candidates">{{ 'No candidates yet.' | translate }}</p>
+                    }
+                </mat-card-content>
+            </mat-card>
+        } @empty {
+            <mat-card class="os-card">
+                <mat-card-content>
+                    <p class="gruene-hint">{{ 'This election block has no elections yet.' | translate }}</p>
+                </mat-card-content>
+            </mat-card>
+        }
+
+        <!-- Put elections into the block -->
+        @if (canManage) {
+            <mat-card class="os-card" data-cy="grueneAssignmentBlockAdd">
+                <mat-card-content>
+                    <mat-form-field class="gruene-add" subscriptSizing="dynamic">
+                        <mat-label>{{ 'Add election to the block' | translate }}</mat-label>
+                        <mat-select
+                            #addSelect
+                            [disabled]="busy || !addable.length"
+                            (selectionChange)="add($event.value); addSelect.value = null"
+                        >
+                            @for (assignment of addable; track assignment.id) {
+                                <mat-option [value]="assignment.id">
+                                    {{ assignment.title }}
+                                    @if (otherBlockTitle(assignment); as other) {
+                                        <span class="gruene-other-block">
+                                            ({{ 'moves from' | translate }} {{ other }})
+                                        </span>
+                                    }
+                                </mat-option>
+                            }
+                        </mat-select>
+                    </mat-form-field>
+                    @if (!addable.length) {
+                        <p class="gruene-hint">{{ 'All elections of the meeting are in this block.' | translate }}</p>
+                    } @else {
+                        <p class="gruene-hint">
+                            {{ 'An election is in at most one block. New elections come last.' | translate }}
+                        </p>
+                    }
+                </mat-card-content>
+            </mat-card>
+        }
+    } @else if (loaded) {
+        <mat-card class="os-card">
+            <mat-card-content>
+                <p>{{ 'This election block does not exist or you may not see it.' | translate }}</p>
+            </mat-card-content>
+        </mat-card>
+    }
+</div>

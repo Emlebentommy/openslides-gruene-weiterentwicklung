@@ -76,7 +76,8 @@ export class AssignmentRepositoryService extends BaseAgendaItemAndListOfSpeakers
             open_posts: model.open_posts,
             phase: model.phase,
             tag_ids: model.tag_ids === null ? [] : model.tag_ids,
-            title: model.title
+            title: model.title,
+            gruene_assignment_block_id: model.gruene_assignment_block_id // GRUENE: Wahlblöcke
         };
     }
 }

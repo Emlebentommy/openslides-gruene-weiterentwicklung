@@ -76,6 +76,11 @@ export function getActiveMeetingSubscriptionConfig(id: Id, settingsKeys: string[
                     // GRUENE: external_url for Ä3 (Weiterentwicklungen II)
                     fieldset: [`title`, `icon`, `weight`, `published`, `group_ids`, `meeting_id`, `external_url`]
                 },
+                // GRUENE: Wahlblöcke (Weiterentwicklungen III, 1), the titles for the elections
+                {
+                    idField: `gruene_assignment_block_ids`,
+                    fieldset: [`title`, `meeting_id`]
+                },
                 {
                     idField: `group_ids`,
                     fieldset: [

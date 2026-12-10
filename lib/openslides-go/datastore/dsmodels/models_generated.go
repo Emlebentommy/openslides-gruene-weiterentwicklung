@@ -179,6 +179,8 @@ type Assignment struct {
 	CandidateIDs                   []int
 	DefaultPollDescription         string
 	Description                    string
+	GrueneAssignmentBlockID        dsfetch.Maybe[int]
+	GrueneAssignmentBlockWeight    int
 	HistoryEntryIDs                []int
 	ID                             int
 	ListOfSpeakersID               int
@@ -194,6 +196,7 @@ type Assignment struct {
 	AgendaItem                     *dsfetch.Maybe[AgendaItem]
 	AttachmentMeetingMediafileList []MeetingMediafile
 	CandidateList                  []AssignmentCandidate
+	GrueneAssignmentBlock          *dsfetch.Maybe[GrueneAssignmentBlock]
 	HistoryEntryList               []HistoryEntry
 	ListOfSpeakers                 *ListOfSpeakers
 	Meeting                        *Meeting
@@ -213,6 +216,8 @@ func (b *assignmentBuilder) lazy(ds *Fetch, id int) *Assignment {
 	ds.Assignment_CandidateIDs(id).Lazy(&c.CandidateIDs)
 	ds.Assignment_DefaultPollDescription(id).Lazy(&c.DefaultPollDescription)
 	ds.Assignment_Description(id).Lazy(&c.Description)
+	ds.Assignment_GrueneAssignmentBlockID(id).Lazy(&c.GrueneAssignmentBlockID)
+	ds.Assignment_GrueneAssignmentBlockWeight(id).Lazy(&c.GrueneAssignmentBlockWeight)
 	ds.Assignment_HistoryEntryIDs(id).Lazy(&c.HistoryEntryIDs)
 	ds.Assignment_ID(id).Lazy(&c.ID)
 	ds.Assignment_ListOfSpeakersID(id).Lazy(&c.ListOfSpeakersID)
@@ -264,6 +269,17 @@ func (b *assignmentBuilder) CandidateList() *assignmentCandidateBuilder {
 			idField:  "CandidateIDs",
 			relField: "CandidateList",
 			many:     true,
+		},
+	}
+}
+
+func (b *assignmentBuilder) GrueneAssignmentBlock() *grueneAssignmentBlockBuilder {
+	return &grueneAssignmentBlockBuilder{
+		builder: builder[grueneAssignmentBlockBuilder, *grueneAssignmentBlockBuilder, GrueneAssignmentBlock]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneAssignmentBlockID",
+			relField: "GrueneAssignmentBlock",
 		},
 	}
 }
@@ -1304,6 +1320,66 @@ func (r *Fetch) GrueneAiAccess(ids ...int) *grueneAiAccessBuilder {
 	}
 }
 
+// GrueneAssignmentBlock has all fields from gruene_assignment_block.
+type GrueneAssignmentBlock struct {
+	AssignmentIDs  []int
+	ID             int
+	MeetingID      int
+	Title          string
+	AssignmentList []Assignment
+	Meeting        *Meeting
+}
+
+type grueneAssignmentBlockBuilder struct {
+	builder[grueneAssignmentBlockBuilder, *grueneAssignmentBlockBuilder, GrueneAssignmentBlock]
+}
+
+func (b *grueneAssignmentBlockBuilder) lazy(ds *Fetch, id int) *GrueneAssignmentBlock {
+	c := GrueneAssignmentBlock{}
+	ds.GrueneAssignmentBlock_AssignmentIDs(id).Lazy(&c.AssignmentIDs)
+	ds.GrueneAssignmentBlock_ID(id).Lazy(&c.ID)
+	ds.GrueneAssignmentBlock_MeetingID(id).Lazy(&c.MeetingID)
+	ds.GrueneAssignmentBlock_Title(id).Lazy(&c.Title)
+	return &c
+}
+
+func (b *grueneAssignmentBlockBuilder) Preload(rel builderWrapperI) *grueneAssignmentBlockBuilder {
+	b.builder.Preload(rel)
+	return b
+}
+
+func (b *grueneAssignmentBlockBuilder) AssignmentList() *assignmentBuilder {
+	return &assignmentBuilder{
+		builder: builder[assignmentBuilder, *assignmentBuilder, Assignment]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "AssignmentIDs",
+			relField: "AssignmentList",
+			many:     true,
+		},
+	}
+}
+
+func (b *grueneAssignmentBlockBuilder) Meeting() *meetingBuilder {
+	return &meetingBuilder{
+		builder: builder[meetingBuilder, *meetingBuilder, Meeting]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "MeetingID",
+			relField: "Meeting",
+		},
+	}
+}
+
+func (r *Fetch) GrueneAssignmentBlock(ids ...int) *grueneAssignmentBlockBuilder {
+	return &grueneAssignmentBlockBuilder{
+		builder: builder[grueneAssignmentBlockBuilder, *grueneAssignmentBlockBuilder, GrueneAssignmentBlock]{
+			ids:   ids,
+			fetch: r,
+		},
+	}
+}
+
 // GrueneCustomPage has all fields from gruene_custom_page.
 type GrueneCustomPage struct {
 	Content              json.RawMessage
@@ -1996,6 +2072,7 @@ type Meeting struct {
 	GroupIDs                                     []int
 	GrueneApplicationFields                      json.RawMessage
 	GrueneApplicationsEnabled                    bool
+	GrueneAssignmentBlockIDs                     []int
 	GrueneCustomPageIDs                          []int
 	GrueneNotifyAdminsNewApplication             bool
 	GrueneNotifyAdminsNewMotion                  bool
@@ -2205,6 +2282,7 @@ type Meeting struct {
 	FontRegular                                  *dsfetch.Maybe[MeetingMediafile]
 	ForwardedMotionList                          []Motion
 	GroupList                                    []Group
+	GrueneAssignmentBlockList                    []GrueneAssignmentBlock
 	GrueneCustomPageList                         []GrueneCustomPage
 	GrueneSherpaRuleList                         []GrueneSherpaRule
 	GrueneSpeechBoxEntryList                     []GrueneSpeechBoxEntry
@@ -2361,6 +2439,7 @@ func (b *meetingBuilder) lazy(ds *Fetch, id int) *Meeting {
 	ds.Meeting_GroupIDs(id).Lazy(&c.GroupIDs)
 	ds.Meeting_GrueneApplicationFields(id).Lazy(&c.GrueneApplicationFields)
 	ds.Meeting_GrueneApplicationsEnabled(id).Lazy(&c.GrueneApplicationsEnabled)
+	ds.Meeting_GrueneAssignmentBlockIDs(id).Lazy(&c.GrueneAssignmentBlockIDs)
 	ds.Meeting_GrueneCustomPageIDs(id).Lazy(&c.GrueneCustomPageIDs)
 	ds.Meeting_GrueneNotifyAdminsNewApplication(id).Lazy(&c.GrueneNotifyAdminsNewApplication)
 	ds.Meeting_GrueneNotifyAdminsNewMotion(id).Lazy(&c.GrueneNotifyAdminsNewMotion)
@@ -2956,6 +3035,18 @@ func (b *meetingBuilder) GroupList() *groupBuilder {
 			parent:   b,
 			idField:  "GroupIDs",
 			relField: "GroupList",
+			many:     true,
+		},
+	}
+}
+
+func (b *meetingBuilder) GrueneAssignmentBlockList() *grueneAssignmentBlockBuilder {
+	return &grueneAssignmentBlockBuilder{
+		builder: builder[grueneAssignmentBlockBuilder, *grueneAssignmentBlockBuilder, GrueneAssignmentBlock]{
+			fetch:    b.fetch,
+			parent:   b,
+			idField:  "GrueneAssignmentBlockIDs",
+			relField: "GrueneAssignmentBlockList",
 			many:     true,
 		},
 	}

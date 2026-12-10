@@ -22,9 +22,11 @@ from ..list_of_speakers.list_of_speakers_creation import (
 )
 from ..meeting_mediafile.attachment_mixin import AttachmentMixin
 from ..speaker.create import SpeakerCreateAction
+from .gruene_assignment_block import GrueneAssignmentBlockMixin  # GRUENE: Wahlblöcke
 
 
 class AssignmentCreate(
+    GrueneAssignmentBlockMixin,  # GRUENE: Wahlblöcke
     AttachmentMixin,
     SequentialNumbersMixin,
     CreateActionWithDependencies,
@@ -34,7 +36,9 @@ class AssignmentCreate(
     dependencies = [AgendaItemCreate, ListOfSpeakersCreate]
 
 
-class AssignmentUpdate(AttachmentMixin, UpdateAction):
+class AssignmentUpdate(
+    GrueneAssignmentBlockMixin, AttachmentMixin, UpdateAction  # GRUENE: Wahlblöcke
+):
     def update_instance(self, instance: dict[str, Any]) -> dict[str, Any]:
         if instance.get("phase") == "voting":
             assignment = self.datastore.get(
@@ -105,6 +109,7 @@ class AssignmentActionSet(ActionSet):
             "default_poll_description",
             "number_poll_candidates",
             "tag_ids",
+            "gruene_assignment_block_id",  # GRUENE: Wahlblöcke
         ],
         additional_optional_fields={
             **agenda_creation_properties,
@@ -120,6 +125,8 @@ class AssignmentActionSet(ActionSet):
             "default_poll_description",
             "number_poll_candidates",
             "tag_ids",
+            "gruene_assignment_block_id",  # GRUENE: Wahlblöcke
+            "gruene_assignment_block_weight",  # GRUENE: Wahlblöcke
         ],
         additional_optional_fields={"attachment_mediafile_ids": id_list_schema},
     )

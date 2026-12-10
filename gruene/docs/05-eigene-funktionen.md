@@ -17,6 +17,7 @@ sich hier ein.
 | Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
+| Wahlen | [Wahlblöcke](#wahlblöcke) | Weiterentwicklungen III |
 | Abstimmungen | [Frauenvotum](#frauenvotum) | Weiterentwicklungen II |
 | Veranstaltung | [Eigene Seiten](#eigene-seiten), auch als externe Links | Wunsch 5, Weiterentwicklungen II |
 | Teilnehmende | [Teilnehmende über den Sherpa-Import](#teilnehmende-über-den-sherpa-import) | Wunsch 3 |
@@ -793,6 +794,79 @@ die Admins der Veranstaltung fest.
 - Tests: `openslides-backend/tests/system/action/assignment_candidate/test_gruene_application.py`,
   `gruene_assignment_candidate_test.go` und die Client-Tests
   `gruene-application*.spec.ts`.
+
+## Wahlblöcke
+
+Ein Wahlblock fasst mehrere Wahlen einer Veranstaltung zusammen, z. B. „Wahl
+Landesvorstand“ mit „Wahl der Landessprecherin“, „Wahl der/des
+Landessprecher*in (offener Platz)“ und „Wahl der/des Schatzmeister*in“. Wer
+einen Wahlblock öffnet, sieht alle seine Wahlen und deren Kandidierende auf
+einer Seite.
+
+- **Wo:** Wahlen → Menü (⋮) → „Wahlblöcke“. Die Seite listet alle Wahlblöcke
+  mit der Zahl ihrer Wahlen und Kandidierenden und den Titeln der Wahlen. Ein
+  Klick öffnet den Wahlblock.
+- **Wer:** Wahlblöcke sehen alle, die Wahlen sehen dürfen („Darf Wahlen
+  sehen“). Anlegen, umbenennen, löschen und Wahlen zuordnen darf, wer Wahlen
+  verwalten darf („Darf Wahlen verwalten“).
+- **Anlegen:** Auf der Seite „Wahlblöcke“ den Plus-Knopf, einen Titel
+  eingeben, „Erstellen“. Danach öffnet sich der neue Wahlblock.
+- **Wahlen zuordnen:** Im Wahlblock unten „Wahl zum Wahlblock hinzufügen“. Die
+  Auswahl bietet alle Wahlen der Veranstaltung an, die nicht in diesem Block
+  sind. Eine Wahl ist in höchstens einem Wahlblock; steht sie schon in einem
+  anderen, steht das dahinter („bisher in …“), und sie wechselt in diesen.
+  Neue Wahlen kommen ans Ende. Alternativ im Formular einer Wahl das Feld
+  „Wahlblock“ (erscheint, sobald es Wahlblöcke gibt); auch dort kommt die Wahl
+  ans Ende des Blocks.
+- **Reihenfolge:** Mit den Pfeilen neben einer Wahl. Mit ✕ („Aus dem Wahlblock
+  nehmen“) verlässt eine Wahl den Block; sie selbst bleibt erhalten.
+- **Ansicht eines Wahlblocks:** Oben Titel und z. B. „3 Wahlen · 7
+  Kandidierende“. Darunter jede Wahl in ihrer Reihenfolge, nummeriert, mit
+  Phase (z. B. „Offen“ oder „Im Wahlvorgang“), „Anzahl der zu wählenden
+  Personen“ und der Liste der Kandidierenden in ihrer Reihenfolge. Ein Symbol
+  neben dem Namen zeigt eine eingereichte [Bewerbung](#bewerbungen). Ein Klick
+  auf den Titel einer Wahl öffnet sie wie gewohnt, dort laufen Kandidaturen
+  und Wahlgänge unverändert.
+- **In der Liste der Wahlen** steht unter dem Titel einer Wahl ihr Wahlblock.
+  Der Filter „Wahlblock“ zeigt nur die Wahlen eines Blocks (oder die ohne
+  Block). In der Wahl selbst steht der Wahlblock als Link.
+- **Umbenennen und löschen:** Im Wahlblock über das Menü (⋮). Löschen fragt
+  vorher nach; die Wahlen bleiben erhalten, nur ohne Wahlblock.
+- **Kopieren:** Wird die Veranstaltung kopiert (z. B. aus einer Vorlage) oder
+  importiert, kommen die Wahlblöcke mit ihren Wahlen in derselben Reihenfolge
+  mit.
+- **Nicht enthalten:** Ein Wahlblock hat keinen eigenen Tagesordnungspunkt,
+  keine Redeliste und keine Folie für den Projektor. Projiziert werden wie
+  bisher die einzelnen Wahlen.
+
+**Technik** (für die Weiterentwicklung):
+
+- Neue Sammlung `gruene_assignment_block` mit `title`, `assignment_ids` und
+  `meeting_id`, dazu `assignment/gruene_assignment_block_id` und
+  `assignment/gruene_assignment_block_weight` (Position im Block) und
+  `meeting/gruene_assignment_block_ids`. Migration
+  `mig_0917_gruene_assignment_blocks`.
+- Backend: Aktionen `gruene_assignment_block.create`, `.update` und `.delete`
+  in `openslides-backend/openslides_backend/action/actions/gruene_assignment_block/`.
+  `.update` mit `assignment_ids` setzt Block und Position der Wahlen über
+  `assignment.update`. `assignment.create` und `assignment.update` nehmen
+  `gruene_assignment_block_id` an und hängen die Wahl ans Ende des Blocks
+  (`assignment/gruene_assignment_block.py`, Stellen mit `GRUENE:` in
+  `assignment/create_update_delete.py`). Beschreibung in
+  `openslides-backend/docs/actions/gruene_assignment_block.*.md`.
+- Leserechte: `openslides-autoupdate-service/internal/restrict/collection/gruene_assignment_block.go`
+  (wie Wahlen: `assignment.can_see`), eingebunden in `collection.go` und
+  `restrict.go`. Test `gruene_assignment_block_test.go`.
+- Client: `openslides-client/client/src/app/site/pages/meetings/pages/assignments/modules/gruene-assignment-blocks/`
+  (Liste, Wahlblock, Logik mit Tests in `gruene-assignment-block-logic.ts`),
+  Modell in `domain/models/gruene-assignment-blocks/`, Repository in
+  `gateways/repositories/gruene-assignment-blocks/`. Route `blocks` in
+  `assignments-routing.module.ts`, Menüeintrag, Zeile unter dem Titel und
+  Filter in der Liste der Wahlen, Anzeige und Feld in der Wahl, Beziehungen in
+  `relations.ts`, Titel der Blöcke im Abo der Veranstaltung
+  (`active-meeting.subscription.ts`). Stellen mit `GRUENE:`.
+- Tests: `openslides-backend/tests/system/action/gruene_assignment_block/test_gruene_assignment_block.py`,
+  `gruene_assignment_block_test.go` und `gruene-assignment-block-logic.spec.ts`.
 
 ## Frauenvotum
 

@@ -471,6 +471,7 @@ func sortRestrictModeIDs(data map[collection.CM]set.Set[int]) []collection.CM {
 var collectionOrder = map[string]int{
 	"agenda_item":                      1,
 	"assignment":                       2,
+	"gruene_assignment_block":          2, // GRUENE: Wahlblöcke
 	"assignment_candidate":             3,
 	"chat_group":                       4,
 	"chat_message":                     5,

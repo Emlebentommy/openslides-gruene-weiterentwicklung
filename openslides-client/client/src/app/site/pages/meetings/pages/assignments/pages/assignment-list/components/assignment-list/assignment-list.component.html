@@ -40,6 +40,13 @@
             <div class="title-line ellipsis-overflow">
                 {{ assignment.getListTitle() }}
             </div>
+            <!-- GRUENE: Wahlblöcke (Weiterentwicklungen III, 1) -->
+            @if (assignment.gruene_assignment_block; as grueneBlock) {
+                <div class="gruene-block-line ellipsis-overflow">
+                    <mat-icon>account_tree</mat-icon>
+                    {{ grueneBlock.title }}
+                </div>
+            }
             @if (vp.isMobile) {
                 <mat-basic-chip
                     class="bg-primary ellipsis-overflow"
@@ -102,6 +109,11 @@
             <button *osPerms="permission.assignmentCanManage" mat-menu-item (click)="toggleMultiSelect()">
                 <mat-icon>library_add</mat-icon>
                 <span>{{ 'Multiselect' | translate }}</span>
+            </button>
+            <!-- GRUENE: Wahlblöcke (Weiterentwicklungen III, 1) -->
+            <button mat-menu-item [routerLink]="['/', activeMeetingId, 'assignments', 'blocks']">
+                <mat-icon>account_tree</mat-icon>
+                <span>{{ 'Election blocks' | translate }}</span>
             </button>
             <button mat-menu-item (click)="downloadAssignmentButton()">
                 <mat-icon>archive</mat-icon>
