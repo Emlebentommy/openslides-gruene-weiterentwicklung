@@ -1,8 +1,8 @@
 # Notes for Claude Code
 
 This repo is a fork of OpenSlides 4 for Bündnis 90/Die Grünen. The OpenSlides
-main repo has its submodules vendored in. User-facing docs are in German
-(`.github/README.md`, `gruene/docs/`). Write German for anything users read.
+main repo has its submodules vendored in. `.github/README.md` is in English, the
+guides in `gruene/docs/` and all texts in the app are in German.
 
 ## Layout
 
