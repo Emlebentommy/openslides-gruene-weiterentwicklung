@@ -1059,6 +1059,24 @@ func (r *Fetch) Assignment_Description(assignmentID int) *ValueString {
 	return &ValueString{fetch: r, key: key}
 }
 
+func (r *Fetch) Assignment_GrueneAssignmentBlockID(assignmentID int) *ValueMaybeInt {
+	key, err := dskey.FromParts("assignment", assignmentID, "gruene_assignment_block_id")
+	if err != nil {
+		return &ValueMaybeInt{err: err}
+	}
+
+	return &ValueMaybeInt{fetch: r, key: key}
+}
+
+func (r *Fetch) Assignment_GrueneAssignmentBlockWeight(assignmentID int) *ValueInt {
+	key, err := dskey.FromParts("assignment", assignmentID, "gruene_assignment_block_weight")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key}
+}
+
 func (r *Fetch) Assignment_HistoryEntryIDs(assignmentID int) *ValueIntSlice {
 	key, err := dskey.FromParts("assignment", assignmentID, "history_entry_ids")
 	if err != nil {
@@ -1824,6 +1842,42 @@ func (r *Fetch) GrueneAiAccess_UserID(grueneAiAccessID int) *ValueInt {
 	return &ValueInt{fetch: r, key: key, required: true}
 }
 
+func (r *Fetch) GrueneAssignmentBlock_AssignmentIDs(grueneAssignmentBlockID int) *ValueIntSlice {
+	key, err := dskey.FromParts("gruene_assignment_block", grueneAssignmentBlockID, "assignment_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneAssignmentBlock_ID(grueneAssignmentBlockID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_assignment_block", grueneAssignmentBlockID, "id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneAssignmentBlock_MeetingID(grueneAssignmentBlockID int) *ValueInt {
+	key, err := dskey.FromParts("gruene_assignment_block", grueneAssignmentBlockID, "meeting_id")
+	if err != nil {
+		return &ValueInt{err: err}
+	}
+
+	return &ValueInt{fetch: r, key: key, required: true}
+}
+
+func (r *Fetch) GrueneAssignmentBlock_Title(grueneAssignmentBlockID int) *ValueString {
+	key, err := dskey.FromParts("gruene_assignment_block", grueneAssignmentBlockID, "title")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key, required: true}
+}
+
 func (r *Fetch) GrueneCustomPage_Content(grueneCustomPageID int) *ValueJSON {
 	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "content")
 	if err != nil {
@@ -1831,6 +1885,15 @@ func (r *Fetch) GrueneCustomPage_Content(grueneCustomPageID int) *ValueJSON {
 	}
 
 	return &ValueJSON{fetch: r, key: key}
+}
+
+func (r *Fetch) GrueneCustomPage_ExternalUrl(grueneCustomPageID int) *ValueString {
+	key, err := dskey.FromParts("gruene_custom_page", grueneCustomPageID, "external_url")
+	if err != nil {
+		return &ValueString{err: err}
+	}
+
+	return &ValueString{fetch: r, key: key}
 }
 
 func (r *Fetch) GrueneCustomPage_GroupIDs(grueneCustomPageID int) *ValueIntSlice {
@@ -3613,6 +3676,15 @@ func (r *Fetch) Meeting_GrueneApplicationsEnabled(meetingID int) *ValueBool {
 	}
 
 	return &ValueBool{fetch: r, key: key}
+}
+
+func (r *Fetch) Meeting_GrueneAssignmentBlockIDs(meetingID int) *ValueIntSlice {
+	key, err := dskey.FromParts("meeting", meetingID, "gruene_assignment_block_ids")
+	if err != nil {
+		return &ValueIntSlice{err: err}
+	}
+
+	return &ValueIntSlice{fetch: r, key: key}
 }
 
 func (r *Fetch) Meeting_GrueneCustomPageIDs(meetingID int) *ValueIntSlice {

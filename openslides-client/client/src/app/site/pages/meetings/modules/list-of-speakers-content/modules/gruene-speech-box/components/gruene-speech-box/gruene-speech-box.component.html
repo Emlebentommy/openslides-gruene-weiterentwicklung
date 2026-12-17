@@ -1,90 +1,172 @@
-<!-- GRUENE: Redeboxen (Weiterentwicklungen II) -->
+<!-- GRUENE: Redeboxen (Weiterentwicklungen II), überarbeitet mit Ä1 -->
 @if (enabled && listOfSpeakers) {
-    <div class="gruene-speech-box">
-        <div class="gruene-speech-box-title">
-            <mat-icon>inbox</mat-icon>
-            <span>{{ 'Speech box' | translate }}</span>
-        </div>
+    <section class="gruene-speech-box" data-cy="grueneSpeechBox" [class.gsb-manage]="canManage">
+        <header class="gsb-header">
+            <mat-icon class="gsb-header-icon">inbox</mat-icon>
+            <h3 class="gsb-title">{{ 'Speech box' | translate }}</h3>
+            <span class="gsb-total" data-cy="grueneSpeechBoxTotal">{{ totalText() }}</span>
+        </header>
 
-        <!-- How many are in each box, for those who manage the list also who -->
-        <div class="gruene-speech-box-boxes" [class.gruene-quoted]="quoted">
+        <!-- The boxes: everybody sees how many are in each, those who manage the list also who -->
+        <div class="gsb-boxes" [class.gsb-quoted]="quoted">
             @for (box of boxes; track box.box) {
-                <div class="gruene-speech-box-box">
-                    <div class="gruene-speech-box-count">
-                        @if (box.box === WOMEN) {
-                            <mat-icon class="gruene-speech-box-count-icon">female</mat-icon>
+                <div
+                    class="gsb-box"
+                    data-cy="grueneSpeechBoxBox"
+                    [class.gsb-box-next]="box.next"
+                    [class.gsb-box-women]="box.box === WOMEN"
+                >
+                    <div class="gsb-box-head">
+                        <mat-icon class="gsb-box-icon">{{ box.icon }}</mat-icon>
+                        <span class="gsb-box-label">{{ box.label | translate }}</span>
+                        @if (box.next) {
+                            <span
+                                class="gsb-next"
+                                data-cy="grueneSpeechBoxNext"
+                                [matTooltip]="'The next draw begins with this box.' | translate"
+                            >
+                                <mat-icon>arrow_forward</mat-icon>
+                                {{ 'Next draw' | translate }}
+                            </span>
                         }
-                        <span>{{ box.label | translate }}:</span>
-                        <strong>{{ box.entries.length }}</strong>
+                        <span class="gsb-count" [attr.aria-label]="'Participants in this box' | translate">
+                            {{ box.entries.length }}
+                        </span>
                     </div>
                     @if (canManage) {
-                        @for (entry of box.entries; track entry.id) {
-                            <div class="gruene-speech-box-entry">
-                                <span class="gruene-speech-box-name">{{ entryName(entry) }}</span>
-                                <button
-                                    mat-icon-button
-                                    [attr.aria-label]="'Remove from the speech box' | translate"
-                                    [disabled]="busy"
-                                    [matTooltip]="'Remove from the speech box' | translate"
-                                    (click)="leave(entry)"
-                                >
-                                    <mat-icon>close</mat-icon>
-                                </button>
-                            </div>
+                        @if (box.entries.length) {
+                            <ol class="gsb-entries">
+                                @for (item of box.entries; track item.entry.id; let index = $index) {
+                                    <li
+                                        class="gsb-entry"
+                                        data-cy="grueneSpeechBoxEntry"
+                                        [class.gsb-skipped]="!!item.skip"
+                                    >
+                                        <span class="gsb-position">{{ index + 1 }}</span>
+                                        <span class="gsb-person">
+                                            <span class="gsb-name">{{ item.name }}</span>
+                                            <span class="gsb-meta">
+                                                @if (item.time) {
+                                                    <span class="gsb-time">
+                                                        <mat-icon>schedule</mat-icon>
+                                                        {{ item.time }}
+                                                    </span>
+                                                }
+                                                @if (item.skip) {
+                                                    <span
+                                                        class="gsb-skip"
+                                                        data-cy="grueneSpeechBoxSkip"
+                                                        [matTooltip]="skipHint | translate"
+                                                    >
+                                                        <mat-icon>block</mat-icon>
+                                                        {{ skipText(item.skip) | translate }}
+                                                    </span>
+                                                }
+                                            </span>
+                                        </span>
+                                        <button
+                                            class="gsb-remove"
+                                            mat-icon-button
+                                            [attr.aria-label]="'Remove from the speech box' | translate"
+                                            [disabled]="busy"
+                                            [matTooltip]="'Remove from the speech box' | translate"
+                                            (click)="leave(item.entry)"
+                                        >
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    </li>
+                                }
+                            </ol>
+                        } @else {
+                            <p class="gsb-empty">{{ 'Nobody in this box' | translate }}</p>
                         }
                     }
                 </div>
             }
         </div>
 
-        <!-- Draw and empty, for those who manage the list -->
         @if (canManage) {
-            <div class="gruene-speech-box-actions">
-                <mat-form-field class="gruene-speech-box-draw-count" subscriptSizing="dynamic">
-                    <mat-label>{{ 'Number to draw' | translate }}</mat-label>
-                    <input
-                        #countInput
-                        matInput
-                        min="1"
-                        type="number"
-                        [disabled]="!total || busy"
-                        [max]="total"
-                        [value]="drawCount"
-                        (change)="countInput.value = onDrawCountChange(countInput.value)"
-                    />
-                </mat-form-field>
-                <button color="primary" mat-flat-button [disabled]="!total || busy" (click)="draw()">
-                    <mat-icon>casino</mat-icon>
-                    <span>{{ 'Draw from the speech box' | translate }}</span>
-                </button>
-                <button mat-stroked-button [disabled]="!total || busy" (click)="clear()">
-                    <mat-icon>delete_sweep</mat-icon>
-                    <span>{{ 'Empty the speech box' | translate }}</span>
-                </button>
-            </div>
-            @if (quoted) {
-                <div class="gruene-speech-box-hint">
-                    @if (womenNext) {
-                        {{ 'The next draw begins with the box for women.' | translate }}
-                    } @else {
-                        {{ 'The next draw begins with the open box.' | translate }}
-                    }
+            <!-- Ä1: Put participants into a box -->
+            <div class="gsb-panel gsb-add" data-cy="grueneSpeechBoxAdd">
+                <div class="gsb-panel-title">
+                    <mat-icon>person_add</mat-icon>
+                    <span>{{ 'Put into the speech box' | translate }}</span>
                 </div>
-            }
+                <div class="gsb-add-row">
+                    @if (quoted) {
+                        <mat-button-toggle-group
+                            class="gsb-add-box"
+                            hideSingleSelectionIndicator
+                            [attr.aria-label]="'Into which box' | translate"
+                            [value]="addBox"
+                            (change)="onAddBoxChange($event.value)"
+                        >
+                            <mat-button-toggle [value]="OPEN">
+                                <mat-icon>inbox</mat-icon>
+                                {{ 'Open box' | translate }}
+                            </mat-button-toggle>
+                            <mat-button-toggle [value]="WOMEN">
+                                <mat-icon>female</mat-icon>
+                                {{ 'Box for women' | translate }}
+                            </mat-button-toggle>
+                        </mat-button-toggle-group>
+                    }
+                    <os-participant-search-selector
+                        class="gsb-add-search"
+                        [nonSelectableUserIds]="notAddableUserIds"
+                        [placeholder]="addLabel | translate"
+                        (userSelected)="add($event)"
+                    ></os-participant-search-selector>
+                </div>
+            </div>
+
+            <!-- Draw and empty -->
+            <div class="gsb-panel gsb-draw">
+                <div class="gsb-draw-row">
+                    <mat-form-field class="gsb-draw-count" subscriptSizing="dynamic">
+                        <mat-label>{{ 'Number to draw' | translate }}</mat-label>
+                        <input
+                            #countInput
+                            matInput
+                            min="1"
+                            type="number"
+                            [disabled]="!drawable || busy"
+                            [max]="total"
+                            [value]="drawCount"
+                            (change)="countInput.value = onDrawCountChange(countInput.value)"
+                        />
+                    </mat-form-field>
+                    <button color="primary" mat-flat-button [disabled]="!drawable || busy" (click)="draw()">
+                        <mat-icon>casino</mat-icon>
+                        <span>{{ 'Draw from the speech box' | translate }}</span>
+                    </button>
+                    <span class="gsb-spacer"></span>
+                    <button mat-stroked-button [disabled]="!total || busy" (click)="clear()">
+                        <mat-icon>delete_sweep</mat-icon>
+                        <span>{{ 'Empty the speech box' | translate }}</span>
+                    </button>
+                </div>
+                @if (drawable < total) {
+                    <div class="gsb-hint" data-cy="grueneSpeechBoxDrawable">
+                        {{ drawableText() }}
+                        {{ 'The others are skipped and stay in the speech box.' | translate }}
+                    </div>
+                }
+            </div>
         }
 
         <!-- The own entry or the buttons to go in -->
         @if (own.ownEntry; as ownEntry) {
-            <div class="gruene-speech-box-own">
+            <div class="gsb-own" data-cy="grueneSpeechBoxOwn">
                 <mat-icon>how_to_reg</mat-icon>
-                <span>{{ ownText | translate }}</span>
+                <span class="gsb-own-text">{{ ownText | translate }}</span>
                 <button mat-stroked-button [disabled]="busy" (click)="leave(ownEntry)">
                     <mat-icon>remove</mat-icon>
                     <span>{{ 'Leave the speech box' | translate }}</span>
                 </button>
             </div>
         } @else if (own.buttons.length) {
-            <div class="gruene-speech-box-enter">
+            <div class="gsb-enter">
                 @for (button of own.buttons; track button.box) {
                     <button
                         mat-stroked-button
@@ -98,8 +180,8 @@
                 }
             </div>
             @for (hint of hints; track hint) {
-                <div class="gruene-speech-box-hint">{{ hint | translate }}</div>
+                <div class="gsb-hint">{{ hint | translate }}</div>
             }
         }
-    </div>
+    </section>
 }

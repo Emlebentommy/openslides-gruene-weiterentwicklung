@@ -19,6 +19,14 @@ const routes: Routes = [
                 loadChildren: () =>
                     import(`./pages/assignment-polls/assignment-polls.module`).then(m => m.AssignmentPollsModule)
             },
+            // GRUENE: Wahlblöcke (Weiterentwicklungen III, 1)
+            {
+                path: `blocks`,
+                loadChildren: () =>
+                    import(`./modules/gruene-assignment-blocks/gruene-assignment-blocks.routes`).then(
+                        m => m.GRUENE_ASSIGNMENT_BLOCK_ROUTES
+                    )
+            },
             {
                 path: `new`,
                 loadChildren: () =>

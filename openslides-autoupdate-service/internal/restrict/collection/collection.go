@@ -157,10 +157,11 @@ var collectionMap = map[string]Restricter{
 	Committee{}.Name():                    Committee{},
 	Gender{}.Name():                       Gender{},
 	Group{}.Name():                        Group{},
-	GrueneAiAccess{}.Name():               GrueneAiAccess{},       // GRUENE: KI-Schnittstelle (Wunsch 13)
-	GrueneCustomPage{}.Name():             GrueneCustomPage{},     // GRUENE: Eigene Seiten (Wunsch 5)
-	GrueneSherpaRule{}.Name():             GrueneSherpaRule{},     // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
-	GrueneSpeechBoxEntry{}.Name():         GrueneSpeechBoxEntry{}, // GRUENE: Redeboxen
+	GrueneAiAccess{}.Name():               GrueneAiAccess{},        // GRUENE: KI-Schnittstelle (Wunsch 13)
+	GrueneAssignmentBlock{}.Name():        GrueneAssignmentBlock{}, // GRUENE: Wahlblöcke
+	GrueneCustomPage{}.Name():             GrueneCustomPage{},      // GRUENE: Eigene Seiten (Wunsch 5)
+	GrueneSherpaRule{}.Name():             GrueneSherpaRule{},      // GRUENE: Teilnehmende über Sherpa-Regeln (Wunsch 3)
+	GrueneSpeechBoxEntry{}.Name():         GrueneSpeechBoxEntry{},  // GRUENE: Redeboxen
 	HistoryEntry{}.Name():                 HistoryEntry{},
 	HistoryPosition{}.Name():              HistoryPosition{},
 	ImportPreview{}.Name():                ImportPreview{},

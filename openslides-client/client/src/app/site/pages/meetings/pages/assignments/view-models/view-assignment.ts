@@ -15,6 +15,7 @@ import { HasTags } from '../../motions/modules/tags/view-models/has-tags';
 import { HasPolls, VotingTextContext } from '../../polls/view-models/has-polls';
 import { ViewPoll } from '../../polls/view-models/view-poll';
 import { AssignmentPhases } from '../definitions';
+import type { ViewGrueneAssignmentBlock } from '../modules/gruene-assignment-blocks/view-models/view-gruene-assignment-block'; // GRUENE
 import { ViewAssignmentCandidate } from './view-assignment-candidate';
 
 export class ViewAssignment extends BaseProjectableViewModel<Assignment> {
@@ -73,6 +74,7 @@ export class ViewAssignment extends BaseProjectableViewModel<Assignment> {
 interface IAssignmentRelations extends HasPolls<ViewAssignment> {
     candidates: ViewAssignmentCandidate[];
     polls: ViewPoll<ViewAssignment>[];
+    gruene_assignment_block?: ViewGrueneAssignmentBlock; // GRUENE: Wahlblöcke
 }
 export interface ViewAssignment
     extends

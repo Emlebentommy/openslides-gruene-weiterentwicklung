@@ -87,6 +87,17 @@ fields:
     required: true
     restriction_mode: A
     constant: true
+  # GRUENE: Wahlblöcke (Weiterentwicklungen III, 1).
+  gruene_assignment_block_id:
+    type: relation
+    reference: gruene_assignment_block
+    to: gruene_assignment_block/assignment_ids
+    equal_fields: meeting_id
+    restriction_mode: A
+  gruene_assignment_block_weight:
+    type: number
+    description: The position of the election in its block.
+    restriction_mode: A
   history_entry_ids:
     type: relation-list
     to: history_entry/model_id

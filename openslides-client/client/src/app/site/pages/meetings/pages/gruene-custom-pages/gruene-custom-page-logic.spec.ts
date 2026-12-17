@@ -9,6 +9,7 @@ import {
     grueneCleanBlocks,
     GrueneDraftBlock,
     grueneDraftBlocks,
+    grueneExternalUrl,
     grueneFileKind,
     grueneFindBlockProblem,
     grueneIsForeignOrigin,
@@ -18,7 +19,8 @@ import {
     grueneMenuPages,
     grueneMove,
     grueneNewBlock,
-    grueneSortPages
+    grueneSortPages,
+    grueneUrlHost
 } from './gruene-custom-page-logic';
 
 describe(`gruene custom page logic`, () => {
@@ -228,6 +230,31 @@ describe(`gruene custom page logic`, () => {
             expect(grueneMove([1, 2, 3], 2, 1)).toEqual([1, 3, 2]);
             const list = [1, 2];
             expect(grueneMove(list, 0, 5)).toBe(list);
+        });
+    });
+
+    // Ä3 (Weiterentwicklungen II): Seiten als externe Links
+    describe(`link pages`, () => {
+        it(`takes only http and https addresses`, () => {
+            expect(grueneExternalUrl({ external_url: ` https://gruene.de/ldk ` })).toBe(`https://gruene.de/ldk`);
+            expect(grueneExternalUrl({ external_url: `http://x.de` })).toBe(`http://x.de`);
+            expect(grueneExternalUrl({ external_url: `javascript:alert(1)` })).toBeNull();
+            expect(grueneExternalUrl({ external_url: `/1/motions` })).toBeNull();
+            expect(grueneExternalUrl({ external_url: `` })).toBeNull();
+            expect(grueneExternalUrl({ external_url: null })).toBeNull();
+            expect(grueneExternalUrl({})).toBeNull();
+            expect(grueneExternalUrl(null)).toBeNull();
+        });
+
+        it(`shows the host of an address`, () => {
+            expect(grueneUrlHost(`https://antraege.gruene.de/ldk?x=1`)).toBe(`antraege.gruene.de`);
+            expect(grueneUrlHost(`kein Link`)).toBe(`kein Link`);
+            expect(grueneUrlHost(null)).toBe(``);
+        });
+
+        it(`puts published link pages into the menu like other pages`, () => {
+            const pages = [page(1, { external_url: `https://gruene.de` }), page(2, { published: false })];
+            expect(grueneMenuPages(pages, 1, () => false).map(found => found.id)).toEqual([1]);
         });
     });
 });

@@ -145,3 +145,14 @@ mat-card mat-card-content h3 {
 .gruene-application-button {
     vertical-align: middle;
 }
+
+// GRUENE: Wahlblöcke (Weiterentwicklungen III, 1)
+.gruene-assignment-block {
+    margin-top: 8px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+}

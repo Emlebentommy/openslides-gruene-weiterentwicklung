@@ -86,6 +86,9 @@ def gruene_prepare_page(
                 "The icon {{icon}} is not valid.", message_args={"icon": icon}
             )
         instance["icon"] = icon or None
+    # GRUENE (Weiterentwicklungen II, Ä3): Seite als externer Link.
+    if "external_url" in instance:
+        instance["external_url"] = gruene_check_external_url(instance["external_url"])
     if "content" in instance:
         blocks, meeting_mediafile_ids = gruene_validate_content(
             action, meeting_id, instance["content"], linked_meeting_mediafile_ids
@@ -286,6 +289,39 @@ def check_url(url: Any, number: int) -> str:
             "The address in block {{number}} is too long (at most {{max}} characters).",
             message_args={"number": number, "max": GRUENE_MAX_URL_LENGTH},
         )
+    if any(char.isspace() or ord(char) < 32 for char in url):
+        raise error
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        raise error
+    if parts.scheme.lower() not in ("http", "https") or not parts.netloc:
+        raise error
+    return url
+
+
+def gruene_check_external_url(url: Any) -> str | None:
+    """
+    Ä3: The address of a page that is a link: http or https, at most
+    GRUENE_MAX_URL_LENGTH characters. Empty means the page is no link.
+    """
+    if url is None:
+        return None
+    if not isinstance(url, str):
+        raise ActionException(
+            "The address of the link must start with http:// or https://."
+        )
+    url = url.strip()
+    if not url:
+        return None
+    if len(url) > GRUENE_MAX_URL_LENGTH:
+        raise ActionException(
+            "The address of the link is too long (at most {{max}} characters).",
+            message_args={"max": GRUENE_MAX_URL_LENGTH},
+        )
+    error = ActionException(
+        "The address of the link must start with http:// or https://."
+    )
     if any(char.isspace() or ord(char) < 32 for char in url):
         raise error
     try:

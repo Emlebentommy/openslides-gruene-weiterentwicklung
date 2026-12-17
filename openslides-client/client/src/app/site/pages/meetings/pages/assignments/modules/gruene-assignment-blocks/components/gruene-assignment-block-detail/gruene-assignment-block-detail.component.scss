@@ -1,0 +1,119 @@
+// GRUENE: Wahlblöcke (Weiterentwicklungen III, 1)
+.gruene-block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    h1 {
+        margin: 0;
+        font-size: 1.5em;
+    }
+}
+
+.gruene-block-summary,
+.gruene-hint,
+.gruene-no-candidates {
+    opacity: 0.75;
+}
+
+.gruene-block-summary {
+    margin: 8px 0 0;
+}
+
+.gruene-rename {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    .gruene-rename-title {
+        flex: 1 1 280px;
+    }
+}
+
+.gruene-election-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+}
+
+.gruene-position {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #46962b;
+    color: #fff;
+    font-weight: 600;
+    line-height: 28px;
+    text-align: center;
+}
+
+.gruene-election-title {
+    font-size: 1.15em;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.gruene-spacer {
+    flex: 1;
+}
+
+.gruene-election-actions {
+    display: flex;
+    flex: none;
+}
+
+.gruene-election-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.gruene-chip {
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: rgba(128, 128, 128, 0.15);
+    font-size: 0.9em;
+}
+
+.gruene-chip-phase {
+    background: rgba(70, 150, 43, 0.18);
+}
+
+.gruene-candidates {
+    margin: 0;
+    padding-left: 28px;
+
+    .gruene-candidate {
+        padding: 4px 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .gruene-candidate-name {
+        vertical-align: middle;
+    }
+
+    .gruene-application {
+        margin-left: 4px;
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+        opacity: 0.7;
+    }
+}
+
+.gruene-add {
+    width: 100%;
+}
+
+.gruene-other-block {
+    opacity: 0.7;
+}

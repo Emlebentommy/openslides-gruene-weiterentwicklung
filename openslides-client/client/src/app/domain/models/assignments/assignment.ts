@@ -25,6 +25,9 @@ export class Assignment extends BaseModel<Assignment> {
     public number_poll_candidates!: boolean;
 
     public candidate_ids!: Id[]; // (assignment_candidate/assignment_id)[];
+    // GRUENE: Wahlblöcke (Weiterentwicklungen III, 1)
+    public gruene_assignment_block_id!: Id | null; // gruene_assignment_block/assignment_ids;
+    public gruene_assignment_block_weight!: number | null;
 
     public history_entry_ids: Id[];
 
@@ -49,7 +52,9 @@ export class Assignment extends BaseModel<Assignment> {
         `attachment_meeting_mediafile_ids`,
         `projection_ids`,
         `meeting_id`,
-        `history_entry_ids`
+        `history_entry_ids`,
+        `gruene_assignment_block_id`, // GRUENE: Wahlblöcke
+        `gruene_assignment_block_weight` // GRUENE: Wahlblöcke
     ];
 }
 export interface Assignment

@@ -21,6 +21,7 @@ import { ViewPointOfOrderCategory } from '../pages/agenda/modules/list-of-speake
 import { ViewSpeaker } from '../pages/agenda/modules/list-of-speakers/view-models/view-speaker';
 import { ViewTopic } from '../pages/agenda/modules/topics/view-models/view-topic';
 import { ViewAgendaItem } from '../pages/agenda/view-models/view-agenda-item';
+import type { ViewGrueneAssignmentBlock } from '../pages/assignments/modules/gruene-assignment-blocks/view-models/view-gruene-assignment-block'; // GRUENE: Wahlblöcke
 import { ViewAssignment } from '../pages/assignments/view-models/view-assignment';
 import { ViewAssignmentCandidate } from '../pages/assignments/view-models/view-assignment-candidate';
 import { ViewChatGroup } from '../pages/chat/view-models/view-chat-group';
@@ -215,6 +216,7 @@ interface IMeetingRelations {
     gruene_custom_pages: ViewGrueneCustomPage[]; // GRUENE: Eigene Seiten (Wunsch 5)
     gruene_sherpa_rules: ViewGrueneSherpaRule[]; // GRUENE: Sherpa-Regeln (Wunsch 3)
     gruene_speech_box_entries: ViewGrueneSpeechBoxEntry[]; // GRUENE: Redeboxen
+    gruene_assignment_blocks: ViewGrueneAssignmentBlock[]; // GRUENE: Wahlblöcke
     committee: ViewCommittee;
     template_meeting_for_committee?: ViewCommittee;
     default_meeting_for_committee?: ViewCommittee;

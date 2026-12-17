@@ -35,6 +35,7 @@ import { ViewSpeaker } from '../../../site/pages/meetings/pages/agenda/modules/l
 import { ViewTopic } from '../../../site/pages/meetings/pages/agenda/modules/topics/view-models/view-topic';
 import { HasAgendaItem } from '../../../site/pages/meetings/pages/agenda/view-models/has-agenda-item';
 import { ViewAgendaItem } from '../../../site/pages/meetings/pages/agenda/view-models/view-agenda-item';
+import { ViewGrueneAssignmentBlock } from '../../../site/pages/meetings/pages/assignments/modules/gruene-assignment-blocks/view-models/view-gruene-assignment-block'; // GRUENE
 import { ViewAssignment } from '../../../site/pages/meetings/pages/assignments/view-models/view-assignment';
 import { ViewAssignmentCandidate } from '../../../site/pages/meetings/pages/assignments/view-models/view-assignment-candidate';
 import { ViewChatGroup } from '../../../site/pages/meetings/pages/chat/view-models/view-chat-group';
@@ -1192,6 +1193,24 @@ export const RELATIONS: Relation[] = [
         OField: `gruene_speech_box_entries`,
         MField: `meeting_user`,
         OIdField: `gruene_speech_box_entry_ids`
+    }),
+    // GRUENE: Wahlblöcke (Weiterentwicklungen III, 1)
+    ...makeM2O({
+        OViewModel: ViewMeeting,
+        MViewModel: ViewGrueneAssignmentBlock,
+        OField: `gruene_assignment_blocks`,
+        MField: `meeting`,
+        OIdField: `gruene_assignment_block_ids`,
+        isFullList: true
+    }),
+    ...makeM2O({
+        OViewModel: ViewGrueneAssignmentBlock,
+        MViewModel: ViewAssignment,
+        OField: `assignments`,
+        MField: `gruene_assignment_block`,
+        OIdField: `assignment_ids`,
+        MIdField: `gruene_assignment_block_id`,
+        order: `gruene_assignment_block_weight`
     }),
     // ########## Projector
     ...makeM2O({

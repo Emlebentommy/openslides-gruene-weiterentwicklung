@@ -156,6 +156,12 @@ class Assignment(Model):
     meeting_id = fields.RelationField(
         to={"meeting": "assignment_ids"}, required=True, constant=True
     )
+    gruene_assignment_block_id = fields.RelationField(
+        to={"gruene_assignment_block": "assignment_ids"}
+    )
+    gruene_assignment_block_weight = fields.IntegerField(
+        constraints={"description": "The position of the election in its block."}
+    )
     history_entry_ids = fields.RelationListField(
         to={"history_entry": "model_id"}, is_view_field=True
     )
@@ -646,6 +652,24 @@ class GrueneAiAccess(Model):
     )
 
 
+class GrueneAssignmentBlock(Model):
+    collection = "gruene_assignment_block"
+    verbose_name = "gruene assignment block"
+
+    id = fields.IntegerField(required=True, constant=True)
+    title = fields.CharField(required=True, constraints={"maxLength": 256})
+    assignment_ids = fields.RelationListField(
+        to={"assignment": "gruene_assignment_block_id"},
+        is_view_field=True,
+        constraints={
+            "description": "The elections of the block. Their order is assignment/gruene_assignment_block_weight."
+        },
+    )
+    meeting_id = fields.RelationField(
+        to={"meeting": "gruene_assignment_block_ids"}, required=True, constant=True
+    )
+
+
 class GrueneCustomPage(Model):
     collection = "gruene_custom_page"
     verbose_name = "gruene custom page"
@@ -664,6 +688,12 @@ class GrueneCustomPage(Model):
         constraints={
             "description": "Unpublished pages can only be seen by users with gruene_custom_page.can_manage."
         },
+    )
+    external_url = fields.CharField(
+        constraints={
+            "maxLength": 2000,
+            "description": "If set, the page is a link to this address (http or https). The menu entry opens it in a new tab, the content is not shown.",
+        }
     )
     content = fields.JSONField(
         constraints={
@@ -1690,6 +1720,11 @@ class Meeting(Model, MeetingModelMixin):
     )
     gruene_speech_box_entry_ids = fields.RelationListField(
         to={"gruene_speech_box_entry": "meeting_id"},
+        on_delete=fields.OnDelete.CASCADE,
+        is_view_field=True,
+    )
+    gruene_assignment_block_ids = fields.RelationListField(
+        to={"gruene_assignment_block": "meeting_id"},
         on_delete=fields.OnDelete.CASCADE,
         is_view_field=True,
     )

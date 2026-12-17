@@ -1,69 +1,276 @@
-// GRUENE: Redeboxen (Weiterentwicklungen II)
+// GRUENE: Redeboxen (Weiterentwicklungen II), überarbeitet mit Ä1.
+// Neutral colours with transparency, so that it fits light and dark themes.
+$gsb-border: rgba(128, 128, 128, 0.35);
+$gsb-tint: rgba(128, 128, 128, 0.08);
+$gsb-tint-strong: rgba(128, 128, 128, 0.16);
+$gsb-green: #46962b;
+$gsb-warn: #e65100;
+
 .gruene-speech-box {
     margin: 16px 0;
+    border: 1px solid $gsb-border;
+    border-radius: 12px;
+    overflow: hidden;
+
+    mat-icon {
+        flex: none;
+    }
+}
+
+.gsb-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: $gsb-tint-strong;
+
+    .gsb-title {
+        margin: 0;
+        font-size: 1.1em;
+        font-weight: 500;
+    }
+
+    .gsb-total {
+        margin-left: auto;
+        padding: 2px 10px;
+        border-radius: 12px;
+        background: $gsb-tint-strong;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+}
+
+.gsb-boxes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
     padding: 12px 16px;
-    border: 1px solid rgba(128, 128, 128, 0.4);
+
+    &.gsb-quoted {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+.gsb-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid $gsb-border;
     border-radius: 8px;
 
-    .gruene-speech-box-title {
-        display: flex;
-        align-items: center;
-        gap: 8px;
+    &.gsb-box-next {
+        border-color: $gsb-green;
+        box-shadow: 0 0 0 1px $gsb-green;
+    }
+}
+
+.gsb-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: $gsb-tint;
+    border-radius: 8px 8px 0 0;
+
+    .gsb-box-label {
         font-weight: 500;
-        margin-bottom: 8px;
     }
 
-    .gruene-speech-box-boxes {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px 24px;
+    .gsb-count {
+        margin-left: auto;
+        min-width: 28px;
+        padding: 0 8px;
+        border-radius: 14px;
+        background: $gsb-tint-strong;
+        font-size: 1.1em;
+        font-weight: 600;
+        line-height: 28px;
+        text-align: center;
+    }
+}
 
-        &.gruene-quoted {
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        }
+// Without names (for everybody but those who manage the list), the head is the whole box.
+.gruene-speech-box:not(.gsb-manage) .gsb-box-head {
+    border-radius: 8px;
+}
+
+.gsb-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 8px 1px 4px;
+    border-radius: 12px;
+    background: $gsb-green;
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 500;
+
+    mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.gsb-entries {
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.gsb-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 2px 4px 2px 12px;
+
+    & + .gsb-entry {
+        border-top: 1px solid rgba(128, 128, 128, 0.18);
     }
 
-    .gruene-speech-box-count {
-        display: flex;
+    &.gsb-skipped .gsb-name {
+        opacity: 0.6;
+    }
+}
+
+.gsb-position {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: $gsb-tint-strong;
+    font-size: 0.85em;
+    font-weight: 500;
+    line-height: 24px;
+    text-align: center;
+}
+
+.gsb-person {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.gsb-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gsb-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    font-size: 0.8em;
+
+    .gsb-time,
+    .gsb-skip {
+        display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
     }
 
-    .gruene-speech-box-count-icon {
-        font-size: 18px;
-        height: 18px;
-        width: 18px;
+    .gsb-time {
+        opacity: 0.7;
     }
 
-    .gruene-speech-box-entry {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 40px;
+    .gsb-skip {
+        color: $gsb-warn;
+        font-weight: 500;
     }
 
-    .gruene-speech-box-name {
-        overflow: hidden;
-        text-overflow: ellipsis;
+    mat-icon {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.gsb-remove {
+    flex: none;
+}
+
+.gsb-empty {
+    margin: 0;
+    padding: 12px;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.gsb-panel {
+    margin: 0 16px 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: $gsb-tint;
+}
+
+.gsb-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.gsb-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+
+    .gsb-add-box {
+        flex: none;
     }
 
-    .gruene-speech-box-actions,
-    .gruene-speech-box-enter,
-    .gruene-speech-box-own {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px;
-        margin-top: 12px;
+    .gsb-add-search {
+        flex: 1 1 260px;
+        min-width: 0;
     }
+}
 
-    .gruene-speech-box-draw-count {
+.gsb-draw-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    .gsb-draw-count {
         width: 140px;
     }
 
-    .gruene-speech-box-hint {
-        margin-top: 8px;
-        font-size: 90%;
-        opacity: 0.8;
+    .gsb-spacer {
+        flex: 1;
     }
+}
+
+.gsb-own,
+.gsb-enter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-top: 1px solid $gsb-border;
+}
+
+.gsb-own .gsb-own-text {
+    flex: 1;
+    font-weight: 500;
+}
+
+.gsb-hint {
+    margin-top: 6px;
+    font-size: 90%;
+    opacity: 0.8;
+}
+
+.gsb-enter + .gsb-hint,
+.gsb-hint + .gsb-hint {
+    margin: 0;
+    padding: 0 16px 10px;
 }

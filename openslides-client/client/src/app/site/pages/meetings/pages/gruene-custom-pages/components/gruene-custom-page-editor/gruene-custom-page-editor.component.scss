@@ -129,3 +129,31 @@
     margin: 8px 0 12px;
     color: #c62828;
 }
+
+// Ä3 (Weiterentwicklungen II): Seite mit Inhalt oder externer Link
+.gruene-kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 8px 0 16px;
+
+    .gruene-kind-label {
+        font-weight: 500;
+    }
+
+    .mat-icon {
+        margin-right: 4px;
+        vertical-align: middle;
+    }
+}
+
+.gruene-link-settings {
+    .gruene-url-field {
+        width: 100%;
+    }
+
+    .gruene-url-problem {
+        color: #c62828;
+    }
+}

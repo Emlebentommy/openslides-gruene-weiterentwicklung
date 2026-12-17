@@ -1253,3 +1253,9 @@ fields:
     to: gruene_speech_box_entry/meeting_id
     on_delete: CASCADE
     restriction_mode: B
+  # GRUENE: Wahlblöcke (Weiterentwicklungen III, 1).
+  gruene_assignment_block_ids:
+    type: relation-list
+    to: gruene_assignment_block/meeting_id
+    on_delete: CASCADE
+    restriction_mode: B

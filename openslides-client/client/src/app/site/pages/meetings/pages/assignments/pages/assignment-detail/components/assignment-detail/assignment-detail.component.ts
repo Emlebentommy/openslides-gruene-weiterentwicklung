@@ -27,6 +27,7 @@ import { AssignmentPhases } from '../../../../definitions';
 import { AssignmentPollService } from '../../../../modules/assignment-poll/services/assignment-poll.service';
 import { AssignmentPollDialogService } from '../../../../modules/assignment-poll/services/assignment-poll-dialog.service';
 import { GrueneApplicationService } from '../../../../modules/gruene-application/services/gruene-application.service'; // GRUENE
+import { grueneMeetingBlocks } from '../../../../modules/gruene-assignment-blocks/gruene-meeting-blocks'; // GRUENE
 import { AssignmentControllerService } from '../../../../services/assignment-controller.service';
 import { AssignmentExportService } from '../../../../services/assignment-export.service';
 import { AssignmentCandidateControllerService } from '../../services/assignment-candidate-controller.service';
@@ -167,6 +168,8 @@ export class AssignmentDetailComponent extends BaseMeetingComponent implements O
     private userRepo = inject(UserControllerService);
     private snackBar = inject(MatSnackBar);
     public grueneApplications = inject(GrueneApplicationService); // GRUENE: Bewerbungen (Wunsch 1)
+    // GRUENE: Wahlblöcke (Weiterentwicklungen III, 1), the blocks for the form
+    public grueneBlocksObservable = grueneMeetingBlocks();
 
     /**
      * Constructor. Build forms and subscribe to needed configs and updates
@@ -184,7 +187,8 @@ export class AssignmentDetailComponent extends BaseMeetingComponent implements O
             agenda_create: [``],
             agenda_parent_id: [],
             agenda_type: [``],
-            number_poll_candidates: [false]
+            number_poll_candidates: [false],
+            gruene_assignment_block_id: [null] // GRUENE: Wahlblöcke
         });
     }
 

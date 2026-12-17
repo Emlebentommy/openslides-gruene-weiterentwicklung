@@ -25,8 +25,22 @@
                     }
                     <mat-icon class="gruene-page-icon">{{ icon(page) }}</mat-icon>
                     <div class="gruene-page-info">
-                        <a class="gruene-page-title" [routerLink]="[page.id]">{{ page.title }}</a>
+                        <!-- Ä3 (Weiterentwicklungen II): Seiten als externe Links -->
+                        @if (externalUrl(page); as url) {
+                            <a class="gruene-page-title" rel="noopener noreferrer" target="_blank" [href]="url">
+                                {{ page.title }}
+                                <span aria-hidden="true" class="gruene-external-mark">↗</span>
+                            </a>
+                        } @else {
+                            <a class="gruene-page-title" [routerLink]="[page.id]">{{ page.title }}</a>
+                        }
                         <div class="gruene-page-meta">
+                            @if (externalUrl(page); as url) {
+                                <span class="gruene-chip" [matTooltip]="url">
+                                    <mat-icon>open_in_new</mat-icon>
+                                    {{ 'Link to' | translate }} {{ urlHost(url) }}
+                                </span>
+                            }
                             @if (!page.published) {
                                 <span class="gruene-chip gruene-chip-draft">
                                     <mat-icon>visibility_off</mat-icon>

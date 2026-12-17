@@ -64,6 +64,8 @@ export class GrueneCustomPage extends BaseModel<GrueneCustomPage> {
     public readonly weight!: number;
     public readonly published!: boolean;
     public readonly content!: GrueneCustomPageBlock[] | null;
+    /** Ä3 (Weiterentwicklungen II): If set, the page is a link to this address. */
+    public readonly external_url!: string | null;
 
     public readonly group_ids!: Id[]; // (group/gruene_custom_page_ids)[];
     public readonly meeting_mediafile_ids!: Id[]; // (meeting_mediafile/gruene_custom_page_ids)[];
@@ -79,6 +81,7 @@ export class GrueneCustomPage extends BaseModel<GrueneCustomPage> {
         `weight`,
         `published`,
         `content`,
+        `external_url`,
         `group_ids`,
         `meeting_mediafile_ids`,
         `meeting_id`

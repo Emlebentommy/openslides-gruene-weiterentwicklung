@@ -1313,3 +1313,187 @@ msgstr "Nur eine Kennzeichnung: Zählen Sie nur die Stimmen der Frauen."
 
 msgid "In a women's vote, only women vote."
 msgstr "Bei einem Frauenvotum stimmen nur Frauen ab."
+
+# Weiterentwicklungen II, Ä2: Stimmkarte, Gliederungsebenen suchen
+msgid "Search structure levels"
+msgstr "Gliederungsebenen suchen"
+
+msgid "Clear search"
+msgstr "Suche leeren"
+
+msgid "{{count}} of {{total}} structure levels"
+msgstr "{{count}} von {{total}} Gliederungsebenen"
+
+msgid "No structure level matches the search."
+msgstr "Keine Gliederungsebene passt zur Suche."
+
+# Weiterentwicklungen II, Ä1: Redeboxen, Personen hinzufügen und neues Aussehen
+msgid "1 person"
+msgstr "1 Person"
+
+msgid "{{count}} people"
+msgstr "{{count}} Personen"
+
+msgid "Next draw"
+msgstr "Nächste Ziehung"
+
+msgid "The next draw begins with this box."
+msgstr "Die nächste Ziehung beginnt mit dieser Box."
+
+msgid "Participants in this box"
+msgstr "Personen in dieser Box"
+
+msgid "Nobody in this box"
+msgstr "Niemand in dieser Box"
+
+msgid "Put into the speech box"
+msgstr "In die Redebox setzen"
+
+msgid "Into which box"
+msgstr "In welche Box"
+
+msgid "Put a participant into the speech box"
+msgstr "Person in die Redebox setzen"
+
+msgid "Put a participant into the box for women"
+msgstr "Person in die Frauen-Box setzen"
+
+msgid "Put a participant into the open box"
+msgstr "Person in die offene Box setzen"
+
+msgid "{{drawable}} of {{total}} can be drawn now."
+msgstr "{{drawable}} von {{total}} können gerade gezogen werden."
+
+msgid "The others are skipped and stay in the speech box."
+msgstr "Die übrigen werden übersprungen und bleiben in der Redebox."
+
+msgid "Is skipped in the draw and stays in the speech box."
+msgstr "Wird bei der Ziehung übersprungen und bleibt in der Redebox."
+
+msgid "On the list of speakers"
+msgstr "Steht auf der Redeliste"
+
+msgid "The participant is not part of this meeting."
+msgstr "Die Person gehört nicht zu dieser Veranstaltung."
+
+# Weiterentwicklungen II, Ä3: Eigene Seiten als externe Links
+msgid "Kind of page"
+msgstr "Art der Seite"
+
+msgid "Page with content"
+msgstr "Seite mit Inhalt"
+
+msgid "External link"
+msgstr "Externer Link"
+
+msgid "Address of the link"
+msgstr "Adresse des Links"
+
+msgid "The address must start with http:// or https://."
+msgstr "Die Adresse muss mit http:// oder https:// beginnen."
+
+msgid "The menu entry opens this address in a new tab and is marked with ↗."
+msgstr "Der Menüeintrag öffnet diese Adresse in einem neuen Tab und ist mit ↗ gekennzeichnet."
+
+msgid "The blocks of the page are kept but not shown while the page is a link."
+msgstr "Die Bausteine der Seite bleiben gespeichert, werden aber nicht angezeigt, solange die Seite ein Link ist."
+
+msgid "opens in a new tab"
+msgstr "öffnet sich in einem neuen Tab"
+
+msgid "Link to"
+msgstr "Link zu"
+
+msgid "This page is a link to another website. It opens in a new tab."
+msgstr "Diese Seite ist ein Link auf eine andere Webseite. Sie öffnet sich in einem neuen Tab."
+
+msgid "Open link"
+msgstr "Link öffnen"
+
+msgid "The address of the link must start with http:// or https://."
+msgstr "Die Adresse des Links muss mit http:// oder https:// beginnen."
+
+msgid "The address of the link is too long (at most {{max}} characters)."
+msgstr "Die Adresse des Links ist zu lang (höchstens {{max}} Zeichen)."
+
+# Weiterentwicklungen III, 1: Wahlblöcke
+msgid "Election block"
+msgstr "Wahlblock"
+
+msgid "Election blocks"
+msgstr "Wahlblöcke"
+
+msgid "No election block"
+msgstr "Kein Wahlblock"
+
+msgid "New election block"
+msgstr "Neuer Wahlblock"
+
+msgid "An election block groups several elections, e.g. \"Wahl Landesvorstand\". Open a block to see all its elections and their candidates."
+msgstr "Ein Wahlblock fasst mehrere Wahlen zusammen, z. B. „Wahl Landesvorstand“. Ein Klick auf einen Wahlblock zeigt alle seine Wahlen mit den Kandidierenden."
+
+msgid "Title of the election block"
+msgstr "Titel des Wahlblocks"
+
+msgid "There are no election blocks yet."
+msgstr "Es gibt noch keine Wahlblöcke."
+
+msgid "Create one with the plus button."
+msgstr "Legen Sie einen mit dem Plus-Knopf an."
+
+msgid "1 election"
+msgstr "1 Wahl"
+
+msgid "{{count}} elections"
+msgstr "{{count}} Wahlen"
+
+msgid "1 candidate"
+msgstr "1 kandidierende Person"
+
+msgid "{{count}} candidates"
+msgstr "{{count}} Kandidierende"
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid "Remove from the election block"
+msgstr "Aus dem Wahlblock nehmen"
+
+msgid "Application submitted"
+msgstr "Bewerbung eingereicht"
+
+msgid "No candidates yet."
+msgstr "Noch keine Kandidierenden."
+
+msgid "This election block has no elections yet."
+msgstr "Dieser Wahlblock enthält noch keine Wahlen."
+
+msgid "Add election to the block"
+msgstr "Wahl zum Wahlblock hinzufügen"
+
+msgid "moves from"
+msgstr "bisher in"
+
+msgid "All elections of the meeting are in this block."
+msgstr "Alle Wahlen der Veranstaltung sind in diesem Wahlblock."
+
+msgid "An election is in at most one block. New elections come last."
+msgstr "Eine Wahl gehört zu höchstens einem Wahlblock. Hinzugefügte Wahlen kommen ans Ende."
+
+msgid "This election block does not exist or you may not see it."
+msgstr "Diesen Wahlblock gibt es nicht oder Sie dürfen ihn nicht sehen."
+
+msgid "Delete the election block?"
+msgstr "Wahlblock löschen?"
+
+msgid "The elections stay, without election block."
+msgstr "Die Wahlen bleiben erhalten, nur ohne Wahlblock."
+
+msgid "An election block needs a title."
+msgstr "Ein Wahlblock braucht einen Titel."
+
+msgid "An election can only be in a block once."
+msgstr "Eine Wahl kann nur einmal im Wahlblock stehen."
+
+msgid "The election {{id}} does not belong to the meeting of the block."
+msgstr "Die Wahl {{id}} gehört nicht zur Veranstaltung des Wahlblocks."

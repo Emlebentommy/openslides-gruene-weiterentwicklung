@@ -17,8 +17,9 @@ sich hier ein.
 | Projektor | [Interaktiver Projektor](#interaktiver-projektor) | Wunsch 7 |
 | Projektor | [Anträge gegenüberstellen](#anträge-gegenüberstellen) | Wunsch 11 |
 | Wahlen | [Bewerbungen](#bewerbungen) | Wunsch 1 |
+| Wahlen | [Wahlblöcke](#wahlblöcke) | Weiterentwicklungen III |
 | Abstimmungen | [Frauenvotum](#frauenvotum) | Weiterentwicklungen II |
-| Veranstaltung | [Eigene Seiten](#eigene-seiten) | Wunsch 5 |
+| Veranstaltung | [Eigene Seiten](#eigene-seiten), auch als externe Links | Wunsch 5, Weiterentwicklungen II |
 | Teilnehmende | [Teilnehmende über den Sherpa-Import](#teilnehmende-über-den-sherpa-import) | Wunsch 3 |
 | Gremien | [Gremienadmins aus Sherpa-Rollen](#gremienadmins-aus-sherpa-rollen) | Wunsch 6 |
 | Teilnehmende | [Teilnehmende über den GrünesNetz-Namen hinzufügen](#teilnehmende-über-den-grünesnetz-namen-hinzufügen) | Wunsch 4 |
@@ -181,10 +182,33 @@ wird abwechselnd.
 - Alle, die die Redeliste sehen, sehen, wie viele Personen in jeder Box sind,
   aber nicht, wer.
 
+**Aussehen:** Die Redebox steht als eigener Kasten unter der Redeliste. Oben
+steht, wie viele Personen insgesamt in der Redebox sind. Darunter folgt jede
+Box mit ihrer Zahl, quotiert die Frauen-Box und die offene Box nebeneinander
+(auf schmalen Bildschirmen untereinander). Unten stehen die eigenen Knöpfe.
+
 **Redeleitung** („Darf Redelisten verwalten“):
 
-- Sie sieht die Namen in den Boxen, in der Reihenfolge, in der die Personen
-  hineingegangen sind, und kann einzelne Personen mit ✕ herausnehmen.
+- Sie sieht in jeder Box die Namen, nummeriert in der Reihenfolge, in der die
+  Personen hineingegangen sind, mit der Uhrzeit, und kann einzelne Personen
+  mit ✕ herausnehmen. Lange Listen lassen sich in der Box scrollen.
+- **Personen in die Redebox setzen** (Weiterentwicklungen II, Ä1): Unter den
+  Boxen steht „In die Redebox setzen“ mit einer Personensuche, wie beim
+  Hinzufügen zur Redeliste. Quotiert wählt die Redeleitung davor „Offene Box“
+  oder „Frauen-Box“. Die Suche bietet nur Personen an, die in diese Box
+  dürfen: nicht, wer schon in einer Box dieser Redeliste ist, wer schon mit
+  einem normalen Redebeitrag auf der Redeliste wartet (außer mehrere
+  Redebeiträge sind erlaubt), wer abwesend ist, wenn nur Anwesende auf die
+  Redeliste dürfen, und für die Frauen-Box niemand ohne das Geschlecht
+  „weiblich“. Auch bei geschlossener Redeliste kann die Redeleitung Personen
+  hineinsetzen. Wer Teilnehmende verwalten darf, kann über die Suche wie bei
+  der Redeliste eine neue Person anlegen.
+- **Wer übersprungen wird:** Steht eine Person in der Box, die gerade nicht
+  gezogen werden kann, steht bei ihr „Steht auf der Redeliste“ oder „Nicht
+  anwesend“, und ihr Name ist blasser. Über den Knöpfen steht dann z. B. „2 von
+  3 können gerade gezogen werden. Die übrigen werden übersprungen und bleiben
+  in der Redebox.“ Kann niemand gezogen werden, ist „Aus der Redebox ziehen“
+  ausgegraut.
 - **„Aus der Redebox ziehen“:** erst die Anzahl wählen, von 1 bis zu allen in
   der Box. Die Gezogenen kommen in der gezogenen Reihenfolge ans Ende der
   Redeliste, als normaler Redebeitrag. Eine Meldung nennt ihre Namen. Alle
@@ -192,8 +216,9 @@ wird abwechselnd.
 - **Quotiert** wird abwechselnd gezogen, die Frauen-Box zuerst. Ist eine Box
   leer, geht es mit der anderen weiter. Der Wechsel gilt auch von einer
   Ziehung zur nächsten: Endet eine Ziehung mit der Frauen-Box, beginnt die
-  nächste mit der offenen Box. Unter den Knöpfen steht, mit welcher Box die
-  nächste Ziehung beginnt.
+  nächste mit der offenen Box. Die Box, mit der die nächste Ziehung beginnt,
+  ist grün umrandet und trägt „Nächste Ziehung“. Kann aus der Box, die dran
+  ist, niemand gezogen werden, ist es die andere.
 - Ohne Quotierung bilden alle Personen eine Box.
 - Wer gerade nicht auf die Redeliste kann, wird nicht gezogen und bleibt in
   der Box: Abwesende, wenn nur Anwesende auf die Redeliste dürfen, und
@@ -243,6 +268,14 @@ Person selbst. Beim Zusammenführen von Konten gehen die Einträge auf das Konto
   `openslides-client/client/src/app/site/pages/meetings/modules/list-of-speakers-content/modules/gruene-speech-box/`,
   die Logik mit Tests in `gruene-speech-box-logic.ts`, eingebunden in
   `list-of-speakers-content.component.*`.
+- Personen hinzufügen (Ä1): nur im Client. Die Komponente nutzt die
+  Personensuche `os-participant-search-selector` und ruft
+  `gruene_speech_box_entry.create` mit der gewählten Person auf; das Backend
+  erlaubt das der Redeleitung schon immer. Wer nicht ausgewählt werden kann,
+  berechnet `grueneNotAddableUserIds`, wer übersprungen wird
+  `grueneSkipReason` (dieselben Regeln wie die Ziehung). Damit die Anwesenheit
+  bekannt ist, lädt `GRUENE_SPEECH_BOX_FOLLOW` zusätzlich
+  `user/is_present_in_meeting_ids`.
 - Tests: `openslides-backend/tests/system/action/gruene_speech_box_entry/test_gruene_speech_box.py`.
 
 ## Anträge von Gremien
@@ -762,6 +795,79 @@ die Admins der Veranstaltung fest.
   `gruene_assignment_candidate_test.go` und die Client-Tests
   `gruene-application*.spec.ts`.
 
+## Wahlblöcke
+
+Ein Wahlblock fasst mehrere Wahlen einer Veranstaltung zusammen, z. B. „Wahl
+Landesvorstand“ mit „Wahl der Landessprecherin“, „Wahl der/des
+Landessprecher*in (offener Platz)“ und „Wahl der/des Schatzmeister*in“. Wer
+einen Wahlblock öffnet, sieht alle seine Wahlen und deren Kandidierende auf
+einer Seite.
+
+- **Wo:** Wahlen → Menü (⋮) → „Wahlblöcke“. Die Seite listet alle Wahlblöcke
+  mit der Zahl ihrer Wahlen und Kandidierenden und den Titeln der Wahlen. Ein
+  Klick öffnet den Wahlblock.
+- **Wer:** Wahlblöcke sehen alle, die Wahlen sehen dürfen („Darf Wahlen
+  sehen“). Anlegen, umbenennen, löschen und Wahlen zuordnen darf, wer Wahlen
+  verwalten darf („Darf Wahlen verwalten“).
+- **Anlegen:** Auf der Seite „Wahlblöcke“ den Plus-Knopf, einen Titel
+  eingeben, „Erstellen“. Danach öffnet sich der neue Wahlblock.
+- **Wahlen zuordnen:** Im Wahlblock unten „Wahl zum Wahlblock hinzufügen“. Die
+  Auswahl bietet alle Wahlen der Veranstaltung an, die nicht in diesem Block
+  sind. Eine Wahl ist in höchstens einem Wahlblock; steht sie schon in einem
+  anderen, steht das dahinter („bisher in …“), und sie wechselt in diesen.
+  Neue Wahlen kommen ans Ende. Alternativ im Formular einer Wahl das Feld
+  „Wahlblock“ (erscheint, sobald es Wahlblöcke gibt); auch dort kommt die Wahl
+  ans Ende des Blocks.
+- **Reihenfolge:** Mit den Pfeilen neben einer Wahl. Mit ✕ („Aus dem Wahlblock
+  nehmen“) verlässt eine Wahl den Block; sie selbst bleibt erhalten.
+- **Ansicht eines Wahlblocks:** Oben Titel und z. B. „3 Wahlen · 7
+  Kandidierende“. Darunter jede Wahl in ihrer Reihenfolge, nummeriert, mit
+  Phase (z. B. „Offen“ oder „Im Wahlvorgang“), „Anzahl der zu wählenden
+  Personen“ und der Liste der Kandidierenden in ihrer Reihenfolge. Ein Symbol
+  neben dem Namen zeigt eine eingereichte [Bewerbung](#bewerbungen). Ein Klick
+  auf den Titel einer Wahl öffnet sie wie gewohnt, dort laufen Kandidaturen
+  und Wahlgänge unverändert.
+- **In der Liste der Wahlen** steht unter dem Titel einer Wahl ihr Wahlblock.
+  Der Filter „Wahlblock“ zeigt nur die Wahlen eines Blocks (oder die ohne
+  Block). In der Wahl selbst steht der Wahlblock als Link.
+- **Umbenennen und löschen:** Im Wahlblock über das Menü (⋮). Löschen fragt
+  vorher nach; die Wahlen bleiben erhalten, nur ohne Wahlblock.
+- **Kopieren:** Wird die Veranstaltung kopiert (z. B. aus einer Vorlage) oder
+  importiert, kommen die Wahlblöcke mit ihren Wahlen in derselben Reihenfolge
+  mit.
+- **Nicht enthalten:** Ein Wahlblock hat keinen eigenen Tagesordnungspunkt,
+  keine Redeliste und keine Folie für den Projektor. Projiziert werden wie
+  bisher die einzelnen Wahlen.
+
+**Technik** (für die Weiterentwicklung):
+
+- Neue Sammlung `gruene_assignment_block` mit `title`, `assignment_ids` und
+  `meeting_id`, dazu `assignment/gruene_assignment_block_id` und
+  `assignment/gruene_assignment_block_weight` (Position im Block) und
+  `meeting/gruene_assignment_block_ids`. Migration
+  `mig_0917_gruene_assignment_blocks`.
+- Backend: Aktionen `gruene_assignment_block.create`, `.update` und `.delete`
+  in `openslides-backend/openslides_backend/action/actions/gruene_assignment_block/`.
+  `.update` mit `assignment_ids` setzt Block und Position der Wahlen über
+  `assignment.update`. `assignment.create` und `assignment.update` nehmen
+  `gruene_assignment_block_id` an und hängen die Wahl ans Ende des Blocks
+  (`assignment/gruene_assignment_block.py`, Stellen mit `GRUENE:` in
+  `assignment/create_update_delete.py`). Beschreibung in
+  `openslides-backend/docs/actions/gruene_assignment_block.*.md`.
+- Leserechte: `openslides-autoupdate-service/internal/restrict/collection/gruene_assignment_block.go`
+  (wie Wahlen: `assignment.can_see`), eingebunden in `collection.go` und
+  `restrict.go`. Test `gruene_assignment_block_test.go`.
+- Client: `openslides-client/client/src/app/site/pages/meetings/pages/assignments/modules/gruene-assignment-blocks/`
+  (Liste, Wahlblock, Logik mit Tests in `gruene-assignment-block-logic.ts`),
+  Modell in `domain/models/gruene-assignment-blocks/`, Repository in
+  `gateways/repositories/gruene-assignment-blocks/`. Route `blocks` in
+  `assignments-routing.module.ts`, Menüeintrag, Zeile unter dem Titel und
+  Filter in der Liste der Wahlen, Anzeige und Feld in der Wahl, Beziehungen in
+  `relations.ts`, Titel der Blöcke im Abo der Veranstaltung
+  (`active-meeting.subscription.ts`). Stellen mit `GRUENE:`.
+- Tests: `openslides-backend/tests/system/action/gruene_assignment_block/test_gruene_assignment_block.py`,
+  `gruene_assignment_block_test.go` und `gruene-assignment-block-logic.spec.ts`.
+
 ## Frauenvotum
 
 Bei einem Frauenvotum stimmen nur die Frauen der stimmberechtigten Gruppen ab.
@@ -866,6 +972,25 @@ dem Handy steht er im Menü (☰).
   „Vorschau“ zeigt die Seite vor dem Speichern so, wie sie erscheinen wird.
   Eine Seite hat bis zu 100 Bausteine, eine Galerie bis zu 100 Bilder.
   Dateien und Bilder vorher unter „Dateien“ hochladen.
+- **Externe Links** (Weiterentwicklungen II, Ä3): Eine eigene Seite kann
+  statt Inhalt auf eine andere Webseite verweisen, z. B. auf Antragsgrün, die
+  Webseite des Landesverbands oder ein Formular. Im Editor unter „Art der
+  Seite“ „Externer Link“ wählen und die „Adresse des Links“ eintragen. Sie muss
+  mit `http://` oder `https://` beginnen. Titel, Symbol, „Sichtbar für“ und
+  „Veröffentlicht“ gelten wie bei anderen Seiten.
+  - Im Menü steht hinter dem Titel ein ↗. Ein Klick öffnet die Adresse in
+    einem neuen Tab, OpenSlides bleibt offen.
+  - In der Liste „Eigene Seiten“ hat der Eintrag ebenfalls ein ↗ und den
+    Hinweis „Link zu ‹Adresse›“. Ein Klick auf den Titel öffnet den Link,
+    „Bearbeiten“ steht wie bisher im Menü (⋮).
+  - Ruft jemand die Seite selbst auf (z. B. über ein Lesezeichen), steht dort
+    „Link öffnen ↗“.
+  - Bausteine, die eine Seite schon hatte, bleiben gespeichert, werden aber
+    nicht angezeigt. Mit „Seite mit Inhalt“ ist die Seite wieder wie vorher.
+    Dateien in diesen Bausteinen bleiben für alle, die die Seite sehen,
+    zugänglich; wer das nicht möchte, entfernt die Bausteine vor dem Umstellen.
+  - Datenschutz: Erst der Klick führt zur anderen Webseite. Beim Anzeigen des
+    Menüs wird nichts von dort geladen.
 - **Reihenfolge:** In der Liste „Eigene Seiten“ die Seiten am Griff links
   neben dem Symbol ziehen. In dieser Reihenfolge stehen sie auch im Menü.
 - **Veröffentlichen, zurückziehen, löschen:** über das Menü (⋮) einer Seite in
@@ -932,6 +1057,13 @@ dem Handy steht er im Menü (☰).
   bekommen `allow-same-origin`, Adressen von OpenSlides selbst nicht. PDF-Dateien
   lädt der Client als Blob, weil der Mediendienst Dateien nur zum
   Herunterladen ausliefert.
+- Externe Links (Ä3): Feld `gruene_custom_page/external_url`, Migration
+  `mig_0916_gruene_custom_page_link`. `content.py` prüft die Adresse
+  (`gruene_check_external_url`), leer heißt `null`. Im Client
+  `grueneExternalUrl` in `gruene-custom-page-logic.ts` (nimmt nur http und
+  https), der Menüeintrag mit `target="_blank"` und `rel="noopener noreferrer"`
+  in `meetings-navigation-wrapper.component.html` (Stelle mit `GRUENE:`), das
+  Feld im Abo des Menüs in `active-meeting.subscription.ts`.
 - Tests: `openslides-backend/tests/system/action/gruene_custom_page/test_gruene_custom_page.py`,
   `gruene_custom_page_test.go` und `gruene-custom-page-logic.spec.ts`.
 
@@ -1362,6 +1494,16 @@ ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
     selbst. Gedacht zum Beispiel für Delegierte, die nicht da sind.
   - Wer „Darf Teilnehmende sehen“ hat und selbst keine Rolle, sieht alle
     Gliederungsebenen ohne Schaltflächen.
+- **Gliederungsebenen suchen** (Weiterentwicklungen II, Ä2): Wer alle
+  Gliederungsebenen sieht, findet über den Karten das Feld „Gliederungsebenen
+  suchen“, sobald es mehr als eine gibt. Es zeigt nur die Gliederungsebenen,
+  deren Name jedes eingegebene Wort enthält, egal in welcher Reihenfolge und
+  ohne auf Groß- und Kleinschreibung oder Akzente zu achten („kv land“ findet
+  „KV Weimarer Land“, „grune“ findet „Grüne Jugend“). Darunter steht, wie
+  viele Gliederungsebenen passen, z. B. „3 von 40 Gliederungsebenen“.
+  Während der Suche ist „Ohne Gliederungsebene“ ausgeblendet. Das ✕ im Feld
+  oder die Escape-Taste leert die Suche. Die Suche bleibt beim automatischen
+  Aktualisieren der Seite erhalten.
 - **Profil:** Ist die Stimmkarte eingeschaltet, können Delegierte und
   Ersatzdelegierte ihre Stimmrechtsübertragung nicht mehr selbst im Profil
   ändern, auch nicht mit „Darf eigene Stimmrechtsübertragung anpassen“. So
@@ -1421,6 +1563,8 @@ ersatzdelegiert ist, Geschlecht, Anwesenheit und wer welche Stimmkarte hält.
   (`meetings-navigation-wrapper`), den Einstellungen
   (`meeting-settings-definitions.ts`) und dem Dialog der Gliederungsebenen
   (`structure-level-list`, Abo in `participants.subscription.ts`).
+- Suche nach Gliederungsebenen (Ä2): `grueneFilterLevels` in
+  `gruene-vote-card-logic.ts`, nur im Client.
 - Tests: `openslides-backend/tests/system/action/gruene_vote_card/`,
   `tests/system/presenter/test_gruene_vote_card.py` und
   `gruene-vote-card-logic.spec.ts`.

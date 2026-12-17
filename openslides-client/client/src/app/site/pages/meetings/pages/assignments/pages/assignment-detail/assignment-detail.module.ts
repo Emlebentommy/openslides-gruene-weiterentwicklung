@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatSelectModule } from '@angular/material/select'; // GRUENE: Wahlblöcke
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ChipSelectModule } from '@app/site/modules/chip-select/chip-select.module';
 import { OpenSlidesTranslationModule } from '@app/site/modules/translations';
@@ -50,6 +51,7 @@ import { AssignmentDetailServiceModule } from './services/assignment-detail-serv
         MatMenuModule,
         MatInputModule,
         MatCheckboxModule,
+        MatSelectModule, // GRUENE: Wahlblöcke
         MeetingsComponentCollectorModule,
         AttachmentControlModule,
         PipesModule,

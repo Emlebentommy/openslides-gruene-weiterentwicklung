@@ -9,7 +9,7 @@ import { BaseMeetingRelatedRepository } from '../base-meeting-related-repository
 import { GrueneCustomPageAction } from './gruene-custom-page.action';
 
 export type GrueneCustomPagePayload = Partial<
-    Pick<GrueneCustomPage, `title` | `icon` | `published` | `content` | `group_ids`>
+    Pick<GrueneCustomPage, `title` | `icon` | `published` | `content` | `group_ids` | `external_url`> // GRUENE: Ä3
 >;
 
 @Service()

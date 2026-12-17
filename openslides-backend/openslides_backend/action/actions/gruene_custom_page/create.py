@@ -20,7 +20,13 @@ class GrueneCustomPageCreate(WeightMixin, CreateAction):
     model = GrueneCustomPage()
     schema = DefaultSchema(GrueneCustomPage()).get_create_schema(
         required_properties=["title", "meeting_id"],
-        optional_properties=["icon", "published", "content", "group_ids"],
+        optional_properties=[
+            "icon",
+            "published",
+            "content",
+            "group_ids",
+            "external_url",  # GRUENE: Ä3
+        ],
     )
     permission = Permissions.GrueneCustomPage.CAN_MANAGE
 

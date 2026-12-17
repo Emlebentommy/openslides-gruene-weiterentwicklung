@@ -206,3 +206,105 @@ export function grueneDrawnNames(
         meetingUserId => entries.find(entry => entry.meeting_user_id === meetingUserId)?.name || unknown
     );
 }
+
+// Ä1 (Weiterentwicklungen II): Die Redeleitung setzt Personen in eine Redebox
+// und sieht, wer bei der nächsten Ziehung übersprungen wird.
+
+/** Why a participant in the box is skipped in the next draw. */
+export type GrueneSkipReason = `waiting` | `absent`;
+
+export const GRUENE_SKIP_REASON_TEXTS: Record<GrueneSkipReason, string> = {
+    waiting: _(`On the list of speakers`),
+    absent: _(`Not present`)
+};
+
+export interface GrueneSkipInput {
+    meetingUserId: Id | null | undefined;
+    speakers: GrueneSpeakerData[];
+    allowMultipleSpeakers: boolean;
+    /** Only present participants may be on the list of speakers. */
+    presentOnly: boolean;
+    /** Whether the participant is present, null if unknown. */
+    present: boolean | null;
+}
+
+/**
+ * Why the participant of an entry is skipped in the next draw and stays in
+ * the box, or null. The same rules as the draw in the backend
+ * (list_of_speakers.gruene_draw_speech_box).
+ */
+export function grueneSkipReason(input: GrueneSkipInput): GrueneSkipReason | null {
+    if (!input.allowMultipleSpeakers && grueneIsWaiting(input.speakers, input.meetingUserId ?? null)) {
+        return `waiting`;
+    }
+    if (input.presentOnly && input.present === false) {
+        return `absent`;
+    }
+    return null;
+}
+
+export interface GrueneParticipantData {
+    /** The id of the user. */
+    id: Id;
+    /** The participant in this meeting, null if the user is not in it. */
+    meetingUserId: Id | null;
+    present: boolean;
+    female: boolean;
+}
+
+export interface GrueneAddInput {
+    users: GrueneParticipantData[];
+    /** The entries of the list of speakers, with meeting_user_id. */
+    entries: GrueneBoxEntryData[];
+    speakers: GrueneSpeakerData[];
+    allowMultipleSpeakers: boolean;
+    presentOnly: boolean;
+    /** The participants are to go into the box for women. */
+    womenBox: boolean;
+}
+
+/**
+ * The users that those who manage the list of speakers cannot put into the
+ * box: who is already in a box of this list, who waits on the list of
+ * speakers (unless several speeches are allowed), who is absent if only
+ * present participants may speak, and for the box for women everybody
+ * without the gender "female". The same rules as gruene_speech_box_entry.create.
+ */
+export function grueneNotAddableUserIds(input: GrueneAddInput): Id[] {
+    const inBox = new Set(input.entries.map(entry => entry.meeting_user_id).filter(id => !!id));
+    return input.users
+        .filter(
+            user =>
+                !user.meetingUserId ||
+                inBox.has(user.meetingUserId) ||
+                (!input.allowMultipleSpeakers && grueneIsWaiting(input.speakers, user.meetingUserId)) ||
+                (input.presentOnly && !user.present) ||
+                (input.womenBox && !user.female)
+        )
+        .map(user => user.id);
+}
+
+/** The label of the search to put participants into a box. */
+export function grueneAddLabel(quoted: boolean, box: GrueneSpeechBox): string {
+    if (!quoted) {
+        return _(`Put a participant into the speech box`);
+    }
+    return box === GRUENE_SPEECH_BOX_WOMEN
+        ? _(`Put a participant into the box for women`)
+        : _(`Put a participant into the open box`);
+}
+
+/**
+ * The box the next draw takes its first participant from, or null if nobody
+ * can be drawn. Like the draw in the backend: the box whose turn it is, or
+ * the other one if it has nobody who can be drawn.
+ */
+export function grueneNextBox(womenNext: boolean, drawableWomen: number, drawableOpen: number): GrueneSpeechBox | null {
+    if (!drawableWomen && !drawableOpen) {
+        return null;
+    }
+    if (womenNext) {
+        return drawableWomen ? GRUENE_SPEECH_BOX_WOMEN : GRUENE_SPEECH_BOX_OPEN;
+    }
+    return drawableOpen ? GRUENE_SPEECH_BOX_OPEN : GRUENE_SPEECH_BOX_WOMEN;
+}
