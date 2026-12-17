@@ -92,6 +92,7 @@ The guides are in German.
 | [3. Develop](../gruene/docs/03-weiterentwickeln.md) | Workflow, building and testing |
 | [4. Update OpenSlides](../gruene/docs/04-upstream-aktualisieren.md) | Take over official releases without losing changes |
 | [5. Own features and fixes](../gruene/docs/05-eigene-funktionen.md) | Everything this version adds |
+| [6. Test instance on Dokploy](../gruene/docs/06-dokploy.md) | Run on a Dokploy server, build and roll out images |
 
 ## How is the repository organised?
 

@@ -29,6 +29,11 @@ guides in `gruene/docs/` and all texts in the app are in German.
     instance, switched on with `instanz.sh testpostfach an` (web UI on port
     8025, password via `instanz.sh testpostfach passwort`).
   - `vm/`: VM bootstrap (`vm-bootstrap.sh`, Multipass `cloud-init.yaml`).
+  - `dokploy/`: test instance on a Dokploy server. `docker-compose.yml`
+    (derived from the osmanage template, TLS by Dokploy's Traefik, secrets as
+    Dokploy file mounts) and `bauen.sh` (builds the eight own images, Go
+    services with `prod-gowork`, and pushes them to `$OS_REGISTRY`). Docs:
+    `docs/06-dokploy.md`.
 
 ## Branch model
 
