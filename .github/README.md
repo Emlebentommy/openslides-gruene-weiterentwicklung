@@ -1,26 +1,75 @@
-# OpenSlides – Grüne Weiterentwicklung
+# OpenSlides – Green Edition
 
-Dieses Repo enthält **OpenSlides 4** vollständig im Quellcode (aktuell Version
-**4.3.9**, siehe [`VERSION`](../VERSION)). Dazu kommen Werkzeuge, um OpenSlides
-auf einer virtuellen Maschine (VM) auf dem eigenen PC zu betreiben und
-eigene Weiterentwicklungen einzubauen.
+**OpenSlides for digital assemblies, extended with features for party conferences and member meetings of Bündnis 90/Die Grünen (the German Green Party).**
 
-> Das offizielle OpenSlides-README findest du unter [`README.md`](../README.md).
-> OpenSlides ist freie Software unter der MIT-Lizenz ([`LICENSE`](../LICENSE),
-> [`AUTHORS`](../AUTHORS)).
+[OpenSlides](https://openslides.com) is a free web application for running assemblies: agenda, motions, elections, votes, speaker lists and projectors. This repository contains the full source code of OpenSlides **4.3.9** plus our own features, fixes and tools. It is not an official OpenSlides release.
 
-## Schnellstart
+![Two motions shown side by side on the projector](../gruene/docs/images/motion-comparison.webp)
 
-1. **VM anlegen**, z. B. mit [Multipass](https://canonical.com/multipass):
+## What is different from OpenSlides?
+
+### Speaker lists
+
+- **Individual speaking time:** give one person more or less time than the others.
+- **Speech boxes:** people enter a box, and the chair draws speakers at random. An optional second box for women is drawn alternately.
+
+![Speaker list with a box for women and an open box](../gruene/docs/images/speech-boxes.webp)
+
+### Motions
+
+- **Motions from bodies:** submit a motion for a board or working group, with the date of its decision and contact details.
+- **E-mail about new motions** to admins and chosen groups.
+
+### Projector
+
+- **Best fit:** the projector picks the largest zoom at which the whole motion fits.
+- **Side by side:** show two motions next to each other.
+- **Interactive projector:** people can scroll, zoom and mark lines in their own browser. The screen in the hall does not change.
+
+### Elections and votes
+
+- **Applications:** candidates apply inside OpenSlides with texts, a picture and PDF files. Admins choose the fields.
+- **Women's vote:** only women in the eligible groups can vote.
+- **Voting card:** delegates hand their vote to a substitute from their own local branch and can take it back. A minimum share of women can be enforced.
+
+### Participants
+
+- **Sherpa import:** adds and removes participants automatically, based on groups in the party's member database Sherpa.
+- **Committee admins from Sherpa roles**, kept up to date automatically.
+- **Add people by their GrünesNetz name**, the party's login name.
+
+### Organisation
+
+- **Custom pages** in the menu, for example directions, a programme or sponsors.
+- **AI interface (MCP):** superadmins can let an assistant such as Claude read and manage meetings. It is off by default, can be limited to reading, and can never vote or change passwords.
+
+### Fixed bugs
+
+- The countdown returns to the right time after interposed questions and short interventions.
+- An interrupted speech ends properly when the next person is called.
+- Umlauts in long e-mail subjects arrive correctly.
+- Later OpenSlides database updates still run alongside our own.
+
+Every feature is explained step by step in [Own features and fixes](../gruene/docs/05-eigene-funktionen.md) (in German).
+
+## Do I need access to Sherpa or GrünesNetz?
+
+No. Without a connection, those functions stay hidden and everything else works. The test setup uses invented member data, so you can try them safely.
+
+## Try it out
+
+The easiest way is a virtual machine on your own computer, for example with [Multipass](https://canonical.com/multipass). Plan for 4 CPU cores, 8 GB of memory and 60 GB of disk space.
+
+1. Create the machine:
 
    ```bash
    curl -fsSL -o cloud-init.yaml https://raw.githubusercontent.com/Emlebentommy/openslides-gruene-weiterentwicklung/main/gruene/vm/cloud-init.yaml
    multipass launch 24.04 --name openslides --cpus 4 --memory 8G --disk 60G --timeout 1800 --cloud-init cloud-init.yaml
    ```
 
-   Unter Windows (PowerShell) `curl.exe` statt `curl` schreiben.
+   In Windows PowerShell, type `curl.exe` instead of `curl`.
 
-2. **OpenSlides starten** (in der VM):
+2. Start OpenSlides inside it. The first start takes a while because the changed services are built:
 
    ```bash
    multipass shell openslides
@@ -28,46 +77,49 @@ eigene Weiterentwicklungen einzubauen.
    gruene/scripts/instanz.sh start
    ```
 
-3. **Im Browser öffnen:** `https://<IP-der-VM>:8000`. Die IP zeigt
-   `multipass info openslides`. Melde dich als `superadmin` an. Das Passwort
-   zeigt `gruene/scripts/instanz.sh passwort`.
+3. Open `https://<IP of the machine>:8000`. `multipass info openslides` shows the IP address. Your browser warns once about the self-signed certificate.
 
-Ausführlich, auch für VirtualBox/Hyper-V ohne Multipass:
-[VM einrichten](../gruene/docs/01-vm-einrichten.md).
+4. Log in as `superadmin`. `gruene/scripts/instanz.sh passwort` shows the password.
 
-## Anleitungen
+## Guides
 
-| | |
+The guides are in German.
+
+| Guide | Topic |
 |---|---|
-| [1. VM einrichten](../gruene/docs/01-vm-einrichten.md) | VM anlegen (Multipass oder VirtualBox/Hyper-V), Zugang per SSH und VS Code |
-| [2. OpenSlides betreiben](../gruene/docs/02-openslides-betreiben.md) | Starten, Stoppen, Passwort, Einstellungen, Sicherungen |
-| [3. Weiterentwickeln](../gruene/docs/03-weiterentwickeln.md) | Arbeitsablauf, Entwicklungsmodus, eigene Version bauen und testen |
-| [4. Neue OpenSlides-Version übernehmen](../gruene/docs/04-upstream-aktualisieren.md) | Offizielle Updates einspielen, ohne eigene Änderungen zu verlieren |
-| [5. Eigene Funktionen und Korrekturen](../gruene/docs/05-eigene-funktionen.md) | Was diese Version zusätzlich kann und welche OpenSlides-Fehler behoben sind |
+| [1. Set up the machine](../gruene/docs/01-vm-einrichten.md) | Multipass, VirtualBox or Hyper-V, access by SSH |
+| [2. Run OpenSlides](../gruene/docs/02-openslides-betreiben.md) | Start, stop, settings, backups |
+| [3. Develop](../gruene/docs/03-weiterentwickeln.md) | Workflow, building and testing |
+| [4. Update OpenSlides](../gruene/docs/04-upstream-aktualisieren.md) | Take over official releases without losing changes |
+| [5. Own features and fixes](../gruene/docs/05-eigene-funktionen.md) | Everything this version adds |
 
-## Aufbau des Repos
+## How is the repository organised?
 
-| Verzeichnis | Inhalt |
+OpenSlides normally keeps each service in its own repository. Here they are all in one, so a change to several services fits into one pull request.
+
+| Path | Contents |
 |---|---|
-| `openslides-client/` | Weboberfläche (Angular/TypeScript) |
-| `openslides-backend/` | Aktionen, Berechtigungen, Datenbanklogik (Python) |
-| `openslides-*-service/` | Weitere Dienste: Anmeldung (`auth`), Live-Aktualisierung (`autoupdate`), Abstimmungen (`vote`), Dateien (`media`), Beamer (`projector`), Suche (`search`), Benachrichtigungen (`icc`) |
-| `openslides-proxy/` | Einstiegspunkt (Traefik), verteilt Anfragen auf die Dienste |
-| `*/meta/` | Datenmodell (`models.yml`), in mehreren Diensten als Kopie |
-| `lib/openslides-go/` | Gemeinsame Go-Bibliothek der Go-Dienste |
-| `openslides-cli/` | Verwaltungswerkzeug `osmanage` und Vorlage für die `docker-compose.yml` |
-| `dev/`, `Makefile` | Offizielle Entwicklungsumgebung (`make dev`) |
-| **`gruene/`** | **Unsere Werkzeuge und Anleitungen** |
+| `gruene/` | Our tools and guides |
+| `openslides-client/` | Web interface (Angular) |
+| `openslides-backend/` | Actions, permissions and data (Python) |
+| `openslides-*-service/` | Login, live updates, voting, files, projector, search and notifications |
+| `lib/openslides-go/` | Shared library of the Go services |
 
-Bei OpenSlides selbst liegt jeder Dienst in einem eigenen Git-Repo
-(Submodule). Hier sind alle Dienste in **einem** Repo zusammengeführt. So
-kann eine Weiterentwicklung, die z. B. Client und Backend betrifft, in einem
-einzigen Pull Request landen.
-
-## Branches
-
-| Branch | Zweck |
+| Branch | Contents |
 |---|---|
-| `upstream` | Nur unveränderte offizielle OpenSlides-Releases, ein Commit pro Version. Wird ausschließlich mit `gruene/scripts/upstream-sync.sh` befüllt. |
-| `main` | OpenSlides plus unsere Weiterentwicklungen. Läuft auf der VM. |
-| `feature/…` | Einzelne Weiterentwicklungen, werden per Pull Request nach `main` übernommen. |
+| `main` | OpenSlides plus our changes |
+| `upstream` | Unchanged official OpenSlides releases |
+| `feature/…` | Single changes before they are merged |
+
+Changes to original code are marked with `GRUENE:` comments.
+
+## License
+
+[MIT License](../LICENSE), like OpenSlides.
+
+## Credits
+
+- **Original project:** [OpenSlides](https://github.com/OpenSlides/OpenSlides) by its [many authors](../AUTHORS). The [original README](../README.md) is included.
+- **Extensions:** [Emlebentommy](https://github.com/Emlebentommy), developed with Claude
+
+Please don't report problems with the added features to the OpenSlides team.
